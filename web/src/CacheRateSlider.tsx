@@ -4,12 +4,12 @@ import type { Lang, SiteData } from "./types";
 import { customMixParts } from "./domain";
 
 const PRESETS: { value: number | null; labelZh: string; labelEn: string; tipZh: string; tipEn: string }[] = [
-  { value: null, labelZh: "默认", labelEn: "Default", tipZh: "各渠道实测默认档（标准 97% / Gemini 94% / 低缓存 85%）", tipEn: "Adopted per-channel mix (Standard 97% / Gemini 94% / Low-cache 85%)" },
-  { value: 0.8, labelZh: "80%", labelEn: "80%", tipZh: "短会话/低命中压力测试（Step-5 早先实测 79%）", tipEn: "Short-session / low-cache stress test (Step-5 early sample 79%)" },
-  { value: 0.914, labelZh: "91%", labelEn: "91%", tipZh: "Claude Code 含冷启总体均值 91.4%（Wokey AI 遥测）", tipEn: "Claude Code overall avg incl. cold starts 91.4% (Wokey AI telemetry)" },
-  { value: 0.94, labelZh: "94%", labelEn: "94%", tipZh: "Gemini CLI / Antigravity 实测 94.08%–94.9%", tipEn: "Gemini CLI / Antigravity measured 94.08%–94.9%" },
-  { value: 0.97, labelZh: "97%", labelEn: "97%", tipZh: "14 份编码 Agent 實測中位數 96.77%（標準口徑）", tipEn: "14-sample coding agent audit median 96.77% (Standard)" },
-  { value: 0.98, labelZh: "98%", labelEn: "98%", tipZh: "Claude Code 連續會話中位 ~97.8% / Cursor 熱快取上限區間", tipEn: "Claude Code active session median ~97.8% / Cursor warm cache" },
+  { value: null, labelZh: "默认", labelEn: "Default", tipZh: "各渠道实测默认档（标准 97% / Gemini 94%）", tipEn: "Adopted per-channel mix (Standard 97% / Gemini 94%)" },
+  { value: 0.9, labelZh: "90%", labelEn: "90%", tipZh: "OpenRouter 生产环境多轮 Agent 基准（>90%）", tipEn: "OpenRouter multi-turn agent production baseline (>90%)" },
+  { value: 0.94, labelZh: "94%", labelEn: "94%", tipZh: "Gemini CLI / Antigravity 实测（87.85 亿 tok 命中率 94.6%–94.9%）", tipEn: "Gemini CLI / Antigravity measured (94.6%–94.9% hit rate)" },
+  { value: 0.965, labelZh: "96.5%", labelEn: "96.5%", tipZh: "Codex 连续会话中位 96.5%（不含冷启，四分位 92.3%–97.8%）", tipEn: "Codex continuation median 96.5% excl. cold starts (IQR 92.3%–97.8%)" },
+  { value: 0.975, labelZh: "97.5%", labelEn: "97.5%", tipZh: "OpenCode 连续会话中位 97.5%（不含冷启，与 14 样本中位 96.8% 同区）", tipEn: "OpenCode continuation median 97.5% excl. cold starts" },
+  { value: 0.98, labelZh: "98%", labelEn: "98%", tipZh: "Claude Code 连续会话中位 97.8%（社群 96.5%–98.7%）/ Cursor 热缓存", tipEn: "Claude Code continuation 97.8% (community 96.5%–98.7%) / Cursor warm" },
 ];
 
 export default memo(function CacheRateSlider({
