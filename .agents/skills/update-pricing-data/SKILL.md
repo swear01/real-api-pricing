@@ -62,3 +62,18 @@ git fetch upstream
 git rebase upstream/main
 # Resolve any conflicts in scripts/build_adopted.py, then re-run Steps 3–5.
 ```
+
+## Fork Preferences (`swear01/real-api-pricing`)
+
+Keep these fork-specific rules intact when syncing upstream or adding new data:
+- **Dataset scope**:
+  - Exclude retired/old-generation models via `RETIRED_MODELS` in `scripts/build_adopted.py`.
+  - Exclude `$0` / unmetered rows (`UNMETERED = []`).
+  - Exclude `ultrafast`, `highspeed`, and `ultraspeed` variants (`kimi-k3.1-pro-highspeed`, `deepseek-v4.1-flash-ultrafast`, `mimo-v2.6-pro-ultraspeed`).
+  - Exclude Enterprise/Team plans when expanding tiers; focus on individual Pro / Max / Ultra plans and latest models.
+- **Website UI (`web/`)**:
+  - Repo & Star links point to `swear01/real-api-pricing` (`web/src/HeaderActions.tsx` uses namespaced `STARS_KEY`).
+  - Data fetches and download links use Vite `BASE_URL` (`%BASE_URL%` / `import.meta.env.BASE_URL`) for `/real-api-pricing/`.
+  - Keep "My providers" custom-provider UI and the chart-footer unscored-points list removed.
+  - Default reasoning effort filter is `["medium", "high", "xhigh"]` with multi-select checkboxes in `web/src/App.tsx`.
+  - `web/src/CacheRateSlider.tsx` includes telemetry-backed cache hit rate presets (`80%`, `91%`, `94%`, `97%`, `98%`).
