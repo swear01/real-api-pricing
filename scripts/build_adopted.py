@@ -1962,11 +1962,7 @@ SUBS = [
 # ---- 不计额度（unmetered）订阅点：月费 ÷ 无界可用量 → $0/MTok。无 token 分母，图上用专用刻度位，不进对数换算。
 #   元组：(id, name, price, cur, model, conf, src, note)。见 conventions.promotions。
 SWE2_PROMO = CONVENTIONS["promotions"]["devin_swe2"]
-UNMETERED = [
-    ("devin_pro", "Devin Pro", 20, "USD", "swe-2", "medium",
-     "2026-11-12 官方博客 https://devin.ai/blog/devin-teams-plan 宣布 Devin Desktop 与 CLI 的 SWE-2 在 Pro/Max/Teams 转为永久免费；https://devin.ai/pricing 标 Free use of SWE-2 无截止日；https://docs.devin.ai/desktop/models 仍残留 through November 30, 2026 字样；official-devin-swe2-free-policy-conflict-2026-11-19.json；devin-swe2-round1-2026-09-12.json",
-     "维持≈$0/MTok（记0，2026-11-21 去掉已过期的 2026-10-31 促销截止标签）：2026-11-12 官方博客与定价页宣布 SWE-2 在 Devin Desktop 与 CLI 对 Pro/Max/Teams 转为常设免费（无并发上限→分母无界）；取最便宜可得档 Pro $20，Max 同 Y 更贵不重复画；边界与官方表面冲突留注：①仅限 Desktop/CLI，不含 Devin Cloud 会话（Teams 另有最多 2 并发 Cloud Free mode）；②docs.devin.ai/desktop/models 今日仍残留免费至 2026-11-30（之后 $3/$15/cached $0.30）字样，留待 12-01 复核；③社区单帖猜测先扣剩余周额度未获官方证实（mirrercrouse-devin-swe2-weekly9-x-2026-11-16.json），维持 medium"),
-]
+UNMETERED = []
 
 # ---- 同一套餐内推更多模型：(基准 plan_id, 基准模型, 新模型, token 倍率, 置信度, 依据, 是否进精选图)
 #   倍率 = 基准模型混合标价 / 新模型混合标价（订阅按 compute cost / credits 计量时成立）；Anthropic Fable 用 Reddit 实测订阅内权重
@@ -2300,7 +2296,6 @@ DATA_DATES = {
     ("minimax_token_plus_global", "minimax-m3"): ("2026-06-01", "official"),
     ("minimax_token_max_global", "minimax-m3"): ("2026-06-01", "official"),
     ("minimax_token_ultra_global", "minimax-m3"): ("2026-06-01", "official"),
-    ("devin_pro", "swe-2"): ("2026-11-12", "official"),
     # 按量 API 标价
     ("deepseek_v41_flash_offpeak", "deepseek-v4.1-flash"): ("2026-09-10", "official"),
     ("deepseek_v41_flash_peak", "deepseek-v4.1-flash"): ("2026-09-10", "official"),
