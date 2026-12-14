@@ -2606,6 +2606,7 @@ def main() -> None:
         "qwen3.6-plus", "qwen3.6-max-preview", "qwen3.7-flash", "qwen3.7-plus", "qwen3.7-max",
         "step-3.5-flash", "step-3.7-flash", "step-5-preview",
         "longcat-2.0", "muse-spark-1.2", "muse-spark-1.2-contributor", "hy3",
+        "kimi-k3.1-pro-highspeed", "deepseek-v4.1-flash-ultrafast", "mimo-v2.6-pro-ultraspeed",
     }
     rows = [r for r in rows if r["served_model"] not in RETIRED_MODELS]
 

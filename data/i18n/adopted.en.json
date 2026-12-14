@@ -455,14 +455,6 @@
       "en": "Added 1.274B/mo (2026-12-02, standard workload, high): controlled probes fit per-MTok 5h-window burn coefficients (input 0.281 / cache read 0.001407 / output 2.247; in-plan cache read is input 1/200), standard-mix blended coefficient 0.019625/MTok, x 25 windows/mo (5 5h-windows/wk x 5 wk/mo) = 1.274B (feasible range 1.268B–1.275B). At the maintainer's 10-27 sample mix (98.2% cache) it predicts 1.966B vs 1.946B measured raw (1.0% delta), and reconciles Allegro/Allegretto to 37.95 / 12.74 = 2.98x ≈ official 3x; measured <=256K context. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Allegretto $39 list price (formerly CN ¥199 / 6.7787 ≈ $29.36), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
     },
     {
-      "zh": "社区付费 Allegretto(v1) 受控探针（2026-11-14）+ 本仓库两份本地 Highspeed 样本交叉验算；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json",
-      "en": "Community paid Allegretto (v1) controlled probe (2026-11-14) cross-checked against two archived local Highspeed samples; kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json"
-    },
-    {
-      "zh": "新增6.37亿（2026-12-02，标准档，medium）：受控探针系数（输入 0.562 / 缓存读 0.002814 / 输出 4.494）精确为 k3.1-pro 的 2×，标准负载 ×25 窗/月＝6.37 亿（区间 6.36–6.40 亿）。交叉验算本仓库两份本地实测（10-24 预测 81.47%/16.29% vs 实测 81.64%/16.33%；11-02 预测 29.79% vs 面板 30%）误差 ≤0.3pp；单日探针 → medium；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegretto $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "Added 637M/mo (2026-12-02, standard workload, medium): controlled probe coefficients (input 0.562 / cache read 0.002814 / output 4.494) are exactly 2x k3.1-pro, giving 637M/mo at standard mix x 25 windows/mo (range 636M–640M). Reproduces both archived local samples within <=0.3pp (10-24: predicted 81.47%/16.29% vs observed 81.64%/16.33%; 11-02: predicted 29.79% vs panel 30%); single probe date -> medium. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Allegretto $39 list price (formerly CN ¥199 / 6.7787 ≈ $29.36), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
-    },
-    {
       "zh": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
       "en": "Official new-plan page + maintainer ruling v2 = v1 x 1/2; kimi-v2-plans-round1-2026-10-26.json"
     },
@@ -771,10 +763,6 @@
       "en": "Added 226.6M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增1.294亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row (2026-11-07); New models table $20; goat-dsv41-flash-ultrafast-round1-2026-11-07.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 129.4M: min(shared monthly pool $70, per-model allowance $20) / project standard-workload blended price; new official row (2026-11-07); New models table $20; goat-dsv41-flash-ultrafast-round1-2026-11-07.json. Processing fee ignored; per-model allowances within the plan do not add; no panel token+% screenshot, computed from official absolute credits + price table"
-    },
-    {
       "zh": "新增2.264亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价；per-model credits $20→$70（2026-11-13 无截止日常设档）；goat-glm53-boost-round1-2026-11-13.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 226.4M: min(shared monthly pool $70, per-model allowance $70) / project standard-workload blended price; official three-part price; per-model credits $20->$70 (2026-11-13 standing tier with no end date); goat-glm53-boost-round1-2026-11-13.json. Processing fee ignored; per-model allowances within the plan do not add; no panel token+% screenshot, computed from official absolute credits + price table"
     },
@@ -817,10 +805,6 @@
     {
       "zh": "新增26.261亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; moved to New models table at $20 (no longer in the Every model $30 table); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 2.6261B: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; moved to New models table at $20 (no longer in the Every model $30 table); goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增0.534亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；官网三段价；官方明示按Pro价10×故仅配$10 credits。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 53.4M: min(shared monthly pool $70, model allowance $10) ÷ project standard-workload weighted price; official three-part pricing; the official docs state 10× the Pro price, so only $10 credits are allocated. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增0.952亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -1713,14 +1697,6 @@
     {
       "zh": "标价 cached 0.0028/in 0.14/out 0.28 × 项目统一标准负载 97.0%/2.50%/0.50%",
       "en": "List price cached 0.0028/in 0.14/out 0.28 × project standard workload 97.0%/2.50%/0.50%"
-    },
-    {
-      "zh": "速度档按Pro价10×（GOAT文档官方明示）；同上",
-      "en": "speed tier at 10× the Pro price (stated in GOAT official docs); same as above"
-    },
-    {
-      "zh": "标价 cached 0.036/in 4.35/out 8.7 × 项目统一标准负载 97.0%/2.50%/0.50%",
-      "en": "List price cached 0.036/in 4.35/out 8.7 × project standard workload 97.0%/2.50%/0.50%"
     },
     {
       "zh": "https://platform.claude.com/docs/en/about-claude/pricing；base input $8/out $40（较 Fable 5.1 降 20%），cache read $0.20=base input×0.025，写 $10/5m $16/1h；list-prices-nov2026-round1-2026-11-21.json",
