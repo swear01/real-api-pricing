@@ -5,7 +5,7 @@ import { customMixParts } from "./domain";
 
 const PRESETS: { value: number | null; labelZh: string; labelEn: string; tipZh: string; tipEn: string }[] = [
   { value: null, labelZh: "默认", labelEn: "Default", tipZh: "各渠道实测默认档（标准 97% / Gemini 94%）", tipEn: "Adopted per-channel mix (Standard 97% / Gemini 94%)" },
-  { value: 0.9, labelZh: "90%", labelEn: "90%", tipZh: "OpenRouter 生产环境多轮 Agent 基准（>90%）", tipEn: "OpenRouter multi-turn agent production baseline (>90%)" },
+  { value: 0.92, labelZh: "92%", labelEn: "92%", tipZh: "Codex 连续会话 P25 实测 92.3%（不含冷启，短任务/高切档下界）", tipEn: "Codex continuation P25 92.3% excl. cold starts (lower quartile)" },
   { value: 0.94, labelZh: "94%", labelEn: "94%", tipZh: "Gemini CLI / Antigravity 实测（87.85 亿 tok 命中率 94.6%–94.9%）", tipEn: "Gemini CLI / Antigravity measured (94.6%–94.9% hit rate)" },
   { value: 0.965, labelZh: "96.5%", labelEn: "96.5%", tipZh: "Codex 连续会话中位 96.5%（不含冷启，四分位 92.3%–97.8%）", tipEn: "Codex continuation median 96.5% excl. cold starts (IQR 92.3%–97.8%)" },
   { value: 0.975, labelZh: "97.5%", labelEn: "97.5%", tipZh: "OpenCode 连续会话中位 97.5%（不含冷启，与 14 样本中位 96.8% 同区）", tipEn: "OpenCode continuation median 97.5% excl. cold starts" },
