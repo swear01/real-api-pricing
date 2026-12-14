@@ -18,14 +18,14 @@ STANDARD_MIX = CONVENTIONS["standardTokenMix"]
 # terminal_bench_4 只收 tbench.ai 官方 harness 行（含厂商自报附录行）；
 # AA 自家 harness 的 TB4 运行拆到 aa_terminal_bench_4（benchmark_configs.configuration 路由）。
 BOARDS = (
+    "arena_code",
+    "terminal_bench_4",
+    "arena_agent_mode",
     "aa_intelligence_index",
     "aa_omniscience",
-    "terminal_bench_4",
     "aa_terminal_bench_4",
-    "frontier_cs_2",
-    "arena_code",
-    "arena_agent_mode",
     "aa_coding_agent_index",
+    "frontier_cs_2",
 )
 SCORE_FILES = (
     "scores-2026-09.json",
