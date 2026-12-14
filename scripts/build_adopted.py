@@ -2595,6 +2595,20 @@ def main() -> None:
         assert bool(frm) == (kind == "derived"), f"data_date_from 仅 derived 可非空 {key}: {frm!r}"
         r["data_date"], r["data_date_kind"], r["data_date_from"] = date, kind, frm
 
+    RETIRED_MODELS = {
+        "claude-opus-4.8", "claude-opus-5", "claude-sonnet-5", "claude-fable-5", "claude-fable-5.1",
+        "gpt-5.5", "gpt-5.6-terra", "grok-4.5",
+        "gemini-3.1-pro", "gemini-3.6-flash", "gemini-3.7-flash",
+        "deepseek-v4-flash", "deepseek-v4-flash-fast", "deepseek-v4-flash-vision-exp", "deepseek-v4-pro",
+        "glm-5", "glm-5.1", "glm-5.2", "glm-5.2-fast",
+        "kimi-k2.5", "kimi-k2.6", "kimi-k2.7-code", "kimi-k2.7-code-highspeed", "kimi-k2.8",
+        "minimax-m2.5", "minimax-m2.7",
+        "qwen3.6-plus", "qwen3.6-max-preview", "qwen3.7-flash", "qwen3.7-plus", "qwen3.7-max",
+        "step-3.5-flash", "step-3.7-flash", "step-5-preview",
+        "longcat-2.0", "muse-spark-1.2", "muse-spark-1.2-contributor", "hy3",
+    }
+    rows = [r for r in rows if r["served_model"] not in RETIRED_MODELS]
+
     with OUT.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()

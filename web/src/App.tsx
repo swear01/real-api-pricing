@@ -458,10 +458,13 @@ function Explorer({
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
 }) {
-  const initial = useMemo(
-    () => restore(location.hash, data, localLanguage()),
-    [data],
-  );
+  const initial = useMemo(() => {
+    const r = restore(location.hash, data, localLanguage());
+    if (!location.hash) {
+      r.state.effort = ["medium", "high", "xhigh"];
+    }
+    return r;
+  }, [data]);
   const [state, setState] = useState<State>(initial.state);
   const [warning, setWarning] = useState(initial.warning);
   const [panel, setPanel] = useState<
@@ -599,10 +602,6 @@ function Explorer({
       if (!map.has(p.model)) map.set(p.model, modelFamilyLabel(p));
     return map;
   }, [data]);
-  const noScore = useMemo(() => {
-    const scored = new Set(rows.filter((r) => r.score !== null).map((r) => r.point.id));
-    return pts.filter((p) => !scored.has(p.id));
-  }, [rows, pts]);
   const activeFilters = filterKeys.flatMap((k) =>
     state[k].map((v) => ({ k, v })),
   );
@@ -1019,28 +1018,41 @@ function Explorer({
                       ))}
                     </div>
                     <div className="subbar-right">
-                      <label
-                        className="config-select"
-                        title={t(
-                          "Scores are reference mappings from public leaderboards, not measurements of each plan.",
-                          "分数是公开榜单的参考映射，并非对各套餐的实测。",
-                        )}
+                      <div
+                        className="effort-checks"
+                        role="group"
+                        aria-label={t("Reasoning effort", "推理强度")}
+                        style={{ display: "inline-flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}
                       >
-                        <span className="sr-only">{t("Benchmark configurations", "评测配置")}</span>
-                        <select
-                          value={state.configuration}
-                          onChange={(e) =>
-                            patch({ configuration: e.target.value as State["configuration"] })
-                          }
-                        >
-                          <option value="summary">
-                            {t("Best score per model", "每模型最高分")}
-                          </option>
-                          <option value="all">
-                            {t("All configurations", "全部评测配置")}
-                          </option>
-                        </select>
-                      </label>
+                        {opts.effort.map((v) => {
+                          const checked = state.effort.includes(v);
+                          return (
+                            <label
+                              key={v}
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: "4px",
+                                padding: "3px 8px",
+                                borderRadius: "999px",
+                                border: "1px solid var(--border, rgba(128,128,128,0.28))",
+                                fontSize: "12px",
+                                cursor: "pointer",
+                                userSelect: "none",
+                                background: checked ? "var(--accent-soft, rgba(37,99,235,0.12))" : "transparent",
+                              }}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleFilter("effort", v)}
+                                style={{ margin: 0 }}
+                              />
+                              <span>{v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)}</span>
+                            </label>
+                          );
+                        })}
+                      </div>
                       <p className="view-context">
                         <span>
                           {metricLabel(boardInfo.metric, state.lang)}
@@ -1254,32 +1266,7 @@ function Explorer({
 
                 {state.view === "pareto" && (
                   <div className="chart-foot">
-                    {noScore.length > 0 ? (
-                      <details className="unscored">
-                        <summary>
-                          {noScore.length} {t("points without a matching score", "个数据点缺少匹配分数")}
-                        </summary>
-                        <p>
-                          {t(
-                            "No archived score matches this model and the current configuration filters. No score is inferred.",
-                            "当前模型与配置筛选没有匹配的存档分数，不推算补分。",
-                          )}
-                        </p>
-                        <div>
-                          {noScore.map((p) => (
-                            <button
-                              key={p.id}
-                              onClick={() => setDetail([{ key: p.id, point: p, mapping: null, score: null }])}
-                            >
-                              {p.model_display} · {displayPlan(p.plan, state.lang)}
-                              <ArrowUpRight size={12} />
-                            </button>
-                          ))}
-                        </div>
-                      </details>
-                    ) : (
-                      <span />
-                    )}
+                    <span />
                     <span className="foot-stats">
                       {gs.length} {t("plotted coordinates", "绘制坐标")} · {front.length}{" "}
                       {t("on the frontier", "前沿坐标")}

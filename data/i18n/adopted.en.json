@@ -187,14 +187,6 @@
       "en": "Added 205M (2026-10-31, unconverted / raw total; Muse Wonder has no adopted API list price yet): 7,687,745 ÷15% ×4 weeks = 205M raw, real unit price $20/205M = $0.09756/MTok; the weekly window 55%→70% (15pp) is the largest signal of the three segments, ±0.5pp maps to about 198M~212M; Daily 17%→47% (30pp) implies daily pool ×7 = weekly pool ×3.5, the same structure as the first two segments (3.23/3.50) → the weekly pool binds; this segment's measured mix cache 97.6% / input 1.8% / output 0.58% is very close to the standard tier 97% / 2.5% / 0.5%, so the unconverted and converted bases differ by <2%; pool-worth cross-check: using the first two segments' pool of about $32.6/week implies a Muse blended price of about $0.64/MTok (cross-check only, not adopted); n=1 single session but the 15pp signal is strong → medium"
     },
     {
-      "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31，紧接 Muse Wonder 段）：开始 Daily 47%/Weekly 70%，结束 Daily 72%/Weekly 83%；同一会话 in 154,966/out 16,322/cache_read 4,295,480 = 4,466,768 tok（Tokens by model：Fable 5.1 High 4.5M 98%、Unknown 103k 2%）；devin-fable51-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://platform.claude.com/docs/en/about-claude/pricing",
-      "en": "Maintainer's Devin CLI /usage + /session-stats double checkpoint (2026-10-31, immediately after the Muse Wonder segment): start Daily 47% / Weekly 70%, end Daily 72% / Weekly 83%; same session in 154,966 / out 16,322 / cache_read 4,295,480 = 4,466,768 tok (Tokens by model: Fable 5.1 High 4.5M 98%, Unknown 103k 2%); devin-fable51-round1-2026-10-31.json; https://docs.devin.ai/admin/billing/self-serve Pro $20/month; https://platform.claude.com/docs/en/about-claude/pricing"
-    },
-    {
-      "zh": "新增1.46亿（2026-10-31，Anthropic 档；Fable 5.1 首个 token+% 同框样本）：段 worth $3.8270（cache读4.295M×$0.25＋非缓存输入0.155M×$12.5＋输出0.016M×$50；非缓存输入按 Anthropic 档 5 分钟写价计）÷13%×4周＝月$117.76 list-worth ÷ Anthropic 档混合价$0.805/MTok；周窗 70%→83%（13pp）反推周池 worth $29.44；raw total 口径 1.37亿留作对照；13pp ±0.5 对应约1.41~1.52亿；Daily 47%→72%（25pp）反推日池×7=周池×3.64，与前几段（3.23/3.50/3.50）同结构→周池绑定；池 worth 互证：本段 $29.44/周 略低于 Sonnet $33.73，若段内 Unknown 103k（2%）计费则 Fable 实占 pp 更少、本值偏保守；按 Sonnet 池反推约1.68亿，同量级；n=1单会话 → medium",
-      "en": "Added 146M (2026-10-31, Anthropic tier; first Fable 5.1 token+% same-frame sample): segment worth $3.8270 (cache read 4.295M×$0.25 + non-cached input 0.155M×$12.5 + output 0.016M×$50; non-cached input priced at the Anthropic-tier 5-minute write price) ÷13%×4 weeks = $117.76/month list-worth ÷ Anthropic-tier blended price $0.805/MTok; the weekly window 70%→83% (13pp) implies a weekly pool worth $29.44; the raw-total basis 137M is kept for comparison; 13pp ±0.5 maps to about 141M~152M; Daily 47%→72% (25pp) implies daily pool ×7 = weekly pool ×3.64, the same structure as the earlier segments (3.23/3.50/3.50) → the weekly pool binds; pool-worth cross-check: this segment $29.44/week is slightly below Sonnet $33.73, and if the Unknown 103k (2%) is billed then Fable's true pp share is smaller and this value is a conservative lower bound; the Sonnet-pool derivation gives about 168M, same order of magnitude; n=1 single session → medium"
-    },
-    {
       "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-11-01，新周窗）：开始 Daily 0%/Weekly 0%（限流已重置），结束 Daily 56%/Weekly 28%；同一会话 in 849,951/out 82,888/cache_read 13,374,805 = 14,307,644 tok（Tokens by model：Opus 5.5 High 15M 100%）；devin-pro-opus55-round1-2026-11-01.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://platform.claude.com/docs/en/about-claude/pricing",
       "en": "Maintainer's Devin CLI /usage + /session-stats double checkpoint (2026-11-01, new week window): start Daily 0% / Weekly 0% (limits reset), end Daily 56% / Weekly 28%; same session in 849,951 / out 82,888 / cache_read 13,374,805 = 14,307,644 tok (Tokens by model: Opus 5.5 High 15M 100%); devin-pro-opus55-round1-2026-11-01.json; https://docs.devin.ai/admin/billing/self-serve Pro $20/month; https://platform.claude.com/docs/en/about-claude/pricing"
     },
@@ -233,14 +225,6 @@
     {
       "zh": "31.34→37.83亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，混合价 $0.1305/MTok；原 90% 档 31.34亿与低缓存 85% 档 25.81亿留作对照）：两样本 worth 按百分点合并（本机B段 cache 45.69M/入9.26M/出0.40M＝$11.8626＋#54 cache 695.70M/入146.25M/出11.48M＝$204.915）÷175.65pp＝$1.23415/pp → 周$123.42×4周 ÷ Gemini 94% 负载档混合价$0.1305/MTok；标准档口径 44.78亿不采；raw 口径 20.7 留作对照。以下为 2026-09-29 原采用决策（raw 口径）——22.41→20.70亿，2026-09-29 裁定：issue #54（agy /quota 每 5 分钟周额度 %，三个周窗，只计 3.8 Flash 占 95% 以上区段）853.43M raw = 周 +165.77 个百分点（单看 20.59），与维护者本机样本 55.343M = +9.88% 按百分点合并：(55.343+853.43)÷(9.88+165.77)＝5.1738M/pp ×100×4周＝20.70亿 raw。两样本 cache 命中均约 82.6%。worth 每 1% 约 $1.19~1.25，与 effort 无关。证据：community-issues-round1-2026-09-29.json；gemini-token-mix-round2-2026-11-27.json；原样本见 gemini-weekly-round 证据。",
       "en": "3.134B→3.783B (2026-11-27/12-05: raised to the Gemini 94% workload tier, blended price $0.1305/MTok; prior 90% tier 3.134B and legacy 85% low-cache tier 2.581B kept for comparison): two samples' worth merged by percentage points (local segment B cache 45.69M / in 9.26M / out 0.40M = $11.8626 + #54 cache 695.70M / in 146.25M / out 11.48M = $204.915) ÷ 175.65pp = $1.23415/pp → weekly $123.42 × 4 weeks ÷ Gemini 94% blended price $0.1305/MTok; standard-tier 4.478B not adopted; raw-basis 20.7 kept for comparison. Prior 2026-09-29 raw-basis decision — 2.241B→2.070B, decided 2026-09-29: issue #54 (agy /quota every 5 minutes for weekly quota %, three weekly windows, counting only segments where 3.8 Flash ≥ 95%) 853.43M raw = weekly +165.77 percentage points (20.59 alone), merged by percentage points with the maintainer's local sample 55.343M = +9.88%: (55.343+853.43)÷(9.88+165.77) = 5.1738M/pp × 100 × 4 weeks = 2.070B raw. Both samples had ~82.6% cache hit. Worth per 1% is ~$1.19~1.25 regardless of effort. Evidence: community-issues-round1-2026-09-29.json; gemini-token-mix-round2-2026-11-27.json; original sample in gemini-weekly-round evidence."
-    },
-    {
-      "zh": "issue #55（NTRYourWaifu）：agy CLI 每 5 分钟轮询周额度 %，只计 3.6 Flash ≥95% 区段，95.60M raw = 周 +21.70pp；community-issues-round1-2026-09-29.json；workload-conversion-round1-2026-09-30.json",
-      "en": "issue #55 (NTRYourWaifu): agy CLI polling the weekly-quota % every 5 minutes, counting only segments where 3.6 Flash is ≥95%: 95.60M raw = +21.70pp of the week; community-issues-round1-2026-09-29.json; workload-conversion-round1-2026-09-30.json"
-    },
-    {
-      "zh": "17.62→24.89亿（2026-09-30 裁定带分项实测统一折算，低缓存档）：#55 段 worth $25.824（cache 78.32M×$0.075＋入14.95M×$0.75＋出2.33M×$3.75）÷21.70pp＝$1.19005/pp → 周$119.0×4周 ÷ 低缓存档$0.19125/MTok；raw 口径 17.62 留作对照。以下为 2026-09-29 原采用决策（raw 口径）——新增17.62亿，2026-09-29 裁定：issue #55（agy CLI，方法同 #54，只计 3.6 Flash 占 95% 以上区段）95.60M raw = 周 +21.70 个百分点 ×100×4周，cache 命中 84.0%。每 1% 标价美元约 $1.19，与 3.8 Flash 相同，支持 Google AI Pro 各模型共用按价额度池。样本仅 21.7 个百分点、单一投稿人 → medium。不派生 Ultra。证据：community-issues-round1-2026-09-29.json。",
-      "en": "1.762B→2.489B (2026-09-30 decision: uniform workload-normalization for measured samples with token breakdown, low-cache tier): #55 segment worth $25.824 (cache 78.32M×$0.075 + in 14.95M×$0.75 + out 2.33M×$3.75) ÷21.70pp = $1.19005/pp → $119.0/week ×4 weeks ÷ low-cache $0.19125/MTok; the raw-basis 17.62 is kept for comparison. Original 2026-09-29 adoption decision (raw basis) — new 1.762B, 2026-09-29 decision: issue #55 (agy CLI, same method as #54, only segments where 3.6 Flash exceeds 95%) 95.60M raw = +21.70 weekly percentage points ×100×4 weeks, 84.0% cache hit. About $1.19 list dollars per 1%, the same as 3.8 Flash — supporting a shared value-priced quota pool across Google AI Pro models. A single sample of only 21.7 percentage points from one contributor → medium. Ultra not derived. Evidence: community-issues-round1-2026-09-29.json."
     },
     {
       "zh": "X @leo114119 推文截图（维护者提供）：第三方网关面板 Gemini 4 Argon·7天 已用 15.1%，网关统计 23 次调用（输入 109K／输出 75.1K 含推理 28K／缓存读 955K，命中率 90%）；gemini-argon-round1-2026-10-16.json；gemini-token-mix-round2-2026-11-27.json",
@@ -289,38 +273,6 @@
     {
       "zh": "141.55→183.91亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，medium；原 90% 档 39pp 141.55亿留作对照）：首个 Google AI Ultra 20x × Gemini 4 Neon 独立实测采用点。段 worth $683.172576（读 1535.286038M×$0.15＋入 103.568240M×$3＋出 9.478330M×$15；Gemini Developer API 2026-11-18 公布，High 与 XHigh 同价，缓存写 0）÷39pp＝$1,751.72455/周（19.93× Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 4,597,702,239 token（45.977亿）×4周＝18,390,808,956 token，未舍入 183.908亿，round(..., 2) 存 183.91亿。39pp 整数读数 ±0.5pp 对应 181.58~186.30亿/月。不含 37 次 SYSTEM/CHECKPOINT 压缩调用（若计入 +$9.43，周 $1,775.91 / 月 186.45亿）；主端与 T3Code ACP 去重无重复；四段 5h 窗独立实测 #2 29pp 推 $521.36/5h（20.04× Pro 5h）、#3 13pp 推 $464.51/5h（17.86× Pro 5h）、#4 12pp 推 $485.68/5h（18.67× Pro 5h）、#5 11pp 推 $525.11/5h（20.19× Pro 5h），合并 65pp 推 $504.04/5h（19.38× Pro 5h），均作旁证不入主值。Ultra 5x 另由 issue #263 与 round6 合并 208pp 独立实测采用；round6 Ultra 20x 62pp 另作未缩水佐证（见 local-samples-round6-2026-12-05.json）不入权。对照不采：原低缓存 85% 口径 109.91亿、raw 周 4,226,493,867（月 169.06亿）、标准 97% 口径 237.12亿。n=1 单账号、5 次整数读数 39pp → medium。证据：local-samples-round4-2026-11-23.json；gemini-token-mix-round2-2026-11-27.json；issue #258。",
       "en": "14.155B→18.391B (2026-11-27/12-05: raised to the Gemini 94% workload tier, medium; prior 90% tier 39pp 14.155B kept for comparison): first independently measured adopted Google AI Ultra 20x × Gemini 4 Neon point. Segment worth $683.172576 (read 1535.286038M×$0.15 + input 103.568240M×$3 + output 9.478330M×$15; Gemini Developer API published 2026-11-18, same price for High and XHigh, cache write 0) ÷ 39pp = $1,751.72455/week (19.93× Pro Neon weekly $87.89). Gemini 94% workload blended price $0.381/MTok (0.94×$0.15 + 0.055×$3 + 0.005×$15). Weekly 4,597,702,239 tokens (4.5977B) × 4 weeks = 18,390,808,956 tokens, unrounded 18.3908B, round(..., 2) stored as 18.391B. 39pp integer reading ±0.5pp corresponds to 18.158B–18.630B/month. Excludes 37 SYSTEM/CHECKPOINT compaction calls (+$9.43 if included, $1,775.91/week / 18.645B/month); main app and T3Code ACP deduplicated with no overlap; four independent 5h-window readings #2 29pp implying $521.36/5h (20.04× Pro 5h), #3 13pp implying $464.51/5h (17.86× Pro 5h), #4 12pp implying $485.68/5h (18.67× Pro 5h), #5 11pp implying $525.11/5h (20.19× Pro 5h), combined 65pp implying $504.04/5h (19.38× Pro 5h), all corroborative only and excluded from main value. Ultra 5x is independently adopted from issue #263 + round6 pooled 208pp; round6 Ultra 20x 62pp is recorded as non-shrinkage corroboration only (see local-samples-round6-2026-12-05.json) and not weighted. Comparisons not adopted: legacy low-cache 85% tier 10.991B, raw weekly 4,226,493,867 (16.906B/month), standard 97% tier 23.712B. n=1 single account, 5 integer readings 39pp → medium. Evidence: local-samples-round4-2026-11-23.json; gemini-token-mix-round2-2026-11-27.json; issue #258."
-    },
-    {
-      "zh": "issue #53（NTRYourWaifu）：两个 Pro 账号 9/14~9/22 轮询 /api/oauth/usage seven_day %、按 message.id 去重，Opus 5 共 1,022.02M raw = 周 +148pp；community-issues-round1-2026-09-29.json；旧源 X @shownotover Pro /usage 面板 32.87M = 周池7%（claude-adoption-round8-2026-09-20.json）不再入权；workload-conversion-round1-2026-09-30.json",
-      "en": "issue #53 (NTRYourWaifu): two Pro accounts polling /api/oauth/usage seven_day % on 9/14~9/22, deduplicated by message.id — Opus 5 total 1,022.02M raw = +148pp of the week; community-issues-round1-2026-09-29.json; the old source X @shownotover Pro /usage panel 32.87M = 7% of the weekly pool (claude-adoption-round8-2026-09-20.json) is no longer weighted; workload-conversion-round1-2026-09-30.json"
-    },
-    {
-      "zh": "27.62→25.89亿（2026-09-30 裁定带分项实测统一折算，Anthropic 档）：段 worth $733.93（读1,004.96M×$0.5＋1h写12.99M×$10＋入0.01M×$5＋出4.06M×$25）＝每1% $4.96 → 周$495.9×4周 ÷ Anthropic 档混合价$0.76625/MTok；raw 口径 27.62 留作对照。以下为 issue #53 采用决策——18.78→27.62亿，2026-09-30 裁定改用 issue #53：两个 Pro 账号、全部在 9/14 永久 +25% 之后，1,022.02M raw（读1,004.96M/1h写12.99M/入0.01M/出4.06M）＝周 +148 个百分点 → 6.906M/pp ×100 ×4周；两个整周分别 24.60/28.96 亿；按标价每 1% worth $4.96。旧面板样本每 1% $3.67（7% 整数读数，区间 17.53~20.23 亿），高出 35%/47% 与 +25% 调整幅度相近，疑为 9/14 前测得，故不与之合并（合并为 27.22 亿不采）；Anthropic 档 worth 口径 25.89 亿（2026-09-30 起改判为采用，见首行）。张力：与 Max 20x 采用值 157 的比从 8.35× 变为 5.68×，与 Opus 5.5 的 301.7/30.54≈9.9× 不一致，指向 Max 20x 侧口径或 5.5/5 池权重（#52/#53 推约 0.843），待裁定。以下为旧 18.78 决策原文——Opus4.8历史15.88亿→Opus5面板反推18.78亿：32,868,513 total（opus5 32.85M + haiku 23k）÷7%×4周；周池4.70亿、5h池56.7M，周池为绑定约束；周%取整区间约17.5~20.2亿；单会话n=1初定medium；round5候选Opus5约1.9亿（假定周消息数）被面板直测推翻作废；标价闭合校验$25.68吻合；2026-09-21裁定Opus4.8旧测不入权——round8曾按基准期读法×1.25=19.85亿作互证，但round6记录该值含+50%活动期boost，忠实映射为÷1.5×1.25=13.23亿且与面板矛盾，故仅面板单源；round9同作者第二条40M=周13%记为张力：新周读法12.3亿/续周读法26.7亿/下限读法不约束，基线不可考不入权；2026-09-21裁定升high：面板级形式+价格闭合校验+下调后口径+与Max20x周池比8.35×自洽；#3新周读法12.3亿与Max池比将失衡（$20得$100档的相对池份额异常），反证18.78侧。注：曾引'8.28窗/周与Max同构'为旁证，round9检查点反推Max档5h池~7.1亿（非4.74亿满窗读法）后该互证撤回——Max周满窗数~5.5非8.3",
-      "en": "2.762B→2.589B (2026-09-30 decision: uniform workload-normalization for measured samples with token breakdown, Anthropic tier): segment worth $733.93 (read 1,004.96M×$0.5 + 1h write 12.99M×$10 + in 0.01M×$5 + out 4.06M×$25) = $4.96 per 1% → $495.9/week ×4 weeks ÷ Anthropic-tier blended price $0.76625/MTok; the raw-basis 27.62 is kept for comparison. The issue #53 adoption decision — 1.878B→2.762B, 2026-09-30 decision switching to issue #53: two Pro accounts, all after the permanent 9/14 +25%: 1,022.02M raw (read 1,004.96M / 1h write 12.99M / in 0.01M / out 4.06M) = +148 weekly percentage points → 6.906M/pp ×100 ×4 weeks; the two full weeks give 2.460B and 2.896B respectively; worth per 1% at list prices is $4.96. The old panel sample gives $3.67 per 1% (7% integer reading, interval 1.753B~2.023B) — 35%/47% higher, close to the +25% adjustment, presumably measured before 9/14, so it is not merged (the merged 2.722B is not adopted); the Anthropic-tier worth basis is 2.589B (ruled adopted from 2026-09-30, see first line). Tension: the ratio to the Max 20x adopted value 157 changes from 8.35× to 5.68×, inconsistent with Opus 5.5's 301.7/30.54≈9.9× — pointing to the Max 20x basis or the 5.5/5 pool weights (#52/#53 derive ≈0.843), pending ruling. Original old 18.78 decision text — Opus 4.8's historical 1.588B → Opus 5 panel back-derivation 1.878B: 32,868,513 total (opus5 32.85M + haiku 23k) ÷7%×4 weeks; weekly pool 470M, 5h pool 56.7M — the weekly pool is the binding constraint; weekly-% rounding interval about 1.75B~2.02B; single session n=1, initially medium; round5's Opus5 candidate ≈190M (assuming weekly message counts) was voided by the direct panel measurement; the list-price closure check $25.68 agrees; 2026-09-21 decision: Opus 4.8's old measurement gets no weight — round8 had used the baseline-period reading ×1.25 = 1.985B as corroboration, but round6 records that value as containing a +50% promo boost; the faithful mapping ÷1.5×1.25 = 1.323B contradicts the panel, so only the panel source stands; round9's second post by the same author, 40M = 13% of the week, is recorded as tension: new-week reading 1.23B / continuing-week reading 2.67B / lower-bound reading non-binding — the baseline is unknowable, not weighted; 2026-09-21 decision raising to high: panel-grade form + price closure check + post-cut basis + self-consistent 8.35× weekly-pool ratio vs Max 20x; #3's new-week reading 1.23B would unbalance the Max pool ratio (a $20 tier getting a $100 tier's relative pool share is abnormal), corroborating the 18.78 side. Note: '8.28 windows/week isomorphic to Max' was once cited as corroboration; after round9 checkpoints back-derived the Max tier's 5h pool at ~710M (not the 474M full-window reading), that corroboration was withdrawn — Max's full windows per week are ~5.5, not 8.3"
-    },
-    {
-      "zh": "Zenn skipbit实测+维护者永久口径；claude-adoption-round6-2026-09-06.json",
-      "en": "Zenn skipbit measurement + maintainer's permanent-basis figure; claude-adoption-round6-2026-09-06.json"
-    },
-    {
-      "zh": "旧80亿→157亿，9/14起永久口径：47.2亿/周×4周÷1.5×1.25后取整；参考区间110~200亿。混合模型及非完全同窗样本，非纯Opus5实测硬上限；不取活动期189或裸基准126；round9 alldonesites纯Opus5满窗中位4.74亿（簇4.15~4.74亿三源）为窗容量读数——5h池口径存分歧：chudi检查点反推~7.1亿、官方20×Pro暗示11.34亿，Max周满窗数~5.5而非早记8.3，窗结构不作采用依据；round9时间线校正后Reddit审计转正：「本周」单号21亿cache读=周52%系9/17重置后下调后读数→周池≈40亿→161亿/月与采用值差3%，为纯Opus负载最优周池corroboration；「上周」237亿raw=230%系活动期大池口径不再矛盾；低端张力仅余其5窗假设95亿；未折算：Zenn 混合模型样本无 token 分项，保留 raw",
-      "en": "Old 8B→15.7B, permanent basis from 9/14: 4.72B/week ×4 weeks ÷1.5 ×1.25, then rounded; reference interval 11B~20B. Mixed-model and not-fully-same-window samples — not a hard cap from pure Opus 5 measurement; neither the promo-period 189 nor the bare-baseline 126 adopted; round9 alldonesites pure-Opus5 full-window median 474M (cluster 415M~474M across three sources) is a window-capacity reading — the 5h-pool basis remains disputed: chudi checkpoint back-derivation ~710M vs the official 20× Pro implying 1.134B, and Max's full windows per week are ~5.5 rather than the earlier-noted 8.3, so window structure is not used as adoption evidence; after the round9 timeline correction the Reddit audit turns positive: \"this week\" 2.1B cache-read on one account = 52% of the week is a post-9/17-reset post-cut reading → weekly pool ≈4.0B → 16.1B/month, within 3% of the adopted value — the best weekly-pool corroboration for a pure Opus workload; \"last week\" 23.7B raw = 230% fits the promo-period large-pool basis and is no longer contradictory; the only remaining low-end tension is its 5-window assumption of 9.5B; not workload-normalized: the Zenn mixed-model sample has no token breakdown, kept raw"
-    },
-    {
-      "zh": "已确认20x周池仅为5x的2倍；claude-adoption-round6-2026-09-06.json",
-      "en": "Confirmed the 20x weekly pool is exactly 2× the 5x pool; claude-adoption-round6-2026-09-06.json"
-    },
-    {
-      "zh": "旧35.6亿→78.5亿，9/14起永久口径157÷2；low→medium按裁定周池关系推算，非独立实测；不采用36亿消息数候选或70亿/旧2.25倍率；5h窗口4倍关系不套周池",
-      "en": "Old 3.56B→7.85B, permanent basis from 9/14: 157÷2; low→medium, inferred from the confirmed weekly-pool relation — not an independent measurement; neither the 3.6B message-count candidate nor 7B / the old 2.25× multiplier adopted; the 4× relation of the 5h window is not applied to the weekly pool"
-    },
-    {
-      "zh": "维护者提供样本：Max账号同日 /usage 周额度0%→19% 对应 2443 轮 285.6M raw tokens（cache读283M+输出2.6M）；claude-fable51-round3-2026-09-20.json；round9 时间线校正",
-      "en": "Maintainer-provided sample: same-day Max account /usage weekly quota 0%→19% corresponding to 2,443 turns and 285.6M raw tokens (cache read 283M + output 2.6M); claude-fable51-round3-2026-09-20.json; round9 timeline correction"
-    },
-    {
-      "zh": "30.06→17.28亿：样本实测于9/4~5促销期，19%分母是活动期池47.2亿/周非永久池39.25亿——旧算法把混合当量池错挂永久口径且未拆Opus份额；重分解：消耗0.19×47.2=8.97亿当量，Opus份额1.13亿raw权重1，Fable份额1.725亿raw→隐含权重≈4.54×Opus（落进Fable5实测4.25~6.5区间自洽）；月额度=157×50%÷4.54；美元计权法独立验证得17.0亿；次日3017轮→24%互验（同期口径一致）；单账号n=1定medium；未折算：样本只有 cache 读＋输出，缺写入/输入分项，且经活动期池分解",
-      "en": "3.006B→1.728B: the sample was measured during the 9/4~5 promo period — the 19% denominator is the promo pool 4.72B/week, not the permanent pool 3.925B — the old algorithm wrongly attached the blended equivalent pool to the permanent basis and did not split Opus's share; re-decomposed: consumption 0.19×47.2 = 897M equivalent, Opus share 113M raw weight 1, Fable share 172.5M raw → implied weight ≈4.54× Opus (lands inside Fable 5's measured 4.25~6.5 interval, self-consistent); monthly quota = 157×50%÷4.54; the dollar-weighting method independently verifies at 1.70B; the next day's 3,017 turns → 24% cross-checks (same-period basis consistent); single account n=1 → medium; not workload-normalized: the sample has only cache read + output, lacking write/input components, and was decomposed through a promo-period pool"
     },
     {
       "zh": "X @MiaAI_lab 推文（维护者提供截图）：xHigh 1h2m 烧 10.305亿 raw = ~75% of 5h limit；claude-opus55-round1-2026-09-23.json；round10 条目#15 Max 20x ≈5.5 满窗/周（claude-adoption-round10-2026-09-25.json）；Claude Pro × Opus 5.5 采用样本（issue #52 + Reddit 段）×10；claude-opus55-max20x-round2-2026-09-30.json",
@@ -511,46 +463,6 @@
       "en": "Added 637M/mo (2026-12-02, standard workload, medium): controlled probe coefficients (input 0.562 / cache read 0.002814 / output 4.494) are exactly 2x k3.1-pro, giving 637M/mo at standard mix x 25 windows/mo (range 636M–640M). Reproduces both archived local samples within <=0.3pp (10-24: predicted 81.47%/16.29% vs observed 81.64%/16.33%; 11-02: predicted 29.79% vs panel 30%); single probe date -> medium. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Allegretto $39 list price (formerly CN ¥199 / 6.7787 ≈ $29.36), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
     },
     {
-      "zh": "社区付费 Allegretto(v1) 8 日受控探针（kimi-for-coding 现服 K2.8 Preview：7 日半价期精确 0.5× + 11-28 原价实测）；kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json",
-      "en": "Community paid Allegretto (v1) 8-day controlled probes (kimi-for-coding serving K2.8 Preview: 7 days at exact 0.5x promo + 11-28 list-rate probe); kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json"
-    },
-    {
-      "zh": "新增15.65亿（2026-12-02，标准档，high）：kimi-for-coding（K2.8 Preview）原价 5h 窗系数（输入 0.20 / 缓存读 0.001 / 输出 2.0），标准负载混合系数 0.01597/MTok，×25 窗/月＝15.65 亿（区间 15.45–15.68 亿）。8 个日期（含 7 次半价活动 0.5× 与 1 次活动后原价）完全一致；保留原 kimi-k2.7-code 历史行作对照；当前暂缺主流榜单分数；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegretto $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "Added 1.565B/mo (2026-12-02, standard workload, high): list-rate 5h-window coefficients for kimi-for-coding (K2.8 Preview) are input 0.20 / cache read 0.001 / output 2.0, blended 0.01597/MTok x 25 windows/mo = 1.565B (range 1.545B–1.568B). All 8 probe dates (7 at 0.5x promo + 1 post-promo at list rate) agree; legacy kimi-k2.7-code row kept for reference; currently unscored on main leaderboards. Same-name CN/international tier merged into one point: monthly fee and unit price use the international Kimi Allegretto $39 list price (formerly CN ¥199 / 6.7787 ≈ $29.36), while price/currency still record the domestic fee; allowance uses the domestic tier basis, international absolute tokens are unmeasured, and the merge is for price-tier display only."
-    },
-    {
-      "zh": "V2EX纯K2.7面板 11913113/0.76%=15.68亿；kimi-k27-round7-2026-09-08.json；kimi-k27-adoption-round8-2026-09-08.json",
-      "en": "V2EX pure-K2.7 panel 11,913,113/0.76% = 1.568B; kimi-k27-round7-2026-09-08.json; kimi-k27-adoption-round8-2026-09-08.json"
-    },
-    {
-      "zh": "新增K2.7 Standard独立点：采用直接月%反推15.68亿，不与较弱的699档混合样本取中点；可信范围约15.6~16.7亿。单一纯模型账号证据high，但跨账号/时期采用降为medium；未折算：只有 cache 读＋合计，缺 input/output 分项；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegretto $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "Added K2.7 Standard standalone point: the direct monthly-% back-derivation 1.568B is adopted rather than a midpoint with the weaker ¥699-tier mixed sample; credible range about 1.56B~1.67B. Single pure-model-account evidence is high, but cross-account/period adoption is lowered to medium; not workload-normalized: only cache read + total, lacking input/output breakdown; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Allegretto $39 list price (previously domestic ¥199÷6.7787≈$29.36); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
-    },
-    {
-      "zh": "199档×官方4/20；kimi-k27-adoption-round8-2026-09-08.json",
-      "en": "¥199 tier × official 4/20; kimi-k27-adoption-round8-2026-09-08.json"
-    },
-    {
-      "zh": "新增3.14亿：继承199档15.68亿与官方Code credits倍率；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Moderato $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "Added 314M: inherits the ¥199 tier's 1.568B and the official Code credits multiplier; not an independent measurement; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Moderato $19 list price (previously domestic ¥99÷6.7787≈$14.60); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
-    },
-    {
-      "zh": "199档×官方1/20；K2.7 Standard所有会员可用；kimi-k27-adoption-round8-2026-09-08.json",
-      "en": "¥199 tier × official 1/20; K2.7 Standard available to all members; kimi-k27-adoption-round8-2026-09-08.json"
-    },
-    {
-      "zh": "新增0.78亿：继承199档15.68亿与官方Code credits倍率；非独立实测。该档仅排除K3，不排除K2.7 Standard；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Added 78M: inherits the ¥199 tier's 1.568B and the official Code credits multiplier; not an independent measurement. This tier excludes only K3, not K2.7 Standard; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "199档×官方60/20；kimi-k27-adoption-round8-2026-09-08.json",
-      "en": "¥199 tier × official 60/20; kimi-k27-adoption-round8-2026-09-08.json"
-    },
-    {
-      "zh": "新增47.04亿：继承199档15.68亿与官方Code credits倍率；独立699档K2.7占主导混合大样本缩回199档约16.74亿，仅作范围旁证；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegro $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "Added 4.704B: inherits the ¥199 tier's 1.568B and the official Code credits multiplier; the standalone ¥699-tier K2.7-dominated large mixed sample scaled back to the ¥199 tier is about 1.674B — range corroboration only; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Allegro $99 list price (previously domestic ¥699÷6.7787≈$103.12); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
-    },
-    {
       "zh": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
       "en": "Official new-plan page + maintainer ruling v2 = v1 x 1/2; kimi-v2-plans-round1-2026-10-26.json"
     },
@@ -577,26 +489,6 @@
     {
       "zh": "58.38→37.95亿（v2）：Ultra ¥1399 无 v1 同价对照，按官方 Agent 额度 28/14=2× Max 派生，随 #182 直测换基后与 v1 Allegro 同值；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Ultra $199 标价（旧按国内 ¥1399÷6.7787≈$206.38），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
       "en": "5.838B→3.795B (v2): Ultra ¥1399 has no same-price v1 comparator, derived as 2× Max from the official Agent-credit ratio 28/14, and after the #182 direct-measurement rebase it equals v1 Allegro; not an independent measurement; same-name tiers in China and abroad are merged into one point: the monthly fee and unit price follow the international Kimi Ultra $199 list price (previously the domestic ¥1399÷6.7787≈$206.38), while price/currency still records the domestic amount paid; the allowance follows the domestic tier basis, the overseas same-name tier has no absolute token measurement, and merging is for price display only"
-    },
-    {
-      "zh": "新增1.57亿（v2）：Plus ¥99 接 Moderato ¥99 价位＝v1 3.14亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Plus $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "New 157M (v2): Plus CNY 99 takes the Moderato CNY 99 price tier = v1 314M x 1/2; not an independent measurement; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Plus $19 list price (previously domestic ¥99÷6.7787≈$14.60); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
-    },
-    {
-      "zh": "新增7.84亿（v2）：Pro ¥199 接 Allegretto ¥199 价位＝v1 15.68亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Pro $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "New 784M (v2): Pro CNY 199 takes the Allegretto CNY 199 price tier = v1 1.568B x 1/2; not an independent measurement; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Pro $39 list price (previously domestic ¥199÷6.7787≈$29.36); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
-    },
-    {
-      "zh": "新增23.52亿（v2）：Max ¥699 接 Allegro ¥699 价位＝v1 47.04亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Max $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "New 2.352B (v2): Max CNY 699 takes the Allegro CNY 699 price tier = v1 4.704B x 1/2; not an independent measurement; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Max $99 list price (previously domestic ¥699÷6.7787≈$103.12); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
-    },
-    {
-      "zh": "官方新套餐页「Ultra为Max的2倍」+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
-      "en": "Official new-plan page ('Ultra is 2x of Max') + maintainer ruling v2 = v1 x 1/2; kimi-v2-plans-round1-2026-10-26.json"
-    },
-    {
-      "zh": "新增47.04亿（v2）：Ultra ¥1399 无 v1 同价对照，按官方 Agent 额度 28/14=2× Max 派生；数值恰同 v1 Allegro；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Ultra $199 标价（旧按国内 ¥1399÷6.7787≈$206.38），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
-      "en": "New 4.704B (v2): Ultra CNY 1399 has no same-price v1 tier, derived as 2x Max from the official Agent-credit ratio 28/14; the value happens to equal v1 Allegro; not an independent measurement; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Ultra $199 list price (previously domestic ¥1399÷6.7787≈$206.38); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
     },
     {
       "zh": "docs.bigmodel.cn 官方周积分与三段积分系数；standard-token-mix-round1-2026-09-07.json",
@@ -707,22 +599,6 @@
       "en": "$120 at launch; not workload-normalized: official absolute token table, no workload applied"
     },
     {
-      "zh": "《财经》2026-08 实测 ¥101/亿",
-      "en": "Caijing 2026-08 measurement ¥101 per hundred million tokens"
-    },
-    {
-      "zh": "档位未写明，按 ¥200 Pro 折算；旧值 30 亿作废；未折算：《财经》¥101/亿 无分项；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Tier not stated — normalized at the ¥200 Pro tier; the old value 3.0B voided; not workload-normalized: Caijing ¥101 per hundred million tokens has no breakdown; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "同 CN 档额度",
-      "en": "Same allowance as the CN tier"
-    },
-    {
-      "zh": "未折算：CN 档同源（《财经》¥101/亿），无分项",
-      "en": "Not workload-normalized: same source as the CN tier (Caijing ¥101 per hundred million tokens), no breakdown"
-    },
-    {
       "zh": "新增0.265亿：模型月Usage $15 ÷ 统一标准负载加权价；≤200K 标价；>200K 价翻倍，保留在 research variants；mimo-v26-grok47-catalogs-round1-2026-09-22.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Added 26.5M: model monthly Usage $15 ÷ project standard-workload weighted price; ≤200K list price; the >200K price doubles, kept in research variants; mimo-v26-grok47-catalogs-round1-2026-09-22.json. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
@@ -803,18 +679,6 @@
       "en": "Added 1.3876B: model monthly Usage $30 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
     {
-      "zh": "旧12.461亿（请求估算）→10.563亿：模型月Usage $60 ÷ 统一标准负载加权价；≤256K 标价；>256K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Old: 1.2461B (request estimate)→1.0563B: model monthly Usage $60 ÷ project standard-workload weighted price; ≤256K list price; the >256K band kept in research variants. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
-    },
-    {
-      "zh": "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；opencode-go-deepseek-round7-2026-09-30.json",
-      "en": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-deepseek-round7-2026-09-30.json"
-    },
-    {
-      "zh": "旧4.318亿（请求估算）→3.142亿：模型月Usage $15 ÷ 统一标准负载加权价；Off-Peak；Peak 额度为其一半，保留在 research variants；OpenCode 价表未改。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Old: 431.8M (request estimate)→314.2M: model monthly Usage $15 ÷ project standard-workload weighted price; Off-Peak; the Peak allowance is half, kept in research variants; OpenCode's price list unchanged. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
-    },
-    {
       "zh": "新增8.098亿：模型月Usage $60 ÷ 统一标准负载加权价；new official row (2026-11-05); Go monthly $60; opencode-go-hy4-round1-2026-11-05.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Added 809.8M: per-model monthly Usage $60 / project standard-workload blended price; new official row (2026-11-05); Go monthly $60; opencode-go-hy4-round1-2026-11-05.json. Official request estimates are kept as cross-checks only; per-model allowances within the plan do not add"
     },
@@ -835,14 +699,6 @@
       "en": "Added 26.3M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; credits $70→$20 (2026-10-20). Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增2.264亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 226.4M: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增17.348亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 1.7348B: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增10.972亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 1.0972B: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
@@ -853,10 +709,6 @@
     {
       "zh": "62.112→72.464亿：min(共享月池$70, 模型allowance $100) ÷ 统一标准负载加权价；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。模型月allowance由$60→$80（2026-10-20）→$100（2026-10-31），均受$70共享月池封顶，有效额度维持$70；goat-deepseek-glm-boost-round1-2026-10-31.json。官方请求数仅作交叉检查，不作为额度主值；忽略 processing fee；同套餐各模型额度不可相加",
       "en": "6.2112B -> 7.2464B: min(shared monthly pool $70, per-model allowance $100) / project standard-workload blended price; official off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x. Per-model monthly allowance rose $60->$80 (2026-10-20)->$100 (2026-10-31), still capped by the $70 shared monthly pool so effective credits stay $70; goat-deepseek-glm-boost-round1-2026-10-31.json. Official request estimates are cross-checks only; processing fee ignored; per-model allowances within the plan do not add"
-    },
-    {
-      "zh": "新增2.631亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 263.1M: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增26.762亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -875,24 +727,8 @@
       "en": "Added 181.4M: min(shared monthly pool $70, model allowance $40) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增0.564亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 56.4M: min(shared monthly pool $70, model allowance $33) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增3.452亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价（本渠道 cache read=$0.08）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 345.2M: min(shared monthly pool $70, model allowance $33) ÷ project standard-workload weighted price; official three-part pricing (this channel's cache read=$0.08). Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增2.651亿：min(共享月池$70, 模型allowance $33) ÷ 统一标准负载加权价；官网三段价（本渠道 cache read=$0.10）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 265.1M: min(shared monthly pool $70, model allowance $33) ÷ project standard-workload weighted price; official three-part pricing (this channel's cache read=$0.10). Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增39.391亿：min(共享月池$70, 模型allowance $30) ÷ 统一标准负载加权价；官网页成交/折扣三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 3.9391B: min(shared monthly pool $70, model allowance $30) ÷ project standard-workload weighted price; official-page deal/discount three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增4.189亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；Off-Peak；Peak≈2×（01–04 & 06–10 UTC weekdays），与OpenCode口径一致。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 418.9M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; Off-Peak; Peak≈2× (01–04 & 06–10 UTC weekdays), same basis as OpenCode. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增6.579亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -935,10 +771,6 @@
       "en": "Added 226.6M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增2.574亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20；与Flash额度分开。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 257.4M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; New models default $20; allowance separate from Flash. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增1.294亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row (2026-11-07); New models table $20; goat-dsv41-flash-ultrafast-round1-2026-11-07.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 129.4M: min(shared monthly pool $70, per-model allowance $20) / project standard-workload blended price; new official row (2026-11-07); New models table $20; goat-dsv41-flash-ultrafast-round1-2026-11-07.json. Processing fee ignored; per-model allowances within the plan do not add; no panel token+% screenshot, computed from official absolute credits + price table"
     },
@@ -975,10 +807,6 @@
       "en": "Added 45.4M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; New models table $20 (temporary $60 promo through 10/7, not adopted per temp-promo policy). Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增0.439亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；速度变体独立$20，不继承K2.7 Code的$60。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 43.9M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; the speed variant is a standalone $20, not inheriting K2.7 Code's $60. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增0.354亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 35.4M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; New models default $20. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
@@ -995,14 +823,6 @@
       "en": "Added 53.4M: min(shared monthly pool $70, model allowance $10) ÷ project standard-workload weighted price; official three-part pricing; the official docs state 10× the Pro price, so only $10 credits are allocated. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增1.814亿：min(共享月池$70, 模型allowance $40) ÷ 统一标准负载加权价；官网三段价；New models 表写$40。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 181.4M: min(shared monthly pool $70, model allowance $40) ÷ project standard-workload weighted price; official three-part pricing; the New models table says $40. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增0.327亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；速度变体独立$20，不继承GLM-5.2的$70。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 32.7M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; the speed variant is a standalone $20, not inheriting GLM-5.2's $70. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增0.952亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 95.2M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; New models default $20. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
@@ -1015,20 +835,8 @@
       "en": "Added 147.6M/mo: min($70 shared monthly pool, $20 model allowance) / standard-workload blended price; GA replaced step-5-preview on 2026-12-01 with cache-read rate raised from $0.05 to $0.10 ($1 input / $2.70 output and $20 allowance unchanged; minimum plan Go -> GOAT; legacy preview 229.9M -> 147.6M); goat-step5-round1-2026-12-01.json. Processing fee ignored; per-model allowances are not additive; based on official credits and rates without panel screenshot."
     },
     {
-      "zh": "新增4.036亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 403.6M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; New models default $20. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增8.639亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price, input $0.10->$0.09 (reverified 2026-09-30); New models default $20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 863.9M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price, input $0.10->$0.09 (reverified 2026-09-30); New models default $20. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增1.395亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 139.5M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; New models default $20. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增25.88亿：min(共享月池$70, 模型allowance $50) ÷ 统一标准负载加权价；official three-part price; Every model table $50; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 2.588B: min(shared monthly pool $70, model allowance $50) ÷ project standard-workload weighted price; official three-part price; Every model table $50; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增0.508亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；official three-part price; standalone table $10 (launched 2026-09-28); cache write $2.50 excluded from standard workload; cached read $0.20->$0.10 (channel now follows the 2026-10-08 vendor cut, reverified 2026-10-20); goat-opencode-catalogs-round4-2026-10-20.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -1037,38 +845,6 @@
     {
       "zh": "新增13.605亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row; premium table $20 (cache write $0.125 excluded from standard workload); goat-opencode-catalogs-round4-2026-10-20.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 1.3605B: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; new official row; premium table $20 (cache write $0.125 excluded from standard workload); goat-opencode-catalogs-round4-2026-10-20.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增1.005亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 100.5M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增1.575亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 157.5M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增0.647亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 64.7M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增0.851亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 85.1M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增27.701亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price (<=32K band; <=256K/>256K bands kept in research); Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 2.7701B: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price (<=32K band; <=256K/>256K bands kept in research); Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增0.618亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 61.8M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增2.789亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 278.9M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增4.695亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 469.5M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增9.972亿：min(共享月池$70, 模型allowance $100) ÷ 统一标准负载加权价；new official row; per-model credits $20->$100 (reverified 2026-10-16 ~10:36 Beijing: credits table shows a flat $100 with no was/through/creditDeal wording, and RSC budgetUsd=100 with budgetSteps carrying no down-step, so the $100 tier is adopted as the standing tier per the no-end-marker precedent, same as DeepSeek V4.1 Flash $15->$60; effective = min($70 shared pool, $100) = $70; the 2026-10-15T12:30Z scheduled $100 step that was not live at the round1 capture is now live and permanent; three-part price unchanged cached/input/output=$0.06/$0.30/$0.90; goat-ling31-flash-round1-2026-10-15.json; goat-ling31-flash-round2-2026-10-16.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -1103,14 +879,6 @@
       "en": "Added 6.2112B: shared monthly pool $60 ÷ project standard-workload weighted price; Off-Peak; Peak=2× (Ollama's peak window 12:00–18:00 UTC Mon–Fri; amounts align with official DeepSeek V4.1 Flash but the window differs); rolled out in batches from 2026-09-10; Ollama has only this one V4.1 variant; ollama-deepseek-v41-round1-2026-09-11.json. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增38.486亿：共享月池 $60 ÷ 统一标准负载加权价；Off-Peak；Peak=2×（12:00–18:00 UTC Mon–Fri），与项目/OpenCode DeepSeek 峰谷口径一致。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 3.8486B: shared monthly pool $60 ÷ project standard-workload weighted price; Off-Peak; Peak=2× (12:00–18:00 UTC Mon–Fri), same peak/valley basis as the project's OpenCode DeepSeek rows. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增12.568亿：共享月池 $60 ÷ 统一标准负载加权价；Off-Peak；Peak=2×（12:00–18:00 UTC Mon–Fri），与项目/OpenCode DeepSeek 峰谷口径一致。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 1.2568B: shared monthly pool $60 ÷ project standard-workload weighted price; Off-Peak; Peak=2× (12:00–18:00 UTC Mon–Fri), same peak/valley basis as the project's OpenCode DeepSeek rows. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增1.94亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 194M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
@@ -1119,36 +887,16 @@
       "en": "Added 1.6973B: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增2.553亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 255.3M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增1.361亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 136.1M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增2.631亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 263.1M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增4.184亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（Ollama 标价约为 OpenCode/Command 常见成交价 2×，用本渠道价表）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 418.4M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part pricing (Ollama's list price is about 2× the usual OpenCode/Command deal price; this channel's price table used). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增8.368亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 836.8M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增310.559亿：共享月池 $300 ÷ 统一标准负载加权价；Off-Peak；Peak=2×（Ollama 峰窗 12:00–18:00 UTC Mon–Fri，金额对齐 DeepSeek 官方 V4.1 Flash 但窗口不同）；2026-09-10 起分批上线；Ollama 仅此一个 V4.1 变体；ollama-deepseek-v41-round1-2026-09-11.json。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 31.0559B: shared monthly pool $300 ÷ project standard-workload weighted price; Off-Peak; Peak=2× (Ollama's peak window 12:00–18:00 UTC Mon–Fri; amounts align with official DeepSeek V4.1 Flash but the window differs); rolled out in batches from 2026-09-10; Ollama has only this one V4.1 variant; ollama-deepseek-v41-round1-2026-09-11.json. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增192.431亿：共享月池 $300 ÷ 统一标准负载加权价；Off-Peak；Peak=2×（12:00–18:00 UTC Mon–Fri），与项目/OpenCode DeepSeek 峰谷口径一致。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 19.2431B: shared monthly pool $300 ÷ project standard-workload weighted price; Off-Peak; Peak=2× (12:00–18:00 UTC Mon–Fri), same peak/valley basis as the project's OpenCode DeepSeek rows. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增62.84亿：共享月池 $300 ÷ 统一标准负载加权价；Off-Peak；Peak=2×（12:00–18:00 UTC Mon–Fri），与项目/OpenCode DeepSeek 峰谷口径一致。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 6.284B: shared monthly pool $300 ÷ project standard-workload weighted price; Off-Peak; Peak=2× (12:00–18:00 UTC Mon–Fri), same peak/valley basis as the project's OpenCode DeepSeek rows. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增9.702亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
@@ -1159,36 +907,12 @@
       "en": "Added 8.4866B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增12.766亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 1.2766B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增6.803亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 680.3M: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增13.155亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 1.3155B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增20.921亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（Ollama 标价约为 OpenCode/Command 常见成交价 2×，用本渠道价表）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 2.0921B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part pricing (Ollama's list price is about 2× the usual OpenCode/Command deal price; this channel's price table used). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增41.841亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 4.1841B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part pricing. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "https://platform.stepfun.com/docs/zh/step-plan/pricing.md 官方 Credit 月池 1M Credit=¥1；https://platform.stepfun.com/docs/zh/guides/pricing/details.md 人民币三段价；stepfun-step-plan-round1-2026-09-10.json；stepfun-step-plan-round3-2026-09-10.json；stepfun-step-plan-round4-2026-09-10.json；stepfun-step5-panel-round5-2026-09-21.json",
-      "en": "https://platform.stepfun.com/docs/zh/step-plan/pricing.md official monthly Credit pool (1M Credit = CNY 1); https://platform.stepfun.com/docs/zh/guides/pricing/details.md CNY three-part pricing; stepfun-step-plan-round1-2026-09-10.json; stepfun-step-plan-round3-2026-09-10.json; stepfun-step-plan-round4-2026-09-10.json; stepfun-step5-panel-round5-2026-09-21.json"
-    },
-    {
-      "zh": "97.68→69.264亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.231/M；国内站月度1600M Credit÷该价，1M Credit=¥1，cached/input/output=¥0.14/0.7/2.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "9.768B -> 6.9264B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.231/M; CN monthly 1600M Credit / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.14/0.7/2.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "47.598→34.353亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.466/M；国内站月度1600M Credit÷该价，1M Credit=¥1，cached/input/output=¥0.27/1.35/8.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "4.7598B -> 3.4353B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.466/M; CN monthly 1600M Credit / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.27/1.35/8.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
       "zh": "https://platform.stepfun.com/docs/zh/step-plan/pricing.md 官方 Credit 月池与峰谷 2× 扣减；https://platform.stepfun.com/docs/zh/guides/pricing/details.md 人民币三段价（缓存 ¥0.70/M）；issue #276 Plus 逐小时账单 158.36M Credit 实测验算；stepfun-step5-plan-round6-2026-12-02.json",
@@ -1203,28 +927,12 @@
       "en": "Updated 2026-12-02 to GA Step 5 0.8386B (peak): CN monthly 1600M Credit / standard-mix blended CNY 0.954/M x 2x (cached/input/output CNY 0.7/7/20, conventions.standardTokenMix 97%/2.5%/0.5%, moved from lowCache to standard workload on 2026-12-02 based on #276 97.6% measured cache hit rate). Peak 2x deduction (Mon–Fri 09:00–12:00 and 14:00–18:00 CST, burning 2x Credits for the same usage). Verified against Plus hourly billing ledger (#276): all 6 step-5 rows match within <=0.01M Credit, panel 94%->90% implies 1,583.6M vs official 1,600M pool (1.0% delta), and measured cache hit rate is 97.6% (92.16M/94.41M); reference: #276 peak-heavy measured 0.596 tok/Credit = 0.95B/mo, legacy 85% lowCache blended CNY 1.710/M. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
-      "zh": "488.4→346.32亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.231/M；国内站月度8000M Credit÷该价，1M Credit=¥1，cached/input/output=¥0.14/0.7/2.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "48.84B -> 34.632B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.231/M; CN monthly 8000M Credit / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.14/0.7/2.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "237.989→171.766亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.466/M；国内站月度8000M Credit÷该价，1M Credit=¥1，cached/input/output=¥0.27/1.35/8.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "23.7989B -> 17.1766B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.466/M; CN monthly 8000M Credit / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.27/1.35/8.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
       "zh": "2026-12-02 更新为 Step 5 正式版 83.857亿（闲时）：国内站月度 8000M Credit ÷ 标准负载混合价 ¥0.954/M × 1×（cached/input/output=¥0.7/7/20，conventions.standardTokenMix 97%/2.5%/0.5%，2026-12-02 依据 #276 实测 97.6% 缓存命中由 lowCache 迁回标准档）。闲时 1× 常规扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间；2026-10-15 前已付费老订阅全时段同 1×）。借用 Plus (#276) 实测验证的 Credit 扣减公式与 97.6% 缓存口径，本档池额取官方表值、未独立面板验证。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Updated 2026-12-02 to GA Step 5 8.3857B (off-peak): CN monthly 8000M Credit / standard-mix blended CNY 0.954/M x 1x (cached/input/output CNY 0.7/7/20, conventions.standardTokenMix 97%/2.5%/0.5%, moved from lowCache to standard workload on 2026-12-02 based on #276 97.6% measured cache hit rate). Off-peak 1x standard deduction (outside Mon–Fri 09:00–12:00 and 14:00–18:00 CST; paid subscribers active before 2026-10-15 keep 1x all day). Reuses the Credit burn formula and 97.6% cache basis verified on Plus (#276); this tier's pool size is taken from the official table without separate panel verification. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
       "zh": "2026-12-02 更新为 Step 5 正式版 41.929亿（忙时）：国内站月度 8000M Credit ÷ 标准负载混合价 ¥0.954/M × 2×（cached/input/output=¥0.7/7/20，conventions.standardTokenMix 97%/2.5%/0.5%，2026-12-02 依据 #276 实测 97.6% 缓存命中由 lowCache 迁回标准档）。忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，同等用量扣 2 倍 Credit）。借用 Plus (#276) 实测验证的 Credit 扣减公式与 97.6% 缓存口径，本档池额取官方表值、未独立面板验证。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Updated 2026-12-02 to GA Step 5 4.1929B (peak): CN monthly 8000M Credit / standard-mix blended CNY 0.954/M x 2x (cached/input/output CNY 0.7/7/20, conventions.standardTokenMix 97%/2.5%/0.5%, moved from lowCache to standard workload on 2026-12-02 based on #276 97.6% measured cache hit rate). Peak 2x deduction (Mon–Fri 09:00–12:00 and 14:00–18:00 CST, burning 2x Credits for the same usage). Reuses the Credit burn formula and 97.6% cache basis verified on Plus (#276); this tier's pool size is taken from the official table without separate panel verification. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "1221→865.801亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.231/M；国内站月度20000M Credit÷该价，1M Credit=¥1，cached/input/output=¥0.14/0.7/2.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "122.1B -> 86.5801B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.231/M; CN monthly 20000M Credit / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.14/0.7/2.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "594.972→429.415亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.466/M；国内站月度20000M Credit÷该价，1M Credit=¥1，cached/input/output=¥0.27/1.35/8.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "59.4972B -> 42.9415B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.466/M; CN monthly 20000M Credit / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.27/1.35/8.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
       "zh": "2026-12-02 更新为 Step 5 正式版 209.644亿（闲时）：国内站月度 20000M Credit ÷ 标准负载混合价 ¥0.954/M × 1×（cached/input/output=¥0.7/7/20，conventions.standardTokenMix 97%/2.5%/0.5%，2026-12-02 依据 #276 实测 97.6% 缓存命中由 lowCache 迁回标准档）。闲时 1× 常规扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间；2026-10-15 前已付费老订阅全时段同 1×）。借用 Plus (#276) 实测验证的 Credit 扣减公式与 97.6% 缓存口径，本档池额取官方表值、未独立面板验证。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
@@ -1235,28 +943,12 @@
       "en": "Updated 2026-12-02 to GA Step 5 10.4822B (peak): CN monthly 20000M Credit / standard-mix blended CNY 0.954/M x 2x (cached/input/output CNY 0.7/7/20, conventions.standardTokenMix 97%/2.5%/0.5%, moved from lowCache to standard workload on 2026-12-02 based on #276 97.6% measured cache hit rate). Peak 2x deduction (Mon–Fri 09:00–12:00 and 14:00–18:00 CST, burning 2x Credits for the same usage). Reuses the Credit burn formula and 97.6% cache basis verified on Plus (#276); this tier's pool size is taken from the official table without separate panel verification. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
-      "zh": "24.42→17.316亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.231/M；国内站月度400M Credit（2026-11-20 停止新购，老客续期保留原价与原额度）÷该价，1M Credit=¥1，cached/input/output=¥0.14/0.7/2.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "2.442B -> 1.7316B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.231/M; CN monthly 400M Credit (stopped for new purchases 2026-11-20; existing subscribers retain price and pool on renewal) / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.14/0.7/2.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "11.899→8.588亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.466/M；国内站月度400M Credit（2026-11-20 停止新购，老客续期保留原价与原额度）÷该价，1M Credit=¥1，cached/input/output=¥0.27/1.35/8.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "1.1899B -> 0.8588B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.466/M; CN monthly 400M Credit (stopped for new purchases 2026-11-20; existing subscribers retain price and pool on renewal) / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.27/1.35/8.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
       "zh": "2026-12-02 更新为 Step 5 正式版 4.193亿（闲时）：国内站月度 400M Credit（2026-11-20 停止新购，老客续期保留原价与原额度） ÷ 标准负载混合价 ¥0.954/M × 1×（cached/input/output=¥0.7/7/20，conventions.standardTokenMix 97%/2.5%/0.5%，2026-12-02 依据 #276 实测 97.6% 缓存命中由 lowCache 迁回标准档）。闲时 1× 常规扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间；2026-10-15 前已付费老订阅全时段同 1×）。借用 Plus (#276) 实测验证的 Credit 扣减公式与 97.6% 缓存口径，本档池额取官方表值、未独立面板验证。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Updated 2026-12-02 to GA Step 5 0.4193B (off-peak): CN monthly 400M Credit (stopped for new purchases 2026-11-20; existing subscribers retain price and pool on renewal) / standard-mix blended CNY 0.954/M x 1x (cached/input/output CNY 0.7/7/20, conventions.standardTokenMix 97%/2.5%/0.5%, moved from lowCache to standard workload on 2026-12-02 based on #276 97.6% measured cache hit rate). Off-peak 1x standard deduction (outside Mon–Fri 09:00–12:00 and 14:00–18:00 CST; paid subscribers active before 2026-10-15 keep 1x all day). Reuses the Credit burn formula and 97.6% cache basis verified on Plus (#276); this tier's pool size is taken from the official table without separate panel verification. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
       "zh": "2026-12-02 更新为 Step 5 正式版 2.096亿（忙时）：国内站月度 400M Credit（2026-11-20 停止新购，老客续期保留原价与原额度） ÷ 标准负载混合价 ¥0.954/M × 2×（cached/input/output=¥0.7/7/20，conventions.standardTokenMix 97%/2.5%/0.5%，2026-12-02 依据 #276 实测 97.6% 缓存命中由 lowCache 迁回标准档）。忙时 2× 扣减（周一至周五 09:00–12:00、14:00–18:00 北京时间，同等用量扣 2 倍 Credit）。借用 Plus (#276) 实测验证的 Credit 扣减公式与 97.6% 缓存口径，本档池额取官方表值、未独立面板验证。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Updated 2026-12-02 to GA Step 5 0.2096B (peak): CN monthly 400M Credit (stopped for new purchases 2026-11-20; existing subscribers retain price and pool on renewal) / standard-mix blended CNY 0.954/M x 2x (cached/input/output CNY 0.7/7/20, conventions.standardTokenMix 97%/2.5%/0.5%, moved from lowCache to standard workload on 2026-12-02 based on #276 97.6% measured cache hit rate). Peak 2x deduction (Mon–Fri 09:00–12:00 and 14:00–18:00 CST, burning 2x Credits for the same usage). Reuses the Credit burn formula and 97.6% cache basis verified on Plus (#276); this tier's pool size is taken from the official table without separate panel verification. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "2442→1731.6亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.231/M；国内站月度40000M Credit（2026-11-20 停止新购，老客续期保留原价与原额度）÷该价，1M Credit=¥1，cached/input/output=¥0.14/0.7/2.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "244.2B -> 173.16B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.231/M; CN monthly 40000M Credit (stopped for new purchases 2026-11-20; existing subscribers retain price and pool on renewal) / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.14/0.7/2.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "1189.94→858.83亿：Step 3.5/3.7 Flash 暂无新缓存实测，维持低缓存统一负载（conventions.lowCacheTokenMix 85%/14.5%/0.5%）混合价¥0.466/M；国内站月度40000M Credit（2026-11-20 停止新购，老客续期保留原价与原额度）÷该价，1M Credit=¥1，cached/input/output=¥0.27/1.35/8.1，不适用 Step 5 峰谷 2× 扣减。英文 $1≈7M 与人民币口径对 3.5 差 0%、对 3.7 因美元价四舍五入少 3.2%，采用中文精确口径。未采用旧 Coding Plan Prompt/5h 表；未加 Studio 40% 创作额度；step-3.5-flash-2603 与 3.5 同价不单列；step-router-v1 不画独立点。无面板 token+% 或打满实测，按官方绝对 Credit+价表+统一低缓存口径；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "118.994B -> 85.883B: no new cache telemetry for Step 3.5/3.7 Flash, keeping low-cache workload (conventions.lowCacheTokenMix 85%/14.5%/0.5%) blended CNY 0.466/M; CN monthly 40000M Credit (stopped for new purchases 2026-11-20; existing subscribers retain price and pool on renewal) / blended price, 1M Credit = CNY 1, cached/input/output = CNY 0.27/1.35/8.1, not subject to Step 5 peak/off-peak 2x deduction. English $1≈7M matches CNY for 3.5 (0% diff) and is 3.2% lower for 3.7 due to USD rounding; exact CNY rates adopted. Legacy Coding Plan Prompt/5h table and Studio 40% creative quota excluded; step-3.5-flash-2603 shares 3.5 pricing; step-router-v1 omitted. No panel token+% measurement; based on official Credit pool + rates + low-cache workload. FX 1 USD = 6.7787 CNY (2026-09-04 CFETS central parity; previously 7.2); CNY monthly fee divided by FX rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
       "zh": "2026-12-02 更新为 Step 5 正式版 419.287亿（闲时）：国内站月度 40000M Credit（2026-11-20 停止新购，老客续期保留原价与原额度） ÷ 标准负载混合价 ¥0.954/M × 1×（cached/input/output=¥0.7/7/20，conventions.standardTokenMix 97%/2.5%/0.5%，2026-12-02 依据 #276 实测 97.6% 缓存命中由 lowCache 迁回标准档）。闲时 1× 常规扣减（非工作日或工作日非 09:00–12:00 / 14:00–18:00 北京时间；2026-10-15 前已付费老订阅全时段同 1×）。借用 Plus (#276) 实测验证的 Credit 扣减公式与 97.6% 缓存口径，本档池额取官方表值、未独立面板验证。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
@@ -1443,28 +1135,12 @@
       "en": "New 1.9695B monthly tokens: monthly base pool $60 Coding Plan credits ÷ 4× multiplier = $15 catalogue usage ÷ standard-workload blend $0.007616/MTok. Go is one shared pool (7-day window $15, 5-hour window $5); the card's $220/$55/$18 are the 0.27× equivalent caps (60÷0.27≈222→220, 15÷0.27≈55, 5÷0.27≈18), so the multiplier must not be divided again. 4× multiplier, raised from 1× on 2026-11-18. Evidence: opendesign-go-round1-2026-11-23.json (pool corrected 2026-11-24 per the maintainer ruling)"
     },
     {
-      "zh": "新增6.284亿：月基础池 $60 Coding Plan credits ÷ 1× 倍率 = $60 等效目录用量 ÷ 统一标准负载混合价 $0.095480/MTok。Go 是单一共享池（7 天窗 $15、5 小时窗 $5）；卡片上的 $220/$55/$18 是 0.27× 档的等效上限（60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18），不能再除以倍率。1× 基准；DeepSeek 标准（峰时）价。证据：opendesign-go-round1-2026-11-23.json（2026-11-24 按维护者裁定校正池口径）",
-      "en": "New 0.6284B monthly tokens: monthly base pool $60 Coding Plan credits ÷ 1× multiplier = $60 catalogue usage ÷ standard-workload blend $0.095480/MTok. Go is one shared pool (7-day window $15, 5-hour window $5); the card's $220/$55/$18 are the 0.27× equivalent caps (60÷0.27≈222→220, 15÷0.27≈55, 5÷0.27≈18), so the multiplier must not be divided again. 1× baseline; DeepSeek standard (peak) rate. Evidence: opendesign-go-round1-2026-11-23.json (pool corrected 2026-11-24 per the maintainer ruling)"
-    },
-    {
-      "zh": "新增19.243亿：月基础池 $60 Coding Plan credits ÷ 1× 倍率 = $60 等效目录用量 ÷ 统一标准负载混合价 $0.031180/MTok。Go 是单一共享池（7 天窗 $15、5 小时窗 $5）；卡片上的 $220/$55/$18 是 0.27× 档的等效上限（60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18），不能再除以倍率。1× 基准；DeepSeek 标准（峰时）价。证据：opendesign-go-round1-2026-11-23.json（2026-11-24 按维护者裁定校正池口径）",
-      "en": "New 1.9243B monthly tokens: monthly base pool $60 Coding Plan credits ÷ 1× multiplier = $60 catalogue usage ÷ standard-workload blend $0.031180/MTok. Go is one shared pool (7-day window $15, 5-hour window $5); the card's $220/$55/$18 are the 0.27× equivalent caps (60÷0.27≈222→220, 15÷0.27≈55, 5÷0.27≈18), so the multiplier must not be divided again. 1× baseline; DeepSeek standard (peak) rate. Evidence: opendesign-go-round1-2026-11-23.json (pool corrected 2026-11-24 per the maintainer ruling)"
-    },
-    {
       "zh": "新增33.946亿：月基础池 $60 Coding Plan credits ÷ 1× 倍率 = $60 等效目录用量 ÷ 统一标准负载混合价 $0.017675/MTok。Go 是单一共享池（7 天窗 $15、5 小时窗 $5）；卡片上的 $220/$55/$18 是 0.27× 档的等效上限（60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18），不能再除以倍率。1× 基准；按 OpenDesign 目录价（$0.075/$0.25，为厂商价一半）。证据：opendesign-go-round1-2026-11-23.json（2026-11-24 按维护者裁定校正池口径）",
       "en": "New 3.3946B monthly tokens: monthly base pool $60 Coding Plan credits ÷ 1× multiplier = $60 catalogue usage ÷ standard-workload blend $0.017675/MTok. Go is one shared pool (7-day window $15, 5-hour window $5); the card's $220/$55/$18 are the 0.27× equivalent caps (60÷0.27≈222→220, 15÷0.27≈55, 5÷0.27≈18), so the multiplier must not be divided again. 1× baseline at the OpenDesign catalogue rate ($0.075/$0.25, half the vendor rate). Evidence: opendesign-go-round1-2026-11-23.json (pool corrected 2026-11-24 per the maintainer ruling)"
     },
     {
-      "zh": "新增2.631亿：月基础池 $60 Coding Plan credits ÷ 1× 倍率 = $60 等效目录用量 ÷ 统一标准负载混合价 $0.228050/MTok。Go 是单一共享池（7 天窗 $15、5 小时窗 $5）；卡片上的 $220/$55/$18 是 0.27× 档的等效上限（60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18），不能再除以倍率。1× 基准。证据：opendesign-go-round1-2026-11-23.json（2026-11-24 按维护者裁定校正池口径）",
-      "en": "New 0.2631B monthly tokens: monthly base pool $60 Coding Plan credits ÷ 1× multiplier = $60 catalogue usage ÷ standard-workload blend $0.228050/MTok. Go is one shared pool (7-day window $15, 5-hour window $5); the card's $220/$55/$18 are the 0.27× equivalent caps (60÷0.27≈222→220, 15÷0.27≈55, 5÷0.27≈18), so the multiplier must not be divided again. 1× baseline. Evidence: opendesign-go-round1-2026-11-23.json (pool corrected 2026-11-24 per the maintainer ruling)"
-    },
-    {
       "zh": "新增8.098亿：月基础池 $60 Coding Plan credits ÷ 1× 倍率 = $60 等效目录用量 ÷ 统一标准负载混合价 $0.074095/MTok。Go 是单一共享池（7 天窗 $15、5 小时窗 $5）；卡片上的 $220/$55/$18 是 0.27× 档的等效上限（60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18），不能再除以倍率。1× 基准。证据：opendesign-go-round1-2026-11-23.json（2026-11-24 按维护者裁定校正池口径）",
       "en": "New 0.8098B monthly tokens: monthly base pool $60 Coding Plan credits ÷ 1× multiplier = $60 catalogue usage ÷ standard-workload blend $0.074095/MTok. Go is one shared pool (7-day window $15, 5-hour window $5); the card's $220/$55/$18 are the 0.27× equivalent caps (60÷0.27≈222→220, 15÷0.27≈55, 5÷0.27≈18), so the multiplier must not be divided again. 1× baseline. Evidence: opendesign-go-round1-2026-11-23.json (pool corrected 2026-11-24 per the maintainer ruling)"
-    },
-    {
-      "zh": "新增19.243亿：月基础池 $60 Coding Plan credits ÷ 1× 倍率 = $60 等效目录用量 ÷ 统一标准负载混合价 $0.031180/MTok。Go 是单一共享池（7 天窗 $15、5 小时窗 $5）；卡片上的 $220/$55/$18 是 0.27× 档的等效上限（60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18），不能再除以倍率。1× 基准；V4 Flash 的实验视觉行。证据：opendesign-go-round1-2026-11-23.json（2026-11-24 按维护者裁定校正池口径）",
-      "en": "New 1.9243B monthly tokens: monthly base pool $60 Coding Plan credits ÷ 1× multiplier = $60 catalogue usage ÷ standard-workload blend $0.031180/MTok. Go is one shared pool (7-day window $15, 5-hour window $5); the card's $220/$55/$18 are the 0.27× equivalent caps (60÷0.27≈222→220, 15÷0.27≈55, 5÷0.27≈18), so the multiplier must not be divided again. 1× baseline; experimental vision row of V4 Flash. Evidence: opendesign-go-round1-2026-11-23.json (pool corrected 2026-11-24 per the maintainer ruling)"
     },
     {
       "zh": "https://platform.minimax.cn/docs/m-plan/faq；https://platform.minimax.cn/docs/m-plan/intro；minimax-m31-flash-preview-cn-round1-2026-10-01.json；维护者截图及2026-10-01确认Go",
@@ -1493,118 +1169,6 @@
     {
       "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。本档为Go×12外推，假设官网倍率适用于周池，非本档独立实测。年付¥4690，月比较费=年费/12；需整年预付，不是按月售价。假设同档年付与月付周池相同，不是一次发放全年token。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×12 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier.Annual ¥4690; the monthly comparison fee = annual fee/12 — full-year prepayment required, not a per-month price. Assumes the same-tier annual and monthly plans share the same weekly pool — not a one-time grant of a full year of tokens.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "由同套餐 gpt-5.6-sol 6.16 亿 × 1.9342105263157894",
-      "en": "Derived from same-plan gpt-5.6-sol 616M × 1.9342105263157894"
-    },
-    {
-      "zh": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(5, 50, 300)；旧倍率2、旧月额度12.32亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json",
-      "en": "https://learn.chatgpt.com/docs/pricing three-part credits (cache/input/output) Sol=10/100/500, vs (5, 50, 300); old multiplier 2, old monthly allowance 1.232B voided; the Sol baseline is kept, recomputed under the project standard workload; see audit-round4-2026-09-05.json"
-    },
-    {
-      "zh": "由同套餐 gpt-5.6-sol 6.16 亿 × 0.7736842105263158",
-      "en": "Derived from same-plan gpt-5.6-sol 616M × 0.7736842105263158"
-    },
-    {
-      "zh": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(12.5, 125, 750)；旧倍率0.8、旧月额度4.928亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json",
-      "en": "https://learn.chatgpt.com/docs/pricing three-part credits (cache/input/output) Sol=10/100/500, vs (12.5, 125, 750); old multiplier 0.8, old monthly allowance 492.8M voided; the Sol baseline is kept, recomputed under the project standard workload; see audit-round4-2026-09-05.json"
-    },
-    {
-      "zh": "由同套餐 gpt-5.6-sol 61.6 亿 × 1.9342105263157894",
-      "en": "Derived from same-plan gpt-5.6-sol 6.16B × 1.9342105263157894"
-    },
-    {
-      "zh": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(5, 50, 300)；旧倍率2、旧月额度123.2亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json",
-      "en": "https://learn.chatgpt.com/docs/pricing three-part credits (cache/input/output) Sol=10/100/500, vs (5, 50, 300); old multiplier 2, old monthly allowance 12.32B voided; the Sol baseline is kept, recomputed under the project's unified standard workload; see audit-round4-2026-09-05.json"
-    },
-    {
-      "zh": "由同套餐 gpt-5.6-sol 61.6 亿 × 0.7736842105263158",
-      "en": "Derived from same-plan gpt-5.6-sol 6.16B × 0.7736842105263158"
-    },
-    {
-      "zh": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(12.5, 125, 750)；旧倍率0.8、旧月额度49.28亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json",
-      "en": "https://learn.chatgpt.com/docs/pricing three-part credits (cache/input/output) Sol=10/100/500, vs (12.5, 125, 750); old multiplier 0.8, old monthly allowance 4.928B voided; the Sol baseline is kept, recomputed under the project's unified standard workload; see audit-round4-2026-09-05.json"
-    },
-    {
-      "zh": "由同套餐 gpt-5.6-sol 129.02 亿 × 1.9342105263157894",
-      "en": "Derived from same-plan gpt-5.6-sol 12.902B × 1.9342105263157894"
-    },
-    {
-      "zh": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(5, 50, 300)；旧倍率2、旧月额度258.04亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json",
-      "en": "https://learn.chatgpt.com/docs/pricing three-part credits (cache/input/output) Sol=10/100/500, vs (5, 50, 300); old multiplier 2, old monthly allowance 25.804B voided; the Sol baseline is kept, recomputed under the project standard workload; see audit-round4-2026-09-05.json"
-    },
-    {
-      "zh": "由同套餐 gpt-5.6-sol 129.02 亿 × 0.7736842105263158",
-      "en": "Derived from same-plan gpt-5.6-sol 12.902B × 0.7736842105263158"
-    },
-    {
-      "zh": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(12.5, 125, 750)；旧倍率0.8、旧月额度103.216亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json",
-      "en": "https://learn.chatgpt.com/docs/pricing three-part credits (cache/input/output) Sol=10/100/500, vs (12.5, 125, 750); old multiplier 0.8, old monthly allowance 10.3216B voided; the Sol baseline is kept, recomputed under the project standard workload; see audit-round4-2026-09-05.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5 25.89 亿 × 2.5",
-      "en": "Derived from same-plan claude-opus-5 2.589B × 2.5"
-    },
-    {
-      "zh": "69.05→64.725亿：基准随 Opus5 折算 27.62→25.89 ×标价比2.5，非Sonnet实测（更早链 39.7→46.95→69.05 为 raw 口径）；community-issues-round1-2026-09-29.json；workload-conversion-round1-2026-09-30.json",
-      "en": "6.905B→6.4725B: the baseline follows the Opus 5 normalization 27.62→25.89 × price ratio 2.5 — not a Sonnet measurement (the earlier chain 39.7→46.95→69.05 is on the raw basis); community-issues-round1-2026-09-29.json; workload-conversion-round1-2026-09-30.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5 25.89 亿 × 1.0",
-      "en": "Derived from same-plan claude-opus-5 2.589B × 1.0"
-    },
-    {
-      "zh": "与Opus5同价同池，27.62→25.89亿随 Opus5 折算基准派生（更早18.78为round8面板、27.62为#53 raw）；历史实测15.88亿留作round5前证据不覆盖；community-issues-round1-2026-09-29.json、claude-adoption-round8-2026-09-20.json；workload-conversion-round1-2026-09-30.json",
-      "en": "Same price and pool as Opus 5; 2.762B→2.589B derived from the Opus 5 normalization baseline (the earlier 18.78 was the round8 panel reading, 27.62 the #53 raw); the historical 1.588B measurement is kept as pre-round5 evidence, not overwritten; community-issues-round1-2026-09-29.json, claude-adoption-round8-2026-09-20.json; workload-conversion-round1-2026-09-30.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5 157 亿 × 2.5",
-      "en": "Derived from same-plan claude-opus-5 15.7B × 2.5"
-    },
-    {
-      "zh": "旧200亿→392.5亿，low→medium；157×Opus/Sonnet标价比2.5，9/14永久口径派生，非Sonnet实测；claude-adoption-round6-2026-09-06.json",
-      "en": "Old 20B→39.25B, low→medium; 157×Opus/Sonnet price ratio 2.5, derived on the 9/14 permanent basis — not a Sonnet measurement; claude-adoption-round6-2026-09-06.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5 157 亿 × 1.0",
-      "en": "Derived from same-plan claude-opus-5 15.7B × 1.0"
-    },
-    {
-      "zh": "旧80亿→157亿；与Opus5同价，9/14永久基准派生；claude-adoption-round6-2026-09-06.json",
-      "en": "Old 8B→15.7B; same price as Opus 5, derived on the 9/14 permanent baseline; claude-adoption-round6-2026-09-06.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5 157 亿 × 0.07692307692307693",
-      "en": "Derived from same-plan claude-opus-5 15.7B × 0.07692307692307693"
-    },
-    {
-      "zh": "旧6.152亿→12.077亿；157×0.5/6.5，不再预舍入倍率；订阅内6.5×权重且限周额度50%，9/14永久口径派生；claude-adoption-round6-2026-09-06.json",
-      "en": "Old 615.2M→1.2077B; 157×0.5/6.5, the multiplier no longer pre-rounded; in-subscription 6.5× weight capped at 50% of the weekly quota, derived on the 9/14 permanent basis; claude-adoption-round6-2026-09-06.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5 78.5 亿 × 2.5",
-      "en": "Derived from same-plan claude-opus-5 7.85B × 2.5"
-    },
-    {
-      "zh": "旧89亿→196.25亿；78.5×标价比2.5，9/14永久口径派生；claude-adoption-round6-2026-09-06.json",
-      "en": "Old 8.9B→19.625B; 78.5×price ratio 2.5, derived on the 9/14 permanent basis; claude-adoption-round6-2026-09-06.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5 78.5 亿 × 0.11764705882352941",
-      "en": "Derived from same-plan claude-opus-5 7.85B × 0.11764705882352941"
-    },
-    {
-      "zh": "维持9.235亿：x5档唯一实测权重4.25×（Reddit 1vx0k69，原帖自标typed meter偏软）；注意与确认2×池比矛盾——若20x=12.077亿成立则5x按池比应约6.04亿，但那需要无实测的统一权重假设，裁定按实测数据来；claude-adoption-round7-2026-09-14.json",
-      "en": "Kept 923.5M: the x5 tier's only measured weight 4.25× (Reddit 1vx0k69 — the post self-labels its typed meter as soft); note this conflicts with the confirmed 2× pool ratio — if 20x = 1.2077B holds, 5x by pool ratio should be ≈604M, but that requires an unmeasured uniform-weight assumption, and the ruled to follow the measured data; claude-adoption-round7-2026-09-14.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5 78.5 亿 × 0.11005486793415847",
-      "en": "Derived from same-plan claude-opus-5 7.85B × 0.11005486793415847"
-    },
-    {
-      "zh": "15.03→8.63931亿：78.5×0.5/4.54——借20x同框样本隐含权重派生（round9 时间线校正后权重2.61→4.54），非独立实测；单权重跨档沿用仍属假设（Fable5 两档不同为前车之鉴）；claude-fable51-round3/round9",
-      "en": "1.503B→863.931M: 78.5×0.5/4.54 — derived via the implied weight of the 20x same-frame sample (weight 2.61→4.54 after the round9 timeline correction), not an independent measurement; carrying a single weight across tiers remains an assumption (Fable 5's two differing tiers are the prior lesson); claude-fable51-round3/round9"
     },
     {
       "zh": "由同套餐 claude-fable-5.1 17.28 亿 × 1.2499999999999998",
@@ -1683,28 +1247,20 @@
       "en": "Derived from same-plan grok-4.6 7.737B × 1.0"
     },
     {
-      "zh": "旧80亿→77.37亿，继承round8标准基准；Cursor官方models-and-pricing两模型同价，非Grok4.5独立实测；不采用xAI公开API缓存价差；见cursor-adoption-round8-2026-09-06.json",
-      "en": "Old 8B→7.737B, inheriting the round8 standard baseline; Cursor's official models-and-pricing lists the two models at the same price — not an independent Grok 4.5 measurement; the xAI public-API cache price gap not adopted; see cursor-adoption-round8-2026-09-06.json"
-    },
-    {
-      "zh": "由同套餐 grok-4.6 4.7 亿 × 1.0",
-      "en": "Derived from same-plan grok-4.6 470M × 1.0"
-    },
-    {
-      "zh": "沿用同套餐 Grok 4.6 基准（同属 Cursor Models 池同价），非独立实测",
-      "en": "Reuses same-plan Grok 4.6 baseline (same Cursor Models pool price), not an independent measurement"
-    },
-    {
-      "zh": "由同套餐 grok-4.6 20.632 亿 × 1.0",
-      "en": "Derived from same-plan grok-4.6 2.0632B × 1.0"
-    },
-    {
       "zh": "Grok 4.7 与 4.6 官方三段标价相同（$0.5/$2/$6），沿用同套餐 Grok 4.6 Cursor Models 池基准，非独立实测",
       "en": "Grok 4.7 has the same official three-part list prices ($0.5/$2/$6) as 4.6; reuses same-plan Grok 4.6 Cursor Models pool baseline, not an independent measurement"
     },
     {
       "zh": "由同套餐 grok-4.6 30.74 亿 × 1.0",
       "en": "Derived from same-plan grok-4.6 3.074B × 1.0"
+    },
+    {
+      "zh": "由同套餐 grok-4.6 4.7 亿 × 1.0",
+      "en": "Derived from same-plan grok-4.6 470M × 1.0"
+    },
+    {
+      "zh": "由同套餐 grok-4.6 20.632 亿 × 1.0",
+      "en": "Derived from same-plan grok-4.6 2.0632B × 1.0"
     },
     {
       "zh": "由同套餐 grok-4.6 4.7 亿 × 2.5799086757990866",
@@ -1967,10 +1523,6 @@
       "en": "Derived from same-plan claude-opus-5.5 215M × 0.4"
     },
     {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-fable-5.1 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / claude-fable-5.1 4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
       "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-6-astra 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
       "en": "Factory official multipliers Opus 5.5 1.6× / gpt-6-astra 4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
     },
@@ -2043,44 +1595,12 @@
       "en": "Factory official multipliers Opus 5.5 1.6× / nemotron-3-ultra 0.24×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
     },
     {
-      "zh": "由同套餐 grok-4.6 51.6 亿 × 1.0",
-      "en": "Derived from same-plan grok-4.6 5.16B × 1.0"
-    },
-    {
-      "zh": "维持同订阅额度假设51.6亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开",
-      "en": "Kept the same-subscription-allowance assumption 5.16B (the normalized baseline follows 4.6); no independent 4.5 panel measurement yet; the xAI API cache price gap cannot map directly to the subscription weekly pool; kept separate from the Cursor channel"
-    },
-    {
-      "zh": "由同套餐 grok-4.6 5.16 亿 × 1.0",
-      "en": "Derived from same-plan grok-4.6 516M × 1.0"
-    },
-    {
-      "zh": "维持同订阅额度假设5.16亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开",
-      "en": "Kept the same-subscription-allowance assumption 516M (the normalized baseline follows 4.6); no independent 4.5 panel measurement yet; the xAI API cache price gap cannot map directly to the subscription weekly pool; kept separate from the Cursor channel"
+      "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 2.0",
+      "en": "Derived from same-plan claude-opus-5.5 2.526B × 2.0"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 0.4",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 0.4"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-fable-5 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / claude-fable-5 4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 0.8",
-      "en": "Derived from same-plan claude-opus-5.5 2.526B × 0.8"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-opus-5 2×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / claude-opus-5 2×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-opus-4.8 2×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / claude-opus-4.8 2×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 2.0",
-      "en": "Derived from same-plan claude-opus-5.5 2.526B × 2.0"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 40.0",
@@ -2093,10 +1613,6 @@
     {
       "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-5.6-sol 1.6×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；1.6×为促销倍率，2026-11-22后恢复2×（届时约0.8×Opus），到期须复核",
       "en": "Factory official multipliers Opus 5.5 1.6× / gpt-5.6-sol 1.6×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; 1.6× is a promotional multiplier reverting to 2× after 2026-11-22 (then ≈0.8× Opus); must re-verify at expiry"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-5.6-terra 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / gpt-5.6-terra 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 20.0",
@@ -2113,10 +1629,6 @@
     {
       "zh": "Factory官方倍率 Opus 5.5 1.6× / gemini-3.8-flash 0.3×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；0.3×为促销倍率，2027-01-01后恢复0.6×（届时约2.66667×Opus），到期须复核",
       "en": "Factory official multipliers Opus 5.5 1.6× / gemini-3.8-flash 0.3×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; 0.3× is a promotional multiplier reverting to 0.6× after 2027-01-01 (then ≈2.66667× Opus); must re-verify at expiry"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / gemini-3.7-flash 0.3×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；0.3×为促销倍率，2027-01-01后恢复0.6×（届时约2.66667×Opus），到期须复核",
-      "en": "Factory official multipliers Opus 5.5 1.6× / gemini-3.7-flash 0.3×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; 0.3× is a promotional multiplier reverting to 0.6× after 2027-01-01 (then ≈2.66667× Opus); must re-verify at expiry"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 4.0",
@@ -2143,18 +1655,6 @@
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 2.857142857142857"
     },
     {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / glm-5.2 0.56×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / glm-5.2 0.56×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 1.9047619047619049",
-      "en": "Derived from same-plan claude-opus-5.5 2.526B × 1.9047619047619049"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / glm-5.2-fast 0.84×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / glm-5.2-fast 0.84×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
-    },
-    {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 1.3333333333333335",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 1.3333333333333335"
     },
@@ -2165,22 +1665,6 @@
     {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 13.333333333333334",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 13.333333333333334"
-    },
-    {
-      "zh": "由同套餐 minimax-m3 6.0 亿 × 1.0",
-      "en": "Derived from same-plan minimax-m3 600M × 1.0"
-    },
-    {
-      "zh": "与 M3 同价；未折算：官方绝对 token 表，不套负载；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "same price as M3; not workload-normalized: official absolute token table, no workload applied; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "由同套餐 minimax-m3 17.0 亿 × 1.0",
-      "en": "Derived from same-plan minimax-m3 1.7B × 1.0"
-    },
-    {
-      "zh": "与 M3 同价；未折算：官方绝对 token 表，不套负载",
-      "en": "same price as M3; not workload-normalized: official absolute token table, no workload applied"
     },
     {
       "zh": "新增Fast（产品默认）估算：缓存/输入/输出=0.5/3/15；扣费为Standard的2.8995×；沿用同套餐Grok标准基准77.37亿×0.88976378，不是实测；Grok Fast采用维护者当前账号独立反推30.74亿，不套到Composer；round8随标准基准联动，旧Composer Fast额度72.937亿，促销/跨档混杂未剥离；见cursor-adoption-round8-2026-09-06.json",
@@ -2201,22 +1685,6 @@
     {
       "zh": "旧0.01623（¥0.04/¥2/¥8÷6.7787）→0.01650；改用官方美元标价 cached/input/output=$0.006/$0.30/$1.20，套项目统一标准负载。高峰=闲时2倍。api-docs.deepseek.com 2026-09-10；确认；list-prices-deepseek-v41-round2-2026-09-10.json。旧V4点按裁定不改。",
       "en": "Old 0.01623 (¥0.04/¥2/¥8÷6.7787) → 0.01650; switched to the official USD list price cached/input/output=$0.006/$0.30/$1.20 under the project standard workload. Peak = 2× off-peak. api-docs.deepseek.com 2026-09-10; confirmed; list-prices-deepseek-v41-round2-2026-09-10.json. The old V4 point is unchanged per the ruling."
-    },
-    {
-      "zh": "标价 cached 0.007/in 0.22/out 0.66 × 项目统一标准负载 97.0%/2.50%/0.50%",
-      "en": "List price cached 0.007/in 0.22/out 0.66 × project standard workload 97.0%/2.50%/0.50%"
-    },
-    {
-      "zh": "标价 cached 0.014/in 0.44/out 1.32 × 项目统一标准负载 97.0%/2.50%/0.50%",
-      "en": "List price cached 0.014/in 0.44/out 1.32 × project standard workload 97.0%/2.50%/0.50%"
-    },
-    {
-      "zh": "标价 cached 0.022/in 0.66/out 1.98 × 项目统一标准负载 97.0%/2.50%/0.50%",
-      "en": "List price cached 0.022/in 0.66/out 1.98 × project standard workload 97.0%/2.50%/0.50%"
-    },
-    {
-      "zh": "标价 cached 0.044/in 1.32/out 3.96 × 项目统一标准负载 97.0%/2.50%/0.50%",
-      "en": "List price cached 0.044/in 1.32/out 3.96 × project standard workload 97.0%/2.50%/0.50%"
     },
     {
       "zh": "标价 cached 0.4/in 4.0/out 20.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
@@ -2253,26 +1721,6 @@
     {
       "zh": "标价 cached 0.036/in 4.35/out 8.7 × 项目统一标准负载 97.0%/2.50%/0.50%",
       "en": "List price cached 0.036/in 4.35/out 8.7 × project standard workload 97.0%/2.50%/0.50%"
-    },
-    {
-      "zh": "标价 cached 0.5/in 5.0/out 25.0、缓存写(5m) $6.25 × Anthropic 统一负载 97.0%/2.50%/0.50%（普通输入份额按5分钟缓存写入价计）",
-      "en": "List price cached 0.5/in 5.0/out 25.0, cache write (5m) $6.25 × Anthropic unified workload 97.0%/2.50%/0.50% (the regular-input share is billed at the 5-minute cache-write price)"
-    },
-    {
-      "zh": "标价 cached 0.2/in 2.0/out 10.0、缓存写(5m) $2.5 × Anthropic 统一负载 97.0%/2.50%/0.50%（普通输入份额按5分钟缓存写入价计）",
-      "en": "List price cached 0.2/in 2.0/out 10.0, cache write (5m) $2.5 × Anthropic unified workload 97.0%/2.50%/0.50% (the regular-input share is billed at the 5-minute cache-write price)"
-    },
-    {
-      "zh": "标价 cached 1.0/in 10.0/out 50.0、缓存写(5m) $12.5 × Anthropic 统一负载 97.0%/2.50%/0.50%（普通输入份额按5分钟缓存写入价计）",
-      "en": "List price cached 1.0/in 10.0/out 50.0, cache write (5m) $12.5 × Anthropic unified workload 97.0%/2.50%/0.50% (the regular-input share is billed at the 5-minute cache-write price)"
-    },
-    {
-      "zh": "platform.claude.com/docs/en/about-claude/pricing；cache read $0.25=base input×0.025（其他模型0.1×），in/out 与 Fable 5 同价；claude-fable51-round1-2026-09-13.json",
-      "en": "platform.claude.com/docs/en/about-claude/pricing; cache read $0.25 = base input×0.025 (other models 0.1×), in/out same price as Fable 5; claude-fable51-round1-2026-09-13.json"
-    },
-    {
-      "zh": "标价 cached 0.25/in 10.0/out 50.0、缓存写(5m) $12.5 × Anthropic 统一负载 97.0%/2.50%/0.50%（普通输入份额按5分钟缓存写入价计）",
-      "en": "List price cached 0.25/in 10.0/out 50.0, cache write (5m) $12.5 × Anthropic unified workload 97.0%/2.50%/0.50% (the regular-input share is billed at the 5-minute cache-write price)"
     },
     {
       "zh": "https://platform.claude.com/docs/en/about-claude/pricing；base input $8/out $40（较 Fable 5.1 降 20%），cache read $0.20=base input×0.025，写 $10/5m $16/1h；list-prices-nov2026-round1-2026-11-21.json",
@@ -2321,10 +1769,6 @@
     {
       "zh": "标价 cached 0.1/in 2.0/out 10.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
       "en": "List cached 0.1/in 2.0/out 10.0 * project standard workload 97.0%/2.50%/0.50%"
-    },
-    {
-      "zh": "标价 cached 0.2/in 2.0/out 12.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
-      "en": "List price cached 0.2/in 2.0/out 12.0 × project standard workload 97.0%/2.50%/0.50%"
     },
     {
       "zh": "标价 cached 0.02/in 0.2/out 1.2 × 项目统一标准负载 97.0%/2.50%/0.50%",
