@@ -634,6 +634,29 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
+.lg-fee-strip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--lg-hairline);
+}
+.lg-fee-label {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.lg-fee-seg {
+  flex-wrap: wrap;
+}
+.lg-fee-seg > button {
+  min-height: 22px;
+  padding: 1px 7px;
+  font-size: 11px;
+}
+
 /* Pinned Selected Chips Strip (keeps list order below 100% stable!) */
 .lg-picked-strip {
   flex: none;
