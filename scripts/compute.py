@@ -26,7 +26,6 @@ BOARDS = (
     "arena_code",
     "arena_agent_mode",
     "aa_coding_agent_index",
-    "deepswe_1_1",
 )
 SCORE_FILES = (
     "scores-2026-09.json",
@@ -174,7 +173,7 @@ def load_list_prices() -> dict[str, dict]:
 
 
 def main() -> None:
-    scores, list_prices = load_scores(), load_list_prices()
+    scores, list_prices = [s for s in load_scores() if s["board"] in BOARDS], load_list_prices()
     boards_meta = {b["boardId"]: b for archive in score_archives() if not archive.get("supplement") for b in archive["boards"]}
     # supplement 档案可以声明新榜（如 aa_terminal_bench_4）的元数据；已存在榜仍以快照档为准。
     for archive in score_archives():

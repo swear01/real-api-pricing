@@ -99,7 +99,6 @@ const boardLabels: Record<string, string> = {
   terminal_bench_4: "Terminal-Bench 4.1",
   aa_terminal_bench_4: "Terminal-Bench 4.1 (AA)",
   frontier_cs_2: "FrontierCS 2",
-  deepswe_1_1: "DeepSWE v1.1",
 };
 const boardZh: Record<string, string> = {
   arena_code: "Code Arena · 网页开发",
@@ -110,7 +109,6 @@ const boardZh: Record<string, string> = {
   terminal_bench_4: "Terminal-Bench 4.1 终端榜",
   aa_terminal_bench_4: "TB4.1（AA 实测）",
   frontier_cs_2: "FrontierCS 2",
-  deepswe_1_1: "DeepSWE v1.1",
 };
 const filterLabels: Record<FilterKey, [string, string]> = {
   models: ["Model", "模型"],
