@@ -2071,18 +2071,60 @@ DERIVED = [
       for pid, label in (("cursor_pro", "Pro"), ("cursor_pro_plus", "Pro+"), ("cursor_ultra", "Ultra"))
       for model, model_blend in (
           ("claude-sonnet-5.5", blended_anthropic(SONNET55_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-sonnet-5.5"], SONNET55_LIST[2])),
+          ("claude-fable-5.2", blended_anthropic(FABLE52_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.2"], FABLE52_LIST[2])),
           ("gpt-5.6-sol", blended(0.4, 4.0, 20.0)),
           ("gpt-5.6-luna", blended(*GPT56_LUNA_LIST)),
           ("gpt-6.1-sol", blended(*GPT61_SOL_LIST)),
+          ("gpt-6.2-sol", blended(*GPT61_SOL_LIST)),
+          ("gpt-6.2-astra", blended(0.4, 8.0, 40.0)),
           ("gemini-4-neon", blended(0.15, 3.0, 15.0)),
           ("gemini-4-hydrogen", blended(0.075, 1.5, 7.5)),
+          ("gemini-4-carbon", blended(0.2, 4.0, 20.0)),
       )],
     # Gemini 4 Hydrogen：官方付费标价 $0.075/$1.50/$7.50 为 Gemini 4 Neon（$0.15/$3/$15）的 0.5×，按 2.0× 标价比从各订阅 Neon 基准派生
     *[(pid, "gemini-4-neon", "gemini-4-hydrogen",
        blended_gemini(0.15, 3.0, 15.0) / blended_gemini(0.075, 1.5, 7.5),
        "low",
-       f"由同套餐 Gemini 4 Neon 基准按官方标价比 2.0×（Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15）派生，非独立实测", False)
+       "由同套餐 Gemini 4 Neon 基准按官方标价比 2.0×（Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15）派生，非独立实测", False)
       for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us", "devin_pro", "devin_max")],
+    # Gemini 4 Carbon / Argon：官方常设标价 $0.20/$4/$20 为 Neon（$0.15/$3/$15）的 4/3×，按 0.75× 标价比派生
+    *[(pid, "gemini-4-neon", "gemini-4-carbon",
+       blended_gemini(0.15, 3.0, 15.0) / blended_gemini(0.2, 4.0, 20.0),
+       "low",
+       "由同套餐 Gemini 4 Neon 基准按官方常设标价比 0.75×（Carbon $0.20/$4/$20 vs Neon $0.15/$3/$15）派生，非独立实测", False)
+      for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us", "devin_pro")],
+    *[(pid, "gemini-4-neon", "gemini-4-argon",
+       blended_gemini(0.15, 3.0, 15.0) / blended_gemini(0.2, 4.0, 20.0),
+       "low",
+       "由同套餐 Gemini 4 Neon 基准按官方常设标价比 0.75×（Argon $0.20/$4/$20 vs Neon $0.15/$3/$15）派生，非独立实测", False)
+      for pid in ("google_ai_ultra_5x_us", "google_ai_ultra_20x_us")],
+    # GPT-6.2 Sol / Astra：Sol 与 6.1 Sol 同价（$0.1/$2/$10）；Astra 较 GPT-6 Astra 降价 20%（$0.4/$8/$40，额度 1.25×）
+    *[(pid, "gpt-6.1-sol", "gpt-6.2-sol", 1.0, "low",
+       "GPT-6.2 Sol 与 GPT-6.1 Sol 官方三段标价相同（$0.1/$2/$10），沿用同套餐 6.1 Sol 基准，非独立实测", False)
+      for pid in ("chatgpt_plus", "chatgpt_pro_10x", "chatgpt_pro_20x", "devin_max")],
+    *[(pid, "gpt-6-astra", "gpt-6.2-astra", 1.25, "low",
+       "GPT-6.2 Astra 较 GPT-6 Astra 降价 20%（$0.4/$8/$40 vs $0.5/$10/$50），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测", False)
+      for pid in ("chatgpt_plus", "chatgpt_pro_20x", "devin_max")],
+    ("chatgpt_pro_10x", "gpt-5.6-sol", "gpt-6.2-astra",
+     (CHATGPT_PRO20X_ASTRA_MONTHLY_YI / CHATGPT_PRO20X_SOL_MONTHLY_YI) * 1.25, "low",
+     "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.2 Astra 较 GPT-6 Astra 降价 20%）派生，非独立实测", False),
+    # Devin Pro 补齐 Fable 5.2 与 GPT-6.2
+    ("devin_pro", "claude-fable-5.1", "claude-fable-5.2",
+     blended_anthropic(FABLE51_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.1"], FABLE51_LIST[2])
+     / blended_anthropic(FABLE52_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.2"], FABLE52_LIST[2]),
+     "low",
+     "由 Devin Pro Fable 5.1 基准按 Fable 5.1/5.2 Anthropic 档混合价比例 1.25× 派生，非独立实测", False),
+    *[("devin_pro", "claude-opus-5.5", model,
+       blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-opus-5.5"], OPUS55_LIST[2]) / model_blend,
+       "low",
+       "由 Devin Pro Opus 5.5 基准按各模型 97% 缓存负载混合价比例换算，非独立实测", False)
+      for model, model_blend in (("gpt-6.2-sol", blended(*GPT61_SOL_LIST)), ("gpt-6.2-astra", blended(0.4, 8.0, 40.0)))],
+    # Factory Droid Pro ($20) 补齐最新主力模型（按与 droid_max 相同的官方倍率表从 Opus 5.5 基准派生）
+    *[("droid_pro", "claude-opus-5.5", model, DROID_OPUS55_MULTIPLIER / DROID_MULTIPLIERS[model], "low",
+       droid_derived_note(model), False)
+      for model in ("claude-sonnet-5.5", "claude-fable-5.1", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna",
+                    "grok-4.7", "grok-4.6", "deepseek-v4.1-flash", "minimax-m3", "glm-5.3", "glm-5.3-flash",
+                    "kimi-k3", "qwen3.8-max", "nemotron-3-ultra")],
     # xAI：订阅面板额度与公开API标价不同；4.5暂按同订阅4.6额度，非API同价断言
     ("supergrok_heavy", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设51.6亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
     ("supergrok", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设5.16亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
@@ -2399,24 +2441,27 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
             or (pid, model) in (("claude_team", "claude-opus-5.5"), ("cursor_ultra", "claude-opus-5.5"),
                                 ("cursor_pro", "claude-opus-5.5"), ("cursor_pro_plus", "claude-opus-5.5"),
                                 ("cursor_ultra", "claude-sonnet-5.5"), ("cursor_pro", "claude-sonnet-5.5"), ("cursor_pro_plus", "claude-sonnet-5.5"),
+                                ("cursor_ultra", "claude-fable-5.2"), ("cursor_pro", "claude-fable-5.2"), ("cursor_pro_plus", "claude-fable-5.2"),
                                 ("devin_max", "claude-opus-5.5"), ("devin_max", "claude-sonnet-5.5"),
                                 ("devin_max", "claude-fable-5.2"),
                                 ("devin_pro", "claude-sonnet-5.5"), ("devin_pro", "claude-haiku-5.5"),
-                                ("devin_pro", "claude-fable-5.1"), ("devin_pro", "claude-opus-5.5")):
+                                ("devin_pro", "claude-fable-5.1"), ("devin_pro", "claude-fable-5.2"), ("devin_pro", "claude-opus-5.5")):
         return "anthropic"
-    if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.1-sol", "gemini-4-neon", "gemini-4-hydrogen"):
+    if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon", "gemini-4-hydrogen", "gemini-4-carbon"):
         return "standard"
-    if pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol"):
+    if pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra"):
+        return "standard"
+    if pid == "chatgpt_plus" and model in ("gpt-6.2-sol", "gpt-6.2-astra"):
         return "standard"
     if pid.startswith("stepfun_") and model == "step-5":
         return "standard"
     if pid.startswith("stepfun_") or (pid, model) == ("google_ai_pro_us", "gemini-3.6-flash"):
         return "lowCache"
-    if pid.startswith("google_") or (pid, model) in (("devin_max", "gemini-4-carbon"), ("devin_max", "gemini-4-neon"), ("devin_max", "gemini-4-hydrogen"), ("devin_pro", "gemini-4-neon"), ("devin_pro", "gemini-4-hydrogen")):
+    if pid.startswith("google_") or (pid, model) in (("devin_max", "gemini-4-carbon"), ("devin_max", "gemini-4-neon"), ("devin_max", "gemini-4-hydrogen"), ("devin_pro", "gemini-4-carbon"), ("devin_pro", "gemini-4-neon"), ("devin_pro", "gemini-4-hydrogen")):
         return "gemini"
     if pid in ("supergrok", "supergrok_plus", "supergrok_heavy"):
         return "standard"
-    if (pid, model) in (("devin_max", "gpt-6-astra"), ("devin_max", "gpt-6.1-sol")):
+    if (pid, model) in (("devin_max", "gpt-6-astra"), ("devin_max", "gpt-6.1-sol"), ("devin_max", "gpt-6.2-sol"), ("devin_max", "gpt-6.2-astra"), ("devin_pro", "gpt-6.2-sol"), ("devin_pro", "gpt-6.2-astra")):
         return "standard"
     if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna")) \
             or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model == "gpt-5.6-luna"):

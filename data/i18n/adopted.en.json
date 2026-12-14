@@ -1731,6 +1731,10 @@
       "en": "Cursor Pro Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 0.6506211180124224",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 0.6506211180124224"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 0.7125850340136055",
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 0.7125850340136055"
     },
@@ -1743,6 +1747,10 @@
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 2.1269035532994924"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 0.5317258883248731",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 0.5317258883248731"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 1.4179357021996617",
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 1.4179357021996617"
     },
@@ -1751,12 +1759,20 @@
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 2.8358714043993234"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 1.0634517766497462",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 1.0634517766497462"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 2.0",
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 2.0"
     },
     {
       "zh": "Cursor Pro+ Other Models 美元池按各模型 97% 缓存负载混合价比例从 Opus 5.5 基准换算",
       "en": "Cursor Pro+ Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 0.6506211180124224",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 0.6506211180124224"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 0.7125850340136055",
@@ -1771,6 +1787,10 @@
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 2.1269035532994924"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 0.5317258883248731",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 0.5317258883248731"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 1.4179357021996617",
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 1.4179357021996617"
     },
@@ -1779,12 +1799,20 @@
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 2.8358714043993234"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 1.0634517766497462",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 1.0634517766497462"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 2.0",
       "en": "Derived from same-plan claude-opus-5.5 896M × 2.0"
     },
     {
       "zh": "Cursor Ultra Other Models 美元池按各模型 97% 缓存负载混合价比例从 Opus 5.5 基准换算",
       "en": "Cursor Ultra Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 0.6506211180124224",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 0.6506211180124224"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 0.7125850340136055",
@@ -1799,12 +1827,20 @@
       "en": "Derived from same-plan claude-opus-5.5 896M × 2.1269035532994924"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 0.5317258883248731",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 0.5317258883248731"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 1.4179357021996617",
       "en": "Derived from same-plan claude-opus-5.5 896M × 1.4179357021996617"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 2.8358714043993234",
       "en": "Derived from same-plan claude-opus-5.5 896M × 2.8358714043993234"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 1.0634517766497462",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 1.0634517766497462"
     },
     {
       "zh": "由同套餐 gemini-4-neon 9.23 亿 × 2.0",
@@ -1831,6 +1867,182 @@
       "en": "Derived from same-plan gemini-4-neon 2.1B × 2.0"
     },
     {
+      "zh": "由同套餐 gemini-4-neon 9.23 亿 × 0.75",
+      "en": "Derived from same-plan gemini-4-neon 923M × 0.75"
+    },
+    {
+      "zh": "由同套餐 Gemini 4 Neon 基准按官方常设标价比 0.75×（Carbon $0.20/$4/$20 vs Neon $0.15/$3/$15）派生，非独立实测",
+      "en": "Derived from same-plan Gemini 4 Neon baseline by official standing list price ratio 0.75× (Carbon $0.20/$4/$20 vs Neon $0.15/$3/$15), not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 56.29 亿 × 0.75",
+      "en": "Derived from same-plan gemini-4-neon 5.629B × 0.75"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 183.91 亿 × 0.75",
+      "en": "Derived from same-plan gemini-4-neon 18.391B × 0.75"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 2.02 亿 × 0.75",
+      "en": "Derived from same-plan gemini-4-neon 202M × 0.75"
+    },
+    {
+      "zh": "由同套餐 Gemini 4 Neon 基准按官方常设标价比 0.75×（Argon $0.20/$4/$20 vs Neon $0.15/$3/$15）派生，非独立实测",
+      "en": "Derived from same-plan Gemini 4 Neon baseline by official standing list price ratio 0.75× (Argon $0.20/$4/$20 vs Neon $0.15/$3/$15), not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 gpt-6.1-sol 15.16 亿 × 1.0",
+      "en": "Derived from same-plan gpt-6.1-sol 1.516B × 1.0"
+    },
+    {
+      "zh": "GPT-6.2 Sol 与 GPT-6.1 Sol 官方三段标价相同（$0.1/$2/$10），沿用同套餐 6.1 Sol 基准，非独立实测",
+      "en": "GPT-6.2 Sol has the same official three-part list prices ($0.1/$2/$10) as GPT-6.1 Sol; reuses same-plan 6.1 Sol baseline, not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 gpt-6.1-sol 151.6 亿 × 1.0",
+      "en": "Derived from same-plan gpt-6.1-sol 15.16B × 1.0"
+    },
+    {
+      "zh": "由同套餐 gpt-6.1-sol 303.2 亿 × 1.0",
+      "en": "Derived from same-plan gpt-6.1-sol 30.32B × 1.0"
+    },
+    {
+      "zh": "由同套餐 gpt-6.1-sol 40.61 亿 × 1.0",
+      "en": "Derived from same-plan gpt-6.1-sol 4.061B × 1.0"
+    },
+    {
+      "zh": "由同套餐 gpt-6-astra 1.59 亿 × 1.25",
+      "en": "Derived from same-plan gpt-6-astra 159M × 1.25"
+    },
+    {
+      "zh": "GPT-6.2 Astra 较 GPT-6 Astra 降价 20%（$0.4/$8/$40 vs $0.5/$10/$50），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测",
+      "en": "GPT-6.2 Astra is 20% cheaper than GPT-6 Astra ($0.4/$8/$40 vs $0.5/$10/$50); derived at 1.25× from same-plan GPT-6 Astra baseline, not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 gpt-6-astra 38.12 亿 × 1.25",
+      "en": "Derived from same-plan gpt-6-astra 3.812B × 1.25"
+    },
+    {
+      "zh": "由同套餐 gpt-6-astra 5.44 亿 × 1.25",
+      "en": "Derived from same-plan gpt-6-astra 544M × 1.25"
+    },
+    {
+      "zh": "由同套餐 gpt-5.6-sol 61.6 亿 × 0.36932258564563625",
+      "en": "Derived from same-plan gpt-5.6-sol 6.16B × 0.36932258564563625"
+    },
+    {
+      "zh": "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.2 Astra 较 GPT-6 Astra 降价 20%）派生，非独立实测",
+      "en": "Derived at 1.25× from ChatGPT Pro 10x GPT-6 Astra derived quota (GPT-6.2 Astra is 20% cheaper than GPT-6 Astra), not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 claude-fable-5.1 1.46 亿 × 1.2499999999999998",
+      "en": "Derived from same-plan claude-fable-5.1 146M × 1.2499999999999998"
+    },
+    {
+      "zh": "由 Devin Pro Fable 5.1 基准按 Fable 5.1/5.2 Anthropic 档混合价比例 1.25× 派生，非独立实测",
+      "en": "Derived from Devin Pro Fable 5.1 baseline by Fable 5.1/5.2 Anthropic-tier blended price ratio 1.25×, not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.93 亿 × 2.1269035532994924",
+      "en": "Derived from same-plan claude-opus-5.5 293M × 2.1269035532994924"
+    },
+    {
+      "zh": "由 Devin Pro Opus 5.5 基准按各模型 97% 缓存负载混合价比例换算，非独立实测",
+      "en": "Converted from Devin Pro Opus 5.5 baseline by each model's 97% cache workload blended price ratio, not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.93 亿 × 0.5317258883248731",
+      "en": "Derived from same-plan claude-opus-5.5 293M × 0.5317258883248731"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 2.0",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 2.0"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-sonnet-5.5 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / claude-sonnet-5.5 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 0.4",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 0.4"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-fable-5.1 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / claude-fable-5.1 4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-6-astra 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / gpt-6-astra 4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-6-sol 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / gpt-6-sol 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 40.0",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 40.0"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-6-luna 0.04×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / gpt-6-luna 0.04×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / grok-4.7 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / grok-4.7 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / grok-4.6 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
+      "en": "Factory official multipliers Opus 5.5 1.6× / grok-4.6 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 13.333333333333334",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 13.333333333333334"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / deepseek-v4.1-flash 0.12×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
+      "en": "Factory official multipliers Opus 5.5 1.6× / deepseek-v4.1-flash 0.12×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / minimax-m3 0.12×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
+      "en": "Factory official multipliers Opus 5.5 1.6× / minimax-m3 0.12×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 2.857142857142857",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 2.857142857142857"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / glm-5.3 0.56×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
+      "en": "Factory official multipliers Opus 5.5 1.6× / glm-5.3 0.56×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 26.666666666666668",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 26.666666666666668"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / glm-5.3-flash 0.06×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
+      "en": "Factory official multipliers Opus 5.5 1.6× / glm-5.3-flash 0.06×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 1.3333333333333335",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 1.3333333333333335"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / kimi-k3 1.2×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
+      "en": "Factory official multipliers Opus 5.5 1.6× / kimi-k3 1.2×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / qwen3.8-max 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
+      "en": "Factory official multipliers Opus 5.5 1.6× / qwen3.8-max 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 6.666666666666667",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 6.666666666666667"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / nemotron-3-ultra 0.24×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
+      "en": "Factory official multipliers Opus 5.5 1.6× / nemotron-3-ultra 0.24×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
+    },
+    {
       "zh": "由同套餐 grok-4.6 51.6 亿 × 1.0",
       "en": "Derived from same-plan grok-4.6 5.16B × 1.0"
     },
@@ -1849,10 +2061,6 @@
     {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 0.4",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 0.4"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-fable-5.1 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / claude-fable-5.1 4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
     },
     {
       "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-fable-5 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
@@ -1875,24 +2083,8 @@
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 2.0"
     },
     {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / claude-sonnet-5.5 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / claude-sonnet-5.5 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-6-astra 4×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / gpt-6-astra 4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-6-sol 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / gpt-6-sol 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 40.0",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 40.0"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / gpt-6-luna 0.04×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / gpt-6-luna 0.04×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 1.0",
@@ -1927,14 +2119,6 @@
       "en": "Factory official multipliers Opus 5.5 1.6× / gemini-3.7-flash 0.3×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; 0.3× is a promotional multiplier reverting to 0.6× after 2027-01-01 (then ≈2.66667× Opus); must re-verify at expiry"
     },
     {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / grok-4.7 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / grok-4.7 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / grok-4.6 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json",
-      "en": "Factory official multipliers Opus 5.5 1.6× / grok-4.6 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json"
-    },
-    {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 4.0",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 4.0"
     },
@@ -1955,16 +2139,8 @@
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 26.666666666666668"
     },
     {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / glm-5.3-flash 0.06×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / glm-5.3-flash 0.06×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
-    },
-    {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 2.857142857142857",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 2.857142857142857"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / glm-5.3 0.56×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / glm-5.3 0.56×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
     },
     {
       "zh": "Factory官方倍率 Opus 5.5 1.6× / glm-5.2 0.56×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
@@ -1983,32 +2159,12 @@
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 1.3333333333333335"
     },
     {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / kimi-k3 1.2×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / kimi-k3 1.2×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / qwen3.8-max 0.8×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / qwen3.8-max 0.8×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
-    },
-    {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 6.666666666666667",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 6.666666666666667"
     },
     {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / nemotron-3-ultra 0.24×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / nemotron-3-ultra 0.24×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
-    },
-    {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 13.333333333333334",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 13.333333333333334"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / deepseek-v4.1-flash 0.12×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / deepseek-v4.1-flash 0.12×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
-    },
-    {
-      "zh": "Factory官方倍率 Opus 5.5 1.6× / minimax-m3 0.12×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；droid-model-multipliers-2026-09-29.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
-      "en": "Factory official multipliers Opus 5.5 1.6× / minimax-m3 0.12×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-09-29.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
     },
     {
       "zh": "由同套餐 minimax-m3 6.0 亿 × 1.0",
