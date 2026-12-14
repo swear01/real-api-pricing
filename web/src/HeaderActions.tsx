@@ -4,7 +4,7 @@ import type { Lang } from "./types";
 
 const REPO = "https://github.com/swear01/real-api-pricing";
 const REPO_API = "https://api.github.com/repos/swear01/real-api-pricing";
-const STARS_KEY = "pricing-stars";
+const STARS_KEY = "pricing-stars-swear01";
 const STARS_TTL = 6 * 60 * 60 * 1000;
 /** After a failed request (typically the anonymous rate limit), wait before retrying. */
 const RETRY_AFTER = 60 * 60 * 1000;
