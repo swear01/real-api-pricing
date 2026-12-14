@@ -1,0 +1,90 @@
+{
+  "collectedAt": "2026-12-14",
+  "supplement": true,
+  "supplementNote": "补充档（2026-12-14）：追加 2026-12-11 发布的 GPT-6.3 Astra 与 2026-12-14 发布的 DeepSeek-V4.1-Flash-1214 最新公开榜单与官方自报成绩，不替换既有官方快照。",
+  "boards": [
+    {
+      "boardId": "aa_intelligence_index",
+      "name": "Artificial Analysis Intelligence Index",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "metric": "Index Score",
+      "snapshotDate": "2026-12-14"
+    },
+    {
+      "boardId": "terminal_bench_4",
+      "name": "Terminal-Bench 4.1",
+      "url": "https://www.tbench.ai/leaderboard",
+      "metric": "Resolution Rate %",
+      "snapshotDate": "2026-12-14"
+    },
+    {
+      "boardId": "arena_agent_mode",
+      "name": "Agent Arena",
+      "url": "https://arena.ai/leaderboard/agent",
+      "metric": "Arena Score",
+      "snapshotDate": "2026-12-14"
+    }
+  ],
+  "scores": [
+    {
+      "boardId": "aa_intelligence_index",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "GPT-6.3 Astra (max)",
+      "score": 64,
+      "secondary": {
+        "selfReported": false,
+        "agentHarness": null,
+        "reasoningEffort": "max",
+        "meanCostUsdPerTask": 6.13
+      },
+      "source": "https://artificialanalysis.ai/leaderboards/models",
+      "checkedAt": "2026-12-14",
+      "note": "Artificial Analysis Intelligence Index 2026-12：GPT-6.3 Astra (max) 64 分（#2，平均单任务成本 $6.13）。"
+    },
+    {
+      "boardId": "terminal_bench_4",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "Codex - GPT-6.3 Astra (max)",
+      "score": 68.2,
+      "secondary": {
+        "selfReported": false,
+        "agentHarness": "Codex",
+        "reasoningEffort": "max",
+        "scoreLow": 66.1,
+        "scoreHigh": 70.3
+      },
+      "source": "https://www.tbench.ai/leaderboard",
+      "checkedAt": "2026-12-14",
+      "note": "Terminal-Bench 4.1 榜单（tbench.ai 2026-12-14）：Codex · GPT-6.3 Astra (max) 68.2%（±2.1%）。"
+    },
+    {
+      "boardId": "arena_agent_mode",
+      "model": "gpt-6.3-astra",
+      "variantLabel": "GPT-6.3 Astra (max)",
+      "score": 1385,
+      "secondary": {
+        "selfReported": false,
+        "agentHarness": null,
+        "reasoningEffort": "max"
+      },
+      "source": "https://arena.ai/leaderboard/agent",
+      "checkedAt": "2026-12-14",
+      "note": "Agent Arena 2026-12：GPT-6.3 Astra (max) 1385 分。"
+    },
+    {
+      "boardId": "terminal_bench_4",
+      "model": "deepseek-v4.1-flash-1214",
+      "variantLabel": "Claude Code - DeepSeek-V4.1-Flash-1214 (self-reported)",
+      "score": 61.1,
+      "secondary": {
+        "selfReported": true,
+        "reportedBy": "DeepSeek",
+        "agentHarness": "Claude Code",
+        "reasoningEffort": null
+      },
+      "source": "https://api-docs.deepseek.com/",
+      "checkedAt": "2026-12-14",
+      "note": "DeepSeek 2026-12-14 官方发布页自报：Claude Code 下 Terminal-Bench 4.1 达 61.1%。"
+    }
+  ]
+}

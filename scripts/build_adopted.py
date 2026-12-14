@@ -2073,6 +2073,7 @@ DERIVED = [
           ("gpt-6.1-sol", blended(*GPT61_SOL_LIST)),
           ("gpt-6.2-sol", blended(*GPT61_SOL_LIST)),
           ("gpt-6.2-astra", blended(0.4, 8.0, 40.0)),
+          ("gpt-6.3-astra", blended(0.4, 8.0, 40.0)),
           ("gemini-4-neon", blended(0.15, 3.0, 15.0)),
           ("gemini-4-hydrogen", blended(0.075, 1.5, 7.5)),
           ("gemini-4-carbon", blended(0.2, 4.0, 20.0)),
@@ -2104,6 +2105,18 @@ DERIVED = [
     ("chatgpt_pro_10x", "gpt-5.6-sol", "gpt-6.2-astra",
      (CHATGPT_PRO20X_ASTRA_MONTHLY_YI / CHATGPT_PRO20X_SOL_MONTHLY_YI) * 1.25, "low",
      "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.2 Astra 较 GPT-6 Astra 降价 20%）派生，非独立实测", False),
+    # GPT-6.3 Astra（2026-12-11 发布）：标价 $0.40/$8.00/$40.00 与 GPT-6.2 Astra 相同（较 GPT-6 Astra 降价 20%）
+    *[(pid, "gpt-6-astra", "gpt-6.3-astra", 1.25, "low",
+       "GPT-6.3 Astra（2026-12-11 发布）沿用 $0.40/$8.00/$40.00 标价（较 GPT-6 Astra 降价 20%），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测", False)
+      for pid in ("chatgpt_plus", "chatgpt_pro_20x", "devin_max")],
+    ("chatgpt_pro_10x", "gpt-5.6-sol", "gpt-6.3-astra",
+     (CHATGPT_PRO20X_ASTRA_MONTHLY_YI / CHATGPT_PRO20X_SOL_MONTHLY_YI) * 1.25, "low",
+     "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.3 Astra 标价同 6.2 Astra）派生，非独立实测", False),
+    # DeepSeek-V4.1-Flash-1214（2026-12-14 发布）：沿用原 DeepSeek V4.1 Flash 官方标价与订阅额度
+    *[(pid, "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", 1.0, "medium",
+       "DeepSeek-V4.1-Flash-1214（2026-12-14 发布）沿用原 DeepSeek V4.1 Flash 官方标价与订阅池额度", False)
+      for pid in ("command_code_goat", "opencode_go", "ollama_pro", "ollama_max", "opendesign_go",
+                  "aliyun_token_lite_cn", "aliyun_token_essential_cn", "aliyun_token_standard_cn", "aliyun_token_pro_cn")],
     # Devin Pro 补齐 Fable 5.2 与 GPT-6.2
     ("devin_pro", "claude-fable-5.1", "claude-fable-5.2",
      blended_anthropic(FABLE51_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.1"], FABLE51_LIST[2])
@@ -2114,7 +2127,7 @@ DERIVED = [
        blended_anthropic(OPUS55_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-opus-5.5"], OPUS55_LIST[2]) / model_blend,
        "low",
        "由 Devin Pro Opus 5.5 基准按各模型 97% 缓存负载混合价比例换算，非独立实测", False)
-      for model, model_blend in (("gpt-6.2-sol", blended(*GPT61_SOL_LIST)), ("gpt-6.2-astra", blended(0.4, 8.0, 40.0)))],
+      for model, model_blend in (("gpt-6.2-sol", blended(*GPT61_SOL_LIST)), ("gpt-6.2-astra", blended(0.4, 8.0, 40.0)), ("gpt-6.3-astra", blended(0.4, 8.0, 40.0)))],
     # Factory Droid Pro ($20) 补齐最新主力模型（按与 droid_max 相同的官方倍率表从 Opus 5.5 基准派生）
     *[("droid_pro", "claude-opus-5.5", model, DROID_OPUS55_MULTIPLIER / DROID_MULTIPLIERS[model], "low",
        droid_derived_note(model), False)
@@ -2147,6 +2160,8 @@ METERED_MIX_OVERRIDE = {"anthropic_haiku55_api": HAIKU55_BLEND}
 METERED = [
     ("deepseek_v41_flash_offpeak", "DeepSeek V4.1 Flash API 闲时", "deepseek-v4.1-flash", 0.003, 0.15, 0.60, "https://api-docs.deepseek.com/quick_start/pricing/；list-prices-deepseek-v41-round2-2026-09-10.json"),
     ("deepseek_v41_flash_peak", "DeepSeek V4.1 Flash API 忙时", "deepseek-v4.1-flash", 0.006, 0.30, 1.20, "https://api-docs.deepseek.com/quick_start/pricing/；list-prices-deepseek-v41-round2-2026-09-10.json"),
+    ("deepseek_v41_flash_1214_offpeak", "DeepSeek V4.1 Flash 1214 API 闲时", "deepseek-v4.1-flash-1214", 0.003, 0.15, 0.60, "https://api-docs.deepseek.com/quick_start/pricing/；2026-12-14 发布沿用 V4.1 Flash 标价"),
+    ("deepseek_v41_flash_1214_peak", "DeepSeek V4.1 Flash 1214 API 忙时", "deepseek-v4.1-flash-1214", 0.006, 0.30, 1.20, "https://api-docs.deepseek.com/quick_start/pricing/；2026-12-14 发布沿用 V4.1 Flash 标价"),
     ("deepseek_v4_flash_offpeak", "DeepSeek V4 Flash API 闲时", "deepseek-v4-flash", 0.007, 0.22, 0.66, "api-docs.deepseek.com"),
     ("deepseek_v4_flash_peak", "DeepSeek V4 Flash API 忙时", "deepseek-v4-flash", 0.014, 0.44, 1.32, "api-docs.deepseek.com"),
     ("deepseek_v4_pro_offpeak", "DeepSeek V4 Pro API 闲时", "deepseek-v4-pro", 0.022, 0.66, 1.98, "api-docs.deepseek.com"),
@@ -2167,6 +2182,7 @@ METERED = [
     ("anthropic_sonnet55_api", "Claude Sonnet 5.5 API", "claude-sonnet-5.5", 0.1, 2.0, 10.0, "platform.claude.com/docs/en/about-claude/pricing；2026-09-28 发布价 cache read $0.20（同 Sonnet 5），Haiku 5.5 发布日降至 $0.10=base input×0.05（同 Opus 5.5 口径）；in/out 与写 $2.5/5m 不变；claude-haiku55-round1-2026-10-08.json"),
     ("anthropic_haiku55_api", "Claude Haiku 5.5 API", "claude-haiku-5.5", 0.01, 0.1, 0.5, "platform.claude.com/docs/en/about-claude/pricing；2026-10-08 发布，迄今最便宜最快迷你模型，官方称平均比 Haiku 4.5 便宜 ~75%；≤100K 档 cached $0.01/in $0.10/out $0.50、写 $0.125/5m；>100K 档 5×（cached $0.05/in $0.50/out $2.50、写 $0.625/5m）；按 90/10 分段混合；claude-haiku55-round1-2026-10-08.json"),
     ("openai_astra62_api", "GPT-6.2 Astra API", "gpt-6.2-astra", 0.4, 8.0, 40.0, "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md；https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，较 GPT-6 Astra 降价 20%，30m 缓存写 $10 不进标准负载；official-gpt-62-astra-sol-api-2026-11-19.json"),
+    ("openai_astra63_api", "GPT-6.3 Astra API", "gpt-6.3-astra", 0.4, 8.0, 40.0, "https://openai.com/；2026-12-11 发布，官方标价 $0.40/$8.00/$40.00"),
     ("openai_sol62_api", "GPT-6.2 Sol API", "gpt-6.2-sol", 0.1, 2.0, 10.0, "https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，维持 GPT-6.1 Sol API 三段价；official-gpt-62-astra-sol-api-2026-11-19.json"),
     ("openai_terra_api", "GPT-5.6 Terra API", "gpt-5.6-terra", 0.2, 2.0, 12.0, "developers.openai.com"),
     ("openai_luna_api", "GPT-5.6 Luna API", "gpt-5.6-luna", 0.02, 0.2, 1.2, "developers.openai.com"),
@@ -2299,6 +2315,8 @@ DATA_DATES = {
     # 按量 API 标价
     ("deepseek_v41_flash_offpeak", "deepseek-v4.1-flash"): ("2026-09-10", "official"),
     ("deepseek_v41_flash_peak", "deepseek-v4.1-flash"): ("2026-09-10", "official"),
+    ("deepseek_v41_flash_1214_offpeak", "deepseek-v4.1-flash-1214"): ("2026-12-14", "official"),
+    ("deepseek_v41_flash_1214_peak", "deepseek-v4.1-flash-1214"): ("2026-12-14", "official"),
     ("deepseek_v4_flash_offpeak", "deepseek-v4-flash"): ("2026-09-05", "official"),
     ("deepseek_v4_flash_peak", "deepseek-v4-flash"): ("2026-09-05", "official"),
     ("deepseek_v4_pro_offpeak", "deepseek-v4-pro"): ("2026-09-05", "official"),
@@ -2307,6 +2325,7 @@ DATA_DATES = {
     ("openai_terra_api", "gpt-5.6-terra"): ("2026-09-05", "official"),
     ("openai_luna_api", "gpt-5.6-luna"): ("2026-09-05", "official"),
     ("openai_astra62_api", "gpt-6.2-astra"): ("2026-11-17", "official"),
+    ("openai_astra63_api", "gpt-6.3-astra"): ("2026-12-11", "official"),
     ("openai_sol62_api", "gpt-6.2-sol"): ("2026-11-17", "official"),
     ("xai_grok46_api", "grok-4.6"): ("2026-09-05", "official"),
     ("xai_grok47_api", "grok-4.7"): ("2026-09-22", "official"),
@@ -2442,11 +2461,11 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
                                 ("devin_pro", "claude-sonnet-5.5"), ("devin_pro", "claude-haiku-5.5"),
                                 ("devin_pro", "claude-fable-5.1"), ("devin_pro", "claude-fable-5.2"), ("devin_pro", "claude-opus-5.5")):
         return "anthropic"
-    if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-neon", "gemini-4-hydrogen", "gemini-4-carbon"):
+    if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra", "gemini-4-neon", "gemini-4-hydrogen", "gemini-4-carbon"):
         return "standard"
-    if pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra"):
+    if pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"):
         return "standard"
-    if pid == "chatgpt_plus" and model in ("gpt-6.2-sol", "gpt-6.2-astra"):
+    if pid == "chatgpt_plus" and model in ("gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"):
         return "standard"
     if pid.startswith("stepfun_") and model == "step-5":
         return "standard"
@@ -2456,7 +2475,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "gemini"
     if pid in ("supergrok", "supergrok_plus", "supergrok_heavy"):
         return "standard"
-    if (pid, model) in (("devin_max", "gpt-6-astra"), ("devin_max", "gpt-6.1-sol"), ("devin_max", "gpt-6.2-sol"), ("devin_max", "gpt-6.2-astra"), ("devin_pro", "gpt-6.2-sol"), ("devin_pro", "gpt-6.2-astra")):
+    if (pid, model) in (("devin_max", "gpt-6-astra"), ("devin_max", "gpt-6.1-sol"), ("devin_max", "gpt-6.2-sol"), ("devin_max", "gpt-6.2-astra"), ("devin_max", "gpt-6.3-astra"), ("devin_pro", "gpt-6.2-sol"), ("devin_pro", "gpt-6.2-astra"), ("devin_pro", "gpt-6.3-astra")):
         return "standard"
     if (pid == "chatgpt_plus" and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-5.6-luna")) \
             or (pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model == "gpt-5.6-luna"):

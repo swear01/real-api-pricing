@@ -1475,6 +1475,50 @@
       "en": "Derived at 1.25× from ChatGPT Pro 10x GPT-6 Astra derived quota (GPT-6.2 Astra is 20% cheaper than GPT-6 Astra), not an independent measurement"
     },
     {
+      "zh": "GPT-6.3 Astra（2026-12-11 发布）沿用 $0.40/$8.00/$40.00 标价（较 GPT-6 Astra 降价 20%），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测",
+      "en": "GPT-6.3 Astra (released 2026-12-11) uses $0.40/$8.00/$40.00 list prices (20% cheaper than GPT-6 Astra); derived at 1.25× from same-plan GPT-6 Astra baseline, not an independent measurement"
+    },
+    {
+      "zh": "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.3 Astra 标价同 6.2 Astra）派生，非独立实测",
+      "en": "Derived at 1.25× from ChatGPT Pro 10x GPT-6 Astra derived quota (GPT-6.3 Astra uses the same list price as 6.2 Astra), not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 deepseek-v4.1-flash 72.464 亿 × 1.0",
+      "en": "Derived from same-plan deepseek-v4.1-flash 7.2464B × 1.0"
+    },
+    {
+      "zh": "DeepSeek-V4.1-Flash-1214（2026-12-14 发布）沿用原 DeepSeek V4.1 Flash 官方标价与订阅池额度",
+      "en": "DeepSeek-V4.1-Flash-1214 (released 2026-12-14) retains the existing DeepSeek V4.1 Flash official list prices and subscription allowances"
+    },
+    {
+      "zh": "由同套餐 deepseek-v4.1-flash 103.52 亿 × 1.0",
+      "en": "Derived from same-plan deepseek-v4.1-flash 10.352B × 1.0"
+    },
+    {
+      "zh": "由同套餐 deepseek-v4.1-flash 62.112 亿 × 1.0",
+      "en": "Derived from same-plan deepseek-v4.1-flash 6.2112B × 1.0"
+    },
+    {
+      "zh": "由同套餐 deepseek-v4.1-flash 310.559 亿 × 1.0",
+      "en": "Derived from same-plan deepseek-v4.1-flash 31.0559B × 1.0"
+    },
+    {
+      "zh": "由同套餐 deepseek-v4.1-flash 15.528 亿 × 1.0",
+      "en": "Derived from same-plan deepseek-v4.1-flash 1.5528B × 1.0"
+    },
+    {
+      "zh": "DeepSeek-V4.1-Flash-1214（2026-12-14 发布）沿用原 DeepSeek V4.1 Flash 官方标价与订阅池额度；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "DeepSeek-V4.1-Flash-1214 (released 2026-12-14) retains the existing DeepSeek V4.1 Flash official list prices and subscription allowances; FX 1 USD=6.7787 CNY (2026-09-04 CFETS central parity, prev 7.2); https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "由同套餐 deepseek-v4.1-flash 34.938 亿 × 1.0",
+      "en": "Derived from same-plan deepseek-v4.1-flash 3.4938B × 1.0"
+    },
+    {
+      "zh": "由同套餐 deepseek-v4.1-flash 155.28 亿 × 1.0",
+      "en": "Derived from same-plan deepseek-v4.1-flash 15.528B × 1.0"
+    },
+    {
       "zh": "由同套餐 claude-fable-5.1 1.46 亿 × 1.2499999999999998",
       "en": "Derived from same-plan claude-fable-5.1 146M × 1.2499999999999998"
     },
@@ -1671,6 +1715,18 @@
       "en": "Old 0.01623 (¥0.04/¥2/¥8÷6.7787) → 0.01650; switched to the official USD list price cached/input/output=$0.006/$0.30/$1.20 under the project standard workload. Peak = 2× off-peak. api-docs.deepseek.com 2026-09-10; confirmed; list-prices-deepseek-v41-round2-2026-09-10.json. The old V4 point is unchanged per the ruling."
     },
     {
+      "zh": "https://api-docs.deepseek.com/quick_start/pricing/；2026-12-14 发布沿用 V4.1 Flash 标价",
+      "en": "https://api-docs.deepseek.com/quick_start/pricing/; released 2026-12-14, retains V4.1 Flash list prices"
+    },
+    {
+      "zh": "标价 cached 0.003/in 0.15/out 0.6 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.003 / in 0.15 / out 0.6 × project standard workload 97.0%/2.50%/0.50%"
+    },
+    {
+      "zh": "标价 cached 0.006/in 0.3/out 1.2 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.006 / in 0.3 / out 1.2 × project standard workload 97.0%/2.50%/0.50%"
+    },
+    {
       "zh": "标价 cached 0.4/in 4.0/out 20.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
       "en": "List price cached 0.4/in 4.0/out 20.0 × project standard workload 97.0%/2.50%/0.50%"
     },
@@ -1739,6 +1795,10 @@
       "en": "List cached 0.4/in 8.0/out 40.0 * project standard workload 97.0%/2.50%/0.50%"
     },
     {
+      "zh": "https://openai.com/；2026-12-11 发布，官方标价 $0.40/$8.00/$40.00",
+      "en": "https://openai.com/; released 2026-12-11, official list price $0.40/$8.00/$40.00"
+    },
+    {
       "zh": "https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，维持 GPT-6.1 Sol API 三段价；official-gpt-62-astra-sol-api-2026-11-19.json",
       "en": "https://openai.com/index/introducing-gpt-6-2-astra-sol/; launched 2026-11-17, keeping GPT-6.1 Sol API three-part prices; official-gpt-62-astra-sol-api-2026-11-19.json"
     },
@@ -1801,6 +1861,22 @@
     {
       "zh": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。",
       "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100."
+    },
+    {
+      "zh": "Artificial Analysis Intelligence Index 2026-12：GPT-6.3 Astra (max) 64 分（#2，平均单任务成本 $6.13）。",
+      "en": "Artificial Analysis Intelligence Index 2026-12: GPT-6.3 Astra (max) scored 64 (#2, mean $6.13/task)."
+    },
+    {
+      "zh": "Terminal-Bench 4.1 榜单（tbench.ai 2026-12-14）：Codex · GPT-6.3 Astra (max) 68.2%（±2.1%）。",
+      "en": "Terminal-Bench 4.1 leaderboard (tbench.ai 2026-12-14): Codex · GPT-6.3 Astra (max) 68.2% (±2.1%)."
+    },
+    {
+      "zh": "Agent Arena 2026-12：GPT-6.3 Astra (max) 1385 分。",
+      "en": "Agent Arena 2026-12: GPT-6.3 Astra (max) scored 1385."
+    },
+    {
+      "zh": "DeepSeek 2026-12-14 官方发布页自报：Claude Code 下 Terminal-Bench 4.1 达 61.1%。",
+      "en": "DeepSeek 2026-12-14 official release note (self-reported): 61.1% on Terminal-Bench 4.1 under Claude Code."
     },
     {
       "zh": "Coding Agent Index v2.1（FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 等权）。分数属于该命名 agent/harness × 模型配置；indexScore 以百分数存储（原始小数 ×100）。",

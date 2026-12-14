@@ -1018,41 +1018,99 @@ function Explorer({
                       ))}
                     </div>
                     <div className="subbar-right">
-                      <div
-                        className="effort-checks"
-                        role="group"
-                        aria-label={t("Reasoning effort", "推理强度")}
-                        style={{ display: "inline-flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}
+                      <details
+                        className="config-select effort-dropdown"
+                        style={{ position: "relative" }}
                       >
-                        {opts.effort.map((v) => {
-                          const checked = state.effort.includes(v);
-                          return (
-                            <label
-                              key={v}
+                        <summary
+                          style={{
+                            listStyle: "none",
+                            cursor: "pointer",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "6px",
+                            padding: "6px 12px",
+                            borderRadius: "8px",
+                            border: "1px solid var(--border, rgba(128,128,128,0.28))",
+                            fontSize: "13px",
+                            userSelect: "none",
+                          }}
+                        >
+                          <span>
+                            {state.effort.length === 0
+                              ? t("Thinking: All", "思考强度：全部")
+                              : `${t("Thinking", "思考强度")}: ${state.effort
+                                  .map((v) => (v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)))
+                                  .join(", ")}`}
+                          </span>
+                          <span aria-hidden="true" style={{ fontSize: "10px", opacity: 0.7 }}>▾</span>
+                        </summary>
+                        <div
+                          role="group"
+                          aria-label={t("Reasoning effort", "推理强度")}
+                          style={{
+                            position: "absolute",
+                            right: 0,
+                            top: "calc(100% + 4px)",
+                            zIndex: 50,
+                            minWidth: "170px",
+                            padding: "8px",
+                            borderRadius: "10px",
+                            border: "1px solid var(--border, rgba(128,128,128,0.28))",
+                            background: "var(--surface, var(--bg, #ffffff))",
+                            boxShadow: "0 8px 24px rgba(0,0,0,0.14)",
+                            display: "flex",
+                            flexDirection: "column",
+                            gap: "4px",
+                          }}
+                        >
+                          {opts.effort.map((v) => {
+                            const checked = state.effort.includes(v);
+                            return (
+                              <label
+                                key={v}
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: "8px",
+                                  padding: "4px 6px",
+                                  borderRadius: "6px",
+                                  fontSize: "13px",
+                                  cursor: "pointer",
+                                  userSelect: "none",
+                                }}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={checked}
+                                  onChange={() => toggleFilter("effort", v)}
+                                  style={{ margin: 0 }}
+                                />
+                                <span>{v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)}</span>
+                              </label>
+                            );
+                          })}
+                          {state.effort.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={() => patch({ effort: [] })}
                               style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "4px",
-                                padding: "3px 8px",
-                                borderRadius: "999px",
-                                border: "1px solid var(--border, rgba(128,128,128,0.28))",
+                                marginTop: "4px",
+                                padding: "4px 6px",
                                 fontSize: "12px",
+                                textAlign: "left",
+                                border: "none",
+                                borderTop: "1px solid var(--border, rgba(128,128,128,0.2))",
+                                background: "transparent",
                                 cursor: "pointer",
-                                userSelect: "none",
-                                background: checked ? "var(--accent-soft, rgba(37,99,235,0.12))" : "transparent",
+                                opacity: 0.8,
                               }}
                             >
-                              <input
-                                type="checkbox"
-                                checked={checked}
-                                onChange={() => toggleFilter("effort", v)}
-                                style={{ margin: 0 }}
-                              />
-                              <span>{v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)}</span>
-                            </label>
-                          );
-                        })}
-                      </div>
+                              {t("All levels", "显示全部强度")}
+                            </button>
+                          )}
+                        </div>
+                      </details>
                       <p className="view-context">
                         <span>
                           {metricLabel(boardInfo.metric, state.lang)}
