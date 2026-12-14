@@ -83,6 +83,22 @@
       "en": "870M→1.516B (2026-11-10): equal-weight midpoint of two standard-load weekly readings. The old 31pp / 870M sample is not in the weight. The full-week extrapolation at 67% used, 215.1M and $38.47, was discarded and is not an input. 6 logged points 65%→71%: 408M, $73.17; the 7-point drop: 350M, $62.71. Midpoint weekly pool 379M, $67.94 ×4 weeks = 1.516B/month. Not adopted: merging the old 31pp with $25.77/67pp, 809M, and the midpoint that included 215.1M, 1.248B. Pro 5x/20x are not derived. Evidence: local-samples-round1-2026-11-09.json. Previous decision — 775M→870M (2026-09-30 decision: uniform workload-normalization for measured samples with token breakdown, recomputed as a whole after folding in the third segment 60%→50%): segment worth $13.2824 (cache 52.54M×$0.10 + input 2.74M×$2 + output 0.25M×$10) ÷31%×4 weeks = $171.39 ÷ standard-tier blended price $0.197/MTok; GPT-6.1 Sol official prices $0.10/$2/$10 (learn.chatgpt.com credits 2.5/50/250 ÷25, cached = 5% of input — replacing the 896M that first assumed the 6-Sol $0.2 price; if the 6-Sol price still applied the result would be 814M, kept for comparison); the raw-basis 7.17 is kept for comparison. Doubts (2026-10-01 decision: record first, adopt per the whole segment 81%→50%): the third segment 60%→50% yields $0.330 per 1%, about 30% below the first two segments' $0.476/$0.473, which the 10pp integer-reading rounding (about ±10%) cannot explain — cause unknown. The cache-read price was confirmed on 2026-10-01: GPT-6.1 Sol $0.10, GPT-6 Sol $0.20. Original adoption decision — new 717M: whole segment 55,532,850÷31%×4 weeks (= 81%→65% segment 30,109,568÷16pp + 65%→60% segment 10,562,908÷5pp + 60%→50% segment 14,860,374÷10pp — the three segment boundaries join and the component sums match item by item); panel integer-% readings Δpp 30~32 map to 843M~899M normalized; the screenshot title's 82%/32pp starting reading was corrected to 81%; back-deriving the weekly pool from the 6.1 official credits tier gives 1,071cr ($42.85), while linux.do observes Plus at about 3,426cr/week and the Pro 20x same-pool Sol-worth÷20 is closer to $119.6/week at a 5.6 equivalent rate — a possible difference in in-subscription metering rate or pool basis is recorded as uncertainty; segment densities (6.1 prices): seg1 $0.476/pp, seg2 $0.473/pp, seg3 $0.330/pp; Pro 5x/20x not derived (follows the Sol ruling); no benchmark score yet — a supplement will be added once one exists"
     },
     {
+      "zh": "ChatGPT Plus × 官方 10×",
+      "en": "ChatGPT Plus × official 10×"
+    },
+    {
+      "zh": "按 ChatGPT Pro 10x 与 Plus 官方额度倍率 10× 从 Plus 实测基准派生",
+      "en": "Derived from Plus measured baseline using official ChatGPT Pro 10x / Plus allowance multiplier (10×)"
+    },
+    {
+      "zh": "ChatGPT Plus × 官方 20×",
+      "en": "ChatGPT Plus × official 20×"
+    },
+    {
+      "zh": "按 ChatGPT Pro 20x 与 Plus 官方额度倍率 20× 从 Plus 实测基准派生",
+      "en": "Derived from Plus measured baseline using official ChatGPT Pro 20x / Plus allowance multiplier (20×)"
+    },
+    {
       "zh": "8条实测源加权：Observatory 8.53、round10截图13.8、round13同框7.52、round14维护者面板10.0、msg7086 8.07、round14图4(2/3周)8.18、图2自述9.25、图3后台10.3亿/周；chatgpt-astra-round12/13/14",
       "en": "Weighted across 8 measured sources: Observatory 8.53, round10 screenshot 13.8, round13 same-frame 7.52, round14 maintainer panel 10.0, msg7086 8.07, round14 figure 4 (2/3 of a week) 8.18, figure 2 self-reported 9.25, figure 3 background 1.03B/week — the earlier figures share that scale; chatgpt-astra-round12/13/14"
     },
@@ -437,6 +453,22 @@
     {
       "zh": "新增8.96亿（Other Models 池首个实测）：段 worth $375.46（读748.78M×$0.2＋写24.36M×$5(5m)＋入9.4K×$4＋出5.19M×$20，hit 96.85%）＝账期 Other Models 全部用量 ÷ Anthropic档混合价$0.419/MTok；raw 口径 7.78亿留作对照；cache写按1h $8 敏感性 worth $448.54（10.71亿）不采；worth 与社区口径 Ultra Other Models 池$400同量级（93.9%；CellCog曾示$500），视为月池基本用尽——CSV 无账期边界/%字段故按整份导出统计，若未用尽本值偏保守；与 Cursor Models 池（grok-4.6 77.37亿）为两个独立月池不联动；单一社区源、面板%未截图 → medium；effort 均 high 仅影响速率",
       "en": "New 896M (first measured point of the Other Models pool): segment worth $375.46 (read 748.78M×$0.2 + write 24.36M×$5(5m) + in 9.4K×$4 + out 5.19M×$20, hit 96.85%) = all Other Models usage in the cycle ÷ Anthropic-tier blended price $0.419/MTok; raw basis 778M kept as control; 1h-cache-write-$8 sensitivity worth $448.54 (1.071B) not adopted; worth is the same magnitude as the community-cited Ultra Other Models pool $400 (93.9%; CellCog once showed $500) — treated as the monthly pool essentially exhausted; the CSV has no billing-boundary or % fields so the whole export is counted, and if the pool was not fully used this value is conservative; a separate monthly pool from Cursor Models (grok-4.6 7.737B), not linked; single community source, panel % not screenshotted → medium; all records at high effort, which only affects burn rate"
+    },
+    {
+      "zh": "Cursor 官方定价页：Pro $20/月第三方模型美元池按 API 标价扣减",
+      "en": "Cursor official pricing: Pro $20/mo third-party model USD pool deducted at API list prices"
+    },
+    {
+      "zh": "官方 $20 美元池 ÷ Opus 5.5 Anthropic 档混合价 $0.419/MTok 换算",
+      "en": "Converted from official $20 USD pool ÷ Opus 5.5 Anthropic-tier blended price ($0.419/MTok)"
+    },
+    {
+      "zh": "Cursor 官方定价页：Pro+ $60/月第三方模型美元池（Pro 3×）按 API 标价扣减",
+      "en": "Cursor official pricing: Pro+ $60/mo third-party model USD pool (3× Pro) deducted at API list prices"
+    },
+    {
+      "zh": "官方 $60 美元池 ÷ Opus 5.5 Anthropic 档混合价 $0.419/MTok 换算",
+      "en": "Converted from official $60 USD pool ÷ Opus 5.5 Anthropic-tier blended price ($0.419/MTok)"
     },
     {
       "zh": "维护者实测：Allegretto(赠送) k3.1-pro 单日 37362656 ÷ 控制台月总1.92% 直推月池；kimi-allegretto-quota-round2-2026-10-27.json",
@@ -1575,8 +1607,24 @@
       "en": "1.503B→863.931M: 78.5×0.5/4.54 — derived via the implied weight of the 20x same-frame sample (weight 2.61→4.54 after the round9 timeline correction), not an independent measurement; carrying a single weight across tiers remains an assumption (Fable 5's two differing tiers are the prior lesson); claude-fable51-round3/round9"
     },
     {
+      "zh": "由同套餐 claude-fable-5.1 17.28 亿 × 1.2499999999999998",
+      "en": "Derived from same-plan claude-fable-5.1 1.728B × 1.2499999999999998"
+    },
+    {
+      "zh": "由 20x Fable 5.1 采用值按 Fable 5.1/5.2 Anthropic 档混合价比例 1.25× 派生（Fable 5.2 较 5.1 降价 20%），非独立实测",
+      "en": "Derived from Max 20x Fable 5.1 adopted quota by Fable 5.1/5.2 Anthropic-tier blended price ratio 1.25× (Fable 5.2 is 20% cheaper than 5.1), not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5 78.5 亿 × 0.13756858491769808",
+      "en": "Derived from same-plan claude-opus-5 7.85B × 0.13756858491769808"
+    },
+    {
+      "zh": "由 5x Fable 5.1 推导口径按 Fable 5.1/5.2 Anthropic 档混合价比例 1.25× 派生（Fable 5.2 较 5.1 降价 20%），非独立实测",
+      "en": "Derived from Max 5x Fable 5.1 derived quota by Fable 5.1/5.2 Anthropic-tier blended price ratio 1.25× (Fable 5.2 is 20% cheaper than 5.1), not an independent measurement"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 30.54 亿 × 19.52924726171056",
-      "en": "From same-plan claude-opus-5.5 3.054B × 19.52924726171056"
+      "en": "Derived from same-plan claude-opus-5.5 3.054B × 19.52924726171056"
     },
     {
       "zh": "新增596.42亿：Pro Opus5.5 实测锚 30.54亿 × 混合价比 19.5292（Opus5.5 $0.419 vs Haiku5.5 90/10 分段混合 $0.021455：≤100K 档 $0.015325 占 90%、>100K 档 $0.076625 占 10%，2026-10-08 裁定按 token 近似 90% 落 ≤100K；社区说法为约 90% 请求 <100K，按请求数折 token 会低估 >100K 份额）；不采：纯 ≤100K 档 834.99亿、50/50 278.33亿；X @1kartikkabadi1 推算图；claude-haiku55-round1-2026-10-08.json",
@@ -1584,7 +1632,7 @@
     },
     {
       "zh": "由同套餐 claude-opus-5.5 315.38 亿 × 2.0",
-      "en": "From same-plan claude-opus-5.5 31.538B × 2.0"
+      "en": "Derived from same-plan claude-opus-5.5 31.538B × 2.0"
     },
     {
       "zh": "新增630.76亿：20x Opus5.5 采用值 315.38亿 × 混合价比 2，同 Pro 口径派生非实测；claude-haiku55-round1-2026-10-08.json",
@@ -1592,7 +1640,7 @@
     },
     {
       "zh": "由同套餐 claude-opus-5.5 315.38 亿 × 19.52924726171056",
-      "en": "From same-plan claude-opus-5.5 31.538B × 19.52924726171056"
+      "en": "Derived from same-plan claude-opus-5.5 31.538B × 19.52924726171056"
     },
     {
       "zh": "新增6159.13亿：20x Opus5.5 采用值 315.38亿 × 混合价比 19.5292（Haiku5.5 90/10 分段混合），同 Pro 口径派生非实测；外推幅度大，若池权重偏离价格比须重推；不采：纯 ≤100K 8622.79亿、50/50 2874.26亿；claude-haiku55-round1-2026-10-08.json",
@@ -1600,7 +1648,7 @@
     },
     {
       "zh": "由同套餐 claude-opus-5.5 183.34 亿 × 2.0",
-      "en": "From same-plan claude-opus-5.5 18.334B × 2.0"
+      "en": "Derived from same-plan claude-opus-5.5 18.334B × 2.0"
     },
     {
       "zh": "新增366.68亿：5x Opus5.5 直测锚 183.34亿 × 混合价比 2，同 Pro 口径派生非实测；2026-10-08 裁定锚同套餐直测行，不用 20x÷2（得 315.38亿，不采）；claude-haiku55-round1-2026-10-08.json",
@@ -1608,7 +1656,7 @@
     },
     {
       "zh": "由同套餐 claude-opus-5.5 183.34 亿 × 19.52924726171056",
-      "en": "From same-plan claude-opus-5.5 18.334B × 19.52924726171056"
+      "en": "Derived from same-plan claude-opus-5.5 18.334B × 19.52924726171056"
     },
     {
       "zh": "新增3580.49亿：5x Opus5.5 直测锚 183.34亿 × 混合价比 19.5292（Haiku5.5 90/10 分段混合），同 Pro 口径派生非实测；2026-10-08 裁定锚同套餐直测行，不用 20x÷2；不采：纯 ≤100K 5012.69亿、50/50 1670.90亿；claude-haiku55-round1-2026-10-08.json",
@@ -1653,6 +1701,78 @@
     {
       "zh": "旧21.33亿基准→20.63亿×统一标准负载倍率2.579909；随round8的Ultra77.37×800/3000联动，保留跨档假设；见cursor-adoption-round8-2026-09-06.json",
       "en": "Old 2.133B baseline→2.063B×project standard-workload multiplier 2.579909; moves with round8's Ultra 77.37×800/3000, keeping the cross-tier assumption; see cursor-adoption-round8-2026-09-06.json"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 2.0",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 2.0"
+    },
+    {
+      "zh": "Cursor Pro Other Models 美元池按各模型 97% 缓存负载混合价比例从 Opus 5.5 基准换算",
+      "en": "Cursor Pro Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 0.7125850340136055",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 0.7125850340136055"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 13.782894736842104",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 13.782894736842104"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 2.1269035532994924",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 2.1269035532994924"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 1.4179357021996617",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 1.4179357021996617"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 2.0",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 2.0"
+    },
+    {
+      "zh": "Cursor Pro+ Other Models 美元池按各模型 97% 缓存负载混合价比例从 Opus 5.5 基准换算",
+      "en": "Cursor Pro+ Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 0.7125850340136055",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 0.7125850340136055"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 13.782894736842104",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 13.782894736842104"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 2.1269035532994924",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 2.1269035532994924"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 1.4179357021996617",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 1.4179357021996617"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 2.0",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 2.0"
+    },
+    {
+      "zh": "Cursor Ultra Other Models 美元池按各模型 97% 缓存负载混合价比例从 Opus 5.5 基准换算",
+      "en": "Cursor Ultra Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 0.7125850340136055",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 0.7125850340136055"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 13.782894736842104",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 13.782894736842104"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 2.1269035532994924",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 2.1269035532994924"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 1.4179357021996617",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 1.4179357021996617"
     },
     {
       "zh": "由同套餐 grok-4.6 51.6 亿 × 1.0",
