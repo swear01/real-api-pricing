@@ -3,12 +3,13 @@ import { ArrowCounterClockwise, Info } from "@phosphor-icons/react";
 import type { Lang, SiteData } from "./types";
 import { customMixParts } from "./domain";
 
-const PRESETS: { value: number | null; labelZh: string; labelEn: string }[] = [
-  { value: null, labelZh: "默认", labelEn: "Default" },
-  { value: 0.5, labelZh: "50%", labelEn: "50%" },
-  { value: 0.8, labelZh: "80%", labelEn: "80%" },
-  { value: 0.9, labelZh: "90%", labelEn: "90%" },
-  { value: 0.97, labelZh: "97%", labelEn: "97%" },
+const PRESETS: { value: number | null; labelZh: string; labelEn: string; tipZh: string; tipEn: string }[] = [
+  { value: null, labelZh: "默认", labelEn: "Default", tipZh: "各渠道实测默认档（标准 97% / Gemini 94% / 低缓存 85%）", tipEn: "Adopted per-channel mix (Standard 97% / Gemini 94% / Low-cache 85%)" },
+  { value: 0.8, labelZh: "80%", labelEn: "80%", tipZh: "短会话/低命中压力测试（Step-5 早先实测 79%）", tipEn: "Short-session / low-cache stress test (Step-5 early sample 79%)" },
+  { value: 0.914, labelZh: "91%", labelEn: "91%", tipZh: "Claude Code 含冷启总体均值 91.4%（Wokey AI 遥测）", tipEn: "Claude Code overall avg incl. cold starts 91.4% (Wokey AI telemetry)" },
+  { value: 0.94, labelZh: "94%", labelEn: "94%", tipZh: "Gemini CLI / Antigravity 实测 94.08%–94.9%", tipEn: "Gemini CLI / Antigravity measured 94.08%–94.9%" },
+  { value: 0.97, labelZh: "97%", labelEn: "97%", tipZh: "14 份编码 Agent 實測中位數 96.77%（標準口徑）", tipEn: "14-sample coding agent audit median 96.77% (Standard)" },
+  { value: 0.98, labelZh: "98%", labelEn: "98%", tipZh: "Claude Code 連續會話中位 ~97.8% / Cursor 熱快取上限區間", tipEn: "Claude Code active session median ~97.8% / Cursor warm cache" },
 ];
 
 export default memo(function CacheRateSlider({
@@ -127,6 +128,7 @@ export default memo(function CacheRateSlider({
               type="button"
               className={active ? "is-active" : undefined}
               aria-pressed={active}
+              title={zh ? preset.tipZh : preset.tipEn}
               onClick={() => commit(preset.value, true)}
             >
               {zh ? preset.labelZh : preset.labelEn}
