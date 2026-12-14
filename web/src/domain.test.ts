@@ -110,7 +110,7 @@ test("Anthropic workload line prices the input share as cache writes", () => {
   assert.equal(m.cache + m.cacheWrite + m.output, 1);
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Anthropic 统一负载：缓存读 97% / 缓存写 2.5% / 输出 0.5%",
+    "Anthropic 統一負載：快取讀 97% / 快取寫 2.5% / 輸出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
@@ -118,7 +118,7 @@ test("Anthropic workload line prices the input share as cache writes", () => {
   );
   const api = data.points.find((q) => q.id === "anthropic_opus55_api::claude-opus-5.5");
   assert.equal(api?.workload, "anthropic");
-  assert.ok(workloadLine(api!, data.conventions, "zh").includes("缓存写"));
+  assert.ok(workloadLine(api!, data.conventions, "zh").includes("快取寫"));
 });
 test("Gemini workload line applies 94% cache mix to active Gemini subscriptions while leaving APIs standard and 3.6 Flash lowCache", () => {
   const m = data.conventions.geminiTokenMix!;
@@ -127,7 +127,7 @@ test("Gemini workload line applies 94% cache mix to active Gemini subscriptions 
   const p = { workload: "gemini" } as Point;
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Gemini 负载：缓存读 94% / 输入 5.5% / 输出 0.5%",
+    "Gemini 負載：快取讀 94% / 輸入 5.5% / 輸出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
@@ -620,7 +620,7 @@ test("Third-party access lines put the reseller before the model manufacturer", 
 test("Language conversion only changes display units and labels", () => {
   const p = { ...data.points[0], monthly_yi: 77.37 };
   assert.equal(allowance(p, "en"), "7.737 B");
-  assert.equal(allowance(p, "zh"), "77.37 亿");
+  assert.equal(allowance(p, "zh"), "77.37 億");
   assert.equal(
     displayPlan("GLM (老客 ¥149) 闲时", "en"),
     "GLM (v2 ¥149) Off-peak",
@@ -1149,7 +1149,7 @@ test("Data date line renders the sample/official/derived kinds and stays empty w
   const p = data.points[0];
   assert.equal(
     dataDateLine({ ...p, data_date: "2026-09-27~2026-09-28", data_date_kind: "sample" }, "zh"),
-    "2026-09-27 ~ 2026-09-28 · 实测采样",
+    "2026-09-27 ~ 2026-09-28 · 實測取樣",
   );
   assert.equal(
     dataDateLine({ ...p, data_date: "2026-09-27~2026-09-28", data_date_kind: "sample" }, "en"),
@@ -1157,7 +1157,7 @@ test("Data date line renders the sample/official/derived kinds and stays empty w
   );
   assert.equal(
     dataDateLine({ ...p, data_date: "2026-09-05", data_date_kind: "official" }, "zh"),
-    "2026-09-05 · 官方来源日期",
+    "2026-09-05 · 官方來源日期",
   );
   assert.equal(
     dataDateLine({ ...p, data_date: "2026-09-05", data_date_kind: "official" }, "en"),
@@ -1171,7 +1171,7 @@ test("Data date line renders the sample/official/derived kinds and stays empty w
   };
   assert.equal(
     dataDateLine(derived, "zh"),
-    "2026-07-30 · 派生，沿用 ChatGPT Plus · gpt-5.6-sol 的数据日期",
+    "2026-07-30 · 派生，沿用 ChatGPT Plus · gpt-5.6-sol 的資料日期",
   );
   assert.equal(
     dataDateLine(derived, "en"),
@@ -1366,6 +1366,6 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
 
   // Custom workloadLine reflects the active custom cache rate.
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));
-  assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("缓存写"));
+  assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("快取寫"));
   assert.ok(workloadLine(dsOff, data.conventions, "en", 0.8).includes("80%"));
 });

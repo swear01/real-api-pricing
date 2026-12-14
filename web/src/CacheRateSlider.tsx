@@ -4,12 +4,12 @@ import type { Lang, SiteData } from "./types";
 import { customMixParts } from "./domain";
 
 const PRESETS: { value: number | null; labelZh: string; labelEn: string; tipZh: string; tipEn: string }[] = [
-  { value: null, labelZh: "默认", labelEn: "Default", tipZh: "各渠道实测默认档（标准 97% / Gemini 94%）", tipEn: "Adopted per-channel mix (Standard 97% / Gemini 94%)" },
-  { value: 0.92, labelZh: "92%", labelEn: "92%", tipZh: "Codex 连续会话 P25 实测 92.3%（不含冷启，短任务/高切档下界）", tipEn: "Codex continuation P25 92.3% excl. cold starts (lower quartile)" },
-  { value: 0.94, labelZh: "94%", labelEn: "94%", tipZh: "Gemini CLI / Antigravity 实测（87.85 亿 tok 命中率 94.6%–94.9%）", tipEn: "Gemini CLI / Antigravity measured (94.6%–94.9% hit rate)" },
-  { value: 0.965, labelZh: "96.5%", labelEn: "96.5%", tipZh: "Codex 连续会话中位 96.5%（不含冷启，四分位 92.3%–97.8%）", tipEn: "Codex continuation median 96.5% excl. cold starts (IQR 92.3%–97.8%)" },
-  { value: 0.975, labelZh: "97.5%", labelEn: "97.5%", tipZh: "OpenCode 连续会话中位 97.5%（不含冷启，与 14 样本中位 96.8% 同区）", tipEn: "OpenCode continuation median 97.5% excl. cold starts" },
-  { value: 0.98, labelZh: "98%", labelEn: "98%", tipZh: "Claude Code 连续会话中位 97.8%（社群 96.5%–98.7%）/ Cursor 热缓存", tipEn: "Claude Code continuation 97.8% (community 96.5%–98.7%) / Cursor warm" },
+  { value: null, labelZh: "預設", labelEn: "Default", tipZh: "各渠道實測預設檔（標準 97% / Gemini 94%）", tipEn: "Adopted per-channel mix (Standard 97% / Gemini 94%)" },
+  { value: 0.92, labelZh: "92%", labelEn: "92%", tipZh: "Codex 連續會話 P25 實測 92.3%（不含冷啟，短任務/高切檔下界）", tipEn: "Codex continuation P25 92.3% excl. cold starts (lower quartile)" },
+  { value: 0.94, labelZh: "94%", labelEn: "94%", tipZh: "Gemini CLI / Antigravity 實測（87.85 億 tok 命中率 94.6%–94.9%）", tipEn: "Gemini CLI / Antigravity measured (94.6%–94.9% hit rate)" },
+  { value: 0.965, labelZh: "96.5%", labelEn: "96.5%", tipZh: "Codex 連續會話中位 96.5%（不含冷啟，四分位 92.3%–97.8%）", tipEn: "Codex continuation median 96.5% excl. cold starts (IQR 92.3%–97.8%)" },
+  { value: 0.975, labelZh: "97.5%", labelEn: "97.5%", tipZh: "OpenCode 連續會話中位 97.5%（不含冷啟，與 14 樣本中位 96.8% 同區）", tipEn: "OpenCode continuation median 97.5% excl. cold starts" },
+  { value: 0.98, labelZh: "98%", labelEn: "98%", tipZh: "Claude Code 連續會話中位 97.8%（社群 96.5%–98.7%）/ Cursor 熱快取", tipEn: "Claude Code continuation 97.8% (community 96.5%–98.7%) / Cursor warm" },
 ];
 
 export default memo(function CacheRateSlider({
@@ -63,17 +63,17 @@ export default memo(function CacheRateSlider({
   const formatPct = (n: number) => `${+(n * 100).toFixed(1)}%`;
 
   const helpText = zh
-    ? "拖动滑条模拟不同缓存命中率下的真实单价与月额度（输出占比固定 0.5%，余量归未命中输入；Anthropic 模型按 5 分钟缓存写价 1.25× 计）。仅重算带三段公开标价且按负载折算的数据点，缺标价、未折算 raw 与不计额度项保持原采用值。"
-    : "Drag to model effective unit price and monthly allowance at any cache hit rate (output fixed at 0.5%, remainder billed as fresh input; Anthropic models price fresh input at 1.25× 5-min cache write). Rescales workload-normalized points with 3-tier list prices; raw measured, unmetered, and unpriced rows stay unchanged.";
+    ? "拖動滑桿模擬不同快取命中率下的真實單價與月可用額度（輸出佔比固定 0.5%，餘量計為未命中新輸入；Anthropic 模型依 5 分鐘快取寫入價 1.25× 計算）。預設快捷檔位皆為不含冷啟動的 Coding Agent 連續會話實測（Wokey / Codex / OpenCode / Claude Code / Gemini CLI）；僅重算具三段公開標價且依負載折算的點位，實測 raw 與不計額度專案維持原值。"
+    : "Drag to model effective unit price and monthly allowance at any cache hit rate (output fixed at 0.5%, remainder billed as fresh input; Anthropic models price fresh input at 1.25× 5-min cache write). Presets reflect coding-agent continuation telemetry excluding cold starts (Wokey / Codex / OpenCode / Claude Code / Gemini CLI). Rescales workload-normalized points with 3-tier list prices; raw measured, unmetered, and unpriced rows stay unchanged.";
 
   return (
     <section
       className={`wb-cache${custom ? " is-custom" : ""}`}
-      aria-label={zh ? "缓存命中率假设" : "Cache hit rate assumption"}
+      aria-label={zh ? "快取命中率假設" : "Cache hit rate assumption"}
     >
       <div className="wb-cache-head">
         <span className="wb-section-title">
-          {zh ? "缓存命中率" : "Cache hit rate"}
+          {zh ? "快取命中率" : "Cache hit rate"}
           <span className="fee-note" tabIndex={0} role="note" title={helpText} aria-label={helpText}>
             <Info size={13} />
           </span>
@@ -84,14 +84,14 @@ export default memo(function CacheRateSlider({
               type="button"
               className="wb-cache-reset"
               onClick={() => commit(null, true)}
-              title={zh ? "恢复各渠道默认口径" : "Restore per-channel defaults"}
+              title={zh ? "恢復各渠道預設口徑" : "Restore per-channel defaults"}
             >
               <ArrowCounterClockwise size={12} />
-              {zh ? "恢复默认" : "Reset"}
+              {zh ? "恢復預設" : "Reset"}
             </button>
           )}
           <strong className={custom ? "wb-cache-badge is-custom" : "wb-cache-badge"}>
-            {custom ? `${pct}%` : zh ? "默认口径" : "Default"}
+            {custom ? `${pct}%` : zh ? "預設口徑" : "Default"}
           </strong>
         </div>
       </div>
@@ -105,7 +105,7 @@ export default memo(function CacheRateSlider({
           step={1}
           value={pct}
           style={{ "--pct": `${(pct / 99) * 100}%` } as React.CSSProperties}
-          aria-label={zh ? "自定义缓存命中率（百分比）" : "Custom cache hit rate percentage"}
+          aria-label={zh ? "自定義快取命中率（百分比）" : "Custom cache hit rate percentage"}
           onChange={(e) => commit(Number(e.target.value) / 100)}
         />
       </div>
@@ -116,7 +116,7 @@ export default memo(function CacheRateSlider({
         <span className="mix-seg-output" style={{ width: `${Math.max(1.5, mix.output * 100)}%` }} />
       </div>
 
-      <div className="wb-cache-presets" role="group" aria-label={zh ? "常用缓存命中率预设" : "Presets"}>
+      <div className="wb-cache-presets" role="group" aria-label={zh ? "常用快取命中率預設" : "Presets"}>
         {PRESETS.map((preset) => {
           const active =
             preset.value === null
@@ -141,8 +141,8 @@ export default memo(function CacheRateSlider({
         {custom ? (
           zh ? (
             <>
-              缓存读 <b>{pct}%</b> · 新输入 <b>{formatPct(mix.input)}</b> · 输出 <b>0.5%</b>
-              <span>实时折算 {adjustedCount}/{totalCount} 项公开标价池与 API；raw 实测与免费项保持原值</span>
+              快取讀取 <b>{pct}%</b> · 新輸入 <b>{formatPct(mix.input)}</b> · 輸出 <b>0.5%</b>
+              <span>即時折算 {adjustedCount}/{totalCount} 項公開標價池與 API；raw 實測與免費專案維持原值</span>
             </>
           ) : (
             <>
@@ -152,13 +152,13 @@ export default memo(function CacheRateSlider({
           )
         ) : zh ? (
           <>
-            默认按渠道负载口径：标准 <b>{stdPct}%</b> · Gemini <b>{gemPct}%</b> · 低缓存 <b>{lowPct}%</b>
-            <span>拖动滑块可统一模拟任意缓存命中率</span>
+            預設依渠道負載口徑：標準 <b>{stdPct}%</b> · Gemini <b>{gemPct}%</b> · 低快取 <b>{lowPct}%</b>
+            <span>快捷檔位為不含冷啟動之 Coding Agent 實測；拖動滑桿可模擬任意命中率</span>
           </>
         ) : (
           <>
             Per-channel defaults: Standard <b>{stdPct}%</b> · Gemini <b>{gemPct}%</b> · Low <b>{lowPct}%</b>
-            <span>Drag slider to simulate any unified cache hit rate</span>
+            <span>Presets exclude cold starts (coding-agent telemetry); drag slider for any rate</span>
           </>
         )}
       </p>

@@ -688,9 +688,9 @@ export default function Chart({
   const zeroX = zeroGroup ? zeroGroup.plotPrice : null;
 
   const board = data.boards[state.board];
-  const xTitle = zh ? "真实单价 · 美元 / 百万 token（对数）" : "Real price · USD per million tokens (log scale)";
+  const xTitle = zh ? "真實單價 · 美元 / 百萬 token（對數）" : "Real price · USD per million tokens (log scale)";
   const cheaper = zh ? "更便宜 →" : "Cheaper →";
-  const unmetered = zh ? "不计额度" : "unmetered";
+  const unmetered = zh ? "不計額度" : "unmetered";
   const markable = useMemo(
     () =>
       gs.map((g) => {
@@ -880,7 +880,7 @@ export default function Chart({
   };
 
   const ariaLabel = zh
-    ? `${board.name}：${gs.length} 个坐标，前沿 ${front.length} 个。下方卡片可逐一查看。`
+    ? `${board.name}：${gs.length} 個座標，前沿 ${front.length} 個。下方卡片可逐一檢視。`
     : `${board.name}: ${gs.length} plotted coordinates, ${front.length} on the frontier. Use the cards below to inspect each.`;
   const sceneBase = {
     view,
@@ -947,7 +947,7 @@ export default function Chart({
               mobile={false}
               clipId="export-clip"
               header={{
-                title: `${b.name} × ${zh ? "真实单价" : "real price"}`,
+                title: `${b.name} × ${zh ? "真實單價" : "real price"}`,
                 subtitle: `${metricLabel(b.metric, state.lang)} · ${zh ? "快照" : "Snapshot"} ${b.snapshot} · Real API Pricing · realapipricing.com`,
               }}
               keyRows={keyRows}
@@ -1015,11 +1015,11 @@ export default function Chart({
     Math.abs(view.yt - home.yt) + Math.abs(view.yb - home.yb) > 1e-6;
 
   const controls = (
-    <div className="plot-controls" role="toolbar" aria-label={zh ? "图表操作" : "Chart navigation"}>
+    <div className="plot-controls" role="toolbar" aria-label={zh ? "圖表操作" : "Chart navigation"}>
       <div className="segmented" role="group" aria-label={zh ? "拖拽模式" : "Drag mode"}>
         <button
           aria-pressed={dragMode === "pan"}
-          title={zh ? "拖拽平移 · 滚轮缩放 · 双击复位" : "Drag to pan · scroll to zoom · double-click to reset"}
+          title={zh ? "拖拽平移 · 滾輪縮放 · 雙擊復位" : "Drag to pan · scroll to zoom · double-click to reset"}
           onClick={() => setDragMode("pan")}
         >
           <ArrowsOutCardinal size={15} />
@@ -1027,21 +1027,21 @@ export default function Chart({
         </button>
         <button
           aria-pressed={dragMode === "zoom"}
-          title={zh ? "拖出矩形放大 · 双击复位" : "Drag a box to zoom in · double-click to reset"}
+          title={zh ? "拖出矩形放大 · 雙擊復位" : "Drag a box to zoom in · double-click to reset"}
           onClick={() => setDragMode("zoom")}
         >
           <SelectionPlus size={15} />
-          <span>{zh ? "框选缩放" : "Box zoom"}</span>
+          <span>{zh ? "框選縮放" : "Box zoom"}</span>
         </button>
       </div>
-      <div className="segmented" role="group" aria-label={zh ? "缩放" : "Zoom"}>
+      <div className="segmented" role="group" aria-label={zh ? "縮放" : "Zoom"}>
         <button aria-label={zh ? "放大" : "Zoom in"} title={zh ? "放大" : "Zoom in"} onClick={() => zoomBy(0.8)}>
           <MagnifyingGlassPlus size={15} />
         </button>
-        <button aria-label={zh ? "缩小" : "Zoom out"} title={zh ? "缩小" : "Zoom out"} onClick={() => zoomBy(1.25)}>
+        <button aria-label={zh ? "縮小" : "Zoom out"} title={zh ? "縮小" : "Zoom out"} onClick={() => zoomBy(1.25)}>
           <MagnifyingGlassMinus size={15} />
         </button>
-        <button onClick={reset} disabled={!zoomed} title={zh ? "重置视图（双击图表）" : "Reset view (double-click the plot)"}>
+        <button onClick={reset} disabled={!zoomed} title={zh ? "重置檢視（雙擊圖表）" : "Reset view (double-click the plot)"}>
           <ArrowCounterClockwise size={15} />
           <span>{zh ? "重置" : "Reset"}</span>
         </button>
@@ -1095,7 +1095,7 @@ export default function Chart({
         </div>
         <p id="chart-help" className="sr-only">
           {zh
-            ? "键盘：方向键平移，加号/减号缩放，0 复位。"
+            ? "鍵盤：方向鍵平移，加號/減號縮放，0 復位。"
             : "Keyboard: arrow keys pan, plus and minus zoom, 0 resets."}
         </p>
         {hoverCard && hoverGroup && hoverPoint && (
@@ -1114,12 +1114,12 @@ export default function Chart({
             )}
             <div className="hover-stats">
               <span>
-                <small>{zh ? "真实单价" : "Real price"}</small>
+                <small>{zh ? "真實單價" : "Real price"}</small>
                 {price(hoverGroup.price)} <i>/ MTok</i>
                 {hoverGroup.price === 0 && <i> · {unmeteredNote(hoverPoint, state.lang)}</i>}
               </span>
               <span>
-                <small>{zh ? "分数" : "Score"}</small>
+                <small>{zh ? "分數" : "Score"}</small>
                 {number(hoverGroup.score, state.lang)}
                 {hoverGroup.rows[0]?.mapping?.score_is_self_reported && (
                   <i> · {selfReportTag(state.lang)}</i>
@@ -1128,15 +1128,15 @@ export default function Chart({
             </div>
             <div className="hover-foot">
               {hoverGroup.rows.length > 1
-                ? `+${hoverGroup.rows.length - 1} ${zh ? "条参考 · " : "more references · "}`
+                ? `+${hoverGroup.rows.length - 1} ${zh ? "條參考 · " : "more references · "}`
                 : ""}
-              {zh ? "点击查看来源" : "Click to inspect sources"}
+              {zh ? "點選檢視來源" : "Click to inspect sources"}
             </div>
           </div>
         )}
       </div>
       {cardList.length > 0 && (
-        <div className="point-key" aria-label={zh ? "前沿与标注模型" : "Frontier and marked models"}>
+        <div className="point-key" aria-label={zh ? "前沿與標註模型" : "Frontier and marked models"}>
           <div>
             {cardList.map((g, i) => (
               <button

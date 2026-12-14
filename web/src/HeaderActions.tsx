@@ -42,7 +42,7 @@ function saveStars(cache: StarCache) {
 }
 
 function contributeIssueUrl(): string {
-  const title = "补充数据 / Contribute evidence";
+  const title = "補充資料 / Contribute evidence";
   const params = new URLSearchParams({ title, template: "contribute-data.md" });
   return `${REPO}/issues/new?${params.toString()}`;
 }
@@ -100,10 +100,10 @@ export default function HeaderActions({ lang }: { lang: Lang }) {
         href={contributeIssueUrl()}
         target="_blank"
         rel="noreferrer"
-        title={zh ? "通过 GitHub Issue 补充数据" : "Contribute evidence via a GitHub issue"}
+        title={zh ? "透過 GitHub Issue 補充資料" : "Contribute evidence via a GitHub issue"}
       >
         <NotePencil size={16} />
-        <span>{zh ? "补充数据" : "Contribute"}</span>
+        <span>{zh ? "補充資料" : "Contribute"}</span>
       </a>
       <a className="header-star" href={REPO} target="_blank" rel="noreferrer">
         <Star size={15} weight="fill" />

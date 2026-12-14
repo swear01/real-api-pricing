@@ -33,17 +33,17 @@ export default class ErrorBoundary extends Component<
     return (
       <main className="boot" role="alert">
         <ChartScatter size={32} />
-        <h1>{zh ? "页面出错了" : "Something went wrong"}</h1>
+        <h1>{zh ? "頁面出錯了" : "Something went wrong"}</h1>
         <p>
           {zh
-            ? "页面渲染出错，重新加载通常即可恢复。"
+            ? "頁面渲染出錯，重新載入通常即可恢復。"
             : "The page hit an error and stopped rendering. Reloading usually fixes it."}
         </p>
         <div className="boot-actions">
           <button className="primary" onClick={() => location.reload()}>
-            {zh ? "重试" : "Try again"}
+            {zh ? "重試" : "Try again"}
           </button>
-          <a href={REPO}>{zh ? "打开源数据" : "Open the source data"}</a>
+          <a href={REPO}>{zh ? "開啟源資料" : "Open the source data"}</a>
         </div>
       </main>
     );

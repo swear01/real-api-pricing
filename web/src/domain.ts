@@ -759,7 +759,7 @@ export const allowance = (p: Point, lang: string) =>
   p.monthly_yi === null
     ? "—"
     : number(lang === "zh" ? p.monthly_yi : p.monthly_yi / 10, lang, 3) +
-      (lang === "zh" ? " 亿" : " B");
+      (lang === "zh" ? " 億" : " B");
 /** Anthropic 5-minute cache write surcharge over fresh input (platform.claude.com). */
 export const ANTHROPIC_CACHE_WRITE_FACTOR = 1.25;
 
@@ -886,35 +886,35 @@ export function workloadLine(
     const m = customMixParts(cacheRate, base?.output ?? 0.005);
     const isAnth = p.workload === "anthropic" && p.vendor === "Anthropic";
     return zh
-      ? `自定义缓存命中率：缓存读 ${pct(m.cache)} / ${isAnth ? "缓存写" : "输入"} ${pct(m.input)} / 输出 ${pct(m.output)}`
+      ? `自定義快取命中率：快取讀 ${pct(m.cache)} / ${isAnth ? "快取寫" : "輸入"} ${pct(m.input)} / 輸出 ${pct(m.output)}`
       : `Custom cache hit rate: ${pct(m.cache)} cache reads / ${pct(m.input)} ${isAnth ? "cache writes" : "input"} / ${pct(m.output)} output`;
   }
   if (p.workload === "gemini" && conventions.geminiTokenMix) {
     const m = conventions.geminiTokenMix;
     return zh
-      ? `Gemini 负载：缓存读 ${pct(m.cache)} / 输入 ${pct(m.input)} / 输出 ${pct(m.output)}`
+      ? `Gemini 負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
       : `Gemini workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
   }
   if (p.workload === "lowCache") {
     const m = conventions.lowCacheTokenMix;
     return zh
-      ? `低缓存负载：缓存读 ${pct(m.cache)} / 输入 ${pct(m.input)} / 输出 ${pct(m.output)}`
+      ? `低快取負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
       : `Low-cache workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
   }
   if (p.workload === "anthropic") {
     const m = conventions.anthropicTokenMix;
     return zh
-      ? `Anthropic 统一负载：缓存读 ${pct(m.cache)} / 缓存写 ${pct(m.cacheWrite)} / 输出 ${pct(m.output)}`
+      ? `Anthropic 統一負載：快取讀 ${pct(m.cache)} / 快取寫 ${pct(m.cacheWrite)} / 輸出 ${pct(m.output)}`
       : `Anthropic workload: ${pct(m.cache)} cache reads / ${pct(m.cacheWrite)} cache writes / ${pct(m.output)} output`;
   }
   if (p.workload === "standard") {
     const m = conventions.standardTokenMix;
     return zh
-      ? `标准负载：缓存读 ${pct(m.cache)} / 输入 ${pct(m.input)} / 输出 ${pct(m.output)}`
+      ? `標準負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
       : `Standard workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
   }
   return zh
-    ? "未折算：样本缺 token 分项（或为官方绝对 token 表），直接采用 raw token"
+    ? "未折算：樣本缺 token 分項（或為官方絕對 token 表），直接採用 raw token"
     : "Not workload-normalized: sample lacks a token breakdown (or is an official absolute token table); raw tokens used as-is";
 }
 
@@ -926,15 +926,15 @@ export function dataDateLine(p: Point, lang: Lang): string {
   const kind =
     p.data_date_kind === "sample"
       ? zh
-        ? "实测采样"
+        ? "實測取樣"
         : "sampled"
       : p.data_date_kind === "official"
         ? zh
-          ? "官方来源日期"
+          ? "官方來源日期"
           : "official source date"
         : p.data_date_kind === "derived"
           ? zh
-            ? `派生，沿用 ${p.data_date_from} 的数据日期`
+            ? `派生，沿用 ${p.data_date_from} 的資料日期`
             : `derived; uses the data date of ${p.data_date_from}`
           : null;
   return kind ? `${date} · ${kind}` : date;
@@ -949,23 +949,23 @@ export function listPriceLine(p: Point, lang: string): string {
     sym + new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4 }).format(n);
   const parts = `${f(lp.cached)} / ${f(lp.input)} / ${f(lp.output)}`;
   return lang === "zh"
-    ? `官方 API 标价：缓存读 / 输入 / 输出 = ${parts}（每 MTok）`
+    ? `官方 API 標價：快取讀 / 輸入 / 輸出 = ${parts}（每 MTok）`
     : `Official API list (cached / in / out, per MTok): ${parts}`;
 }
 const METRIC_ZH: Record<string, string> = {
-  "Intelligence Index": "智力指数",
-  "Net Score": "净分",
-  "Resolution Rate %": "解决率 %",
-  "FCI": "FCI 能力指数",
-  "Arena Score": "Arena 分数",
-  "Agent Arena Index": "Agent Arena 指数",
-  "Net Improvement %": "净提升 %",
-  "Coding Agent Index": "编程 Agent 指数",
-  "Average task score": "平均任务分",
+  "Intelligence Index": "智力指數",
+  "Net Score": "淨分",
+  "Resolution Rate %": "解決率 %",
+  "FCI": "FCI 能力指數",
+  "Arena Score": "Arena 分數",
+  "Agent Arena Index": "Agent Arena 指數",
+  "Net Improvement %": "淨提升 %",
+  "Coding Agent Index": "程式設計 Agent 指數",
+  "Average task score": "平均任務分",
   "Pass@1 %": "Pass@1 %",
 };
 const EFFORT: Record<string, [string, string]> = {
-  none: ["None", "无推理"],
+  none: ["None", "無推理"],
   low: ["Low", "低"],
   medium: ["Medium", "中"],
   high: ["High", "高"],
@@ -982,11 +982,11 @@ export const metricLabel = (metric: string, lang: string) =>
 /** Mapping notes are published in English; Chinese shows the translation. */
 const MAPPING_NOTE_ZH: Record<string, string> = {
   "Exact served-model reference; quota-measurement effort is unverified.":
-    "精确对应所服务的模型；额度实测的推理强度未经验证。",
+    "精確對應所服務的模型；額度實測的推理強度未經驗證。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.":
-    "仅精确对应所服务的模型；产品框架和额度实测的推理强度未经验证。并非该订阅或 API 渠道的评测结果。",
+    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 渠道的評測結果。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. Vendor self-reported score, not an official leaderboard run.":
-    "仅精确对应所服务的模型；产品框架和额度实测的推理强度未经验证。并非该订阅或 API 渠道的评测结果。厂商自报成绩，非官方榜单数据。",
+    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 渠道的評測結果。廠商自報成績，非官方榜單資料。",
 };
 export const mappingNoteLabel = (note: string, lang: string) =>
   lang === "zh" ? (MAPPING_NOTE_ZH[note] ?? note) : note;
@@ -1008,21 +1008,21 @@ export const manufacturer = (vendor: string) =>
 export function unmeteredNote(p: Point, lang: string): string {
   if (!isUnmetered(p)) return "";
   const until = p.promo_until;
-  if (!until) return lang === "zh" ? "不计额度" : "unmetered";
+  if (!until) return lang === "zh" ? "不計額度" : "unmetered";
   return lang === "zh"
-    ? `促销至 ${until}，不计额度`
+    ? `促銷至 ${until}，不計額度`
     : `promo until ${until}, unmetered`;
 }
 /** Short badge for a vendor self-reported score. */
 export function selfReportTag(lang: string): string {
-  return lang === "zh" ? "厂商自报" : "self-reported";
+  return lang === "zh" ? "廠商自報" : "self-reported";
 }
 /** Localize the bracketed provenance tags baked into variant names. */
 export function variantLabel(variant: string, lang: string): string {
   if (lang !== "zh") return variant;
   return variant
-    .replaceAll("[vendor self-report]", "[厂商自报]")
-    .replaceAll("[AA estimate]", "[AA 估计值]");
+    .replaceAll("[vendor self-report]", "[廠商自報]")
+    .replaceAll("[AA estimate]", "[AA 估計值]");
 }
 export const isThirdParty = (p: Point) => p.channel !== manufacturer(p.vendor);
 export const accessLine = (p: Point) =>
@@ -1061,25 +1061,25 @@ export function csv(rows: Row[], lang: string): string {
   const headings =
     lang === "zh"
       ? [
-          "数据点ID",
+          "資料點ID",
           "模型",
           "渠道",
           "套餐",
-          "计费",
-          "月费 USD",
-          "原币价格",
-          "币种",
+          "計費",
+          "月費 USD",
+          "原幣價格",
+          "幣種",
           "月 token",
-          "真实单价 USD/MTok",
-          "额度置信度",
-          "评测配置",
-          "分数",
-          "AA 估计值",
-          "厂商自报",
+          "真實單價 USD/MTok",
+          "額度置信度",
+          "評測配置",
+          "分數",
+          "AA 估計值",
+          "廠商自報",
           "Harness",
           "Effort",
-          "分数来源",
-          "采用依据",
+          "分數來源",
+          "採用依據",
         ]
       : [
           "Point ID",

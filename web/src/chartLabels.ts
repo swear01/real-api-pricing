@@ -89,7 +89,7 @@ export function modelLabel(g: Group, lang = "en"): string {
   );
   const tag = g.rows.some((r) => r.mapping?.score_is_self_reported)
     ? lang === "zh"
-      ? " [厂商自报]"
+      ? " [廠商自報]"
       : " [self-reported]"
     : "";
   return name + tag;

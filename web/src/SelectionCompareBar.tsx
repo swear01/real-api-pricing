@@ -109,7 +109,7 @@ export default memo(function SelectionCompareBar({
   if (!items.length) return null;
 
   const yi = (v: number) =>
-    zh ? `${number(v, "zh", 3)} 亿` : `${number(v / 10, "en", 3)} B`;
+    zh ? `${number(v, "zh", 3)} 億` : `${number(v / 10, "en", 3)} B`;
 
   const allowanceItems = items.filter(
     (x) => x.p.monthly_yi !== null && x.p.billing !== "metered",
@@ -129,7 +129,7 @@ export default memo(function SelectionCompareBar({
 
     const delta = (v: number) => {
       const diff = v - base;
-      if (diff === 0) return zh ? "基准" : "baseline";
+      if (diff === 0) return zh ? "基準" : "baseline";
       return `${diff > 0 ? "+" : "−"}${yi(Math.abs(diff))} (${diff > 0 ? "+" : "−"}${number(
         Math.abs((100 * diff) / base),
         lang,
@@ -143,30 +143,30 @@ export default memo(function SelectionCompareBar({
           <span>
             {max > min ? (
               <>
-                {zh ? "月额度差距 " : "Gap "}
+                {zh ? "月額度差距 " : "Gap "}
                 <strong>{yi(max - min)}</strong>
                 {" · "}
                 {max / min >= 1.1
-                  ? `${zh ? "最高为最低的 " : "largest is "}${number(max / min, lang, 2)}×`
+                  ? `${zh ? "最高為最低的 " : "largest is "}${number(max / min, lang, 2)}×`
                   : `${zh ? "最高比最低多 " : "largest is "}${number((100 * (max - min)) / min, lang, 1)}%${zh ? "" : " more"}`}
               </>
             ) : zh ? (
-              "月额度相同"
+              "月額度相同"
             ) : (
               "Same monthly allowance"
             )}
             {axis.start > 0 && (
               <em className="inline-cmp-trunc">
-                {zh ? ` · 轴从 ${yi(axis.start)} 起` : ` · axis from ${yi(axis.start)}`}
+                {zh ? ` · 軸從 ${yi(axis.start)} 起` : ` · axis from ${yi(axis.start)}`}
               </em>
             )}
           </span>
-          <div className="segmented compare-scale" role="group" aria-label={zh ? "坐标轴" : "Axis"}>
+          <div className="segmented compare-scale" role="group" aria-label={zh ? "座標軸" : "Axis"}>
             <button type="button" aria-pressed={zoom} onClick={() => setZoom(true)}>
               {zh ? "放大差距" : "Zoom to gap"}
             </button>
             <button type="button" aria-pressed={!zoom} onClick={() => setZoom(false)}>
-              {zh ? "从 0 开始" : "From zero"}
+              {zh ? "從 0 開始" : "From zero"}
             </button>
           </div>
         </div>
@@ -251,7 +251,7 @@ export default memo(function SelectionCompareBar({
               </span>
               <span className="inline-cmp-stat">
                 <strong>{yi(p.monthly_yi!)}</strong>
-                <small>{i === 0 ? (zh ? "基准" : "baseline") : delta(p.monthly_yi!)}</small>
+                <small>{i === 0 ? (zh ? "基準" : "baseline") : delta(p.monthly_yi!)}</small>
               </span>
             </button>
           ))}
@@ -274,15 +274,15 @@ export default memo(function SelectionCompareBar({
           <span>
             {priced.length >= 2 && maxPrice > minPrice ? (
               <>
-                {zh ? "最低单价 " : "Cheapest "}
+                {zh ? "最低單價 " : "Cheapest "}
                 <strong>{price(minPrice)}</strong>
                 {" · "}
                 {zh
-                  ? `最高为最低的 ${number(maxPrice / minPrice, lang, 2)}×`
+                  ? `最高為最低的 ${number(maxPrice / minPrice, lang, 2)}×`
                   : `highest is ${number(maxPrice / minPrice, lang, 2)}× cheapest`}
               </>
             ) : zh ? (
-              "按真实单价由低到高排列"
+              "按真實單價由低到高排列"
             ) : (
               "Ordered by real unit price, cheapest first"
             )}
@@ -370,19 +370,19 @@ export default memo(function SelectionCompareBar({
               </div>
               <dl className="inline-cmp-card-metrics">
                 <div className={bestPrice !== null && p.real_usd_per_mtok === bestPrice ? "is-best" : undefined}>
-                  <dt>{zh ? "真实单价" : "Real price"}</dt>
+                  <dt>{zh ? "真實單價" : "Real price"}</dt>
                   <dd>{price(p.real_usd_per_mtok)}</dd>
                 </div>
                 <div>
-                  <dt>{zh ? "月费" : "Monthly fee"}</dt>
+                  <dt>{zh ? "月費" : "Monthly fee"}</dt>
                   <dd>{p.billing === "metered" ? (zh ? "按量" : "Metered") : price(p.price_usd)}</dd>
                 </div>
                 <div className={bestAllowance !== null && p.monthly_yi === bestAllowance ? "is-best" : undefined}>
-                  <dt>{zh ? "月额度" : "Allowance"}</dt>
+                  <dt>{zh ? "月額度" : "Allowance"}</dt>
                   <dd>{allowance(p, lang)}</dd>
                 </div>
                 <div className={bestScore !== null && row.score === bestScore ? "is-best" : undefined}>
-                  <dt>{zh ? "榜单分数" : "Score"}</dt>
+                  <dt>{zh ? "榜單分數" : "Score"}</dt>
                   <dd>{number(row.score, lang, 2)}</dd>
                 </div>
               </dl>
@@ -396,13 +396,13 @@ export default memo(function SelectionCompareBar({
   return (
     <section
       className={`compare-dock${expanded && canCompare ? " is-expanded" : ""}`}
-      aria-label={zh ? "对比台" : "Comparison dock"}
+      aria-label={zh ? "對比臺" : "Comparison dock"}
     >
       <div className="dock-head">
         <div className="dock-left">
           <span className="dock-title">
             <Scales size={15} weight="duotone" />
-            {zh ? `对比台 (${items.length})` : `Compare (${items.length})`}
+            {zh ? `對比臺 (${items.length})` : `Compare (${items.length})`}
           </span>
           <div className="pick-bar-pills">
             {items.map(({ p, fill }) => (
@@ -423,19 +423,19 @@ export default memo(function SelectionCompareBar({
           </div>
           {!canCompare && (
             <span className="dock-hint">
-              {zh ? "再勾选 1 项即可展开并排对比" : "Pick 1 more row to compare side by side"}
+              {zh ? "再勾選 1 項即可展開並排對比" : "Pick 1 more row to compare side by side"}
             </span>
           )}
         </div>
         <div className="dock-actions">
           {canCompare && expanded && (
-            <div className="segmented dock-mode-switch" role="group" aria-label={zh ? "对比维度" : "Compare metric"}>
+            <div className="segmented dock-mode-switch" role="group" aria-label={zh ? "對比維度" : "Compare metric"}>
               <button
                 type="button"
                 aria-pressed={activeMode === "price"}
                 onClick={() => setMode("price")}
               >
-                {zh ? "比单价" : "Price"}
+                {zh ? "比單價" : "Price"}
               </button>
               {allowanceItems.length >= 2 && (
                 <button
@@ -443,7 +443,7 @@ export default memo(function SelectionCompareBar({
                   aria-pressed={activeMode === "allowance"}
                   onClick={() => setMode("allowance")}
                 >
-                  {zh ? "比月额度" : "Allowance"}
+                  {zh ? "比月額度" : "Allowance"}
                 </button>
               )}
               <button
@@ -451,7 +451,7 @@ export default memo(function SelectionCompareBar({
                 aria-pressed={activeMode === "matrix"}
                 onClick={() => setMode("matrix")}
               >
-                {zh ? "多维卡片" : "Overview"}
+                {zh ? "多維卡片" : "Overview"}
               </button>
             </div>
           )}
@@ -463,7 +463,7 @@ export default memo(function SelectionCompareBar({
               onClick={onToggleOnlyPicked}
             >
               <FunnelSimple size={13} />
-              {zh ? "只看已选" : "Picked only"}
+              {zh ? "只看已選" : "Picked only"}
             </button>
           )}
           {view !== "pareto" && (
@@ -471,10 +471,10 @@ export default memo(function SelectionCompareBar({
               type="button"
               className="pick-action"
               onClick={onViewInChart}
-              title={zh ? "在价格 × 能力散点图中聚焦查看" : "Focus picked items on the Pareto chart"}
+              title={zh ? "在價格 × 能力散點圖中聚焦檢視" : "Focus picked items on the Pareto chart"}
             >
               <ChartScatter size={13} />
-              {zh ? "散点图聚焦" : "Plot"}
+              {zh ? "散點圖聚焦" : "Plot"}
             </button>
           )}
           {canCompare && (
@@ -485,7 +485,7 @@ export default memo(function SelectionCompareBar({
               onClick={() => setExpanded((e) => !e)}
             >
               {expanded ? <CaretDown size={13} /> : <CaretUp size={13} />}
-              {expanded ? (zh ? "收起" : "Collapse") : zh ? "展开对比" : "Expand"}
+              {expanded ? (zh ? "收起" : "Collapse") : zh ? "展開對比" : "Expand"}
             </button>
           )}
           <button type="button" className="pick-clear" onClick={onClear}>

@@ -108,27 +108,27 @@ export default function ChartSearch({
     status =
       l.kind === "model"
         ? zh
-          ? `已锁定模型 ${l.label} · ${l.points} 个点`
+          ? `已鎖定模型 ${l.label} · ${l.points} 個點`
           : `Model locked: ${l.label} · ${l.points} points`
         : l.kind === "plan"
           ? zh
-            ? `已锁定套餐 ${l.label} · ${l.points} 个点`
+            ? `已鎖定套餐 ${l.label} · ${l.points} 個點`
             : `Plan locked: ${l.label} · ${l.points} points`
           : zh
-            ? `已锁定 ${l.label}`
+            ? `已鎖定 ${l.label}`
             : `Locked ${l.label}`;
   } else if (hits.lockMissing)
     status = zh
-      ? "锁定的数据点不在当前筛选范围内"
+      ? "鎖定的資料點不在當前篩選範圍內"
       : "The locked point is outside the current selection";
   else if (query)
     status =
       (zh
-        ? `命中 ${hits.total} 个点 · 已标注 ${hits.keys.size} 个`
+        ? `命中 ${hits.total} 個點 · 已標註 ${hits.keys.size} 個`
         : `${hits.total} matches · ${hits.keys.size} marked`) +
       (hits.total > hits.keys.size
         ? zh
-          ? "（在列表中选一条可只标注它）"
+          ? "（在列表中選一條可只標註它）"
           : " (pick one from the list to mark only that point)"
         : "");
 
@@ -164,7 +164,7 @@ export default function ChartSearch({
     const small =
       e.kind === "model"
         ? zh
-          ? `${c.points} 个套餐 · 最低 ${price(c.cheapest)}/MTok · 分数 ${number(c.score, lang)}`
+          ? `${c.points} 個套餐 · 最低 ${price(c.cheapest)}/MTok · 分數 ${number(c.score, lang)}`
           : `${c.points} plans · from ${price(c.cheapest)}/MTok · score ${number(c.score, lang)}`
         : (() => {
             const fee =
@@ -174,7 +174,7 @@ export default function ChartSearch({
                   : "Metered API"
                 : price(c.row.point.price_usd);
             return zh
-              ? `${c.points} 个模型 · ${accessLine(c.row.point)} · 月费 ${fee}`
+              ? `${c.points} 個模型 · ${accessLine(c.row.point)} · 月費 ${fee}`
               : `${c.points} models · ${accessLine(c.row.point)} · ${fee}/mo`;
           })();
     return (
@@ -192,8 +192,8 @@ export default function ChartSearch({
     return (
       <button
         className="chart-search-toggle"
-        aria-label={zh ? "搜索套餐与模型" : "Search plans and models"}
-        title={zh ? "搜索套餐与模型" : "Search plans and models"}
+        aria-label={zh ? "搜尋套餐與模型" : "Search plans and models"}
+        title={zh ? "搜尋套餐與模型" : "Search plans and models"}
         onClick={() => setOpen(true)}
       >
         <MagnifyingGlass size={18} />
@@ -209,8 +209,8 @@ export default function ChartSearch({
               {chipPrefix + hits.locked.label}
             </span>
             <button
-              aria-label={zh ? "取消锁定" : "Clear lock"}
-              title={zh ? "取消锁定" : "Clear lock"}
+              aria-label={zh ? "取消鎖定" : "Clear lock"}
+              title={zh ? "取消鎖定" : "Clear lock"}
               onClick={() => {
                 onSearch(query, null);
                 input.current?.focus();
@@ -229,9 +229,9 @@ export default function ChartSearch({
           aria-activedescendant={
             active >= 0 ? `${LIST_ID}-option-${active}` : undefined
           }
-          aria-label={zh ? "搜索套餐与模型" : "Search plans and models"}
+          aria-label={zh ? "搜尋套餐與模型" : "Search plans and models"}
           placeholder={
-            zh ? "搜索套餐或模型并标注…" : "Search a plan or model to mark…"
+            zh ? "搜尋套餐或模型並標註…" : "Search a plan or model to mark…"
           }
           value={query}
           onChange={(e) => {
@@ -246,8 +246,8 @@ export default function ChartSearch({
         {(query || lock) && (
           <button
             className="chart-search-clear"
-            aria-label={zh ? "清空搜索" : "Clear search"}
-            title={zh ? "清空搜索" : "Clear search"}
+            aria-label={zh ? "清空搜尋" : "Clear search"}
+            title={zh ? "清空搜尋" : "Clear search"}
             onClick={() => {
               onSearch("", null);
               input.current?.focus();
@@ -283,7 +283,7 @@ export default function ChartSearch({
                 kind: "point",
                 items: points,
                 total: candidates.points.length,
-                title: zh ? "单个套餐 × 模型" : "Single plan × model",
+                title: zh ? "單個套餐 × 模型" : "Single plan × model",
               },
             ] as const
           ).map((sec) => {
@@ -325,7 +325,7 @@ export default function ChartSearch({
                 {sec.total > sec.items.length && (
                   <div className="chart-search-more">
                     {zh
-                      ? `还有 ${sec.total - sec.items.length} 条`
+                      ? `還有 ${sec.total - sec.items.length} 條`
                       : `${sec.total - sec.items.length} more`}
                   </div>
                 )}
@@ -334,7 +334,7 @@ export default function ChartSearch({
           })}
           {!entries.length && (
             <div className="chart-search-empty">
-              {zh ? "没有匹配的套餐或模型" : "No matching plan or model"}
+              {zh ? "沒有匹配的套餐或模型" : "No matching plan or model"}
             </div>
           )}
         </div>

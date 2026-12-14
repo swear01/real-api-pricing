@@ -145,7 +145,7 @@ export function parseCustomProviders(text: string): CustomProvider[] {
 
 /**
  * Real USD per MTok under the project standard workload, mirroring the Python
- * pipeline: cache/输入/输出 三段价按 standardTokenMix 加权，CNY 先按约定汇率折算。
+ * pipeline: cache/輸入/輸出 三段價按 standardTokenMix 加權，CNY 先按約定匯率折算。
  */
 export function realPriceUsd(
   m: CustomModelPrice,
@@ -194,8 +194,8 @@ export function mergeCustomProviders(
       const id = `custom::${provider.id}::${mod.model}`;
       const url = safeHttpUrl(provider.url);
       const sourceZh = url
-        ? `自定义供应商「${provider.name}」报价（用户本地录入，未经公开核实）：${url}`
-        : `自定义供应商「${provider.name}」报价（用户本地录入，未经公开核实）`;
+        ? `自定義供應商「${provider.name}」報價（使用者本地錄入，未經公開核實）：${url}`
+        : `自定義供應商「${provider.name}」報價（使用者本地錄入，未經公開核實）`;
       const sourceEn = url
         ? `Custom provider "${provider.name}" pricing (user-local entry, not publicly verified): ${url}`
         : `Custom provider "${provider.name}" pricing (user-local entry, not publicly verified)`;

@@ -61,7 +61,7 @@ export default function AllowanceCards({
   const groups = cardGroups(chosen);
   const decades = Math.round(Math.log10(axis.high / axis.low));
   const caption = zh
-    ? "由多到少 · 对数刻度 · 每格 10 倍"
+    ? "由多到少 · 對數刻度 · 每格 10 倍"
     : "Largest first · log scale · 10× per tick";
   const rowFor = (p: Point): Row =>
     rows.find((r) => r.point.id === p.id) ?? { key: p.id, point: p, mapping: null, score: null };
@@ -224,9 +224,9 @@ export default function AllowanceCards({
   }, [focusGrip, state.cards]);
 
   return (
-    <section className="web-ranking" aria-label={zh ? "月额度卡片" : "Monthly allowance cards"}>
+    <section className="web-ranking" aria-label={zh ? "月額度卡片" : "Monthly allowance cards"}>
       <div className="card-picker">
-        <span className="card-picker-label">{zh ? "添加卡片" : "Add a card"}</span>
+        <span className="card-picker-label">{zh ? "新增卡片" : "Add a card"}</span>
         <PlanModelPicker
           options={options}
           plan={plan}
@@ -247,7 +247,7 @@ export default function AllowanceCards({
         ref={scrollRef}
         tabIndex={0}
         role="region"
-        aria-label={zh ? "按套餐分组的月额度卡片，可滚动" : "Allowance cards by plan, scrollable"}
+        aria-label={zh ? "按套餐分組的月額度卡片，可滾動" : "Allowance cards by plan, scrollable"}
       >
         {groups.length ? (
           <div className="plan-cards" ref={gridRef}>
@@ -276,10 +276,10 @@ export default function AllowanceCards({
                       className="icon-button plan-card-grip"
                       aria-label={
                         zh
-                          ? `拖动排序 ${displayPlan(p.plan, state.lang)}，方向键移动`
+                          ? `拖動排序 ${displayPlan(p.plan, state.lang)}，方向鍵移動`
                           : `Reorder ${displayPlan(p.plan, state.lang)}; arrow keys move it`
                       }
-                      title={zh ? "拖动排序" : "Drag to reorder"}
+                      title={zh ? "拖動排序" : "Drag to reorder"}
                       onKeyDown={(e) => {
                         const by =
                           e.key === "ArrowLeft" || e.key === "ArrowUp"
@@ -344,10 +344,10 @@ export default function AllowanceCards({
           </div>
         ) : (
           <div className="empty picker-empty">
-            <h3>{zh ? "还没有卡片" : "No cards yet"}</h3>
+            <h3>{zh ? "還沒有卡片" : "No cards yet"}</h3>
             <p>
               {zh
-                ? "在上方先选套餐，再选模型，选好后显示卡片。"
+                ? "在上方先選套餐，再選模型，選好後顯示卡片。"
                 : "Choose a plan, then a model above to show its card."}
             </p>
           </div>
@@ -355,7 +355,7 @@ export default function AllowanceCards({
       </div>
       <ResizeHandle
         target={scrollRef}
-        label={zh ? "拖动调整列表高度，双击恢复" : "Drag to resize the list · double-click to reset"}
+        label={zh ? "拖動調整列表高度，雙擊恢復" : "Drag to resize the list · double-click to reset"}
       />
     </section>
   );

@@ -74,7 +74,7 @@ export default function PlanModelPicker({
           {
             value: ALL_MODELS,
             label: zh
-              ? `该套餐全部模型（${models.length}）`
+              ? `該套餐全部模型（${models.length}）`
               : `All models in this plan (${models.length})`,
           },
         ]
@@ -93,11 +93,11 @@ export default function PlanModelPicker({
           value={plan}
           groups={planGroups}
           onChange={onPlan}
-          placeholder={zh ? "选择套餐…" : "Choose a plan…"}
+          placeholder={zh ? "選擇套餐…" : "Choose a plan…"}
           ariaLabel={zh ? "套餐" : "Plan"}
           searchable
-          searchPlaceholder={zh ? "搜索套餐或渠道…" : "Search plans or channels…"}
-          emptyText={zh ? "无匹配" : "No matches"}
+          searchPlaceholder={zh ? "搜尋套餐或渠道…" : "Search plans or channels…"}
+          emptyText={zh ? "無匹配" : "No matches"}
         />
       </label>
       <label>
@@ -107,11 +107,11 @@ export default function PlanModelPicker({
           groups={[{ label: "", options: modelOptions }]}
           onChange={onModel}
           placeholder={
-            plan ? (zh ? "选择模型…" : "Choose a model…") : zh ? "先选套餐" : "Plan first"
+            plan ? (zh ? "選擇模型…" : "Choose a model…") : zh ? "先選套餐" : "Plan first"
           }
           ariaLabel={zh ? "模型" : "Model"}
           disabled={!plan}
-          emptyText={zh ? "无匹配" : "No matches"}
+          emptyText={zh ? "無匹配" : "No matches"}
         />
       </label>
     </>

@@ -3763,6 +3763,16 @@ tbody tr.sentinel-row {
   color: var(--accent);
   font-size: 12px;
 }
+.plan-fee-tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+.plan-fee-tiers > button {
+  padding: 2px 7px;
+  font-size: 11px;
+}
 .filter-options {
   max-height: 190px;
   overflow: auto;

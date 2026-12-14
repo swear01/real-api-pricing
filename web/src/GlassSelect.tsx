@@ -690,7 +690,7 @@ export function GlassMultiSelect({
         : firstSelected
           ? `${firstSelected.label} +${values.length - 1}`
           : zh
-            ? `已选 ${values.length} 项`
+            ? `已選 ${values.length} 項`
             : `${values.length} selected`;
 
   return (
@@ -746,7 +746,7 @@ export function GlassMultiSelect({
             <button
               type="button"
               className="gs-search-clear"
-              aria-label={zh ? "清空搜索" : "Clear search"}
+              aria-label={zh ? "清空搜尋" : "Clear search"}
               onClick={() => setQuery("")}
             >
               <X size={12} />
@@ -757,7 +757,7 @@ export function GlassMultiSelect({
           <span>
             {values.length
               ? zh
-                ? `已选 ${values.length} 项`
+                ? `已選 ${values.length} 項`
                 : `${values.length} selected`
               : zh
                 ? `全部 (${allOptions.length})`
@@ -765,7 +765,7 @@ export function GlassMultiSelect({
           </span>
           {tokens.length > 0 && visibleOptions.length > 0 && (
             <button type="button" onClick={selectVisible}>
-              {zh ? `全选匹配 (${visibleOptions.length})` : `Select matches (${visibleOptions.length})`}
+              {zh ? `全選匹配 (${visibleOptions.length})` : `Select matches (${visibleOptions.length})`}
             </button>
           )}
           {values.length > 0 && (
@@ -789,10 +789,10 @@ export function GlassMultiSelect({
                     title={
                       gAll
                         ? zh
-                          ? `取消全选 ${g.label}`
+                          ? `取消全選 ${g.label}`
                           : `Deselect all ${g.label}`
                         : zh
-                          ? `全选 ${g.label}`
+                          ? `全選 ${g.label}`
                           : `Select all ${g.label}`
                     }
                   >

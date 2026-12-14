@@ -101,25 +101,25 @@ const boardLabels: Record<string, string> = {
   frontier_cs_2: "FrontierCS 2",
 };
 const boardZh: Record<string, string> = {
-  arena_code: "Code Arena · 网页开发",
+  arena_code: "Code Arena · 網頁開發",
   arena_agent_mode: "Agent Arena",
   aa_intelligence_index: "AA 智力榜",
-  aa_omniscience: "AA 全知榜（世界知识）",
-  aa_coding_agent_index: "AA 编程 Agent",
-  terminal_bench_4: "Terminal-Bench 4.1 终端榜",
-  aa_terminal_bench_4: "TB4.1（AA 实测）",
+  aa_omniscience: "AA 全知榜（世界知識）",
+  aa_coding_agent_index: "AA 程式設計 Agent",
+  terminal_bench_4: "Terminal-Bench 4.1 終端榜",
+  aa_terminal_bench_4: "TB4.1（AA 實測）",
   frontier_cs_2: "FrontierCS 2",
 };
 const filterLabels: Record<FilterKey, [string, string]> = {
   models: ["Model", "模型"],
-  vendors: ["Model developer", "模型厂商"],
-  channels: ["Access channel", "订阅渠道"],
+  vendors: ["Model developer", "模型廠商"],
+  channels: ["Access channel", "訂閱渠道"],
   plans: ["Plan", "套餐"],
-  billing: ["Billing", "计费方式"],
-  confidence: ["Quota confidence", "额度置信度"],
+  billing: ["Billing", "計費方式"],
+  confidence: ["Quota confidence", "額度置信度"],
   harness: ["Agent harness", "Agent 框架"],
-  effort: ["Reasoning effort", "推理强度"],
-  modes: ["Service mode", "服务模式"],
+  effort: ["Reasoning effort", "推理強度"],
+  modes: ["Service mode", "服務模式"],
 };
 function localLanguage() {
   try {
@@ -225,7 +225,7 @@ const TableRowItem = memo(function TableRowItem({
   const billingText =
     p.billing === "subscription"
       ? zh
-        ? "订阅"
+        ? "訂閱"
         : "Subscription"
       : p.billing === "metered"
         ? zh
@@ -252,7 +252,7 @@ const TableRowItem = memo(function TableRowItem({
           className="table-check-btn"
           role="checkbox"
           aria-checked={isPicked}
-          aria-label={`${zh ? "对比选择" : "Select"} ${p.model_display} · ${planName}`}
+          aria-label={`${zh ? "對比選擇" : "Select"} ${p.model_display} · ${planName}`}
           onClick={() => onTogglePick(p.id)}
         >
           <span className={`ui-check${isPicked ? " is-checked" : ""}`} aria-hidden="true">
@@ -301,10 +301,10 @@ const TableRowItem = memo(function TableRowItem({
       <td className="numeric">
         {number(row.score, lang, 2)}
         {row.mapping?.score_is_estimated && (
-          <small>{zh ? "AA 估计值" : "AA estimate"}</small>
+          <small>{zh ? "AA 估計值" : "AA estimate"}</small>
         )}
         {row.mapping?.score_is_self_reported && (
-          <small>{zh ? "厂商自报" : "vendor self-report"}</small>
+          <small>{zh ? "廠商自報" : "vendor self-report"}</small>
         )}
       </td>
       <td>
@@ -407,13 +407,13 @@ export default function App() {
     return (
       <main className="boot" role="alert">
         <ChartScatter size={32} />
-        <h1>{zhBoot ? "数据暂时无法加载" : "Data is unavailable"}</h1>
+        <h1>{zhBoot ? "資料暫時無法載入" : "Data is unavailable"}</h1>
         <p>{loadError}</p>
         <div className="boot-actions">
           <button className="primary" onClick={() => location.reload()}>
-            {zhBoot ? "重试" : "Try again"}
+            {zhBoot ? "重試" : "Try again"}
           </button>
-          <a href={REPO}>{zhBoot ? "打开源数据" : "Open the source data"}</a>
+          <a href={REPO}>{zhBoot ? "開啟源資料" : "Open the source data"}</a>
         </div>
       </main>
     );
@@ -495,7 +495,7 @@ function Explorer({
   useEffect(() => {
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
     document.title = zh
-      ? "真实 API 定价 · 价格背后的能力"
+      ? "真實 API 定價 · 價格背後的能力"
       : "Real API Pricing · The cost behind the capability";
     saveLanguage(state.lang);
   }, [state.lang, zh]);
@@ -636,6 +636,36 @@ function Explorer({
     for (const id of ids) checked ? next.add(id) : next.delete(id);
     patch({ selected: next.size === data.points.length ? null : [...next] });
   };
+  const subFeeTiers = useMemo(() => {
+    const tiers = [
+      { id: "0-20", label: "$0–20", match: (usd: number) => usd >= 0 && usd <= 20 },
+      { id: "20-60", label: ">$20–$60", match: (usd: number) => usd > 20 && usd <= 60 },
+      { id: "60-100", label: ">$60–$100", match: (usd: number) => usd > 60 && usd <= 100 },
+      { id: "100-200", label: ">$100–$200", match: (usd: number) => usd > 100 && usd <= 200 },
+      { id: "200+", label: ">$200", match: (usd: number) => usd > 200 },
+    ];
+    return tiers
+      .map((tier) => ({
+        ...tier,
+        plans: [
+          ...new Set(
+            activeData.points
+              .filter((p) => p.billing !== "metered" && p.price_usd !== null && tier.match(p.price_usd))
+              .map((p) => p.plan),
+          ),
+        ],
+      }))
+      .filter((tier) => tier.plans.length > 0);
+  }, [activeData.points]);
+  const togglePlanFeeTier = useCallback((tierPlans: string[]) => {
+    setState((s) => {
+      const allSelected = tierPlans.every((pl) => s.plans.includes(pl));
+      const next = allSelected
+        ? s.plans.filter((pl) => !tierPlans.includes(pl))
+        : [...new Set([...s.plans, ...tierPlans])];
+      return { ...s, plans: next };
+    });
+  }, []);
   const toggleFilter = useCallback((k: FilterKey, v: string) => {
     setState((s) => ({
       ...s,
@@ -662,9 +692,9 @@ function Explorer({
       : key === "effort" && v !== "unknown"
         ? (effortLabel(v, state.lang) ?? v)
         : v === "unknown"
-          ? t("Unknown / unreported", "未知 / 未报告")
+          ? t("Unknown / unreported", "未知 / 未報告")
           : v === "subscription"
-            ? t("Subscription", "订阅")
+            ? t("Subscription", "訂閱")
             : v === "metered"
               ? t("Metered API", "按量 API")
               : v === "high"
@@ -682,7 +712,7 @@ function Explorer({
       setToast(
         t(
           "Link copied. Your current view and filters are included.",
-          "已复制链接，包含当前视图和筛选。",
+          "已複製連結，包含當前檢視和篩選。",
         ),
       );
     } catch {
@@ -701,38 +731,38 @@ function Explorer({
     {
       view: "pareto",
       en: "Price × capability",
-      cn: "价格 × 能力",
+      cn: "價格 × 能力",
       shortEn: "Capability",
-      shortCn: "价格×能力",
+      shortCn: "價格×能力",
       hintEn: "Scored models and the current frontier",
-      hintCn: "全部有分模型与当前前沿",
+      hintCn: "全部有分模型與當前前沿",
     },
     {
       view: "price",
       en: "Real price",
-      cn: "真实单价",
+      cn: "真實單價",
       shortEn: "Price",
-      shortCn: "真实单价",
+      shortCn: "真實單價",
       hintEn: "Every subscription and API, cheapest first",
-      hintCn: "全部订阅与 API，由低到高",
+      hintCn: "全部訂閱與 API，由低到高",
     },
     {
       view: "allowance",
       en: "Monthly allowance",
-      cn: "月额度",
+      cn: "月額度",
       shortEn: "Allowance",
-      shortCn: "月额度",
+      shortCn: "月額度",
       hintEn: "Adopted subscription allowances",
-      hintCn: "全部已采用订阅额度",
+      hintCn: "全部已採用訂閱額度",
     },
     {
       view: "table",
       en: "Full table",
-      cn: "完整数据表",
+      cn: "完整資料表",
       shortEn: "Table",
-      shortCn: "数据表",
+      shortCn: "資料表",
       hintEn: "Every plan, configuration and source",
-      hintCn: "每个套餐、评测配置与来源",
+      hintCn: "每個套餐、評測配置與來源",
     },
   ];
   const scored = state.view === "pareto" || state.view === "table";
@@ -783,7 +813,7 @@ function Explorer({
   return (
     <>
       <a className="skip-link" href="#workspace">
-        {t("Skip to the data", "跳到数据")}
+        {t("Skip to the data", "跳到資料")}
       </a>
       <header className="site-header">
         <div className="header-inner">
@@ -798,28 +828,28 @@ function Explorer({
             <ChartScatter size={22} weight="bold" />
             <span>Real API Pricing</span>
             <small className="brand-tagline">
-              {t("Monthly fee ÷ usable tokens", "订阅月费 ÷ 实际可用 token")}
+              {t("Monthly fee ÷ usable tokens", "訂閱月費 ÷ 實際可用 token")}
             </small>
           </a>
-          <nav aria-label={t("Main navigation", "主导航")}>
+          <nav aria-label={t("Main navigation", "主導航")}>
             <button
               className={state.view !== "method" ? "nav-link current" : "nav-link"}
               aria-current={state.view !== "method" ? "page" : undefined}
               onClick={() => patch({ view: "pareto" })}
             >
-              {t("Explore", "数据探索")}
+              {t("Explore", "資料探索")}
             </button>
             <button
               className={state.view === "method" ? "nav-link current" : "nav-link"}
               aria-current={state.view === "method" ? "page" : undefined}
               onClick={() => patch({ view: "method" })}
             >
-              {t("Methodology", "方法与来源")}
+              {t("Methodology", "方法與來源")}
             </button>
           </nav>
           <div className="header-actions">
             <span className="header-snapshot">
-              <b>{data.points.length}</b> {t("points", "组合")} ·{" "}
+              <b>{data.points.length}</b> {t("points", "組合")} ·{" "}
               {String(data.generatedAt).slice(0, 10)}
             </span>
             <HeaderActions lang={state.lang} />
@@ -828,10 +858,10 @@ function Explorer({
               onClick={() => onThemeChange(theme === "dark" ? "light" : "dark")}
               aria-label={
                 theme === "dark"
-                  ? t("Switch to light mode", "切换为浅色模式")
-                  : t("Switch to dark mode", "切换为深色模式")
+                  ? t("Switch to light mode", "切換為淺色模式")
+                  : t("Switch to dark mode", "切換為深色模式")
               }
-              title={theme === "dark" ? t("Light mode", "浅色模式") : t("Dark mode", "深色模式")}
+              title={theme === "dark" ? t("Light mode", "淺色模式") : t("Dark mode", "深色模式")}
             >
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
@@ -839,7 +869,7 @@ function Explorer({
               className="language"
               lang={zh ? "en" : "zh-CN"}
               onClick={() => patch({ lang: zh ? "en" : "zh" })}
-              title={zh ? "Switch to English" : "切换为中文"}
+              title={zh ? "Switch to English" : "切換為中文"}
             >
               {zh ? "EN" : "中文"}
             </button>
@@ -861,11 +891,11 @@ function Explorer({
             <Info size={18} />
             {t(
               "Some saved settings are no longer available and were ignored. Review the selection below.",
-              "部分分享设置已失效并被忽略，请检查当前选择。",
+              "部分分享設定已失效並被忽略，請檢查當前選擇。",
             )}
             <button
               className="icon-button"
-              aria-label={t("Dismiss", "关闭")}
+              aria-label={t("Dismiss", "關閉")}
               onClick={() => setWarning(false)}
             >
               <X />
@@ -884,10 +914,10 @@ function Explorer({
               className="workspace workspace-solo"
               id="workspace"
               tabIndex={-1}
-              aria-label={t("Data explorer", "数据浏览器")}
+              aria-label={t("Data explorer", "資料瀏覽器")}
             >
               <div className="workspace-top">
-                <div className="view-tabs" role="group" aria-label={t("Data views", "数据视图")}>
+                <div className="view-tabs" role="group" aria-label={t("Data views", "資料檢視")}>
                   {tabs.map((tab) => (
                     <button
                       key={tab.view}
@@ -935,8 +965,8 @@ function Explorer({
                         <MagnifyingGlass size={15} />
                         <input
                           type="search"
-                          aria-label={t("Search", "搜索")}
-                          placeholder={t("Filter rows…", "过滤列表…")}
+                          aria-label={t("Search", "搜尋")}
+                          placeholder={t("Filter rows…", "過濾列表…")}
                           value={state.query}
                           onChange={(e) => patch({ query: e.target.value })}
                         />
@@ -944,7 +974,7 @@ function Explorer({
                           <button
                             className="icon-button"
                             onClick={() => patch({ query: "" })}
-                            aria-label={t("Clear search", "清空搜索")}
+                            aria-label={t("Clear search", "清空搜尋")}
                           >
                             <X size={13} />
                           </button>
@@ -954,35 +984,35 @@ function Explorer({
                     <span className="results-count">
                       {state.view === "pareto" ? (
                         <>
-                          <b>{pts.length}</b> {t("pts", "点")}
+                          <b>{pts.length}</b> {t("pts", "點")}
                         </>
                       ) : state.view === "allowance" && state.layout === "cards" ? (
                         <>
-                          <b>{state.cards.length}</b> {t("cards", "项")}
+                          <b>{state.cards.length}</b> {t("cards", "項")}
                         </>
                       ) : state.view === "allowance" && state.layout === "compare" ? (
                         <>
-                          <b>{completeCompare}</b> {t("cmp", "项")}
+                          <b>{completeCompare}</b> {t("cmp", "項")}
                         </>
                       ) : (
                         <>
                           <b>{state.view === "table" ? tableShown.length : shown.length}</b>{" "}
-                          {t("rows", "条")}
+                          {t("rows", "條")}
                         </>
                       )}
                     </span>
                     <button
                       className="icon-button"
-                      title={t("Copy a link to this view", "复制当前视图链接")}
-                      aria-label={t("Copy a link to this view", "复制当前视图链接")}
+                      title={t("Copy a link to this view", "複製當前檢視連結")}
+                      aria-label={t("Copy a link to this view", "複製當前檢視連結")}
                       onClick={() => void copy()}
                     >
                       <LinkSimple size={17} />
                     </button>
                     <button
                       className="icon-button"
-                      title={t("Download", "下载")}
-                      aria-label={t("Download", "下载")}
+                      title={t("Download", "下載")}
+                      aria-label={t("Download", "下載")}
                       onClick={() => setPanel("download")}
                     >
                       <DownloadSimple size={17} />
@@ -990,8 +1020,8 @@ function Explorer({
                     {state.view === "pareto" && (
                       <button
                         className="icon-button"
-                        title={t("Chart settings", "图表设置")}
-                        aria-label={t("Chart settings", "图表设置")}
+                        title={t("Chart settings", "圖表設定")}
+                        aria-label={t("Chart settings", "圖表設定")}
                         onClick={() => setPanel("display")}
                       >
                         <SlidersHorizontal size={17} />
@@ -1003,7 +1033,7 @@ function Explorer({
 
                 {scored && (
                   <div className="workspace-subbar">
-                    <div className="board-tabs" role="group" aria-label={t("Leaderboards", "榜单")}>
+                    <div className="board-tabs" role="group" aria-label={t("Leaderboards", "榜單")}>
                       {Object.keys(activeData.boards).map((id) => (
                         <button
                           key={id}
@@ -1045,16 +1075,16 @@ function Explorer({
                               >
                                 <span>
                                   {isAll
-                                    ? t("Thinking: All", "思考强度：全部")
-                                    : `${t("Thinking", "思考强度")}: ${selectedOrdered
-                                        .map((v) => (v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)))
+                                    ? t("Thinking: All", "思考強度：全部")
+                                    : `${t("Thinking", "思考強度")}: ${selectedOrdered
+                                        .map((v) => (v === "unknown" ? t("Unspecified", "未標") : (effortLabel(v, state.lang) ?? v)))
                                         .join(", ")}`}
                                 </span>
                                 <span aria-hidden="true" style={{ fontSize: "10px", opacity: 0.7 }}>▾</span>
                               </summary>
                               <div
                                 role="group"
-                                aria-label={t("Reasoning effort", "推理强度")}
+                                aria-label={t("Reasoning effort", "推理強度")}
                                 style={{
                                   position: "absolute",
                                   right: 0,
@@ -1103,7 +1133,7 @@ function Explorer({
                                         onChange={handleToggle}
                                         style={{ margin: 0 }}
                                       />
-                                      <span>{v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)}</span>
+                                      <span>{v === "unknown" ? t("Unspecified", "未標") : (effortLabel(v, state.lang) ?? v)}</span>
                                     </label>
                                   );
                                 })}
@@ -1123,7 +1153,7 @@ function Explorer({
                                       opacity: 0.8,
                                     }}
                                   >
-                                    {t("All levels", "显示全部强度")}
+                                    {t("All levels", "顯示全部強度")}
                                   </button>
                                 )}
                               </div>
@@ -1147,8 +1177,8 @@ function Explorer({
 
                 {state.view === "allowance" && (
                   <div className="workspace-subbar allowance-subbar">
-                    <div className="fee-bands" role="group" aria-label={t("Monthly subscription fee", "订阅月费分档")}>
-                      <span className="fee-label">{t("Monthly fee", "月费")}</span>
+                    <div className="fee-bands" role="group" aria-label={t("Monthly subscription fee", "訂閱月費分檔")}>
+                      <span className="fee-label">{t("Monthly fee", "月費")}</span>
                       <div className="segmented">
                         <button aria-pressed={state.feeBand === "all"} onClick={() => patch({ feeBand: "all" })}>
                           {t("All", "全部")}
@@ -1170,11 +1200,11 @@ function Explorer({
                         role="note"
                         title={t(
                           "USD per month · CNY plans use the project exchange rate. All includes plans over $300.",
-                          "美元 / 月 · 人民币套餐按项目汇率折算；全部包含超过 $300 的套餐。",
+                          "美元 / 月 · 人民幣套餐按專案匯率折算；全部包含超過 $300 的套餐。",
                         )}
                         aria-label={t(
                           "USD per month · CNY plans use the project exchange rate. All includes plans over $300.",
-                          "美元 / 月 · 人民币套餐按项目汇率折算；全部包含超过 $300 的套餐。",
+                          "美元 / 月 · 人民幣套餐按專案匯率折算；全部包含超過 $300 的套餐。",
                         )}
                       >
                         <Info size={15} />
@@ -1185,7 +1215,7 @@ function Explorer({
                         [
                           ["list", <Rows size={15} />, "Ranking", "排行"],
                           ["cards", <SquaresFour size={15} />, "Cards", "卡片"],
-                          ["compare", <Stack size={15} />, "Compare", "分栏对比"],
+                          ["compare", <Stack size={15} />, "Compare", "分欄對比"],
                         ] as const
                       ).map(([layout, icon, en, cn]) => (
                         <button
@@ -1205,13 +1235,13 @@ function Explorer({
                   <div className="chips">
                     {state.cacheRate !== null && (
                       <button onClick={() => patch({ cacheRate: null })}>
-                        {t("Cache hit", "缓存命中率")}: {Math.round(state.cacheRate * 100)}%
+                        {t("Cache hit", "快取命中率")}: {Math.round(state.cacheRate * 100)}%
                         <X size={12} />
                       </button>
                     )}
                     {state.selected !== null && (
                       <button onClick={() => patch({ selected: null })}>
-                        {selectedIds.size} {t("selected points", "已选数据点")}
+                        {selectedIds.size} {t("selected points", "已選資料點")}
                         <X size={12} />
                       </button>
                     )}
@@ -1228,14 +1258,14 @@ function Explorer({
                 )}
 
                 <OneLineLegend
-                  label={t("Access channels", "订阅渠道")}
+                  label={t("Access channels", "訂閱渠道")}
                   signature={legendCounts.map(([c, n]) => c + n).join("|")}
                   zh={zh}
                   trailing={
                     state.view === "pareto" && state.frontier ? (
                       <span className="frontier-legend">
                         <i />
-                        {t("Frontier", "当前前沿")}
+                        {t("Frontier", "當前前沿")}
                       </span>
                     ) : null
                   }
@@ -1281,20 +1311,20 @@ function Explorer({
                 ) ? (
                   <div className="empty">
                     <ChartScatter size={35} />
-                    <h3>{t("No points to plot", "没有可绘制的数据点")}</h3>
+                    <h3>{t("No points to plot", "沒有可繪製的資料點")}</h3>
                     <p>
                       {pts.length
                         ? t(
                             "These models have no matching score for this benchmark configuration. Their data is still in the table.",
-                            "当前模型没有匹配的榜单配置分数，仍可在表格中查看。",
+                            "當前模型沒有匹配的榜單配置分數，仍可在表格中檢視。",
                           )
                         : t(
                             "Try another selection or clear your filters.",
-                            "请调整选择或清除筛选。",
+                            "請調整選擇或清除篩選。",
                           )}
                     </p>
                     <button onClick={reset}>
-                      {t("Reset selection", "恢复全部数据")}
+                      {t("Reset selection", "恢復全部資料")}
                     </button>
                   </div>
                 ) : state.view === "table" ? null : state.view === "allowance" &&
@@ -1346,8 +1376,8 @@ function Explorer({
                   <div className="chart-foot">
                     <span />
                     <span className="foot-stats">
-                      {gs.length} {t("plotted coordinates", "绘制坐标")} · {front.length}{" "}
-                      {t("on the frontier", "前沿坐标")}
+                      {gs.length} {t("plotted coordinates", "繪製座標")} · {front.length}{" "}
+                      {t("on the frontier", "前沿座標")}
                     </span>
                   </div>
                 )}
@@ -1359,20 +1389,20 @@ function Explorer({
                       ref={tableScroll}
                       role="region"
                       tabIndex={0}
-                      aria-label={t("Scrollable data table", "可滚动数据明细表")}
+                      aria-label={t("Scrollable data table", "可滾動資料明細表")}
                     >
                       <table>
                         <thead>
                           <tr>
-                            <th className="pick-col">{t("Pick", "对比")}</th>
+                            <th className="pick-col">{t("Pick", "對比")}</th>
                             <th className="row-number">#</th>
                             {sortHead("model", "Model", "模型")}
                             {sortHead("plan", "Plan · channel", "套餐 · 渠道")}
-                            {sortHead("price", "Real price / MTok", "真实单价 / MTok", true)}
-                            {sortHead("fee", "Monthly fee", "订阅月费", true)}
+                            {sortHead("price", "Real price / MTok", "真實單價 / MTok", true)}
+                            {sortHead("fee", "Monthly fee", "訂閱月費", true)}
                             {sortHead("allowance", "Monthly tokens", "月 token", true)}
-                            {sortHead("score", "Score", "分数", true)}
-                            <th>{t("Quota confidence", "额度置信度")}</th>
+                            {sortHead("score", "Score", "分數", true)}
+                            <th>{t("Quota confidence", "額度置信度")}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -1393,7 +1423,7 @@ function Explorer({
                             <tr className="sentinel-row" aria-hidden="true">
                               <td colSpan={9}>
                                 <span ref={(el) => void (tableSentinel.current = el)}>
-                                  {t("Loading more rows…", "正在加载更多行…")}
+                                  {t("Loading more rows…", "正在載入更多行…")}
                                 </span>
                               </td>
                             </tr>
@@ -1402,21 +1432,21 @@ function Explorer({
                       </table>
                       {!tableShown.length && (
                         <div className="empty table-empty">
-                          <h3>{t("No matching rows", "没有匹配的行")}</h3>
+                          <h3>{t("No matching rows", "沒有匹配的行")}</h3>
                           <button
                             onClick={() => {
                               patch({ query: "" });
                               setOnlyPicked(false);
                             }}
                           >
-                            {t("Clear the search", "清除搜索")}
+                            {t("Clear the search", "清除搜尋")}
                           </button>
                         </div>
                       )}
                     </div>
                     <ResizeHandle
                       target={tableScroll}
-                      label={t("Drag to resize the table · double-click to reset", "拖动调整表格高度，双击恢复")}
+                      label={t("Drag to resize the table · double-click to reset", "拖動調整表格高度，雙擊恢復")}
                     />
                   </div>
                 )}
@@ -1443,10 +1473,10 @@ function Explorer({
               <p>
                 {t(
                   "A price floor at saturated use. All tokens count; a month is 4 weeks, except Kimi’s independent 5-week pool and Droid’s 2× weekly month. Model allowances within a plan are alternatives, not additive.",
-                  "这是饱和使用时的价格下限。所有 token 均计入；默认月为 4 周，Kimi 独立月池为周池的 5 倍，Droid 月额度为周额度的 2 倍。同套餐不同模型额度不能相加。",
+                  "這是飽和使用時的價格下限。所有 token 均計入；預設月為 4 周，Kimi 獨立月池為周池的 5 倍，Droid 月額度為周額度的 2 倍。同套餐不同模型額度不能相加。",
                 )}{" "}
                 <button onClick={() => patch({ view: "method" })}>
-                  {t("Read the methodology", "查看完整口径")}
+                  {t("Read the methodology", "檢視完整口徑")}
                   <ArrowUpRight size={13} />
                 </button>
               </p>
@@ -1460,17 +1490,17 @@ function Explorer({
             <ChartScatter size={18} weight="bold" />
             Real API Pricing
           </span>
-          <p>{t("Transparent numbers. Informed choices.", "透明的数据，更有依据的选择。")}</p>
-          <nav aria-label={t("Footer", "页脚")}>
+          <p>{t("Transparent numbers. Informed choices.", "透明的資料，更有依據的選擇。")}</p>
+          <nav aria-label={t("Footer", "頁尾")}>
             <button className="link-button" onClick={() => patch({ view: "method" })}>
-              {t("Methodology", "方法与来源")}
+              {t("Methodology", "方法與來源")}
             </button>
             <a href={`${REPO}/blob/main/SOURCES.md`} target="_blank" rel="noreferrer">
-              {t("Sources & attribution", "来源与署名")}
+              {t("Sources & attribution", "來源與署名")}
               <ArrowUpRight size={12} />
             </a>
             <a href={import.meta.env.BASE_URL + "data/points.json"} download>
-              {t("Open data", "开放数据")}
+              {t("Open data", "開放資料")}
               <ArrowUpRight size={12} />
             </a>
             <a href={`${REPO}/blob/main/LICENSE`} target="_blank" rel="noreferrer">
@@ -1490,25 +1520,25 @@ function Explorer({
         <Modal
           title={
             panel === "models"
-              ? t("Choose models & plans", "选择模型与套餐")
+              ? t("Choose models & plans", "選擇模型與套餐")
               : panel === "filters"
-                ? t("Refine your view", "筛选数据")
+                ? t("Refine your view", "篩選資料")
                 : panel === "display"
-                  ? t("Chart settings", "图表设置")
+                  ? t("Chart settings", "圖表設定")
                   : panel === "share"
-                    ? t("Share this view", "分享当前视图")
-                    : t("Take the data with you", "下载图表与数据")
+                    ? t("Share this view", "分享當前檢視")
+                    : t("Take the data with you", "下載圖表與資料")
           }
           onClose={() => setPanel(null)}
           wide={panel === "models" || panel === "filters"}
-          closeLabel={t("Close", "关闭")}
+          closeLabel={t("Close", "關閉")}
         >
           {panel === "models" && (
             <>
               <p className="panel-description">
                 {t(
                   "Choose a model, then refine its access channels and plans. All selections update the chart and table together.",
-                  "选择整个模型，或展开选择具体渠道和套餐。图表与表格同步更新。",
+                  "選擇整個模型，或展開選擇具體渠道和套餐。圖表與表格同步更新。",
                 )}
               </p>
               <label className="search">
@@ -1519,18 +1549,18 @@ function Explorer({
                   onChange={(e) => setModelSearch(e.target.value)}
                   placeholder={t(
                     "Search any model, channel or plan…",
-                    "搜索模型、渠道或套餐…",
+                    "搜尋模型、渠道或套餐…",
                   )}
-                  aria-label={t("Search model selection", "搜索模型选择")}
+                  aria-label={t("Search model selection", "搜尋模型選擇")}
                 />
               </label>
               <div className="selection-actions">
                 <span>
                   {selectedIds.size} / {activeData.points.length}{" "}
-                  {t("selected", "已选择")}
+                  {t("selected", "已選擇")}
                 </span>
                 <button onClick={() => patch({ selected: null })}>
-                  {t("Select all", "全选")}
+                  {t("Select all", "全選")}
                 </button>
                 <button onClick={() => patch({ selected: [] })}>
                   {t("Clear", "清空")}
@@ -1541,7 +1571,7 @@ function Explorer({
                     setModelSearch("");
                   }}
                 >
-                  {t("Restore default", "恢复默认")}
+                  {t("Restore default", "恢復預設")}
                 </button>
               </div>
               <div className="model-list">
@@ -1580,7 +1610,7 @@ function Explorer({
                             </strong>
                             <small>
                               {manufacturer(points[0].vendor)} · {points.length}{" "}
-                              {t("plans", "个套餐")}
+                              {t("plans", "個套餐")}
                             </small>
                           </span>
                           <span className="selection-fraction">
@@ -1625,7 +1655,7 @@ function Explorer({
               </div>
               <div className="panel-bottom">
                 <button className="primary" onClick={() => setPanel(null)}>
-                  {t("Show selection", "查看所选数据")}
+                  {t("Show selection", "檢視所選資料")}
                   <ArrowUpRight size={16} />
                 </button>
               </div>
@@ -1636,7 +1666,7 @@ function Explorer({
               <p className="panel-description">
                 {t(
                   "Selections within a group are combined. Different groups narrow the results together. Configuration filters affect score references; unscored plans remain in the table.",
-                  "同组条件取并集，不同组共同筛选。评测配置筛选影响分数参考，无匹配分数的套餐仍保留在表格中。",
+                  "同組條件取並集，不同組共同篩選。評測配置篩選影響分數參考，無匹配分數的套餐仍保留在表格中。",
                 )}
               </p>
               <div className="filter-grid">
@@ -1650,6 +1680,23 @@ function Explorer({
                         </button>
                       )}
                     </legend>
+                    {k === "plans" && subFeeTiers.length > 0 && (
+                      <div className="segmented plan-fee-tiers" role="group" aria-label={t("By subscription price", "依訂閱月費快選")}>
+                        {subFeeTiers.map((tier) => {
+                          const allSelected = tier.plans.every((pl) => state.plans.includes(pl));
+                          return (
+                            <button
+                              key={tier.id}
+                              type="button"
+                              aria-pressed={allSelected}
+                              onClick={() => togglePlanFeeTier(tier.plans)}
+                            >
+                              {tier.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                     <div className="filter-options">
                       {opts[k].map((v) => (
                         <label key={v}>
@@ -1671,10 +1718,10 @@ function Explorer({
                     patch(Object.fromEntries(filterKeys.map((k) => [k, []])))
                   }
                 >
-                  {t("Clear all filters", "清除全部筛选")}
+                  {t("Clear all filters", "清除全部篩選")}
                 </button>
                 <button className="primary" onClick={() => setPanel(null)}>
-                  {t("Show results", "查看结果")} · {pts.length}
+                  {t("Show results", "檢視結果")} · {pts.length}
                 </button>
               </div>
             </>
@@ -1683,7 +1730,7 @@ function Explorer({
             <div className="settings">
               <label>
                 <span>
-                  {t("Show frontier of current selection", "显示当前筛选前沿")}
+                  {t("Show frontier of current selection", "顯示當前篩選前沿")}
                 </span>
                 <input
                   type="checkbox"
@@ -1692,7 +1739,7 @@ function Explorer({
                 />
               </label>
               <label>
-                <span>{t("Point labels", "数据点标签")}</span>
+                <span>{t("Point labels", "資料點標籤")}</span>
                 <select
                   value={state.labels}
                   onChange={(e) =>
@@ -1700,28 +1747,28 @@ function Explorer({
                   }
                 >
                   <option value="frontier">
-                    {t("Frontier only", "仅前沿")}
+                    {t("Frontier only", "僅前沿")}
                   </option>
-                  <option value="all">{t("All points", "全部数据点")}</option>
-                  <option value="none">{t("None", "不显示")}</option>
+                  <option value="all">{t("All points", "全部資料點")}</option>
+                  <option value="none">{t("None", "不顯示")}</option>
                 </select>
               </label>
               <p className="panel-description">
                 {t(
                   "These settings apply to the price–capability chart. All data remains visible regardless of label density. Drag to pan; double-click to reset the chart.",
-                  "设置作用于价格 × 能力图。标签密度不改变数据集。拖动平移，双击恢复图表。",
+                  "設定作用於價格 × 能力圖。標籤密度不改變資料集。拖動平移，雙擊恢復圖表。",
                 )}
               </p>
             </div>
           )}
           {panel === "download" && (
             <div className="download-list">
-              <h3>{t("Current selection", "当前选择")}</h3>
+              <h3>{t("Current selection", "當前選擇")}</h3>
               {(state.view === "price" || state.view === "allowance") && (
                 <p className="panel-description">
                   {t(
                     "Ranking images include every filtered row, not only the rows on screen.",
-                    "排名图片包含全部筛选行，不只是屏幕上可见的行。",
+                    "排名圖片包含全部篩選行，不只是螢幕上可見的行。",
                   )}
                 </p>
               )}
@@ -1732,19 +1779,19 @@ function Explorer({
                   onClick={async () => {
                     try {
                       await chart.current?.download(format);
-                      setToast(t("Chart exported.", "图表已导出。"));
+                      setToast(t("Chart exported.", "圖表已匯出。"));
                     } catch {
                       setToast(
                         t(
                           "Could not export the chart. Please try again.",
-                          "图表导出失败，请重试。",
+                          "圖表匯出失敗，請重試。",
                         ),
                       );
                     }
                   }}
                 >
                   <DownloadSimple />
-                  {t("Chart", "图表")} · {format.toUpperCase()}
+                  {t("Chart", "圖表")} · {format.toUpperCase()}
                   <ArrowUpRight />
                 </button>
               ))}
@@ -1761,7 +1808,7 @@ function Explorer({
                 {t("Table", "表格")} · CSV
                 <ArrowUpRight />
               </button>
-              <h3>{t("Complete source data", "完整源数据")}</h3>
+              <h3>{t("Complete source data", "完整源資料")}</h3>
               {[
                 "adopted.csv",
                 "points.csv",
@@ -1783,7 +1830,7 @@ function Explorer({
               <p>
                 {t(
                   "Copy this link to restore the same view and filters.",
-                  "复制链接即可恢复相同视图和筛选。",
+                  "複製連結即可恢復相同檢視和篩選。",
                 )}
               </p>
               <textarea
@@ -1791,7 +1838,7 @@ function Explorer({
                 readOnly
                 value={shareUrl}
                 onFocus={(e) => e.target.select()}
-                aria-label={t("Share link", "分享链接")}
+                aria-label={t("Share link", "分享連結")}
               />
             </>
           )}
@@ -1799,10 +1846,10 @@ function Explorer({
       )}
       {detail && (
         <Modal
-          title={t("Behind the number", "数据背后的依据")}
+          title={t("Behind the number", "資料背後的依據")}
           wide
           onClose={() => setDetail(null)}
-          closeLabel={t("Close", "关闭")}
+          closeLabel={t("Close", "關閉")}
         >
           <Details
             rows={detail}
@@ -1845,7 +1892,7 @@ function Details({
         <p className="reference-note">
           {t(
             "This coordinate contains multiple plan/configuration references. Each is retained below.",
-            "此坐标包含多个套餐或评测配置，以下逐一保留。",
+            "此座標包含多個套餐或評測配置，以下逐一保留。",
           )}
         </p>
       )}
@@ -1866,8 +1913,8 @@ function Details({
             >
               {inCompare ? <Check size={13} weight="bold" /> : <Scales size={13} />}
               {inCompare
-                ? t("In compare dock", "已在对比台")
-                : t("Add to compare", "加入对比台")}
+                ? t("In compare dock", "已在對比臺")
+                : t("Add to compare", "加入對比臺")}
             </button>
           </div>
           <p className="detail-sub">
@@ -1876,23 +1923,23 @@ function Details({
           </p>
           {dataDateLine(p, lang) !== "" && (
             <p className="detail-date">
-              <small>{t("Data date", "数据日期")}</small> {dataDateLine(p, lang)}
+              <small>{t("Data date", "資料日期")}</small> {dataDateLine(p, lang)}
             </p>
           )}
           {cacheRate !== null && (
             <p className={adjustable ? "detail-cache-note is-adjusted" : "detail-cache-note"}>
               {adjustable && scale !== null
                 ? zh
-                  ? `自定义缓存命中率 ${Math.round(cacheRate * 100)}%：单价为默认口径的 ${number(scale, "zh", 2)}×（原 ${priceExact(basePoint.real_usd_per_mtok)}/MTok${basePoint.monthly_yi !== null ? ` · 原月额度 ${allowance(basePoint, "zh")}` : ""}）`
+                  ? `自定義快取命中率 ${Math.round(cacheRate * 100)}%：單價為預設口徑的 ${number(scale, "zh", 2)}×（原 ${priceExact(basePoint.real_usd_per_mtok)}/MTok${basePoint.monthly_yi !== null ? ` · 原月額度 ${allowance(basePoint, "zh")}` : ""}）`
                   : `Custom ${Math.round(cacheRate * 100)}% cache hit rate: ${number(scale, "en", 2)}× default unit price (adopted ${priceExact(basePoint.real_usd_per_mtok)}/MTok${basePoint.monthly_yi !== null ? ` · adopted ${allowance(basePoint, "en")}` : ""})`
                 : zh
-                  ? "此项为未折算 raw 口径、不计额度或缺少三段标价，未随自定义缓存命中率重算。"
+                  ? "此項為未折算 raw 口徑、不計額度或缺少三段標價，未隨自定義快取命中率重算。"
                   : "Unchanged by custom cache hit rate (raw measured, unmetered, or missing 3-tier list prices)."}
             </p>
           )}
           <div className="detail-metrics">
             <div>
-              <small>{t("Real price / MTok", "真实单价 / MTok")}</small>
+              <small>{t("Real price / MTok", "真實單價 / MTok")}</small>
               <strong>{priceExact(p.real_usd_per_mtok)}</strong>
             </div>
             <div>
@@ -1900,7 +1947,7 @@ function Details({
               <strong>{allowance(p, lang)}</strong>
             </div>
             <div>
-              <small>{t("Quota confidence", "额度置信度")}</small>
+              <small>{t("Quota confidence", "額度置信度")}</small>
               <strong>
                 {(zh
                   ? { high: "高", medium: "中", low: "低" }
@@ -1913,27 +1960,27 @@ function Details({
               cacheRate !== null && adjustable ? (
                 t(
                   `Metered API · public token prices re-weighted at ${Math.round(cacheRate * 100)}% cache reads.`,
-                  `按量 API · 三段公开标价按自定义 ${Math.round(cacheRate * 100)}% 缓存命中率重算。`,
+                  `按量 API · 三段公開標價按自定義 ${Math.round(cacheRate * 100)}% 快取命中率重算。`,
                 )
               ) : p.workload === "anthropic" ? (
                 t(
                   "Metered API · public token prices weighted by the Anthropic workload (input share at the 5-minute cache-write rate).",
-                  "按量 API · 三段公开标价按 Anthropic 统一负载加权（普通输入份额按 5 分钟缓存写价计）。",
+                  "按量 API · 三段公開標價按 Anthropic 統一負載加權（普通輸入份額按 5 分鐘快取寫價計）。",
                 )
               ) : (
                 t(
                   "Metered API · public token prices weighted by the project standard workload.",
-                  "按量 API · 三段公开标价按项目标准负载加权。",
+                  "按量 API · 三段公開標價按專案標準負載加權。",
                 )
               )
             ) : isUnmetered(p) ? (
               <>
                 {price(p.price_usd)} {t("/ month", "/ 月")} ÷{" "}
-                {t("unbounded usage", "无界可用量")} → ≈$0 / MTok ·{" "}
+                {t("unbounded usage", "無界可用量")} → ≈$0 / MTok ·{" "}
                 {unmeteredNote(p, lang)} ·{" "}
                 {t(
                   "promotional price, not a permanent allowance",
-                  "促销价，非永久口径",
+                  "促銷價，非永久口徑",
                 )}
               </>
             ) : (
@@ -1947,7 +1994,7 @@ function Details({
           </div>
           {p.billing === "subscription" && !isUnmetered(p) && (
             <div className="basis">
-              <small>{t("Quota basis", "额度口径")}</small>
+              <small>{t("Quota basis", "額度口徑")}</small>
               {p.workload ? (
                 <p>{workloadLine(p, data.conventions, lang, cacheRate)}</p>
               ) : null}
@@ -1957,7 +2004,7 @@ function Details({
                   {p.list_blended_usd_per_mtok != null &&
                     t(
                       ` · ${cacheRate !== null && adjustable ? "custom-load" : "standard-load"} blended ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
-                      `；${cacheRate !== null && adjustable ? "自定义负载" : "标准负载"}加权 ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
+                      `；${cacheRate !== null && adjustable ? "自定義負載" : "標準負載"}加權 ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
                     )}
                 </p>
               ) : null}
@@ -1967,7 +2014,7 @@ function Details({
             <summary>
               {t(
                 "Adoption evidence · source and rationale (translated from the Chinese record)",
-                "采用依据 · 原始来源文字",
+                "採用依據 · 原始來源文字",
               )}
             </summary>
             <p className="original-text">
@@ -1995,12 +2042,12 @@ function Details({
                 target="_blank"
                 rel="noreferrer"
               >
-                {t("Browse the public evidence archive", "浏览公开证据存档")}
+                {t("Browse the public evidence archive", "瀏覽公開證據存檔")}
                 <ArrowUpRight size={13} />
               </a>
             </div>
           </details>
-          <h4>{t("Benchmark references", "评测配置参考")}</h4>
+          <h4>{t("Benchmark references", "評測配置參考")}</h4>
           {rows
             .filter((r) => r.point.id === p.id && r.mapping)
             .map((r) => {
@@ -2015,20 +2062,20 @@ function Details({
                 <section className="configuration-detail" key={r.key}>
                   <strong>{variantLabel(m.variant, lang)}</strong>
                   <dl>
-                    <dt>{t("Score", "分数")}</dt>
-                    <dd>{number(m.score, lang, 4)}{m.score_is_estimated ? t(" · AA estimate; independent evaluation pending", " · AA 估计值，独立评测待完成") : ""}{m.score_is_self_reported ? t(" · vendor self-report, not an official leaderboard run", " · 厂商自报成绩，非官方榜单数据") : ""}</dd>
-                    <dt>{t("Score interval", "分数区间")}</dt>
+                    <dt>{t("Score", "分數")}</dt>
+                    <dd>{number(m.score, lang, 4)}{m.score_is_estimated ? t(" · AA estimate; independent evaluation pending", " · AA 估計值，獨立評測待完成") : ""}{m.score_is_self_reported ? t(" · vendor self-report, not an official leaderboard run", " · 廠商自報成績，非官方榜單資料") : ""}</dd>
+                    <dt>{t("Score interval", "分數區間")}</dt>
                     <dd>
                       {m.score_low == null && m.score_high == null
                         ? "—"
                         : `${number(m.score_low, lang)} – ${number(m.score_high, lang)}`}
                     </dd>
-                    <dt>{t("Harness / effort / mode", "框架 / 强度 / 模式")}</dt>
+                    <dt>{t("Harness / effort / mode", "框架 / 強度 / 模式")}</dt>
                     <dd>
                       {m.agent_harness ?? "—"} / {effortLabel(m.reasoning_effort, lang) ?? "—"} /{" "}
                       {m.service_mode ?? "—"}
                     </dd>
-                    <dt>{t("Mapping confidence", "映射置信度")}</dt>
+                    <dt>{t("Mapping confidence", "對映置信度")}</dt>
                     <dd>
                       {(zh
                         ? { high: "高", medium: "中", low: "低" }
@@ -2038,7 +2085,7 @@ function Details({
                     <dt>
                       {t(
                         "Source task cost (mean / median)",
-                        "来源任务成本（均值 / 中位数）",
+                        "來源任務成本（均值 / 中位數）",
                       )}
                     </dt>
                     <dd>
@@ -2054,7 +2101,7 @@ function Details({
                   <p>
                     {t(
                       "This is a reference mapping, not a benchmark of this subscription/API channel. Harness and quota-measurement effort alignment are unverified. Source task costs are not subscription task costs.",
-                      "这是参考映射，并非该订阅/API 渠道的评测。产品框架和额度实测推理强度的对应关系未经验证。来源任务成本不等于订阅任务成本。",
+                      "這是參考對映，並非該訂閱/API 渠道的評測。產品框架和額度實測推理強度的對應關係未經驗證。來源任務成本不等於訂閱任務成本。",
                     )}
                   </p>
                   <p className="original-text">{mappingNoteLabel(m.mapping_note, lang)}</p>
@@ -2064,10 +2111,10 @@ function Details({
                   </a>
                   <details className="evidence-fold">
                     <summary>
-                      {t("Score source · original record", "分数来源 · 原始记录")}
+                      {t("Score source · original record", "分數來源 · 原始記錄")}
                     </summary>
                     <dl>
-                      <dt>{t("Source page", "来源页面")}</dt>
+                      <dt>{t("Source page", "來源頁面")}</dt>
                       <dd>
                         {srcUrl ? (
                           <a href={safeUrl(srcUrl)} target="_blank" rel="noreferrer">
@@ -2077,11 +2124,11 @@ function Details({
                         ) : null}
                         {srcAnnotation ? ` ${srcAnnotation}` : null}
                       </dd>
-                      <dt>{t("Checked", "核对日期")}</dt>
+                      <dt>{t("Checked", "核對日期")}</dt>
                       <dd>{m.checked_at}</dd>
-                      <dt>{t("Board label", "榜单原名")}</dt>
+                      <dt>{t("Board label", "榜單原名")}</dt>
                       <dd>{m.board_label}</dd>
-                      <dt>{t("Archived snapshot", "存档快照")}</dt>
+                      <dt>{t("Archived snapshot", "存檔快照")}</dt>
                       <dd>
                         <a href={m.archive_url} target="_blank" rel="noreferrer">
                           {m.archive}
@@ -2090,7 +2137,7 @@ function Details({
                       </dd>
                       {recordNote ? (
                         <>
-                          <dt>{t("Record note", "原始记录备注")}</dt>
+                          <dt>{t("Record note", "原始記錄備註")}</dt>
                           <dd className="original-text">{recordNote}</dd>
                         </>
                       ) : null}
@@ -2103,7 +2150,7 @@ function Details({
             <p>
               {t(
                 "No score matches the selected benchmark and configuration filters.",
-                "所选榜单与配置筛选没有匹配分数。",
+                "所選榜單與配置篩選沒有匹配分數。",
               )}
             </p>
           )}
@@ -2126,20 +2173,20 @@ function Method({
   const mix = data.conventions.standardTokenMix;
   return (
     <section className="method-page">
-      <p className="eyebrow">{t("How to read the data", "如何理解这些数据")}</p>
-      <h1>{t("Every number has a story.", "每个数字，都有依据。")}</h1>
+      <p className="eyebrow">{t("How to read the data", "如何理解這些資料")}</p>
+      <h1>{t("Every number has a story.", "每個數字，都有依據。")}</h1>
       <p className="method-lead">
         {t(
           "Our contribution is the real price axis. Capability scores come from independent leaderboards, with their original context preserved.",
-          "本项目的核心是可信的真实单价轴。能力分数引用独立榜单，并保留原始评测语境。",
+          "本專案的核心是可信的真實單價軸。能力分數引用獨立榜單，並保留原始評測語境。",
         )}
       </p>
       <div className="big-formula">
-        <span>{t("Real unit price", "真实单价")}</span>
+        <span>{t("Real unit price", "真實單價")}</span>
         <strong>
           {t(
             "Monthly fee ÷ usable monthly tokens",
-            "订阅月费 ÷ 每月实际可用 token",
+            "訂閱月費 ÷ 每月實際可用 token",
           )}
         </strong>
         <small>USD / 1,000,000 tokens</small>
@@ -2147,89 +2194,89 @@ function Method({
       <div className="method-grid">
         <article>
           <h2>
-            01 <span>{t("A floor, not a promise", "价格下限")}</span>
+            01 <span>{t("A floor, not a promise", "價格下限")}</span>
           </h2>
           <p>
             {t(
               "Allowances assume saturated use. Lower usage increases your effective price. All token types count equally: input, output, cache reads, and cache writes in measured totals. We do not adjust for tokenizer differences or utilization.",
-              "额度按饱和使用估算；实际使用不足时单价更高。输入、输出、缓存读写一视同仁，实测采用工具上报 total。不进行分词器或利用率二阶修正。",
+              "額度按飽和使用估算；實際使用不足時單價更高。輸入、輸出、快取讀寫一視同仁，實測採用工具上報 total。不進行分詞器或利用率二階修正。",
             )}
           </p>
           <p>
             {t(
               `A month defaults to ${data.conventions.monthWeeks} weeks. Kimi has an independent monthly pool equal to five weekly pools; Droid's month is 2× its weekly allowance. Model allowances within the same plan are alternatives and must not be summed.`,
-              `默认月为 ${data.conventions.monthWeeks} 周；Kimi 独立月池等于周池的 5 倍；Droid 月额度为周额度的 2 倍。同套餐不同模型额度为替代关系，不可相加。`,
+              `預設月為 ${data.conventions.monthWeeks} 周；Kimi 獨立月池等於周池的 5 倍；Droid 月額度為周額度的 2 倍。同套餐不同模型額度為替代關係，不可相加。`,
             )}
           </p>
         </article>
         <article>
           <h2>
-            02 <span>{t("One comparison workload", "统一比较负载")}</span>
+            02 <span>{t("One comparison workload", "統一比較負載")}</span>
           </h2>
           <p>
             {t(
               "Dollar/credit pools priced at public rates and metered APIs are converted using the same three-part workload; for Anthropic models the input share is priced at the 5-minute cache-write rate. Measured samples that include a token breakdown are converted to list-worth at public prices and then to the channel's workload (Gemini 94% tier for active Gemini subscriptions, low-cache 85% tier for StepFun and legacy Gemini 3.6 Flash, Anthropic for Claude); samples without a breakdown and official token tables keep raw totals and are flagged as not workload-normalized. Vendor dashboard dollars are calibrated from measured usage, not treated as public-price dollars.",
-              "按公开标价记账的美元/credits 池与按量 API，使用统一三段负载折算（Anthropic 档的普通输入份额按 5 分钟缓存写价计）。带 token 分项的实测样本先按公开标价折成美元价值，再按渠道负载档换算（在用 Gemini 订阅用 Gemini 94% 档、阶跃与待下架 Gemini 3.6 Flash 用低缓存 85% 档、Claude 用 Anthropic 档）；缺分项的实测样本与官方绝对 token 表直接采用 raw 合计，网页标注「未折算」。厂商面板额度美元使用实测标定，不当成公开标价美元。",
+              "按公開標價記賬的美元/credits 池與按量 API，使用統一三段負載折算（Anthropic 檔的普通輸入份額按 5 分鐘快取寫價計）。帶 token 分項的實測樣本先按公開標價折成美元價值，再按渠道負載檔換算（在用 Gemini 訂閱用 Gemini 94% 檔、階躍與待下架 Gemini 3.6 Flash 用低快取 85% 檔、Claude 用 Anthropic 檔）；缺分項的實測樣本與官方絕對 token 表直接採用 raw 合計，網頁標註「未折算」。廠商面板額度美元使用實測標定，不當成公開標價美元。",
             )}
           </p>
           <div className="mix-values">
             <span>
               <b>{number(mix.cache * 100, "en", 3)}%</b>
-              {t("Cache reads", "缓存读取")}
+              {t("Cache reads", "快取讀取")}
             </span>
             <span>
               <b>{number(mix.input * 100, "en", 3)}%</b>
-              {t("Fresh input", "普通输入")}
+              {t("Fresh input", "普通輸入")}
             </span>
             <span>
               <b>{number(mix.output * 100, "en", 3)}%</b>
-              {t("Output", "输出")}
+              {t("Output", "輸出")}
             </span>
           </div>
           <p>
             {t(
               "This is a comparison convention, not a measured workload. Cache-write charges are modeled only in the Anthropic workload (input share at the 5-minute cache-write rate); other channels with write fees may still see overstated allowances.",
-              "这是比较基准，不代表实测负载。仅 Anthropic 档单列缓存写入（普通输入份额按 5 分钟缓存写价计），其余另收写入费的渠道仍可能高估可用额度。",
+              "這是比較基準，不代表實測負載。僅 Anthropic 檔單列快取寫入（普通輸入份額按 5 分鐘快取寫價計），其餘另收寫入費的渠道仍可能高估可用額度。",
             )}
           </p>
         </article>
         <article>
           <h2>
-            03 <span>{t("Keep the benchmark context", "保留评测语境")}</span>
+            03 <span>{t("Keep the benchmark context", "保留評測語境")}</span>
           </h2>
           <p>
             {t(
               "Each leaderboard uses one selected snapshot; different benchmark versions are never mixed. Code Arena refers to WebDev Overall, not general coding ability. The default view is each model's highest-score configuration; every archived configuration and the reasoning-effort filter remain available. Harness, reasoning effort, service mode, and known score intervals are retained.",
-              "每张榜单使用一份选定快照，不混合不同版本的分数。Code Arena 指 WebDev Overall，不代表通用编程能力。默认取每个模型的最高分配置；全部存档配置和推理强度筛选仍可切换。保留框架、推理强度、模式与已知分数区间。",
+              "每張榜單使用一份選定快照，不混合不同版本的分數。Code Arena 指 WebDev Overall，不代表通用程式設計能力。預設取每個模型的最高分配置；全部存檔配置和推理強度篩選仍可切換。保留框架、推理強度、模式與已知分數區間。",
             )}
           </p>
           <p>
             {t(
               "Mappings do not verify a subscription’s harness or quota-measurement effort. Missing scores remain missing. Qualitative confidence is not a numerical error bar, and score intervals do not change frontier membership.",
-              "参考映射不验证订阅框架或额度实测强度。缺分不补分。定性置信度不等于数值误差条；分数区间不改变前沿成员。",
+              "參考對映不驗證訂閱框架或額度實測強度。缺分不補分。定性置信度不等於數值誤差條；分數區間不改變前沿成員。",
             )}
           </p>
         </article>
         <article>
           <h2>
-            04 <span>{t("Follow the evidence", "追溯证据")}</span>
+            04 <span>{t("Follow the evidence", "追溯證據")}</span>
           </h2>
           <p>
             {t(
               "High: dashboard back-calculations, controlled saturation measurements, or official absolute-token/credit tables. Medium: usage logs plus quota reports, or official ratios applied to a strong baseline. Low: single reports, third-party summaries, and cross-plan assumptions.",
-              "高：面板反推、受控饱和实测、官方绝对 token/积分表。中：用量日志与额度口述、官方倍率与高等级基准。低：单一口述、第三方综述与跨套餐假设。",
+              "高：面板反推、受控飽和實測、官方絕對 token/積分表。中：用量日誌與額度口述、官方倍率與高等級基準。低：單一口述、第三方綜述與跨套餐假設。",
             )}
           </p>
           <p>
             {t(
               "Conflicting historical evidence is archived. The adopted decision and its rationale are exposed for every point. Original evidence text is preserved in its source language.",
-              "矛盾的历史证据完整存档。每个点展示采用值、取舍理由及来源，原始证据文字保留原语言。",
+              "矛盾的歷史證據完整存檔。每個點展示採用值、取捨理由及來源，原始證據文字保留原語言。",
             )}
           </p>
         </article>
       </div>
       <section className="method-sources">
-        <h2>{t("Independent leaderboards", "独立榜单来源")}</h2>
+        <h2>{t("Independent leaderboards", "獨立榜單來源")}</h2>
         {Object.entries(data.boards).map(([id, b]) => (
           <a key={id} href={b.url} target="_blank" rel="noreferrer">
             <span>
@@ -2242,7 +2289,7 @@ function Method({
           </a>
         ))}
         <p>
-          {t("Currency conversion: ", "货币换算：")}1 USD ={" "}
+          {t("Currency conversion: ", "貨幣換算：")}1 USD ={" "}
           {data.conventions.usdPerCny} CNY ·{" "}
           {data.conventions.exchangeRate.date} ·{" "}
           <a
@@ -2261,20 +2308,20 @@ function Method({
             target="_blank"
             rel="noreferrer"
           >
-            {t("Full attribution & licensing", "完整署名与许可")}
+            {t("Full attribution & licensing", "完整署名與許可")}
           </a>{" "}
           ·{" "}
           <a href={import.meta.env.BASE_URL + "data/adopted.csv"} download>
-            {t("Download adopted data", "下载采用数据")}
+            {t("Download adopted data", "下載採用資料")}
           </a>{" "}
           ·{" "}
           <a href={import.meta.env.BASE_URL + "data/benchmark-configurations.json"} download>
-            {t("All configurations", "全部评测配置")}
+            {t("All configurations", "全部評測配置")}
           </a>
         </p>
       </section>
       <button className="primary" onClick={onBack}>
-        {t("Explore the data", "探索数据")}
+        {t("Explore the data", "探索資料")}
         <ArrowUpRight size={17} />
       </button>
     </section>
