@@ -409,7 +409,7 @@ export default function App() {
     let cancelled = false;
     // index.html starts this request before the bundle arrives; reuse it.
     const early = (window as { __siteData?: Promise<unknown> }).__siteData;
-    (early ?? fetch("/data/site.json").then((r) => {
+    (early ?? fetch(import.meta.env.BASE_URL + "data/site.json").then((r) => {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return r.json();
     }))
@@ -1445,7 +1445,7 @@ function Explorer({
               {t("Sources & attribution", "来源与署名")}
               <ArrowUpRight size={12} />
             </a>
-            <a href="/data/points.json" download>
+            <a href={import.meta.env.BASE_URL + "data/points.json"} download>
               {t("Open data", "开放数据")}
               <ArrowUpRight size={12} />
             </a>
@@ -1756,7 +1756,7 @@ function Explorer({
                 "benchmark-points.json",
                 "conventions.json",
               ].map((f) => (
-                <a key={f} href={"/data/" + f} download>
+                <a key={f} href={import.meta.env.BASE_URL + "data/" + f} download>
                   <DownloadSimple />
                   {f}
                   <ArrowUpRight />
@@ -2250,11 +2250,11 @@ function Method({
             {t("Full attribution & licensing", "完整署名与许可")}
           </a>{" "}
           ·{" "}
-          <a href="/data/adopted.csv" download>
+          <a href={import.meta.env.BASE_URL + "data/adopted.csv"} download>
             {t("Download adopted data", "下载采用数据")}
           </a>{" "}
           ·{" "}
-          <a href="/data/benchmark-configurations.json" download>
+          <a href={import.meta.env.BASE_URL + "data/benchmark-configurations.json"} download>
             {t("All configurations", "全部评测配置")}
           </a>
         </p>

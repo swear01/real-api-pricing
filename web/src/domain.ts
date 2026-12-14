@@ -991,7 +991,11 @@ const MAPPING_NOTE_ZH: Record<string, string> = {
 export const mappingNoteLabel = (note: string, lang: string) =>
   lang === "zh" ? (MAPPING_NOTE_ZH[note] ?? note) : note;
 export const safeUrl = (url: string) =>
-  /^https?:\/\//i.test(url) || url.startsWith("/data/") ? url : undefined;
+  /^https?:\/\//i.test(url)
+    ? url
+    : url.startsWith("/data/")
+      ? (import.meta.env?.BASE_URL ?? "/") + url.slice(1)
+      : undefined;
 /** First URL inside a source text (same match regex as build-data.mjs — the
     character class already excludes CJK and fullwidth punctuation), with
     trailing ASCII sentence punctuation trimmed so the href is clean. */
