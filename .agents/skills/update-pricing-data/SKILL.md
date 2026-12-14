@@ -1,0 +1,64 @@
+---
+name: update-pricing-data
+description: End-to-end workflow for updating AI model pricing, subscription token quotas, retired model filters, i18n translations, and deploying to GitHub Pages in this repository. Use when adding new models or subscription tiers, updating quota measurements, syncing upstream Fei-Craft/real-api-pricing, or verifying and deploying dataset changes.
+---
+
+# Update Pricing Data
+
+Follow this workflow whenever modifying adopted pricing or subscription quota data in this fork.
+
+## Core Rule: Never Hand-Edit Generated Files
+
+- **Edit source**: `scripts/build_adopted.py`, `data/i18n/adopted.en.json`, and `web/src/`
+- **Never commit generated outputs** (`.github/workflows/deploy-pages.yml` rebuilds them in CI, keeping the fork clean for upstream sync):
+  - `data/adopted.csv`
+  - `derived/`
+  - `web/public/data/`, `web/dist/`
+
+## Step-by-Step SOP
+
+### 1. Check Conventions & Model Scores
+- Read `CONVENTIONS.md` and `data/conventions.json` for workload mixes (`standardTokenMix` 97%, `geminiTokenMix` 94%, `anthropicTokenMix` 97% with 5m cache write) and `monthWeeks = 4`.
+- Verify the target `served_model` exists in `scripts/compute.py` (`DISPLAY`) and `data/research/scores-*.json` so it appears on Pareto charts.
+
+### 2. Edit `scripts/build_adopted.py`
+- **Direct measurements / USD pools**: Add to `SUBS` with `(plan_id, plan_name, price, currency, served_model, monthly_yi, confidence, source, decision_note)`.
+- **Derived models on same plan**: Add to `DERIVED` with `(plan_id, anchor_model, new_model, ratio, confidence, note, is_main)`.
+- **Dates**: Add `DATA_DATES[(plan_id, served_model)]` (format `YYYY-MM-DD` or `YYYY-MM-DD~YYYY-MM-DD`, kind `"sample"` / `"official"` / `"derived"`) or `DATA_DATE_INHERIT`.
+- **Workload classification**: Ensure `workload_of(pid, billing, model)` returns `"anthropic"` for Claude models, `"gemini"` for Gemini subscriptions, `"standard"` for 97%-cache USD/credit pools, or `"measured"` for raw totals without breakdown.
+- **Retiring old models**: Add superseded model IDs to `RETIRED_MODELS` near the end of `main()` so internal `DERIVED` anchor chains remain intact while `adopted.csv` stays clean.
+
+### 3. Rebuild Dataset & Sync i18n
+```sh
+python3 scripts/build_adopted.py
+python3 scripts/compute.py
+python3 scripts/checks/verify_i18n.py --sync
+```
+- If `verify_i18n.py --sync` reports empty `"en"` entries in `data/i18n/adopted.en.json`, translate them (matching numbers exactly between `zh` and `en`), then re-run:
+```sh
+python3 scripts/checks/verify_i18n.py
+```
+
+### 4. Verify Website Snapshot, Tests & Build
+```sh
+node scripts/lib/build-site-data.mjs
+npm --prefix web test
+npm --prefix web run build -- --base=/real-api-pricing/
+```
+- Note: If you removed or retired a model referenced by `web/src/domain.test.ts`, update or guard (`t.skip`) that test case.
+
+### 5. Clean Generated Files & Deploy
+```sh
+git checkout -- data/adopted.csv derived/
+git add scripts/build_adopted.py data/i18n/adopted.en.json
+git commit -m "Data: <concise summary>"
+git push origin main
+```
+- `.github/workflows/deploy-pages.yml` automatically runs `build_adopted.py`, `compute.py`, `build-site-data.mjs`, `vite build --base=/real-api-pricing/`, and deploys `web/dist` to GitHub Pages.
+
+### 6. Syncing Upstream Updates
+```sh
+git fetch upstream
+git rebase upstream/main
+# Resolve any conflicts in scripts/build_adopted.py, then re-run Steps 3–5.
+```
