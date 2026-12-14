@@ -2056,6 +2056,12 @@ DERIVED = [
     # Cursor：池按 compute cost 计（官方），Composer 2.5 标价 $0.5/$0.2/$2.5；Grok 4.5 与 4.6 同价
     ("cursor_ultra", "grok-4.6", "composer-2.5", RATIO_COMPOSER, "medium", f"旧80亿基准→77.37亿×统一标准负载倍率{RATIO_COMPOSER:.6f}；随round8标准中间值联动，非Composer实测；见cursor-adoption-round8-2026-09-06.json", True),
     ("cursor_ultra", "grok-4.6", "grok-4.5", 1.0, "medium", "旧80亿→77.37亿，继承round8标准基准；Cursor官方models-and-pricing两模型同价，非Grok4.5独立实测；不采用xAI公开API缓存价差；见cursor-adoption-round8-2026-09-06.json", False),
+    ("cursor_pro", "grok-4.6", "grok-4.5", 1.0, "low", "沿用同套餐 Grok 4.6 基准（同属 Cursor Models 池同价），非独立实测", False),
+    ("cursor_pro_plus", "grok-4.6", "grok-4.5", 1.0, "low", "沿用同套餐 Grok 4.6 基准（同属 Cursor Models 池同价），非独立实测", False),
+    ("cursor_ultra", "grok-4.6", "grok-4.7", 1.0, "low", "Grok 4.7 与 4.6 官方三段标价相同（$0.5/$2/$6），沿用同套餐 Grok 4.6 Cursor Models 池基准，非独立实测", False),
+    ("cursor_ultra_fast", "grok-4.6", "grok-4.7", 1.0, "low", "Grok 4.7 与 4.6 官方三段标价相同（$0.5/$2/$6），沿用同套餐 Grok 4.6 Cursor Models 池基准，非独立实测", False),
+    ("cursor_pro", "grok-4.6", "grok-4.7", 1.0, "low", "Grok 4.7 与 4.6 官方三段标价相同（$0.5/$2/$6），沿用同套餐 Grok 4.6 Cursor Models 池基准，非独立实测", False),
+    ("cursor_pro_plus", "grok-4.6", "grok-4.7", 1.0, "low", "Grok 4.7 与 4.6 官方三段标价相同（$0.5/$2/$6），沿用同套餐 Grok 4.6 Cursor Models 池基准，非独立实测", False),
     ("cursor_pro", "grok-4.6", "composer-2.5", RATIO_COMPOSER, "medium", "Standard：官方Cursor三段价混合比；旧12.079亿用舍入倍率2.57，现保留完整精度", True),
     ("cursor_pro_plus", "grok-4.6", "composer-2.5", RATIO_COMPOSER, "low", f"旧21.33亿基准→20.63亿×统一标准负载倍率{RATIO_COMPOSER:.6f}；随round8的Ultra77.37×800/3000联动，保留跨档假设；见cursor-adoption-round8-2026-09-06.json", False),
     *[(pid, "claude-opus-5.5", model,
@@ -2069,7 +2075,14 @@ DERIVED = [
           ("gpt-5.6-luna", blended(*GPT56_LUNA_LIST)),
           ("gpt-6.1-sol", blended(*GPT61_SOL_LIST)),
           ("gemini-4-neon", blended(0.15, 3.0, 15.0)),
+          ("gemini-4-hydrogen", blended(0.075, 1.5, 7.5)),
       )],
+    # Gemini 4 Hydrogen：官方付费标价 $0.075/$1.50/$7.50 为 Gemini 4 Neon（$0.15/$3/$15）的 0.5×，按 2.0× 标价比从各订阅 Neon 基准派生
+    *[(pid, "gemini-4-neon", "gemini-4-hydrogen",
+       blended_gemini(0.15, 3.0, 15.0) / blended_gemini(0.075, 1.5, 7.5),
+       "low",
+       f"由同套餐 Gemini 4 Neon 基准按官方标价比 2.0×（Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15）派生，非独立实测", False)
+      for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us", "devin_pro", "devin_max")],
     # xAI：订阅面板额度与公开API标价不同；4.5暂按同订阅4.6额度，非API同价断言
     ("supergrok_heavy", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设51.6亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
     ("supergrok", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设5.16亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
@@ -2391,7 +2404,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
                                 ("devin_pro", "claude-sonnet-5.5"), ("devin_pro", "claude-haiku-5.5"),
                                 ("devin_pro", "claude-fable-5.1"), ("devin_pro", "claude-opus-5.5")):
         return "anthropic"
-    if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.1-sol", "gemini-4-neon"):
+    if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.1-sol", "gemini-4-neon", "gemini-4-hydrogen"):
         return "standard"
     if pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol"):
         return "standard"
@@ -2399,7 +2412,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid.startswith("stepfun_") or (pid, model) == ("google_ai_pro_us", "gemini-3.6-flash"):
         return "lowCache"
-    if pid.startswith("google_") or (pid, model) in (("devin_max", "gemini-4-carbon"), ("devin_max", "gemini-4-neon"), ("devin_pro", "gemini-4-neon")):
+    if pid.startswith("google_") or (pid, model) in (("devin_max", "gemini-4-carbon"), ("devin_max", "gemini-4-neon"), ("devin_max", "gemini-4-hydrogen"), ("devin_pro", "gemini-4-neon"), ("devin_pro", "gemini-4-hydrogen")):
         return "gemini"
     if pid in ("supergrok", "supergrok_plus", "supergrok_heavy"):
         return "standard"

@@ -1687,6 +1687,26 @@
       "en": "Old 8B→7.737B, inheriting the round8 standard baseline; Cursor's official models-and-pricing lists the two models at the same price — not an independent Grok 4.5 measurement; the xAI public-API cache price gap not adopted; see cursor-adoption-round8-2026-09-06.json"
     },
     {
+      "zh": "由同套餐 grok-4.6 4.7 亿 × 1.0",
+      "en": "Derived from same-plan grok-4.6 470M × 1.0"
+    },
+    {
+      "zh": "沿用同套餐 Grok 4.6 基准（同属 Cursor Models 池同价），非独立实测",
+      "en": "Reuses same-plan Grok 4.6 baseline (same Cursor Models pool price), not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 grok-4.6 20.632 亿 × 1.0",
+      "en": "Derived from same-plan grok-4.6 2.0632B × 1.0"
+    },
+    {
+      "zh": "Grok 4.7 与 4.6 官方三段标价相同（$0.5/$2/$6），沿用同套餐 Grok 4.6 Cursor Models 池基准，非独立实测",
+      "en": "Grok 4.7 has the same official three-part list prices ($0.5/$2/$6) as 4.6; reuses same-plan Grok 4.6 Cursor Models pool baseline, not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 grok-4.6 30.74 亿 × 1.0",
+      "en": "Derived from same-plan grok-4.6 3.074B × 1.0"
+    },
+    {
       "zh": "由同套餐 grok-4.6 4.7 亿 × 2.5799086757990866",
       "en": "Derived from same-plan grok-4.6 470M × 2.5799086757990866"
     },
@@ -1727,6 +1747,10 @@
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 1.4179357021996617"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 2.8358714043993234",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 2.8358714043993234"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 2.0",
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 2.0"
     },
@@ -1751,6 +1775,10 @@
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 1.4179357021996617"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 2.8358714043993234",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 2.8358714043993234"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 2.0",
       "en": "Derived from same-plan claude-opus-5.5 896M × 2.0"
     },
@@ -1773,6 +1801,34 @@
     {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 1.4179357021996617",
       "en": "Derived from same-plan claude-opus-5.5 896M × 1.4179357021996617"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 2.8358714043993234",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 2.8358714043993234"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 9.23 亿 × 2.0",
+      "en": "Derived from same-plan gemini-4-neon 923M × 2.0"
+    },
+    {
+      "zh": "由同套餐 Gemini 4 Neon 基准按官方标价比 2.0×（Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15）派生，非独立实测",
+      "en": "Derived from same-plan Gemini 4 Neon baseline by official list price ratio 2.0× (Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15), not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 56.29 亿 × 2.0",
+      "en": "Derived from same-plan gemini-4-neon 5.629B × 2.0"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 183.91 亿 × 2.0",
+      "en": "Derived from same-plan gemini-4-neon 18.391B × 2.0"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 2.02 亿 × 2.0",
+      "en": "Derived from same-plan gemini-4-neon 202M × 2.0"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 21.0 亿 × 2.0",
+      "en": "Derived from same-plan gemini-4-neon 2.1B × 2.0"
     },
     {
       "zh": "由同套餐 grok-4.6 51.6 亿 × 1.0",
