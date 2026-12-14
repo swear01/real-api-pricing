@@ -1022,94 +1022,116 @@ function Explorer({
                         className="config-select effort-dropdown"
                         style={{ position: "relative" }}
                       >
-                        <summary
-                          style={{
-                            listStyle: "none",
-                            cursor: "pointer",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: "6px",
-                            padding: "6px 12px",
-                            borderRadius: "8px",
-                            border: "1px solid var(--border, rgba(128,128,128,0.28))",
-                            fontSize: "13px",
-                            userSelect: "none",
-                          }}
-                        >
-                          <span>
-                            {state.effort.length === 0
-                              ? t("Thinking: All", "思考强度：全部")
-                              : `${t("Thinking", "思考强度")}: ${state.effort
-                                  .map((v) => (v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)))
-                                  .join(", ")}`}
-                          </span>
-                          <span aria-hidden="true" style={{ fontSize: "10px", opacity: 0.7 }}>▾</span>
-                        </summary>
-                        <div
-                          role="group"
-                          aria-label={t("Reasoning effort", "推理强度")}
-                          style={{
-                            position: "absolute",
-                            right: 0,
-                            top: "calc(100% + 4px)",
-                            zIndex: 50,
-                            minWidth: "170px",
-                            padding: "8px",
-                            borderRadius: "10px",
-                            border: "1px solid var(--border, rgba(128,128,128,0.28))",
-                            background: "var(--surface, var(--bg, #ffffff))",
-                            boxShadow: "0 8px 24px rgba(0,0,0,0.14)",
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "4px",
-                          }}
-                        >
-                          {opts.effort.map((v) => {
-                            const checked = state.effort.includes(v);
-                            return (
-                              <label
-                                key={v}
+                        {(() => {
+                          const EFFORT_ORDER = ["unknown", "default", "low", "medium", "high", "xhigh", "max"];
+                          const sortedEfforts = [...opts.effort].sort(
+                            (a, b) => (EFFORT_ORDER.indexOf(a) === -1 ? 99 : EFFORT_ORDER.indexOf(a)) - (EFFORT_ORDER.indexOf(b) === -1 ? 99 : EFFORT_ORDER.indexOf(b)),
+                          );
+                          const isAll = state.effort.length === 0 || state.effort.length === sortedEfforts.length;
+                          const selectedOrdered = sortedEfforts.filter((v) => state.effort.includes(v));
+                          return (
+                            <>
+                              <summary
                                 style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  gap: "8px",
-                                  padding: "4px 6px",
-                                  borderRadius: "6px",
-                                  fontSize: "13px",
+                                  listStyle: "none",
                                   cursor: "pointer",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "6px",
+                                  padding: "6px 12px",
+                                  borderRadius: "8px",
+                                  border: "1px solid var(--border, rgba(128,128,128,0.28))",
+                                  fontSize: "13px",
                                   userSelect: "none",
                                 }}
                               >
-                                <input
-                                  type="checkbox"
-                                  checked={checked}
-                                  onChange={() => toggleFilter("effort", v)}
-                                  style={{ margin: 0 }}
-                                />
-                                <span>{v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)}</span>
-                              </label>
-                            );
-                          })}
-                          {state.effort.length > 0 && (
-                            <button
-                              type="button"
-                              onClick={() => patch({ effort: [] })}
-                              style={{
-                                marginTop: "4px",
-                                padding: "4px 6px",
-                                fontSize: "12px",
-                                textAlign: "left",
-                                border: "none",
-                                borderTop: "1px solid var(--border, rgba(128,128,128,0.2))",
-                                background: "transparent",
-                                cursor: "pointer",
-                                opacity: 0.8,
-                              }}
-                            >
-                              {t("All levels", "显示全部强度")}
-                            </button>
-                          )}
-                        </div>
+                                <span>
+                                  {isAll
+                                    ? t("Thinking: All", "思考强度：全部")
+                                    : `${t("Thinking", "思考强度")}: ${selectedOrdered
+                                        .map((v) => (v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)))
+                                        .join(", ")}`}
+                                </span>
+                                <span aria-hidden="true" style={{ fontSize: "10px", opacity: 0.7 }}>▾</span>
+                              </summary>
+                              <div
+                                role="group"
+                                aria-label={t("Reasoning effort", "推理强度")}
+                                style={{
+                                  position: "absolute",
+                                  right: 0,
+                                  top: "calc(100% + 4px)",
+                                  zIndex: 50,
+                                  minWidth: "170px",
+                                  padding: "8px",
+                                  borderRadius: "10px",
+                                  border: "1px solid var(--border, rgba(128,128,128,0.28))",
+                                  background: "var(--surface, var(--bg, #ffffff))",
+                                  boxShadow: "0 8px 24px rgba(0,0,0,0.14)",
+                                  display: "flex",
+                                  flexDirection: "column",
+                                  gap: "4px",
+                                }}
+                              >
+                                {sortedEfforts.map((v) => {
+                                  const checked = isAll || state.effort.includes(v);
+                                  const handleToggle = () => {
+                                    if (isAll) {
+                                      patch({ effort: sortedEfforts.filter((x) => x !== v) });
+                                    } else if (state.effort.includes(v)) {
+                                      patch({ effort: state.effort.filter((x) => x !== v) });
+                                    } else {
+                                      const next = [...state.effort, v];
+                                      patch({ effort: next.length === sortedEfforts.length ? [] : next });
+                                    }
+                                  };
+                                  return (
+                                    <label
+                                      key={v}
+                                      style={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        gap: "8px",
+                                        padding: "4px 6px",
+                                        borderRadius: "6px",
+                                        fontSize: "13px",
+                                        cursor: "pointer",
+                                        userSelect: "none",
+                                      }}
+                                    >
+                                      <input
+                                        type="checkbox"
+                                        checked={checked}
+                                        onChange={handleToggle}
+                                        style={{ margin: 0 }}
+                                      />
+                                      <span>{v === "unknown" ? t("Unspecified", "未标") : (effortLabel(v, state.lang) ?? v)}</span>
+                                    </label>
+                                  );
+                                })}
+                                {!isAll && (
+                                  <button
+                                    type="button"
+                                    onClick={() => patch({ effort: [] })}
+                                    style={{
+                                      marginTop: "4px",
+                                      padding: "4px 6px",
+                                      fontSize: "12px",
+                                      textAlign: "left",
+                                      border: "none",
+                                      borderTop: "1px solid var(--border, rgba(128,128,128,0.2))",
+                                      background: "transparent",
+                                      cursor: "pointer",
+                                      opacity: 0.8,
+                                    }}
+                                  >
+                                    {t("All levels", "显示全部强度")}
+                                  </button>
+                                )}
+                              </div>
+                            </>
+                          );
+                        })()}
                       </details>
                       <p className="view-context">
                         <span>
