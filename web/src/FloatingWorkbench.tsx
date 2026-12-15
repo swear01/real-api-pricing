@@ -281,7 +281,7 @@ export default memo(function FloatingWorkbench({
   const [planSearch, setPlanSearch] = useState("");
   const [planChannel, setPlanChannel] = useState("all");
   const [planBillingScope, setPlanBillingScope] = useState<"all" | "subscription" | "metered">("all");
-  const [planFeeTier, setPlanFeeTier] = useState<string>("all");
+  const [planFeeTiers, setPlanFeeTiers] = useState<string[]>([]);
 
   const barRef = useRef<HTMLDivElement>(null);
   const modelsBtnRef = useRef<HTMLButtonElement>(null);
@@ -433,15 +433,15 @@ export default memo(function FloatingWorkbench({
     [zh],
   );
   const visiblePlans = useMemo(() => {
-    const activeTier = feeTiers.find((t) => t.id === planFeeTier) ?? feeTiers[0];
+    const activeTiers = feeTiers.filter((t) => planFeeTiers.includes(t.id));
     return planCatalog.items.filter(
       (p) =>
         (planChannel === "all" || p.channel === planChannel) &&
         (planBillingScope === "all" || p.billing === planBillingScope) &&
-        (planFeeTier === "all" || (p.billing === "subscription" && p.fee !== null && activeTier.match(p.fee))) &&
+        (activeTiers.length === 0 || (p.billing === "subscription" && p.fee !== null && activeTiers.some((t) => t.match(p.fee!)))) &&
         planTokens.every((tk) => p.search.includes(tk)),
     );
-  }, [planCatalog.items, planChannel, planBillingScope, planFeeTier, feeTiers, planTokens]);
+  }, [planCatalog.items, planChannel, planBillingScope, planFeeTiers, feeTiers, planTokens]);
 
   const visibleSubPlans = useMemo(
     () => visiblePlans.filter((p) => p.billing === "subscription"),
@@ -918,7 +918,7 @@ export default memo(function FloatingWorkbench({
                   aria-pressed={planBillingScope === val}
                   onClick={() => {
                     setPlanBillingScope(val);
-                    if (val === "metered") setPlanFeeTier("all");
+                    if (val === "metered") setPlanFeeTiers([]);
                   }}
                 >
                   {label}
@@ -932,20 +932,31 @@ export default memo(function FloatingWorkbench({
           <div className="lg-fee-strip">
             <span className="lg-fee-label">{zh ? "訂閱金額" : "Sub fee"}</span>
             <div className="lg-seg lg-fee-seg" role="group" aria-label={zh ? "依訂閱月費篩選" : "Filter by subscription fee"}>
-              {feeTiers.map((tier) => (
-                <button
-                  key={tier.id}
-                  type="button"
-                  className={planFeeTier === tier.id ? "is-active" : undefined}
-                  aria-pressed={planFeeTier === tier.id}
-                  onClick={() => {
-                    setPlanFeeTier(tier.id);
-                    if (tier.id !== "all" && planBillingScope === "all") setPlanBillingScope("subscription");
-                  }}
-                >
-                  {tier.label}
-                </button>
-              ))}
+              {feeTiers.map((tier) => {
+                const isAll = tier.id === "all";
+                const active = isAll ? planFeeTiers.length === 0 : planFeeTiers.includes(tier.id);
+                return (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    className={active ? "is-active" : undefined}
+                    aria-pressed={active}
+                    onClick={() => {
+                      if (isAll) {
+                        setPlanFeeTiers([]);
+                        return;
+                      }
+                      const next = planFeeTiers.includes(tier.id)
+                        ? planFeeTiers.filter((x) => x !== tier.id)
+                        : [...planFeeTiers, tier.id];
+                      setPlanFeeTiers(next);
+                      if (next.length > 0 && planBillingScope === "all") setPlanBillingScope("subscription");
+                    }}
+                  >
+                    {tier.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
@@ -1221,20 +1232,31 @@ export default memo(function FloatingWorkbench({
           <div className="lg-fee-strip">
             <span className="lg-fee-label">{zh ? "訂閱金額" : "Sub fee"}</span>
             <div className="lg-seg lg-fee-seg" role="group" aria-label={zh ? "依訂閱月費篩選" : "Filter by subscription fee"}>
-              {feeTiers.map((tier) => (
-                <button
-                  key={tier.id}
-                  type="button"
-                  className={planFeeTier === tier.id ? "is-active" : undefined}
-                  aria-pressed={planFeeTier === tier.id}
-                  onClick={() => {
-                    setPlanFeeTier(tier.id);
-                    if (tier.id !== "all" && planBillingScope === "all") setPlanBillingScope("subscription");
-                  }}
-                >
-                  {tier.label}
-                </button>
-              ))}
+              {feeTiers.map((tier) => {
+                const isAll = tier.id === "all";
+                const active = isAll ? planFeeTiers.length === 0 : planFeeTiers.includes(tier.id);
+                return (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    className={active ? "is-active" : undefined}
+                    aria-pressed={active}
+                    onClick={() => {
+                      if (isAll) {
+                        setPlanFeeTiers([]);
+                        return;
+                      }
+                      const next = planFeeTiers.includes(tier.id)
+                        ? planFeeTiers.filter((x) => x !== tier.id)
+                        : [...planFeeTiers, tier.id];
+                      setPlanFeeTiers(next);
+                      if (next.length > 0 && planBillingScope === "all") setPlanBillingScope("subscription");
+                    }}
+                  >
+                    {tier.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
