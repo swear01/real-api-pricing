@@ -100,30 +100,33 @@ assert configuration(dict(boardId="arena_code", model="a", variantLabel="a-xHigh
 assert not any(c["board"] == "open_design_arena" for c in configs)
 assert indexed["deepseek_v41_flash_offpeak::deepseek-v4.1-flash"]["real_usd_per_mtok"] == 0.00966
 assert indexed["deepseek_v41_flash_peak::deepseek-v4.1-flash"]["real_usd_per_mtok"] == 0.01932
-# DeepSeek V4.1 Flash 1017 (2026-10-17) is a dated build of the same served model;
-# its AA v5.0.2 and official Terminal-Bench 4.1 rows map to deepseek-v4.1-flash, while older models
-# absent from the AA v5.0.2 snapshot (such as GPT-6 Astra) stay unscored on AA v5.0.2.
-assert indexed["opencode_go::deepseek-v4.1-flash"]["aa_intelligence_index__score"] == 32.4042
+# DeepSeek V4.1 Flash 1017 (2026-10-17) is a dated build of the same served model; its official
+# Terminal-Bench 4.1 row maps to deepseek-v4.1-flash. AA v5.1 (2026-12-18) no longer lists the 1017
+# build, so it stays unscored there rather than borrowing the separate 1214 served model's score;
+# older models absent from the AA snapshot (such as GPT-6 Astra) stay unscored too.
+assert indexed["opencode_go::deepseek-v4.1-flash"]["aa_intelligence_index__score"] is None
+assert indexed["opencode_go::deepseek-v4.1-flash-1214"]["aa_intelligence_index__score"] == 37.6697
+assert indexed["opencode_go::deepseek-v4.1-flash-1214"]["terminal_bench_4__score"] == 56.97
 assert indexed["opencode_go::deepseek-v4.1-flash"]["terminal_bench_4__score"] == 38.48
 assert indexed["opencode_go::deepseek-v4.1-flash"]["terminal_bench_4__score_is_self_reported"] is False
 assert indexed["chatgpt_plus::gpt-6-astra"]["aa_intelligence_index__score"] is None
-assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__score"] == 59.125
+assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__score"] == 55.1326
 assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__configuration_count"] == 5
-assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_intelligence_index__score"] == 40.3986
+assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_intelligence_index__score"] == 36.4501
 assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_terminal_bench_4__score"] == 44.4444
 # AA-Omniscience v1.1 (Net Score, -100..100) and FrontierCS 2 (FCI, agent board).
 omni = [c for c in configs if c["board"] == "aa_omniscience"]
-assert len(omni) == 83 and any(c["score"] < 0 for c in omni)
+assert len(omni) == 87 and any(c["score"] < 0 for c in omni)
 assert indexed["claude_pro::claude-opus-5.5"]["aa_omniscience__score"] > 0
 fcs2 = [c for c in configs if c["board"] == "frontier_cs_2"]
-assert len(fcs2) == 25 and all(c["agent_harness"] for c in fcs2)
-assert all(c["mean_cost_usd_per_task"] is not None for c in fcs2)
-assert indexed["openai_astra62_api::gpt-6.2-astra"]["frontier_cs_2__score"] == 61.1
+assert len(fcs2) == 29 and all(c["agent_harness"] for c in fcs2)
+# FrontierCS 2 publishes no COST entry for MiniMax M4 and Step 5 (added 2026-12-16); every other row carries one.
+assert {c["variant"] for c in fcs2 if c["mean_cost_usd_per_task"] is None} == {"Claude Code - MiniMax M4", "Codex CLI - Step 5"}
+assert indexed["openai_astra62_api::gpt-6.2-astra"]["frontier_cs_2__score"] == 63.5
 # Archived reasoningEffort fields win over display labels, and "Max" in a Qwen model
 # name never leaks into reasoning_effort when no effort suffix is declared.
 assert next(c for c in configs if c["board"] == "aa_coding_agent_index" and c["model"] == "kimi-k3.1-pro")["reasoning_effort"] == "max"
 assert next(c for c in configs if c["board"] == "aa_intelligence_index" and c["model"] == "qwen4-max")["reasoning_effort"] is None
 assert next(c for c in configs if c["board"] == "aa_coding_agent_index" and c["model"] == "qwen3.8-max")["reasoning_effort"] is None
-assert next(c for c in configs if c["board"] == "deepswe_1_1" and c["model"] == "qwen3.8-max")["reasoning_effort"] == "xhigh"
 assert next(c for c in configs if c["board"] == "frontier_cs_2" and c["model"] == "qwen4-max")["reasoning_effort"] is None
 print(f"PASS: {len(configs)} configurations preserved, {len(links)} explicit mappings, exact modes, source CIs/costs and price inputs verified")

@@ -3,6 +3,21 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-18 · 引入 ModelDial 额度数据、Gemini Helium 上线、榜单刷新（AA v5.1 / TB 4.1 / FrontierCS 2 / Arena）
+
+- **ModelDial 采纳规则**（维护者 2026-12-18 授权使用其额度数据；原始表与逐行来源见 `data/research/modeldial-subscriptions-2026-12-18.json`）：ModelDial「平均月」= 52/12 周，统一 × `4/(52/12) = 12/13` 换成本项目 4 周月；其 OpenAI 美元列与本项目同为 97/2.5/0.5 负载，可直接 ÷ 本项目混合价换算。**本项目已有 high/medium 实测的行不覆盖**，只作交叉对照；无数据或其样本明显更新、更受控时才采纳，置信度最高 medium。Kimi（K3.1 Pro/K3 比 0.953 与本项目 high 实测 0.655 冲突）、Grok、Step（与本项目完全一致）仅作对照不采。
+- **ChatGPT（替换旧「同标价沿用 / 按标价比」派生）**：
+  - Plus：`gpt-6.3-astra` 1.988 → **5.015 亿**（low → medium，12-12 隔离账号受控实测）；`gpt-6.2-sol` 15.16 → **10.721 亿**（low → medium，11-20 基线 × 官方 11-26 计量修正 -20%，Wokey 混合流量印证）；`gpt-6.2-astra` 1.988 → **2.393 亿**（low → medium，同基线 × -28.6%）。
+  - Pro 10x（$100）：6.3 Astra 22.75 → **27.817**、6.2 Sol 151.6 → **108.595**、6.2 Astra 22.75 → **24.24 亿**（均 low，Pro 档修正后未独立打满 / 按 Pro 200 × 0.5 缩放）。
+  - Pro 20x（$200）：6.3 Astra 47.65 → **55.635 亿**（low → medium，12-18 Pro 200 一手实测）；6.2 Sol 303.2 → **217.19**、6.2 Astra 47.65 → **48.48 亿**（low）。
+  - **新增 `chatgpt_pro_500`（ChatGPT Pro 500，$500/月，此前缺档）**：6.3 Astra **130.355 亿**（medium，12-18 受控 A-B-A 实测，6.3 计量为 6.2 的 1.06×）、6.2 Sol **521.421 亿**、6.2 Astra **116.389 亿**（low）。
+- **Claude Fable 5.2（替换由 Fable 5.1 按标价比 1.25× 派生）**：Max 20x（现名 Ultra）21.6 → **43.783 亿**、Max 5x（现名 Max）10.799 → **22.429 亿**（均 low；Theo 单账号 Ultra 30 天 $3,021 样本 + SemiAnalysis 档比缩放，另有 Max 5 小时窗账单佐证）。注：Anthropic 2026-10-30 将 Max 5x / 20x 改名 Max / Ultra，据报 Ultra 周额度为 Pro 的 10×；本项目 plan_id 暂沿用 `claude_max_5x/20x`，未改名、未改倍数，待官方文档核实。
+- **MiniMax M4（新增 Token Plan Go / Explore / Build 及年付共 6 行，low，measured 负载）**：**1.514 / 4.542 / 18.157 亿/月**（ModelDial 平均月 1.64 / 4.92 / 19.67 亿 × 12/13，raw token、账号实际约 98% 缓存；锚点为 12-03 M4 上线当日 TokenPlanUltra 账号单日实测，Go/Explore 按官方 3×/12× 倍率）。单账号单日，故 low。
+- **Gemini 4 Carbon（Google 三档，low）**：作废旧「Neon × 0.75 标价比」派生，改按 ModelDial 同档 Carbon/Neon token 比（2.08/8.34、10.86/43.44、43.44/173.77）乘本项目 Neon 基准：Pro 6.923 → **2.302**、Ultra 5x 42.218 → **14.072**、Ultra 20x 137.933 → **45.975 亿**。依据：2026-12-01 起 Carbon 计量权重升至标价 3×，AI Pro 另有 Wokey 12/1–12/5 约 $40/周 佐证。`devin_pro × gemini-4-carbon` 维持 0.75 派生不变。
+- **GLM-5.4（GLM Coding Lite / Pro / Max × 新老用户 × 峰/中/谷 共 18 行，low）**：由同套餐同时段 GLM-5.3 基准 × ModelDial 同档 GLM-5.4/5.3 token 比（Lite 1.5226、Pro 1.5197、Max 1.5203）派生，只借比值不借绝对值（ModelDial 用官方积分公式、86.5% 缓存负载）。Pro 新：峰 **18.784** / 平 **28.176** / 谷 **37.568 亿**。
+- **Gemini Helium 上线（2026-12-18）**：新增 `google_ai_helium_api`（标价 $1.50 / 缓存 $0.075 / 输出 $7.50，high）；Gemini App 内 Helium 取代 Hydrogen，Google AI Pro / Ultra 5x / Ultra 20x 三档 `gemini-4-hydrogen` 行下架（仅限这三档），换为 `gemini-helium`，按 Neon 基准 × 标价比 2.0 派生（18.46 / 112.58 / 367.82 亿，low，待实测）。API、Cursor、Devin 的 Hydrogen 行保留。Gemini Titanium（受限预览）、Mistral 5 Flash/Nano（无订阅渠道）暂不收录。
+- **榜单刷新**：AA 换版 v5.0.2 → **v5.1**（`scores-aa-round10-2026-12-18.json`，302 配置；新版整体重标定，GPT-6.2 Astra、GLM-5.3、DeepSeek V4.1 Flash 1017 等被 AA 移出主榜，分数下降不代表模型变差）；Terminal-Bench 4.1 官方榜 12-17（73 行，新增 GPT-6.3 Astra 68.18、DeepSeek 1214 56.97、GLM 5.4 等 5 行）；FrontierCS 2 12-16（29 行，FCI 联合拟合导致既有行整体平移，如 GPT-6.2 Astra 61.1 → 63.5）；Code Arena 12-15（81 行）/ Agent Arena 12-17（61 行）；新增标价文件 `list-prices-dec2026-round2-2026-12-18.json`（Helium、GPT-6.3 Astra、DeepSeek V4.1 Flash 1214）。
+
 ## 2026-12-08 · 采纳 Claude Pro × Sonnet 5.5 维护者本机实测（61.08 → 38.26 亿/月，low → medium）
 
 - **Claude Pro × `claude-sonnet-5.5`（直测替换 Opus 5.5 × 2.0 派生，`low → medium`）**：61.08 → **38.26 亿/月**（`$0.00523/MTok`，Anthropic 档 `$0.2095/MTok`）。维护者本机 Claude Desktop（100% Claude Code，无 Chat/Web/Mobile 用量，按 `message.id` 去重）2026-12-06 19:09 → 12-08 00:26 PT 周进度 `9% → 31%`（**+22pp**），930 次调用（929 次 Sonnet 5.5 + 1 次 Opus 5.5 占 `$0.22`，raw `206.67M`，命中 `98.37%`，写入全为 1h TTL 按 `$4/MTok` 计），段 worth **`$44.09`** → 周池 **`$200.40`** × 4 周 = 月 **`$801.61`** ÷ `$0.2095/MTok` = **38.26 亿/月**（±1pp 整数舍入区间 `36.60–40.08 亿/月`；纯 Sonnet 5.5 `38.07 亿`、5m 缓存写敏感性 `33.88 亿`、raw `37.58 亿` 均留对照）。

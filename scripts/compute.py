@@ -69,6 +69,11 @@ SCORE_FILES = (
     "scores-code-arena-round4-2026-12-03.json",
     "scores-agent-arena-round4-2026-12-03.json",
     "scores-dec2026-supplement-2026-12-14.json",
+    "scores-aa-round10-2026-12-18.json",
+    "scores-terminal-bench41-round2-2026-12-18.json",
+    "scores-frontier-cs2-round2-2026-12-18.json",
+    "scores-code-arena-round5-2026-12-18.json",
+    "scores-agent-arena-round5-2026-12-18.json",
 )
 LIST_PRICE_FILES = (
     "list-prices-2026-09.json",
@@ -80,6 +85,7 @@ LIST_PRICE_FILES = (
     "list-prices-claude55-round1-2026-10-08.json",
     "list-prices-nov2026-round1-2026-11-21.json",
     "list-prices-dec2026-round1-2026-12-02.json",
+    "list-prices-dec2026-round2-2026-12-18.json",
 )
 
 
@@ -98,7 +104,7 @@ DISPLAY = {
     "qwen3.7-plus": "Qwen3.7 Plus", "qwen3.7-flash": "Qwen3.7 Flash", "qwen3.6-plus": "Qwen3.6 Plus", "qwen3.6-max-preview": "Qwen3.6 Max Preview",
     "deepseek-v4.1-flash": "DeepSeek V4.1 Flash", "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214", "deepseek-v4.1-flash-fast": "DeepSeek V4.1 Flash Fast", "deepseek-v4.1-flash-ultrafast": "DeepSeek V4.1 Flash Ultrafast", "deepseek-v4.1-flash-eco": "DeepSeek V4.1 Flash Eco", "deepseek-v4-flash": "DeepSeek V4 Flash", "deepseek-v4-flash-fast": "DeepSeek V4 Flash Fast", "deepseek-v4-pro": "DeepSeek V4 Pro",
     "deepseek-v4-flash-vision-exp": "DeepSeek V4 Flash Vision Exp",
-    "gemini-3.1-pro": "Gemini 3.1 Pro", "gemini-3.6-flash": "Gemini 3.6 Flash", "gemini-3.7-flash": "Gemini 3.7 Flash", "gemini-3.8-flash": "Gemini 3.8 Flash", "gemini-4-argon": "Gemini 4 Argon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-neon": "Gemini 4 Neon", "gemini-4-hydrogen": "Gemini 4 Hydrogen",
+    "gemini-3.1-pro": "Gemini 3.1 Pro", "gemini-3.6-flash": "Gemini 3.6 Flash", "gemini-3.7-flash": "Gemini 3.7 Flash", "gemini-3.8-flash": "Gemini 3.8 Flash", "gemini-4-argon": "Gemini 4 Argon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-neon": "Gemini 4 Neon", "gemini-4-hydrogen": "Gemini 4 Hydrogen", "gemini-helium": "Gemini Helium",
     "gemini-4-argon-contributor": "Gemini 4 Argon Contributor",
     "mimo-v2.5": "MiMo V2.5", "mimo-v2.5-pro": "MiMo V2.5 Pro", "mimo-v2.6-pro": "MiMo V2.6 Pro", "mimo-v2.6-flash": "MiMo V2.6 Flash",
     "mimo-v2.6-pro-ultraspeed": "MiMo V2.6 Pro UltraSpeed", "longcat-2.0": "LongCat 2.0", "longcat-2.5": "LongCat 2.5",

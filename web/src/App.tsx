@@ -1051,7 +1051,7 @@ function Explorer({
                         style={{ position: "relative" }}
                       >
                         {(() => {
-                          const EFFORT_ORDER = ["unknown", "default", "low", "medium", "high", "xhigh", "max"];
+                          const EFFORT_ORDER = ["unknown", "default", "minimal", "low", "medium", "high", "xhigh", "max"];
                           const sortedEfforts = [...opts.effort].sort(
                             (a, b) => (EFFORT_ORDER.indexOf(a) === -1 ? 99 : EFFORT_ORDER.indexOf(a)) - (EFFORT_ORDER.indexOf(b) === -1 ? 99 : EFFORT_ORDER.indexOf(b)),
                           );

@@ -804,7 +804,9 @@ test("Chart search lock overrides the live match set and reports a missing lock"
 });
 test("Chart search model and plan locks cover every matching group uncapped", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    // GLM 5.3 left the AA Intelligence Index with v5.1 (2026-12-18); the official
+    // Terminal-Bench 4.1 board still scores it, so the fixture uses that board.
+    rowsFor(data, { ...defaultState(), board: "terminal_bench_4", configuration: "all" }),
   );
   const modelIds = new Set(
     gs
@@ -888,7 +890,9 @@ test("Model family labels strip only the plan-generation tag", () => {
 });
 test("Model lock labels and coverage are generation-independent", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    // GLM 5.3 left the AA Intelligence Index with v5.1 (2026-12-18); the official
+    // Terminal-Bench 4.1 board still scores it, so the fixture uses that board.
+    rowsFor(data, { ...defaultState(), board: "terminal_bench_4", configuration: "all" }),
   );
   const candidate = searchCandidates(gs, "glm 5.3", "en").models.find(
     (c) => c.value === "glm-5.3",

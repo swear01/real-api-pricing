@@ -1155,20 +1155,72 @@
       "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×12 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier.Annual ¥4690; the monthly comparison fee = annual fee/12 — full-year prepayment required, not a per-month price. Assumes the same-tier annual and monthly plans share the same weekly pool — not a one-time grant of a full year of tokens.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
-      "zh": "由同套餐 claude-fable-5.1 17.28 亿 × 1.2499999999999998",
-      "en": "Derived from same-plan claude-fable-5.1 1.728B × 1.2499999999999998"
+      "zh": "ModelDial 平均月 API 等值 $428.13 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 5.015 亿/月；2026-12-12 Plus 隔离账号实测：30.94M token/$22.73（1× API 计价）对应周额度 -23%，溢出 71M token 计 1,225.42 credits 证实无 2× 长上下文加价；约为 6.2 Astra 的 2.1×（官方口径 3×）；单一来源但为受控实测",
+      "en": "ModelDial average-month API value $428.13 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 501.5M/month; 2026-12-12 isolated Plus account measurement: 30.94M tokens / $22.73 (1× API pricing) used 23% of the weekly allowance; 71M overflow tokens billed 1,225.42 credits, confirming no 2× long-context surcharge; about 2.1× GPT-6.2 Astra (official headline 3×); single source but a controlled measurement"
     },
     {
-      "zh": "由 20x Fable 5.1 采用值按 Fable 5.1/5.2 Anthropic 档混合价比例 1.25× 派生（Fable 5.2 较 5.1 降价 20%），非独立实测",
-      "en": "Derived from Max 20x Fable 5.1 adopted quota by Fable 5.1/5.2 Anthropic-tier blended price ratio 1.25× (Fable 5.2 is 20% cheaper than 5.1), not an independent measurement"
+      "zh": "ModelDial 平均月 API 等值 $2,374.67 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 27.82 亿/月；ModelDial 按其 12-18 Pro 200 实测 × 0.5（$1,096/周→$548/周）缩放，Pro 100 未独立打满",
+      "en": "ModelDial average-month API value $2,374.67 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 2.782B/month; ModelDial scales its 12-18 Pro 200 measurement by 0.5 ($1,096/week → $548/week); Pro 100 not independently exhausted"
     },
     {
-      "zh": "由同套餐 claude-opus-5 78.5 亿 × 0.13756858491769808",
-      "en": "Derived from same-plan claude-opus-5 7.85B × 0.13756858491769808"
+      "zh": "ModelDial 平均月 API 等值 $4,749.33 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 55.63 亿/月；2026-12-18 Pro 200 一手实测：12-14 后四步均值 1.37M 加权 token/1%（$1,096/周），计量率与 6.2 Astra 相同（较其 12-12 估值 -45.2%）",
+      "en": "ModelDial average-month API value $4,749.33 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 5.563B/month; 2026-12-18 first-hand Pro 200 measurement: post-12-14 four-step mean of 1.37M weighted tokens per 1% ($1,096/week), metering at the GPT-6.2 Astra rate (−45.2% vs its 12-12 estimate)"
     },
     {
-      "zh": "由 5x Fable 5.1 推导口径按 Fable 5.1/5.2 Anthropic 档混合价比例 1.25× 派生（Fable 5.2 较 5.1 降价 20%），非独立实测",
-      "en": "Derived from Max 5x Fable 5.1 derived quota by Fable 5.1/5.2 Anthropic-tier blended price ratio 1.25× (Fable 5.2 is 20% cheaper than 5.1), not an independent measurement"
+      "zh": "ModelDial 平均月 API 等值 $11,128.00 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 130.4 亿/月；2026-12-18 Pro 500 受控 A-B-A 对照：6.2 为 3.40M/pt（$2,720/周）、6.3 为 3.21M/pt（$2,568/周），6.3 计量为 6.2 的 1.06×",
+      "en": "ModelDial average-month API value $11,128.00 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 13.04B/month; 2026-12-18 controlled A-B-A Pro 500 test: 3.40M/pt ($2,720/week) on 6.2 vs 3.21M/pt ($2,568/week) on 6.3, i.e. 6.3 meters at 1.06× the 6.2 rate"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $228.80 × 4/(52/12) ÷ 本项目混合价 $0.1970/MTok = 10.72 亿/月；11-20 隔离基线 × 官方 11-26 计量修正（-20%），Plus 与 Wokey 11/30–12/07 混合流量一致；替代旧「同 6.1 Sol 标价沿用」派生",
+      "en": "ModelDial average-month API value $228.80 × 4/(52/12) ÷ this project's blended price $0.1970/MTok = 1.072B/month; 11-20 isolated baseline × the official 11-26 metering fix (−20%); Plus agrees with Wokey 11/30–12/07 mixed traffic; replaces the old derivation that reused GPT-6.1 Sol at the same list price"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $2,317.60 × 4/(52/12) ÷ 本项目混合价 $0.1970/MTok = 108.6 亿/月；11-20 基线 × 官方 11-26 修正（-20%）推得，Pro 档修正后未独立打满",
+      "en": "ModelDial average-month API value $2,317.60 × 4/(52/12) ÷ this project's blended price $0.1970/MTok = 10.86B/month; Derived from the 11-20 baseline × the official 11-26 fix (−20%); Pro tiers not independently exhausted after the fix"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $4,635.20 × 4/(52/12) ÷ 本项目混合价 $0.1970/MTok = 217.2 亿/月；11-20 基线 × 官方 11-26 修正（-20%）推得，Pro 档修正后未独立打满",
+      "en": "ModelDial average-month API value $4,635.20 × 4/(52/12) ÷ this project's blended price $0.1970/MTok = 21.72B/month; Derived from the 11-20 baseline × the official 11-26 fix (−20%); Pro tiers not independently exhausted after the fix"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $11,128.00 × 4/(52/12) ÷ 本项目混合价 $0.1970/MTok = 521.4 亿/月；11-20 基线 × 官方 11-26 修正（-20%）推得，Pro 档修正后未独立打满",
+      "en": "ModelDial average-month API value $11,128.00 × 4/(52/12) ÷ this project's blended price $0.1970/MTok = 52.14B/month; Derived from the 11-20 baseline × the official 11-26 fix (−20%); Pro tiers not independently exhausted after the fix"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $204.29 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 2.393 亿/月；11-20 隔离基线 × 官方 11-26 计量修正（-28.6%），Plus 与 Wokey 11/30–12/07 混合流量一致；替代旧按标价 1.25× 派生",
+      "en": "ModelDial average-month API value $204.29 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 239.3M/month; 11-20 isolated baseline × the official 11-26 metering fix (−28.6%); Plus agrees with Wokey 11/30–12/07 mixed traffic; replaces the old 1.25× list-price derivation"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $2,069.29 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 24.24 亿/月；11-20 基线 × 官方 11-26 修正（-28.6%）推得，Pro 档修正后未独立打满",
+      "en": "ModelDial average-month API value $2,069.29 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 2.424B/month; Derived from the 11-20 baseline × the official 11-26 fix (−28.6%); Pro tiers not independently exhausted after the fix"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $4,138.57 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 48.48 亿/月；11-20 基线 × 官方 11-26 修正（-28.6%）推得，Pro 档修正后未独立打满",
+      "en": "ModelDial average-month API value $4,138.57 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 4.848B/month; Derived from the 11-20 baseline × the official 11-26 fix (−28.6%); Pro tiers not independently exhausted after the fix"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $9,935.71 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 116.4 亿/月；11-20 基线 × 官方 11-26 修正（-28.6%）推得，Pro 档修正后未独立打满",
+      "en": "ModelDial average-month API value $9,935.71 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 11.64B/month; Derived from the 11-20 baseline × the official 11-26 fix (−28.6%); Pro tiers not independently exhausted after the fix"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $3,054.57 × 4/(52/12) ÷ 本项目混合价 $0.6440/MTok = 43.78 亿/月；Theo 单账号 Ultra（原 Max 20x）样本 2026-11-10：30 天 Fable 5.2 API 价值 $3,021，由 Fable 周池 47% 外推；单一来源；替代旧由 Fable 5.1 按标价比 1.25× 派生",
+      "en": "ModelDial average-month API value $3,054.57 × 4/(52/12) ÷ this project's blended price $0.6440/MTok = 4.378B/month; Theo's single-account Ultra (formerly Max 20x) sample, 2026-11-10: $3,021 of Fable 5.2 API value per 30 days, extrapolated from 47% of the Fable weekly pool; single source; replaces the old 1.25× list-price derivation from Fable 5.1"
+    },
+    {
+      "zh": "ModelDial 平均月 API 等值 $1,564.77 × 4/(52/12) ÷ 本项目混合价 $0.6440/MTok = 22.43 亿/月；Ultra 样本按 SemiAnalysis 历史档比缩放，另有 Max 账单 5 小时窗 91% 对应 $33.84 佐证；替代旧由 Fable 5.1 推导口径按标价比派生",
+      "en": "ModelDial average-month API value $1,564.77 × 4/(52/12) ÷ this project's blended price $0.6440/MTok = 2.243B/month; Ultra sample scaled by SemiAnalysis's historical tier ratio, corroborated by a Max bill showing $33.84 at 91% of a 5-hour window; replaces the old list-price derivation from the Fable 5.1 estimate"
+    },
+    {
+      "zh": "ModelDial 平均月 1.64 亿 × 4/(52/12) = 1.514 亿/月（raw token，未折算：账号真实负载约 98% 缓存）；锚点为 TokenPlanUltra（¥469，与 Build 同价）账号 2026-12-03 M4 上线当日额度重置后实测：¥158.2 API 等值对应周额度 150% 中的 30%，当日 388M M4 token、缓存 98.2%；Go/Explore 按官方 3×/12× 倍率；单账号单日；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "ModelDial average month 164M × 4/(52/12) = 151.4M/month (raw tokens, not workload-normalized: the account's real workload is ~98% cache); anchored on a TokenPlanUltra account (¥469, same price as Build) measured on 2026-12-03, the M4 launch day, after the quota reset: ¥158.2 of API-equivalent usage = 30% of the 150% weekly allowance, 388M M4 tokens that day at 98.2% cache hit; Go/Explore use the official 3×/12× multipliers; single account, single day; FX 1 USD=6.7787 CNY (2026-09-04 CFETS central parity, prev 7.2); https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "ModelDial 平均月 4.92 亿 × 4/(52/12) = 4.542 亿/月（raw token，未折算：账号真实负载约 98% 缓存）；锚点为 TokenPlanUltra（¥469，与 Build 同价）账号 2026-12-03 M4 上线当日额度重置后实测：¥158.2 API 等值对应周额度 150% 中的 30%，当日 388M M4 token、缓存 98.2%；Go/Explore 按官方 3×/12× 倍率；单账号单日；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "ModelDial average month 492M × 4/(52/12) = 454.2M/month (raw tokens, not workload-normalized: the account's real workload is ~98% cache); anchored on a TokenPlanUltra account (¥469, same price as Build) measured on 2026-12-03, the M4 launch day, after the quota reset: ¥158.2 of API-equivalent usage = 30% of the 150% weekly allowance, 388M M4 tokens that day at 98.2% cache hit; Go/Explore use the official 3×/12× multipliers; single account, single day; FX 1 USD=6.7787 CNY (2026-09-04 CFETS central parity, prev 7.2); https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "ModelDial 平均月 19.67 亿 × 4/(52/12) = 18.16 亿/月（raw token，未折算：账号真实负载约 98% 缓存）；锚点为 TokenPlanUltra（¥469，与 Build 同价）账号 2026-12-03 M4 上线当日额度重置后实测：¥158.2 API 等值对应周额度 150% 中的 30%，当日 388M M4 token、缓存 98.2%；Go/Explore 按官方 3×/12× 倍率；单账号单日；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "ModelDial average month 1.967B × 4/(52/12) = 1.816B/month (raw tokens, not workload-normalized: the account's real workload is ~98% cache); anchored on a TokenPlanUltra account (¥469, same price as Build) measured on 2026-12-03, the M4 launch day, after the quota reset: ¥158.2 of API-equivalent usage = 30% of the 150% weekly allowance, 388M M4 tokens that day at 98.2% cache hit; Go/Explore use the official 3×/12× multipliers; single account, single day; FX 1 USD=6.7787 CNY (2026-09-04 CFETS central parity, prev 7.2); https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 30.54 亿 × 19.52924726171056",
@@ -1383,12 +1435,24 @@
       "en": "Derived from same-plan claude-opus-5.5 896M × 1.0634517766497462"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 9.23 亿 × 2.0",
-      "en": "Derived from same-plan gemini-4-neon 923M × 2.0"
+      "zh": "由同套餐 gemini-4-neon 2.02 亿 × 2.0",
+      "en": "Derived from same-plan gemini-4-neon 202M × 2.0"
     },
     {
       "zh": "由同套餐 Gemini 4 Neon 基准按官方标价比 2.0×（Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15）派生，非独立实测",
       "en": "Derived from same-plan Gemini 4 Neon baseline by official list price ratio 2.0× (Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15), not an independent measurement"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 21.0 亿 × 2.0",
+      "en": "Derived from same-plan gemini-4-neon 2.1B × 2.0"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 9.23 亿 × 2.0",
+      "en": "Derived from same-plan gemini-4-neon 923M × 2.0"
+    },
+    {
+      "zh": "Gemini Helium（2026-12-18 发布，取代 Gemini 应用内的 4 Hydrogen，标价同为 $0.075/$1.50/$7.50）由同套餐 Gemini 4 Neon 基准按官方标价比 2.0× 派生，非独立实测",
+      "en": "Gemini Helium (released 2026-12-18, replaces 4 Hydrogen in the Gemini app at the same $0.075/$1.50/$7.50 list price) derived from the same plan's Gemini 4 Neon baseline at the official 2.0× list-price ratio; not independently measured"
     },
     {
       "zh": "由同套餐 gemini-4-neon 56.29 亿 × 2.0",
@@ -1399,88 +1463,116 @@
       "en": "Derived from same-plan gemini-4-neon 18.391B × 2.0"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 2.02 亿 × 2.0",
-      "en": "Derived from same-plan gemini-4-neon 202M × 2.0"
-    },
-    {
-      "zh": "由同套餐 gemini-4-neon 21.0 亿 × 2.0",
-      "en": "Derived from same-plan gemini-4-neon 2.1B × 2.0"
-    },
-    {
-      "zh": "由同套餐 gemini-4-neon 9.23 亿 × 0.75",
-      "en": "Derived from same-plan gemini-4-neon 923M × 0.75"
+      "zh": "由同套餐 gemini-4-neon 2.02 亿 × 0.75",
+      "en": "Derived from same-plan gemini-4-neon 202M × 0.75"
     },
     {
       "zh": "由同套餐 Gemini 4 Neon 基准按官方常设标价比 0.75×（Carbon $0.20/$4/$20 vs Neon $0.15/$3/$15）派生，非独立实测",
       "en": "Derived from same-plan Gemini 4 Neon baseline by official standing list price ratio 0.75× (Carbon $0.20/$4/$20 vs Neon $0.15/$3/$15), not an independent measurement"
     },
     {
+      "zh": "由同套餐 gemini-4-neon 9.23 亿 × 0.24940047961630696",
+      "en": "Derived from same-plan gemini-4-neon 923M × 0.24940047961630696"
+    },
+    {
+      "zh": "按 ModelDial（2026-12-18）同档 Carbon/Neon token 比 2.08/8.34=0.2494 从本项目 Neon 基准派生：2026-12-01 起 Carbon 计量权重升至标价 3×（同池约减半），AI Pro 另有 Wokey 12/1–12/5 实测约 $40/周 佐证；旧按标价比 0.75× 派生作废；modeldial-subscriptions-2026-12-18.json",
+      "en": "Derived from this project's Neon baseline at ModelDial's (2026-12-18) same-tier Carbon/Neon token ratio 2.08/8.34=0.2494: since 2026-12-01 Carbon meters at 3× list price (about half the allowance from the same pool), and AI Pro is corroborated by Wokey's 12/1–12/5 measurement of about $40/week; the old 0.75× list-price derivation is dropped; modeldial-subscriptions-2026-12-18.json"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 56.29 亿 × 0.25",
+      "en": "Derived from same-plan gemini-4-neon 5.629B × 0.25"
+    },
+    {
+      "zh": "按 ModelDial（2026-12-18）同档 Carbon/Neon token 比 10.86/43.44=0.2500 从本项目 Neon 基准派生：2026-12-01 起 Carbon 计量权重升至标价 3×（同池约减半），AI Pro 另有 Wokey 12/1–12/5 实测约 $40/周 佐证；旧按标价比 0.75× 派生作废；modeldial-subscriptions-2026-12-18.json",
+      "en": "Derived from this project's Neon baseline at ModelDial's (2026-12-18) same-tier Carbon/Neon token ratio 10.86/43.44=0.2500: since 2026-12-01 Carbon meters at 3× list price (about half the allowance from the same pool), and AI Pro is corroborated by Wokey's 12/1–12/5 measurement of about $40/week; the old 0.75× list-price derivation is dropped; modeldial-subscriptions-2026-12-18.json"
+    },
+    {
+      "zh": "由同套餐 gemini-4-neon 183.91 亿 × 0.24998561316682968",
+      "en": "Derived from same-plan gemini-4-neon 18.391B × 0.24998561316682968"
+    },
+    {
+      "zh": "按 ModelDial（2026-12-18）同档 Carbon/Neon token 比 43.44/173.77=0.2500 从本项目 Neon 基准派生：2026-12-01 起 Carbon 计量权重升至标价 3×（同池约减半），AI Pro 另有 Wokey 12/1–12/5 实测约 $40/周 佐证；旧按标价比 0.75× 派生作废；modeldial-subscriptions-2026-12-18.json",
+      "en": "Derived from this project's Neon baseline at ModelDial's (2026-12-18) same-tier Carbon/Neon token ratio 43.44/173.77=0.2500: since 2026-12-01 Carbon meters at 3× list price (about half the allowance from the same pool), and AI Pro is corroborated by Wokey's 12/1–12/5 measurement of about $40/week; the old 0.75× list-price derivation is dropped; modeldial-subscriptions-2026-12-18.json"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 2.06 亿 × 1.5225563909774436",
+      "en": "Derived from same-plan glm-5.3 206M × 1.5225563909774436"
+    },
+    {
+      "zh": "按 ModelDial（2026-12-18）同档 GLM-5.4/GLM-5.3 token 比 4.05/2.66=1.5226 从同套餐同时段 GLM-5.3 基准派生；ModelDial 用官方积分公式、86.5% 缓存负载，只借比值不借绝对值；非独立实测；modeldial-subscriptions-2026-12-18.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Derived from the same plan's same-time-slot GLM-5.3 baseline at ModelDial's (2026-12-18) same-tier GLM-5.4/GLM-5.3 token ratio 4.05/2.66=1.5226; ModelDial uses the official credit formula on an 86.5%-cache workload, so only the ratio is borrowed, not the absolute value; not independently measured; modeldial-subscriptions-2026-12-18.json; FX 1 USD=6.7787 CNY (2026-09-04 CFETS central parity, prev 7.2); https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 3.09 亿 × 1.5225563909774436",
+      "en": "Derived from same-plan glm-5.3 309M × 1.5225563909774436"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 4.12 亿 × 1.5225563909774436",
+      "en": "Derived from same-plan glm-5.3 412M × 1.5225563909774436"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 12.36 亿 × 1.519724483406387",
+      "en": "Derived from same-plan glm-5.3 1.236B × 1.519724483406387"
+    },
+    {
+      "zh": "按 ModelDial（2026-12-18）同档 GLM-5.4/GLM-5.3 token 比 24.27/15.97=1.5197 从同套餐同时段 GLM-5.3 基准派生；ModelDial 用官方积分公式、86.5% 缓存负载，只借比值不借绝对值；非独立实测；modeldial-subscriptions-2026-12-18.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Derived from the same plan's same-time-slot GLM-5.3 baseline at ModelDial's (2026-12-18) same-tier GLM-5.4/GLM-5.3 token ratio 24.27/15.97=1.5197; ModelDial uses the official credit formula on an 86.5%-cache workload, so only the ratio is borrowed, not the absolute value; not independently measured; modeldial-subscriptions-2026-12-18.json; FX 1 USD=6.7787 CNY (2026-09-04 CFETS central parity, prev 7.2); https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 18.54 亿 × 1.519724483406387",
+      "en": "Derived from same-plan glm-5.3 1.854B × 1.519724483406387"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 24.72 亿 × 1.519724483406387",
+      "en": "Derived from same-plan glm-5.3 2.472B × 1.519724483406387"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 28.84 亿 × 1.520268456375839",
+      "en": "Derived from same-plan glm-5.3 2.884B × 1.520268456375839"
+    },
+    {
+      "zh": "按 ModelDial（2026-12-18）同档 GLM-5.4/GLM-5.3 token 比 56.63/37.25=1.5203 从同套餐同时段 GLM-5.3 基准派生；ModelDial 用官方积分公式、86.5% 缓存负载，只借比值不借绝对值；非独立实测；modeldial-subscriptions-2026-12-18.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Derived from the same plan's same-time-slot GLM-5.3 baseline at ModelDial's (2026-12-18) same-tier GLM-5.4/GLM-5.3 token ratio 56.63/37.25=1.5203; ModelDial uses the official credit formula on an 86.5%-cache workload, so only the ratio is borrowed, not the absolute value; not independently measured; modeldial-subscriptions-2026-12-18.json; FX 1 USD=6.7787 CNY (2026-09-04 CFETS central parity, prev 7.2); https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 43.27 亿 × 1.520268456375839",
+      "en": "Derived from same-plan glm-5.3 4.327B × 1.520268456375839"
+    },
+    {
+      "zh": "由同套餐 glm-5.3 57.69 亿 × 1.520268456375839",
+      "en": "Derived from same-plan glm-5.3 5.769B × 1.520268456375839"
+    },
+    {
       "zh": "由同套餐 gemini-4-neon 56.29 亿 × 0.75",
       "en": "Derived from same-plan gemini-4-neon 5.629B × 0.75"
-    },
-    {
-      "zh": "由同套餐 gemini-4-neon 183.91 亿 × 0.75",
-      "en": "Derived from same-plan gemini-4-neon 18.391B × 0.75"
-    },
-    {
-      "zh": "由同套餐 gemini-4-neon 2.02 亿 × 0.75",
-      "en": "Derived from same-plan gemini-4-neon 202M × 0.75"
     },
     {
       "zh": "由同套餐 Gemini 4 Neon 基准按官方常设标价比 0.75×（Argon $0.20/$4/$20 vs Neon $0.15/$3/$15）派生，非独立实测",
       "en": "Derived from same-plan Gemini 4 Neon baseline by official standing list price ratio 0.75× (Argon $0.20/$4/$20 vs Neon $0.15/$3/$15), not an independent measurement"
     },
     {
-      "zh": "由同套餐 gpt-6.1-sol 15.16 亿 × 1.0",
-      "en": "Derived from same-plan gpt-6.1-sol 1.516B × 1.0"
-    },
-    {
-      "zh": "GPT-6.2 Sol 与 GPT-6.1 Sol 官方三段标价相同（$0.1/$2/$10），沿用同套餐 6.1 Sol 基准，非独立实测",
-      "en": "GPT-6.2 Sol has the same official three-part list prices ($0.1/$2/$10) as GPT-6.1 Sol; reuses same-plan 6.1 Sol baseline, not an independent measurement"
-    },
-    {
-      "zh": "由同套餐 gpt-6.1-sol 151.6 亿 × 1.0",
-      "en": "Derived from same-plan gpt-6.1-sol 15.16B × 1.0"
-    },
-    {
-      "zh": "由同套餐 gpt-6.1-sol 303.2 亿 × 1.0",
-      "en": "Derived from same-plan gpt-6.1-sol 30.32B × 1.0"
+      "zh": "由同套餐 gemini-4-neon 183.91 亿 × 0.75",
+      "en": "Derived from same-plan gemini-4-neon 18.391B × 0.75"
     },
     {
       "zh": "由同套餐 gpt-6.1-sol 40.61 亿 × 1.0",
       "en": "Derived from same-plan gpt-6.1-sol 4.061B × 1.0"
     },
     {
-      "zh": "由同套餐 gpt-6-astra 1.59 亿 × 1.25",
-      "en": "Derived from same-plan gpt-6-astra 159M × 1.25"
-    },
-    {
-      "zh": "GPT-6.2 Astra 较 GPT-6 Astra 降价 20%（$0.4/$8/$40 vs $0.5/$10/$50），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测",
-      "en": "GPT-6.2 Astra is 20% cheaper than GPT-6 Astra ($0.4/$8/$40 vs $0.5/$10/$50); derived at 1.25× from same-plan GPT-6 Astra baseline, not an independent measurement"
-    },
-    {
-      "zh": "由同套餐 gpt-6-astra 38.12 亿 × 1.25",
-      "en": "Derived from same-plan gpt-6-astra 3.812B × 1.25"
+      "zh": "GPT-6.2 Sol 与 GPT-6.1 Sol 官方三段标价相同（$0.1/$2/$10），沿用同套餐 6.1 Sol 基准，非独立实测",
+      "en": "GPT-6.2 Sol has the same official three-part list prices ($0.1/$2/$10) as GPT-6.1 Sol; reuses same-plan 6.1 Sol baseline, not an independent measurement"
     },
     {
       "zh": "由同套餐 gpt-6-astra 5.44 亿 × 1.25",
       "en": "Derived from same-plan gpt-6-astra 544M × 1.25"
     },
     {
-      "zh": "由同套餐 gpt-5.6-sol 61.6 亿 × 0.36932258564563625",
-      "en": "Derived from same-plan gpt-5.6-sol 6.16B × 0.36932258564563625"
-    },
-    {
-      "zh": "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.2 Astra 较 GPT-6 Astra 降价 20%）派生，非独立实测",
-      "en": "Derived at 1.25× from ChatGPT Pro 10x GPT-6 Astra derived quota (GPT-6.2 Astra is 20% cheaper than GPT-6 Astra), not an independent measurement"
+      "zh": "GPT-6.2 Astra 较 GPT-6 Astra 降价 20%（$0.4/$8/$40 vs $0.5/$10/$50），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测",
+      "en": "GPT-6.2 Astra is 20% cheaper than GPT-6 Astra ($0.4/$8/$40 vs $0.5/$10/$50); derived at 1.25× from same-plan GPT-6 Astra baseline, not an independent measurement"
     },
     {
       "zh": "GPT-6.3 Astra（2026-12-11 发布）沿用 $0.40/$8.00/$40.00 标价（较 GPT-6 Astra 降价 20%），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测",
       "en": "GPT-6.3 Astra (released 2026-12-11) uses $0.40/$8.00/$40.00 list prices (20% cheaper than GPT-6 Astra); derived at 1.25× from same-plan GPT-6 Astra baseline, not an independent measurement"
-    },
-    {
-      "zh": "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.3 Astra 标价同 6.2 Astra）派生，非独立实测",
-      "en": "Derived at 1.25× from ChatGPT Pro 10x GPT-6 Astra derived quota (GPT-6.3 Astra uses the same list price as 6.2 Astra), not an independent measurement"
     },
     {
       "zh": "由同套餐 deepseek-v4.1-flash 72.464 亿 × 1.0",
@@ -1831,28 +1923,16 @@
       "en": "https://ai.google.dev/gemini-api/docs/pricing; introductory pricing ($0.10/$2/$10) expired 2026-12-01 08:00 UTC, standing rates $0.20/$4/$20 restored; list-prices-dec2026-round1-2026-12-02.json"
     },
     {
-      "zh": "https://ai.google.dev/gemini-api/docs/pricing；付费档常设标价 $0.075/$1.50/$7.50（免费档限流且用于改进产品，不作按量价）；list-prices-nov2026-round1-2026-11-21.json",
-      "en": "https://ai.google.dev/gemini-api/docs/pricing; paid-tier standing list price $0.075/$1.50/$7.50 (Free tier is rate-limited and logs content for product improvement, excluded from metered pricing); list-prices-nov2026-round1-2026-11-21.json"
+      "zh": "https://aistudio.google.com/docs/pricing；2026-12-18 发布，付费档标价 $0.075(缓存)/$1.50/$7.50 与 Gemini 4 Hydrogen 相同，无 >200K 加价档；list-prices-dec2026-round2-2026-12-18.json",
+      "en": "https://aistudio.google.com/docs/pricing; released 2026-12-18, paid-tier list price $0.075 (cached)/$1.50/$7.50, same as Gemini 4 Hydrogen, no >200K surcharge tier; list-prices-dec2026-round2-2026-12-18.json"
     },
     {
       "zh": "标价 cached 0.075/in 1.5/out 7.5 × 项目统一标准负载 97.0%/2.50%/0.50%",
       "en": "List cached 0.075/in 1.5/out 7.5 * project standard workload 97.0%/2.50%/0.50%"
     },
     {
-      "zh": "官方模型卡（MIT）第 3 节 Evaluation Results 表 DeepSWE v1.1 行：Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0。同一模型的 DeepSWE 数字有三个互相矛盾的口径，按只记录不择一的规矩全部登记：①模型卡 71.9（本档采用，与 DeepSeek V4.1 Flash 自报同为模型卡口径）；②官方发布页 mimo.mi.com/docs/en-US/news/latest/v2-6 记 RL 曲线 58.4→72.6；③第三方 orcarouter 读小米 Live 面板终点 72.57（面板图注 mini-swe-agent, avg@3）。差异来自 checkpoint 选取、取整与 avg@k，②③未采用。官方榜无 MiMo 行。",
-      "en": "The official model card (MIT), section 3 Evaluation Results table, DeepSWE v1.1 row: Pro 71.9 / Flash 67.9 / V2.5 Pro 19.0. The same model has three mutually contradictory DeepSWE figures; per the record-all-choose-none rule all three are registered: ①the model card 71.9 (adopted for this tier — the same model-card basis as DeepSeek V4.1 Flash's self-report); ②the official release page mimo.mi.com/docs/en-US/news/latest/v2-6 records an RL curve 58.4→72.6; ③the third-party orcarouter read the Xiaomi Live panel endpoint 72.57 (panel captioned mini-swe-agent, avg@3). The differences come from checkpoint selection, rounding and avg@k; ② and ③ were not adopted. The official board has no MiMo row."
-    },
-    {
-      "zh": "官方模型卡同表 Flash 行 67.9。同型矛盾口径：官方发布页记 RL 曲线 48.8→65.7、第三方读面板终点 65.68，均未采用（理由见 Pro 条）。这是 mimo-v2.6-flash 在本项目七张榜上的第一个分数——此前它 11 个采用点因无分数不进任何能力图。官方榜无 MiMo 行。",
-      "en": "The official model card's table lists the Flash row at 67.9. Conflicting same-model figures: the official release page records an RL curve 48.8→65.7 and a third party read the panel endpoint 65.68 — neither adopted (reasons in the Pro entry). This is mimo-v2.6-flash's first score on any of the project's seven boards — its previous 11 adopted points had no score and never entered a capability chart. The official board has no MiMo row."
-    },
-    {
-      "zh": "同表 MiMo-V2.5 Pro 列 19.0。注意这是厂商在展示新版提升时给出的上一代基准值，方向性偏低的动机存在，读者应按厂商自报折价；与该模型已有的官方榜读数（AA 智力 25.9869、Code Arena 1475、Agent Arena -3.57）量级不矛盾。小米未给 mimo-v2.5（非 Pro）的 DeepSWE 数字，故不补。",
-      "en": "The same table lists MiMo-V2.5 Pro at 19.0. Note that this is a previous-generation baseline the vendor quoted while showcasing the new version's improvement — a downward-bias incentive exists, so readers should discount it as a vendor self-report; it is not inconsistent in magnitude with the model's existing official-board readings (AA intelligence 25.9869, Code Arena 1475, Agent Arena -3.57). Xiaomi gave no DeepSWE number for mimo-v2.5 (non-Pro), so none is filled in."
-    },
-    {
-      "zh": "xAI 发布页（2026-09-21）基准表 DeepSWE v1.1 行 71.0%*，星注 high effort。同表 Grok 4.6 High 65.2 与官方榜 mini-swe-agent - grok-4-6 (high) 65.188 差 0.012，据此判定同 harness 同口径。官方榜无 grok-4.7 行，该模型此前在 DeepSWE 榜缺位。同表 Terminal-Bench 4.0 自报 38.0% 不采用——该榜已有官方行 Grok Build - Grok 4.7 (xhigh) 37.6%，官方读数优先于厂商自报；同表 Grok 4.6 TB4 20.3 与官方榜 Grok Build - Grok 4.6 (high) 20.3 完全一致，进一步佐证两表同源。",
-      "en": "The xAI release page (2026-09-21) benchmark table's DeepSWE v1.1 row shows 71.0%*, footnoted as high effort. The same table's Grok 4.6 High 65.2 differs from the official board's mini-swe-agent - grok-4-6 (high) 65.188 by 0.012 — judged same harness, same basis. The official board has no grok-4.7 row; the model was previously absent from the DeepSWE board. The same table's self-reported Terminal-Bench 4.0 38.0% is not adopted — the board already has the official row Grok Build - Grok 4.7 (xhigh) 37.6%, and official readings take precedence over vendor self-reports; the same table's Grok 4.6 TB4 20.3 matches the official board's Grok Build - Grok 4.6 (high) 20.3 exactly, further corroborating that the two tables share a source."
+      "zh": "https://ai.google.dev/gemini-api/docs/pricing；付费档常设标价 $0.075/$1.50/$7.50（免费档限流且用于改进产品，不作按量价）；list-prices-nov2026-round1-2026-11-21.json",
+      "en": "https://ai.google.dev/gemini-api/docs/pricing; paid-tier standing list price $0.075/$1.50/$7.50 (Free tier is rate-limited and logs content for product improvement, excluded from metered pricing); list-prices-nov2026-round1-2026-11-21.json"
     },
     {
       "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（v5.0.2 起替代 4.0，models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
@@ -1861,22 +1941,6 @@
     {
       "zh": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。",
       "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100."
-    },
-    {
-      "zh": "Artificial Analysis Intelligence Index 2026-12：GPT-6.3 Astra (max) 64 分（#2，平均单任务成本 $6.13）。",
-      "en": "Artificial Analysis Intelligence Index 2026-12: GPT-6.3 Astra (max) scored 64 (#2, mean $6.13/task)."
-    },
-    {
-      "zh": "Terminal-Bench 4.1 榜单（tbench.ai 2026-12-14）：Codex · GPT-6.3 Astra (max) 68.2%（±2.1%）。",
-      "en": "Terminal-Bench 4.1 leaderboard (tbench.ai 2026-12-14): Codex · GPT-6.3 Astra (max) 68.2% (±2.1%)."
-    },
-    {
-      "zh": "Agent Arena 2026-12：GPT-6.3 Astra (max) 1385 分。",
-      "en": "Agent Arena 2026-12: GPT-6.3 Astra (max) scored 1385."
-    },
-    {
-      "zh": "DeepSeek 2026-12-14 官方发布页自报：Claude Code 下 Terminal-Bench 4.1 达 61.1%。",
-      "en": "DeepSeek 2026-12-14 official release note (self-reported): 61.1% on Terminal-Bench 4.1 under Claude Code."
     },
     {
       "zh": "Coding Agent Index v2.1（FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 等权）。分数属于该命名 agent/harness × 模型配置；indexScore 以百分数存储（原始小数 ×100）。",

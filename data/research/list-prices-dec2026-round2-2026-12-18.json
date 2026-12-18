@@ -1,0 +1,10 @@
+{
+  "collectedAt": "2026-12-18",
+  "sourceType": "official pricing pages, cross-checked against the Artificial Analysis models payload",
+  "scope": "2026-12-18 官方按量标价补档：新增 Gemini Helium（2026-12-18 发布），并为 2026-12-11 发布的 GPT-6.3 Astra 与 2026-12-14 发布的 DeepSeek V4.1 Flash 1214 补齐标价记录，供 compute.py 标价混合比使用。",
+  "models": [
+    {"model": "gemini-helium", "vendor": "Google", "input": 1.5, "cachedInput": 0.075, "output": 7.5, "currency": "USD", "source": "https://aistudio.google.com/docs/pricing", "checkedAt": "2026-12-18", "note": "Standard 付费档：输入 $1.50/M、隐式缓存命中 $0.075/M、输出（含思考）$7.50/M，与 Gemini 4 Hydrogen 相同；无 >200K 加价档。AA models 载荷同值。"},
+    {"model": "gpt-6.3-astra", "vendor": "OpenAI", "input": 8.0, "cachedInput": 0.4, "output": 40.0, "currency": "USD", "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra", "checkedAt": "2026-12-18", "note": "与 GPT-6.2 Astra 同价：输入 $8/M、缓存 $0.40/M、输出 $40/M（30m 缓存写 $10/M 不进标准负载）。AA models 载荷同值。"},
+    {"model": "deepseek-v4.1-flash-1214", "vendor": "DeepSeek", "input": 0.3, "cachedInput": 0.006, "output": 1.2, "currency": "USD", "source": "https://api-docs.deepseek.com/quick_start/pricing/", "checkedAt": "2026-12-18", "note": "沿用 DeepSeek V4.1 Flash 忙时标价 $0.006/$0.30/$1.20（闲时半价另列）。AA models 载荷同值。"}
+  ]
+}

@@ -2014,6 +2014,64 @@ def droid_derived_note(model: str) -> str:
     return note
 
 
+# ---- ModelDial 额度数据（2026-12-18 维护者授权采用；data/research/modeldial-subscriptions-2026-12-18.json）
+# ModelDial 平均月 = 周 × 52/12；本项目月 = MONTH_WEEKS 周。周池行一律取其 API 等值美元 × MONTH_WEEKS/(52/12)，
+# 再除以本项目对应负载混合价得 token，保证月长与负载口径一致（OpenAI 行与其 token 列结果相同，Claude 行改按 Anthropic 档）。
+MODELDIAL_MONTH = MONTH_WEEKS / (52 / 12)
+MODELDIAL_SRC = "https://modeldial.com/en/subscriptions；modeldial-subscriptions-2026-12-18.json"
+_ASTRA_BLEND = blended(0.4, 8.0, 40.0)
+_SOL62_BLEND = blended(*GPT61_SOL_LIST)
+
+
+def _md_usd(pid, model, usd, blend, conf, basis):
+    yi = usd * MODELDIAL_MONTH / blend / 100
+    note = (f"ModelDial 平均月 API 等值 ${usd:,.2f} × {MONTH_WEEKS:g}/(52/12) ÷ 本项目混合价 ${blend:.4f}/MTok = {yi:.4g} 亿/月；{basis}")
+    return (pid, model, round(yi, 4), conf, note)
+
+
+MODELDIAL_SUBS = [
+    # GPT-6.3 Astra：ModelDial 一手实测（Plus 12-12 隔离账号；Pro 200 12-18 四步均值；Pro 500 12-18 A-B-A 对照），Pro 100 为 Pro 200 × 0.5
+    _md_usd("chatgpt_plus", "gpt-6.3-astra", 428.13, _ASTRA_BLEND, "medium",
+            "2026-12-12 Plus 隔离账号实测：30.94M token/$22.73（1× API 计价）对应周额度 -23%，溢出 71M token 计 1,225.42 credits 证实无 2× 长上下文加价；约为 6.2 Astra 的 2.1×（官方口径 3×）；单一来源但为受控实测"),
+    _md_usd("chatgpt_pro_10x", "gpt-6.3-astra", 2374.67, _ASTRA_BLEND, "low",
+            "ModelDial 按其 12-18 Pro 200 实测 × 0.5（$1,096/周→$548/周）缩放，Pro 100 未独立打满"),
+    _md_usd("chatgpt_pro_20x", "gpt-6.3-astra", 4749.33, _ASTRA_BLEND, "medium",
+            "2026-12-18 Pro 200 一手实测：12-14 后四步均值 1.37M 加权 token/1%（$1,096/周），计量率与 6.2 Astra 相同（较其 12-12 估值 -45.2%）"),
+    _md_usd("chatgpt_pro_500", "gpt-6.3-astra", 11128, _ASTRA_BLEND, "medium",
+            "2026-12-18 Pro 500 受控 A-B-A 对照：6.2 为 3.40M/pt（$2,720/周）、6.3 为 3.21M/pt（$2,568/周），6.3 计量为 6.2 的 1.06×"),
+    # GPT-6.2 Sol / Astra：ModelDial 以 11-20 隔离基线 × 官方 11-26 计量修正系数（Sol -20%、Astra -28.6%）推得；Plus 与 Wokey 11/30–12/07 混合流量吻合
+    _md_usd("chatgpt_plus", "gpt-6.2-sol", 228.8, _SOL62_BLEND, "medium",
+            "11-20 隔离基线 × 官方 11-26 计量修正（-20%），Plus 与 Wokey 11/30–12/07 混合流量一致；替代旧「同 6.1 Sol 标价沿用」派生"),
+    _md_usd("chatgpt_pro_10x", "gpt-6.2-sol", 2317.6, _SOL62_BLEND, "low", "11-20 基线 × 官方 11-26 修正（-20%）推得，Pro 档修正后未独立打满"),
+    _md_usd("chatgpt_pro_20x", "gpt-6.2-sol", 4635.2, _SOL62_BLEND, "low", "11-20 基线 × 官方 11-26 修正（-20%）推得，Pro 档修正后未独立打满"),
+    _md_usd("chatgpt_pro_500", "gpt-6.2-sol", 11128, _SOL62_BLEND, "low", "11-20 基线 × 官方 11-26 修正（-20%）推得，Pro 档修正后未独立打满"),
+    _md_usd("chatgpt_plus", "gpt-6.2-astra", 204.29, _ASTRA_BLEND, "medium",
+            "11-20 隔离基线 × 官方 11-26 计量修正（-28.6%），Plus 与 Wokey 11/30–12/07 混合流量一致；替代旧按标价 1.25× 派生"),
+    _md_usd("chatgpt_pro_10x", "gpt-6.2-astra", 2069.29, _ASTRA_BLEND, "low", "11-20 基线 × 官方 11-26 修正（-28.6%）推得，Pro 档修正后未独立打满"),
+    _md_usd("chatgpt_pro_20x", "gpt-6.2-astra", 4138.57, _ASTRA_BLEND, "low", "11-20 基线 × 官方 11-26 修正（-28.6%）推得，Pro 档修正后未独立打满"),
+    _md_usd("chatgpt_pro_500", "gpt-6.2-astra", 9935.71, _ASTRA_BLEND, "low", "11-20 基线 × 官方 11-26 修正（-28.6%）推得，Pro 档修正后未独立打满"),
+    # Claude Fable 5.2：ModelDial 引 Theo 单账号 Ultra 样本（2026-11-10，$3,021/30 天），Max 按 SemiAnalysis 历史档比缩放；Fable 共享全模型周额度至多一半
+    _md_usd("claude_max_20x", "claude-fable-5.2", 3054.57,
+            blended_anthropic(FABLE52_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.2"], FABLE52_LIST[2]), "low",
+            "Theo 单账号 Ultra（原 Max 20x）样本 2026-11-10：30 天 Fable 5.2 API 价值 $3,021，由 Fable 周池 47% 外推；单一来源；替代旧由 Fable 5.1 按标价比 1.25× 派生"),
+    _md_usd("claude_max_5x", "claude-fable-5.2", 1564.77,
+            blended_anthropic(FABLE52_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.2"], FABLE52_LIST[2]), "low",
+            "Ultra 样本按 SemiAnalysis 历史档比缩放，另有 Max 账单 5 小时窗 91% 对应 $33.84 佐证；替代旧由 Fable 5.1 推导口径按标价比派生"),
+    # MiniMax M4（M Plan 国内档，周池）：ModelDial 以 TokenPlanUltra 账号 12-03 M4 上线当日实测（388M token、98.2% 缓存）推 345 元基础周额度，Go/Explore 用官方 3×/12× 倍率；
+    # 负载为该账号真实 ~98% 缓存，按 raw token × 月长换算，记 measured 口径
+    *[(pid, "minimax-m4", round(md_yi * MODELDIAL_MONTH, 4), "low",
+       f"ModelDial 平均月 {md_yi} 亿 × {MONTH_WEEKS:g}/(52/12) = {md_yi * MODELDIAL_MONTH:.4g} 亿/月（raw token，未折算：账号真实负载约 98% 缓存）；"
+       "锚点为 TokenPlanUltra（¥469，与 Build 同价）账号 2026-12-03 M4 上线当日额度重置后实测：¥158.2 API 等值对应周额度 150% 中的 30%，当日 388M M4 token、缓存 98.2%；"
+       "Go/Explore 按官方 3×/12× 倍率；单账号单日")
+      for md_yi, pids in ((1.64, ("minimax_m_plan_go_cn", "minimax_m_plan_go_cn_annual")),
+                          (4.92, ("minimax_m_plan_explore_cn", "minimax_m_plan_explore_cn_annual")),
+                          (19.67, ("minimax_m_plan_build_cn", "minimax_m_plan_build_cn_annual")))
+      for pid in pids],
+]
+# ChatGPT Pro 500（$500/月，2026-09-29 DevDay 推出，额度最高的 Pro 档）为新增套餐
+MODELDIAL_NEW_PLANS = {"chatgpt_pro_500": ("ChatGPT Pro 500", 500, "USD")}
+
+
 DERIVED = [
     # OpenAI：Terra/5.5仍按三段credits与项目统一标准负载从Sol换算；Luna已有独立实测，不再从Sol派生
     *[(pid, "gpt-5.6-sol", model, blended(10, 100, 500) / blended(*rates), "medium",
@@ -2033,8 +2091,8 @@ DERIVED = [
     # Fable 5.1：20x 已按 round3 同框样本挂 30.06亿（SUBS 直测行）；5x 借其隐含权重 2.61 派生，
     #   注意 Fable5 权重两档本就不同（6.5/4.25），跨档同权重只是假设 → low
     ("claude_max_5x", "claude-opus-5", "claude-fable-5.1", CLAUDE_FABLE_WEEKLY_CAP / CLAUDE_FABLE51_W, "low", f"15.03→{78.5*CLAUDE_FABLE_WEEKLY_CAP/CLAUDE_FABLE51_W:g}亿：78.5×0.5/{CLAUDE_FABLE51_W:.2f}——借20x同框样本隐含权重派生（round9 时间线校正后权重2.61→4.54），非独立实测；单权重跨档沿用仍属假设（Fable5 两档不同为前车之鉴）；claude-fable51-round3/round9", False),
-    ("claude_max_20x", "claude-fable-5.1", "claude-fable-5.2", blended_anthropic(FABLE51_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.1"], FABLE51_LIST[2]) / blended_anthropic(FABLE52_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.2"], FABLE52_LIST[2]), "low", "由 20x Fable 5.1 采用值按 Fable 5.1/5.2 Anthropic 档混合价比例 1.25× 派生（Fable 5.2 较 5.1 降价 20%），非独立实测", False),
-    ("claude_max_5x", "claude-opus-5", "claude-fable-5.2", (CLAUDE_FABLE_WEEKLY_CAP / CLAUDE_FABLE51_W) * (blended_anthropic(FABLE51_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.1"], FABLE51_LIST[2]) / blended_anthropic(FABLE52_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.2"], FABLE52_LIST[2])), "low", "由 5x Fable 5.1 推导口径按 Fable 5.1/5.2 Anthropic 档混合价比例 1.25× 派生（Fable 5.2 较 5.1 降价 20%），非独立实测", False),
+    # ("claude_max_20x", ...) Fable 5.2 派生已于 2026-12-18 改采 ModelDial 额度数据（见 MODELDIAL_SUBS）
+    # ("claude_max_5x", ...) Fable 5.2 派生已于 2026-12-18 改采 ModelDial 额度数据（见 MODELDIAL_SUBS）
     # Opus 5.5：20x 按 MiaAI 窗×5.5 窗/周与 Pro×10 加权 315.38亿（Pro 腿仍是 #52+Reddit，不含 2026-11-07 窗）；
     # Pro 本身在 SUBS 行按 #52+Reddit+维护者 12.5pp 合并。
     #   5x 按裁定的 20x=5x×2 周池关系由 20x 采用值 ÷2 派生（同 Opus 5 行 157÷2）——2026-09-27 裁定两档精确同价并为一点 → low（标价混合比法 152.64亿 差1.2% 留作备选口径）
@@ -2084,12 +2142,33 @@ DERIVED = [
        "low",
        "由同套餐 Gemini 4 Neon 基准按官方标价比 2.0×（Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15）派生，非独立实测", False)
       for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us", "devin_pro", "devin_max")],
+    # Gemini Helium（2026-12-18 发布）：在 Gemini 应用 / AI Pro / AI Ultra 中取代 Gemini 4 Hydrogen，官方付费标价与 Hydrogen 相同（$0.075/$1.50/$7.50），
+    # 按同一 2.0× 标价比从各 Google 订阅 Neon 基准派生；订阅内的 Hydrogen 行由 RETIRED_PLAN_MODELS 移除（API 与 Cursor/Devin 中 Hydrogen 仍保留）
+    *[(pid, "gemini-4-neon", "gemini-helium",
+       blended_gemini(0.15, 3.0, 15.0) / blended_gemini(0.075, 1.5, 7.5),
+       "low",
+       "Gemini Helium（2026-12-18 发布，取代 Gemini 应用内的 4 Hydrogen，标价同为 $0.075/$1.50/$7.50）由同套餐 Gemini 4 Neon 基准按官方标价比 2.0× 派生，非独立实测", False)
+      for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us")],
     # Gemini 4 Carbon / Argon：官方常设标价 $0.20/$4/$20 为 Neon（$0.15/$3/$15）的 4/3×，按 0.75× 标价比派生
     *[(pid, "gemini-4-neon", "gemini-4-carbon",
        blended_gemini(0.15, 3.0, 15.0) / blended_gemini(0.2, 4.0, 20.0),
        "low",
        "由同套餐 Gemini 4 Neon 基准按官方常设标价比 0.75×（Carbon $0.20/$4/$20 vs Neon $0.15/$3/$15）派生，非独立实测", False)
-      for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us", "devin_pro")],
+      for pid in ("devin_pro",)],
+    # Google 订阅 Carbon：2026-12-01 起 Antigravity 计量权重升至标价 3×（ModelDial；AI Pro 有 Wokey 12/1–12/5 实测佐证），
+    # 改按 ModelDial 同档 Carbon/Neon token 比（约 0.25）从本项目自有 Neon 基准派生，月长与 Gemini 负载沿用本项目口径
+    *[(pid, "gemini-4-neon", "gemini-4-carbon", md_carbon / md_neon, "low",
+       f"按 ModelDial（2026-12-18）同档 Carbon/Neon token 比 {md_carbon}/{md_neon}={md_carbon / md_neon:.4f} 从本项目 Neon 基准派生："
+       "2026-12-01 起 Carbon 计量权重升至标价 3×（同池约减半），AI Pro 另有 Wokey 12/1–12/5 实测约 $40/周 佐证；旧按标价比 0.75× 派生作废；"
+       "modeldial-subscriptions-2026-12-18.json", False)
+      for pid, md_carbon, md_neon in (("google_ai_pro_us", 2.08, 8.34), ("google_ai_ultra_5x_us", 10.86, 43.44), ("google_ai_ultra_20x_us", 43.44, 173.77))],
+    # GLM-5.4：本项目尚无 Coding Plan 实测；按 ModelDial 同档 GLM-5.4/GLM-5.3 token 比（同一官方积分公式、86.5% 缓存负载）从本项目 GLM-5.3 各时段基准派生
+    *[(pid, "glm-5.3", "glm-5.4", md54 / md53, "low",
+       f"按 ModelDial（2026-12-18）同档 GLM-5.4/GLM-5.3 token 比 {md54}/{md53}={md54 / md53:.4f} 从同套餐同时段 GLM-5.3 基准派生；"
+       "ModelDial 用官方积分公式、86.5% 缓存负载，只借比值不借绝对值；非独立实测；modeldial-subscriptions-2026-12-18.json", False)
+      for tier, md54, md53 in (("lite", 4.05, 2.66), ("pro", 24.27, 15.97), ("max", 56.63, 37.25))
+      for gen in ("new", "old") for slot in ("peak", "mid", "offpeak")
+      for pid in (f"glm_coding_{tier}_cn_{gen}_{slot}",)],
     *[(pid, "gemini-4-neon", "gemini-4-argon",
        blended_gemini(0.15, 3.0, 15.0) / blended_gemini(0.2, 4.0, 20.0),
        "low",
@@ -2098,20 +2177,15 @@ DERIVED = [
     # GPT-6.2 Sol / Astra：Sol 与 6.1 Sol 同价（$0.1/$2/$10）；Astra 较 GPT-6 Astra 降价 20%（$0.4/$8/$40，额度 1.25×）
     *[(pid, "gpt-6.1-sol", "gpt-6.2-sol", 1.0, "low",
        "GPT-6.2 Sol 与 GPT-6.1 Sol 官方三段标价相同（$0.1/$2/$10），沿用同套餐 6.1 Sol 基准，非独立实测", False)
-      for pid in ("chatgpt_plus", "chatgpt_pro_10x", "chatgpt_pro_20x", "devin_max")],
+      for pid in ("devin_max",)],
     *[(pid, "gpt-6-astra", "gpt-6.2-astra", 1.25, "low",
        "GPT-6.2 Astra 较 GPT-6 Astra 降价 20%（$0.4/$8/$40 vs $0.5/$10/$50），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测", False)
-      for pid in ("chatgpt_plus", "chatgpt_pro_20x", "devin_max")],
-    ("chatgpt_pro_10x", "gpt-5.6-sol", "gpt-6.2-astra",
-     (CHATGPT_PRO20X_ASTRA_MONTHLY_YI / CHATGPT_PRO20X_SOL_MONTHLY_YI) * 1.25, "low",
-     "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.2 Astra 较 GPT-6 Astra 降价 20%）派生，非独立实测", False),
+      for pid in ("devin_max",)],
+    # ChatGPT Plus / Pro × GPT-6.2 Sol / 6.2 Astra / 6.3 Astra 自 2026-12-18 改采 ModelDial 额度数据（见 MODELDIAL_SUBS）
     # GPT-6.3 Astra（2026-12-11 发布）：标价 $0.40/$8.00/$40.00 与 GPT-6.2 Astra 相同（较 GPT-6 Astra 降价 20%）
     *[(pid, "gpt-6-astra", "gpt-6.3-astra", 1.25, "low",
        "GPT-6.3 Astra（2026-12-11 发布）沿用 $0.40/$8.00/$40.00 标价（较 GPT-6 Astra 降价 20%），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测", False)
-      for pid in ("chatgpt_plus", "chatgpt_pro_20x", "devin_max")],
-    ("chatgpt_pro_10x", "gpt-5.6-sol", "gpt-6.3-astra",
-     (CHATGPT_PRO20X_ASTRA_MONTHLY_YI / CHATGPT_PRO20X_SOL_MONTHLY_YI) * 1.25, "low",
-     "由 ChatGPT Pro 10x GPT-6 Astra 推导口径按 1.25×（GPT-6.3 Astra 标价同 6.2 Astra）派生，非独立实测", False),
+      for pid in ("devin_max",)],
     # DeepSeek-V4.1-Flash-1214（2026-12-14 发布）：沿用原 DeepSeek V4.1 Flash 官方标价与订阅额度
     *[(pid, "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", 1.0, "medium",
        "DeepSeek-V4.1-Flash-1214（2026-12-14 发布）沿用原 DeepSeek V4.1 Flash 官方标价与订阅池额度", False)
@@ -2189,6 +2263,7 @@ METERED = [
     ("google_ai_carbon_api", "Gemini 4 Carbon API", "gemini-4-carbon", 0.2, 4.0, 20.0, "https://ai.google.dev/gemini-api/docs/pricing；2026-11-30 导入价（$0.10/$2/$10）到期，2026-12-01 起恢复常设 $0.20/$4/$20；list-prices-dec2026-round1-2026-12-02.json"),
     ("google_ai_neon_api", "Gemini 4 Neon API", "gemini-4-neon", 0.15, 3.0, 15.0, "https://ai.google.dev/gemini-api/docs/pricing；2026-11-18 发布常设标价 $0.15/$3/$15；list-prices-nov2026-round1-2026-11-21.json"),
     ("google_ai_argon_api", "Gemini 4 Argon API", "gemini-4-argon", 0.2, 4.0, 20.0, "https://ai.google.dev/gemini-api/docs/pricing；2026-12-01 08:00 UTC 导入价（$0.10/$2/$10）到期，恢复常设 $0.20/$4/$20；list-prices-dec2026-round1-2026-12-02.json"),
+    ("google_ai_helium_api", "Gemini Helium API", "gemini-helium", 0.075, 1.5, 7.5, "https://aistudio.google.com/docs/pricing；2026-12-18 发布，付费档标价 $0.075(缓存)/$1.50/$7.50 与 Gemini 4 Hydrogen 相同，无 >200K 加价档；list-prices-dec2026-round2-2026-12-18.json"),
     ("google_ai_hydrogen_api", "Gemini 4 Hydrogen API", "gemini-4-hydrogen", 0.075, 1.5, 7.5, "https://ai.google.dev/gemini-api/docs/pricing；付费档常设标价 $0.075/$1.50/$7.50（免费档限流且用于改进产品，不作按量价）；list-prices-nov2026-round1-2026-11-21.json"),
 ]
 METERED_PROMO_UNTIL = {}
@@ -2344,6 +2419,7 @@ DATA_DATES = {
     ("google_ai_neon_api", "gemini-4-neon"): ("2026-11-18", "official"),
     ("google_ai_argon_api", "gemini-4-argon"): ("2026-12-01", "official"),
     ("google_ai_hydrogen_api", "gemini-4-hydrogen"): ("2026-11-18", "official"),
+    ("google_ai_helium_api", "gemini-helium"): ("2026-12-18", "official"),
     # 派生行里锚点不止一个、不能简单沿用 DERIVED 基准行的，显式给日期与锚点
     ("chatgpt_pro_10x", "gpt-5.6-sol"): ("2026-07-30~2026-10-30", "derived",
                                         "ChatGPT Plus · gpt-5.6-sol；官方 $100 档倍率 5x→10x 复核 2026-10-30"),
@@ -2355,6 +2431,21 @@ DATA_DATES = {
                                            "Claude Max 20x (9/14+) · claude-opus-5、claude-fable-5.1"),
 }
 # SUBS 里按官方倍率/档间比例派生的行：沿用锚点日期
+# ModelDial 采用行的数据日期（样本/推导所依据的观测日期）
+DATA_DATES.update({
+    ("chatgpt_plus", "gpt-6.3-astra"): ("2026-12-12", "sample"),
+    ("chatgpt_pro_10x", "gpt-6.3-astra"): ("2026-12-18", "sample"),
+    ("chatgpt_pro_20x", "gpt-6.3-astra"): ("2026-12-18", "sample"),
+    ("chatgpt_pro_500", "gpt-6.3-astra"): ("2026-12-18", "sample"),
+    **{(pid, m): ("2026-11-20~2026-12-07", "sample")
+       for pid in ("chatgpt_plus", "chatgpt_pro_10x", "chatgpt_pro_20x", "chatgpt_pro_500") for m in ("gpt-6.2-sol", "gpt-6.2-astra")},
+    ("claude_max_20x", "claude-fable-5.2"): ("2026-11-10", "sample"),
+    ("claude_max_5x", "claude-fable-5.2"): ("2026-11-10", "sample"),
+    **{(pid, "minimax-m4"): ("2026-12-03", "sample")
+       for pid in ("minimax_m_plan_go_cn", "minimax_m_plan_go_cn_annual", "minimax_m_plan_explore_cn",
+                   "minimax_m_plan_explore_cn_annual", "minimax_m_plan_build_cn", "minimax_m_plan_build_cn_annual")},
+})
+
 DATA_DATE_INHERIT = {
     ("minimax_m_plan_go_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
     ("minimax_m_plan_explore_cn", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
@@ -2463,7 +2554,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "anthropic"
     if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra", "gemini-4-neon", "gemini-4-hydrogen", "gemini-4-carbon"):
         return "standard"
-    if pid in ("chatgpt_pro_10x", "chatgpt_pro_20x") and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"):
+    if pid in ("chatgpt_pro_10x", "chatgpt_pro_20x", "chatgpt_pro_500") and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"):
         return "standard"
     if pid == "chatgpt_plus" and model in ("gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"):
         return "standard"
@@ -2531,6 +2622,14 @@ def main() -> None:
     from minimax_m31_rows import subscription_specs as minimax_m31_specs
     rows = [sub_row(*s) for s in SUBS if (s[0], s[4]) not in EXCLUDED_SUBSCRIPTIONS]
     rows.extend(sub_row(*s) for s in minimax_m31_specs(CONVENTIONS))
+    plan_meta = {}
+    for r in rows:
+        plan_meta.setdefault(r["plan_id"], (r["plan_name"], r["price"], r["currency"]))
+    plan_meta.update(MODELDIAL_NEW_PLANS)
+    for pid, model, yi, conf, note in MODELDIAL_SUBS:
+        assert not any(r["plan_id"] == pid and r["served_model"] == model for r in rows), (pid, model)
+        name, price, cur = plan_meta[pid]
+        rows.append(sub_row(pid, name, price, cur, model, yi, conf, MODELDIAL_SRC, note))
     base = {(r["plan_id"], r["served_model"]): r for r in rows}
     derived_base = {}  # (派生行 plan_id, served_model) -> (锚点 plan_id, served_model)，数据日期沿用锚点
     for pid, bmodel, model, ratio, conf, how, main_ in DERIVED:
@@ -2627,7 +2726,10 @@ def main() -> None:
         "longcat-2.0", "muse-spark-1.2", "muse-spark-1.2-contributor", "hy3",
         "kimi-k3.1-pro-highspeed", "deepseek-v4.1-flash-ultrafast", "mimo-v2.6-pro-ultraspeed",
     }
-    rows = [r for r in rows if r["served_model"] not in RETIRED_MODELS]
+    # 套餐内被新模型取代、但其他渠道仍在售的模型：只移除该套餐行
+    RETIRED_PLAN_MODELS = {(pid, "gemini-4-hydrogen") for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us")}
+    rows = [r for r in rows if r["served_model"] not in RETIRED_MODELS
+            and (r["plan_id"], r["served_model"]) not in RETIRED_PLAN_MODELS]
 
     with OUT.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)

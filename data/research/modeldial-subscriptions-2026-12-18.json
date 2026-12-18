@@ -1,0 +1,76 @@
+{
+  "collectedAt": "2026-12-18",
+  "source": "https://modeldial.com/en/subscriptions",
+  "sourceName": "ModelDial · AI Subscription Limits Compared",
+  "usePermission": "2026-12-18 维护者明确同意本项目使用 ModelDial 额度数据（allowance figures）。ModelDial 的 CC BY 4.0 声明只覆盖其 Radar 评测数据；额度数据按维护者授权使用，并在 SOURCES.md 注明出处。",
+  "collectionMethod": "curl 抓取 /en/subscriptions 服务端渲染 HTML（2026-12-18），去标签后逐列读取「Avg. month」视图的 token（×100M）与 API equivalent（USD），并保留各行 Usage source 说明原文。",
+  "conventionsNotes": [
+    "ModelDial 平均月 = 周 × 52 ÷ 12（4.333 周）；原生月池用月上限。本项目月 = 4 周，周池行换算系数 4 ÷ (52/12) = 12/13 ≈ 0.9231。",
+    "ModelDial 的 OpenAI 行 token = API 等值 ÷ 97/2.5/0.5 标准负载混合价（如 GPT-6.3 Astra $428.13 ÷ $0.788/MTok = 5.43 亿），与本项目 standardTokenMix 相同；Claude 行按其自身混合价折 token，与本项目 Anthropic 档（普通输入按 5m 缓存写计）不同，故采用时一律取 API 等值美元 × 12/13 ÷ 本项目对应负载混合价。",
+    "GLM（86.5% 缓存）、Kimi（93% 缓存）、MiniMax M4（账号实测约 98% 缓存）负载与本项目不同：GLM 只借同档 GLM-5.4/GLM-5.3 token 比；MiniMax M4 按其实测 token 直接 × 12/13 记为 measured 口径；Kimi 不采用（与本项目 Allegretto 高置信 K3.1 Pro/K3 比 0.655 冲突，ModelDial 为 0.953）。"
+  ],
+  "plans": {
+    "openai": {
+      "columns": ["Plus $20", "Pro 100 $100", "Pro 200 $200", "Pro 500 $500"],
+      "gpt-6.3-astra": {"yi": [5.43, 30.14, 60.27, 141.22], "usd": [428.13, 2374.67, 4749.33, 11128]},
+      "gpt-6.2-sol": {"yi": [11.61, 117.64, 235.29, 564.87], "usd": [228.8, 2317.6, 4635.2, 11128]},
+      "gpt-6.2-astra": {"yi": [2.59, 26.26, 52.52, 126.09], "usd": [204.29, 2069.29, 4138.57, 9935.71]},
+      "gpt-6-astra": {"yi": [1.85, 19, 38, 92], "usd": [286, 2897, 5794, 13910]},
+      "gpt-6.1-sol": {"yi": [10.29, 102, 204, 526], "usd": [202.8, 2084, 4168, 10772]},
+      "notes": {
+        "gpt-6.3-astra Plus": "2026-12-12 isolated Plus account measurement: 1.42x 5h windows (-23% weekly, 30.94M tokens / $22.73 at 1x API); 71M overflow tokens billed 1,225.42 credits, confirming 1x metering without 2x long-context surcharge. (~2.1x vs 6.2 Astra; official headline 3x)",
+        "gpt-6.3-astra Pro 100": "Scaled to exact 0.5x of the Dec 18 Pro 200 measurement ($1,096/wk -> $548/wk).",
+        "gpt-6.3-astra Pro 200": "2026-12-18 Pro 200 first-hand measurement: post-Dec 14 4-step mean of 1.37M weighted tokens per 1% ($1,096/wk), matching 6.2 metering rates (−45.2% vs Dec 12 estimate).",
+        "gpt-6.3-astra Pro 500": "2026-12-18 controlled back-to-back A-B-A test: 3.40M/pt ($2,720/wk) on 6.2 vs 3.21M/pt ($2,568/wk) on 6.3 (1.06x, matching 6.2 rate; −46.6% vs Dec 12).",
+        "gpt-6.2-sol / gpt-6.2-astra": "Derived from Nov 20 isolated baseline and official Nov 26 metering-fix ratios (Sol −20%, Astra −28.6% vs Nov 20); Plus aligns with Wokey 11/30–12/07 mixed traffic; Pro tiers not independently exhausted post-fix."
+      }
+    },
+    "claude": {
+      "columns": ["Pro $20", "Max $100", "Ultra $200"],
+      "claude-opus-5.5": {"yi": [29, 140, 286], "usd": [1178, 5725, 11726]},
+      "claude-sonnet-5.5": {"yi": [42, 200, 423], "usd": [1241, 5919, 12529]},
+      "claude-fable-5.2": {"yi": [null, 19.93, 39], "usd": [null, 1564.77, 3054.57]},
+      "notes": {
+        "opus/sonnet": "2026-10-05 · SemiAnalysis · agentic workload; reported monthly value, week normalized as month × 12 / 52.",
+        "claude-fable-5.2 Ultra": "Nov 10, 2026 · Theo's single-account Ultra sample: $3,021 of Fable 5.2 API value per 30 days; extrapolated from 47% of the Fable weekly pool (4.9M output, 20.8M cache-write, 869.2M cache-read tokens). Fable versions share up to half of the all-model weekly allowance.",
+        "claude-fable-5.2 Max": "Weekly API value scales Ultra by SemiAnalysis's historical tier ratio; a separate Max bill shows $33.84 at 91% of a 5-hour window (≈$37.19 full)."
+      }
+    },
+    "google": {
+      "columns": ["AI Pro $19.99", "AI Ultra 5× $99.99", "AI Ultra 20× $199.99"],
+      "gemini-4-neon": {"yi": [8.34, 43.44, 173.77], "usd": [455.56, 2372.5, 9490]},
+      "gemini-4-hydrogen": {"yi": [16.68, 86.88, 347.54]},
+      "gemini-4-carbon": {"yi": [2.08, 10.86, 43.44], "usd": [151.67, 790.83, 3163.33]},
+      "notes": {
+        "gemini-4-carbon": "Carbon meter weight doubled to 3× list price on Dec 1 (~50% lower under the same shared pool); AI Pro newly opened Dec 1, Wokey Dec 1–5 measured AI Pro Carbon at ~$10/5h and ~$40/wk.",
+        "gemini-4-hydrogen": "Nov 19 1× meter weights retained (2.0× Neon tokens on every tier)."
+      }
+    },
+    "glm": {
+      "columns": ["Lite", "Pro", "Max"],
+      "glm-5.4": {"yi": [4.05, 24.27, 56.63]},
+      "glm-5.3": {"yi": [2.66, 15.97, 37.25]},
+      "glm-5.3-flash": {"yi": [8.03, 48.15, 112.36]},
+      "notes": {"all": "Official credit formula on unified coding mix (86.5% cache), off-peak (50% off); peak Mon–Fri 14:00–18:00 UTC+8 is 0.5×. CN and Intl tiers share identical token figures."}
+    },
+    "minimax_m_plan_cn": {
+      "columns": ["Go ¥49", "Explore ¥119", "Build ¥469", "Scale"],
+      "minimax-m4": {"yi": [1.64, 4.92, 19.67, 54.1], "usd": [18.58, 55.74, 222.95, 613.11]},
+      "minimax-m3.1-flash": {"yi": [8.32, 24.95, 99.79, null]},
+      "notes": {"minimax-m4": "Anchored on a TokenPlanUltra account (CNY 469) after the official quota reset on the 2026-12-03 M4 launch day: CNY 158.2 of API-priced usage mapped to 30% of the 150% weekly allowance; 388M M4 tokens that day at 98.2% cache hit; measured 0.7608 CNY per million tokens against the 345 CNY base weekly allowance; Go/Explore use the official 3x/12x multipliers. Weekly pool; average month = week × 52/12."}
+    },
+    "kimi": {
+      "columns": ["Plus", "Pro", "Max", "Ultra"],
+      "kimi-k3.1-pro": {"yi": [2.19, 4.33, 15.33, 30.66]},
+      "kimi-k3": {"yi": [2.3, 4.54, 16.09, 32.17]}
+    },
+    "grok": {
+      "columns": ["SuperGrok $30", "SuperGrok Plus $100", "SuperGrok Heavy $300"],
+      "grok-4.7": {"yi": [4.85, 12.73, 39.74]}
+    },
+    "stepfun": {
+      "columns": ["Plus ¥99", "Pro ¥199", "Max ¥399"],
+      "step-5": {"yi": [16.77, 83.86, 209.64], "note": "Monthly credit pool, off-peak; identical to this project's off-peak rows (16.771/83.857/209.644)."}
+    }
+  }
+}
