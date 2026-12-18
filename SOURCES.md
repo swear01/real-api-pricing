@@ -20,6 +20,38 @@ The project's original software is licensed under [MIT](LICENSE). This does not 
 - Reference record: `data/research/caijing-2026-08.json`. Its historical statements may differ from current adoption decisions.
 - No open-content license has been verified. Article text, illustrations and other protected material are not covered by this project's MIT license. Attribution does not itself grant republication permission. The article URL could not be retrieved during the 2026-09-06 license check; its bibliographic details above come from the existing evidence record.
 
+## ModelDial
+
+- Site: [ModelDial · AI Subscription Limits Compared](https://modeldial.com/en/subscriptions) (collected 2026-12-18). Raw table, per-row source notes and conversion rules: `data/research/modeldial-subscriptions-2026-12-18.json`.
+- License status: ModelDial's [data license page](https://modeldial.com/en/data-license) puts only Public Radar benchmark snapshots under CC BY 4.0 (attribution: modeldial.com/leaderboard/coding + batch ID); "structured subscription quota feeds" are listed under its commercial tier. The allowance figures used here were read from the public page, used with the maintainer's approval (2026-12-18), and attributed to ModelDial. **Before republishing them more widely, confirm reuse terms with ModelDial.**
+- Used for: ChatGPT Plus / Pro 100 / Pro 200 / Pro 500 × GPT-6.2/6.3, Claude Max/Ultra × Fable 5.2, MiniMax M4 Token Plan, Gemini Carbon/Neon tier ratios, GLM-5.4/5.3 tier ratios (see DECISIONS.md 2026-12-18).
+- Changes: ModelDial averaged months (52/12 weeks) are rescaled to four-week months (× 12/13) and divided by this project's workload-blended prices; only ratios are borrowed where its workload differs. Rows we already measured at high/medium confidence are not overridden.
+- Upstream caution: ModelDial cites wokey.ai, SemiAnalysis, linux.do, Reddit, codex-quota and this project's upstream issue tracker, so its figures are not always independent confirmation of ours.
+
+## Subscription allowance source registry (check these on every data refresh)
+
+What matters most is **measured usable value** (meter % ↔ tokens / API-equivalent $). Tier A sources can back an adopted value (after month/workload conversion); tier B are cross-reference only; tier C are tools for running our own measurements. Last checked 2026-12-18. Reuse terms differ: numbers are cited with attribution, never bulk-copied unless a license allows it.
+
+**A. Measured allowance (primary evidence)**
+- [Wokey](https://wokey.ai/coding-plan-comparison) ([Claude](https://wokey.ai/claude-usage-limits), [Codex](https://wokey.ai/codex-usage-limits)): gateway accounts, $ API value per meter step ≥10pp, ≥5 accounts per plan, median of medians, re-measured weekly (Mondays), Claude valued at ~92% cache. No API/license stated. Strongest source for Claude / Codex.
+- [ModelDial](https://modeldial.com/en/subscriptions): 72 plans incl. Chinese and IDE plans, confidence-tagged mix of measurements and projections; changelog of metering changes. License caveat above.
+- [quota-index](https://github.com/techwithtk/quota-index) (MIT): crowd-sourced tokens per 1% meter, JSON API `https://quota-index.virginai-shop.workers.dev/api/index?window=weekly` (or `5h`); medians of all / non-cache-read / output tokens with n and model mix. Only 1 contributor as of 2026-12-18; watch and contribute.
+- [SemiAnalysis](https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x): occasional controlled meter-tracking studies (Claude vs OpenAI plan API value). Paywalled in part; cite only.
+- [aiplandiff](https://aiplandiff.com/methodology): paid-account token logging against vendor meters, 4-week month, 97/2.5/0.5 mix (Gemini 90/9.5/0.5), confidence tags, ≥ fortnightly rechecks; Pro tiers partly extrapolated from Plus.
+- [ArkNill claude-code-hidden-problem-analysis](https://github.com/ArkNill/claude-code-hidden-problem-analysis) (DATASET.md): Max 20x cache-read per 1% from proxy and JSONL logs; older (to 2026-04), useful for meter formulas.
+- [InventiveHQ Codex usage tracker](https://inventivehq.com/blog/codex-subscription-usage-measured): $ per 1% from local Codex session files (page not fetched by us; verify manually).
+- Chinese community (single-user, low confidence, sanity checks for GLM / Kimi / MiniMax): linux.do GLM Coding Plan threads; Zhihu「实测 Kimi Code 套餐额度」(probe-request regression of quota % on input / output / cache tokens); CSDN「Coding/Token Plan 额度估算汇总对比」series.
+- Single-account write-ups (evidence of limit changes, not adoptable values): danubelabs.net "Claude Max Weekly Limit: Usage Fell by Half" (2026-10); dev.to "Claude Max $100 vs $200 measured" (tier ratios).
+
+**B. Official-quota aggregators and estimates (cross-reference only)**
+- [vibeplan.cc](https://vibeplan.cc) (MIT, `data/latest.json`): best machine-readable official quotas and credit formulas; weekly × 4.33, 95% cache workload; not measured.
+- [whichmodelhq plan multiples](https://whichmodelhq.com/guides/plan-multiples-compared): medians of API value/week, "partially verified", likely downstream of Wokey.
+- [codingplan.org](https://codingplan.org/leaderboard), [codingplan.fyi](https://codingplan.fyi/articles/plan_comparisons/latest), [standardthinking.ai](https://standardthinking.ai) (official credit formulas, e.g. Z.ai GLM), [llmperks](https://llmperks.com/subscriptions), rankllms.com/coding-plans, guidest.com, morphllm.com/coding-plan, scriptbyai.
+- **Downstream of this project — never count as independent confirmation**: [BenchLeader](https://benchleader.com/coding-plans) (republishes Real API Pricing data under MIT); ModelDial partly (cites our upstream issue tracker).
+
+**C. Measurement tools (for our own samples)**
+- ccusage, CC Switch, [agent-quota-tracker](https://github.com/JeanLescutMuller/agent-quota-tracker) (MIT; meter % ↔ tokens/$ for Claude Code and Codex), AI-usage-tracker, sipcode, codexwatch.
+
 ## Lobe Icons / Simple Icons
 
 - [lobehub/lobe-icons](https://github.com/lobehub/lobe-icons), MIT, Copyright (c) 2023 LobeHub. Used for most provider SVG marks in `web/src/assets/provider-logos/`.

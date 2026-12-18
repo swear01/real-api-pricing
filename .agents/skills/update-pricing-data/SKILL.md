@@ -21,6 +21,13 @@ Follow this workflow whenever modifying adopted pricing or subscription quota da
 - Read `CONVENTIONS.md` and `data/conventions.json` for workload mixes (`standardTokenMix` 97%, `geminiTokenMix` 94%, `anthropicTokenMix` 97% with 5m cache write) and `monthWeeks = 4`.
 - Verify the target `served_model` exists in `scripts/compute.py` (`DISPLAY`) and `data/research/scores-*.json` so it appears on Pareto charts.
 
+### 1b. Check External Allowance Sources
+- Before editing quotas, walk the **source registry in `SOURCES.md`** ("Subscription allowance source registry"). Prioritise tier A (measured usable value: Wokey, ModelDial, quota-index API, SemiAnalysis, aiplandiff), then use tier B only to spot official quota/price changes.
+- Convert before comparing: ModelDial / vibeplan months are 52/12 or 4.33 weeks → × `4/(52/12)` for our 4-week month; re-divide API-equivalent $ by our workload-blended price (standard 97%, Gemini 94%, Anthropic with 5m cache write).
+- Never override our own high/medium measurements with third-party numbers; adopt third-party values at most at `medium`, and record source + reasoning in `decision_note`, `DECISIONS.md`, and a `data/research/*.json` evidence file.
+- Skip sources downstream of this project (BenchLeader; parts of ModelDial) as confirmation. Respect reuse terms: ModelDial subscription feeds are commercial-tier, only its Radar data is CC BY 4.0.
+- When you find a new source, add it to the registry with its method, update cadence, access (API/JSON) and license.
+
 ### 2. Edit `scripts/build_adopted.py`
 - **Direct measurements / USD pools**: Add to `SUBS` with `(plan_id, plan_name, price, currency, served_model, monthly_yi, confidence, source, decision_note)`.
 - **Derived models on same plan**: Add to `DERIVED` with `(plan_id, anchor_model, new_model, ratio, confidence, note, is_main)`.
