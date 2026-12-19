@@ -10,7 +10,7 @@
 - **独立性判定**：AI Plan Diff 的 Claude / Gemini 数值与本项目逐字相同（含 2026-09-22~11-07 等日期区间），判为下游转载，权重 0；BenchLeader 明示转载本项目；ModelDial 的 Claude Opus/Sonnet 行即 SemiAnalysis 数据，并入 SemiAnalysis 组；ModelDial Google 行引用本项目上游 issue，按下游处理。Wokey 11-16~23 的 Pro 200 样本早于 11-26 Codex 计量修正，作废。
 - **12 个单元格综合结果**（亿 token/月，旧 → 新）：
   - Claude Pro × Opus 5.5：30.46（high）→ **25.631（medium）**；本项目 $1,276 / Wokey $820 / SemiAnalysis $1,087。
-  - Claude Max 5x × Opus 5.5：183.34 → **86.326（medium）**；本项目 9/29–10/3 样本 $7,682 偏离其余三组 >2× 被剔除（Wokey $3,140、quota-index 单账号 $2,636、SemiAnalysis $5,285）。同档 Sonnet / Haiku 派生行随锚点联动（366.68 → 172.652、3580.49 → 1685.88）。
+  - Claude Max 5x × Opus 5.5：183.34 → **86.326（medium）**；本项目 9/29–10/3 样本 $7,682 偏离其余三组 >2× 被剔除（Wokey $3,140、quota-index 单账号 $2,636、SemiAnalysis $5,285）。维护者 2026-12-19 确认接受综合结果（不保留本项目旧样本）。同档 Sonnet / Haiku 派生行随锚点联动（366.68 → 172.652、3580.49 → 1685.88）。
   - Claude Ultra（Max 20x）× Opus 5.5：315.38 → **232.316（medium）**；派生 Sonnet 630.76 → 464.632、Haiku 6159.13 → 4536.96。
   - Claude Pro × Sonnet 5.5：38.26 → **43.0（medium）**。
   - Claude Ultra × Fable 5.2：43.783（low）→ **37.129（medium）**（ModelDial/Theo 与 SemiAnalysis 一致，离散 0.09）。
