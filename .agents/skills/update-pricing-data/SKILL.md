@@ -22,10 +22,11 @@ Follow this workflow whenever modifying adopted pricing or subscription quota da
 - Verify the target `served_model` exists in `scripts/compute.py` (`DISPLAY`) and `data/research/scores-*.json` so it appears on Pareto charts.
 
 ### 1b. Check External Allowance Sources
-- Before editing quotas, walk the **source registry in `SOURCES.md`** ("Subscription allowance source registry"). Prioritise tier A (measured usable value: Wokey, ModelDial, quota-index API, SemiAnalysis, aiplandiff), then use tier B only to spot official quota/price changes.
+- Before editing quotas, walk the **source registry in `SOURCES.md`** ("Subscription allowance source registry"). Prioritise tier A (measured usable value: Wokey, ModelDial, quota-index API, SemiAnalysis), then use tier B only to spot official quota/price changes.
 - Convert before comparing: ModelDial / vibeplan months are 52/12 or 4.33 weeks → × `4/(52/12)` for our 4-week month; re-divide API-equivalent $ by our workload-blended price (standard 97%, Gemini 94%, Anthropic with 5m cache write).
-- Never override our own high/medium measurements with third-party numbers; adopt third-party values at most at `medium`, and record source + reasoning in `decision_note`, `DECISIONS.md`, and a `data/research/*.json` evidence file.
-- Skip sources downstream of this project (BenchLeader; parts of ModelDial) as confirmation. Respect reuse terms: ModelDial subscription feeds are commercial-tier, only its Radar data is CC BY 4.0.
+- Combine, don't pick: add every new third-party value as an observation in `data/research/allowance-observations-*.json` (value, unit, date, method, n, cacheShare, purity, verified, group, url, note). `build_adopted.py` adds our current value as the `own` observation and `scripts/allowance_consensus.py` writes the weighted consensus, confidence and note back into the row (pass 1 before `DERIVED`, pass 2 after). Bump `asOf` when refreshing. Run `python3 scripts/checks/verify_allowance_consensus.py`, then log changed cells in `DECISIONS.md`.
+- Use one `group` per independent measurer (relays such as whichmodelhq/ModelDial quoting SemiAnalysis go in the SemiAnalysis group); mark data copied from this project `downstream: true`, and samples predating a metering change with `excludedReason`.
+- Sources downstream of this project (BenchLeader, AI Plan Diff, parts of ModelDial) never count as confirmation. Respect reuse terms: ModelDial subscription feeds are commercial-tier, only its Radar data is CC BY 4.0.
 - When you find a new source, add it to the registry with its method, update cadence, access (API/JSON) and license.
 
 ### 2. Edit `scripts/build_adopted.py`

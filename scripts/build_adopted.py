@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+import allowance_consensus as consensus
+
 OUT = Path(__file__).resolve().parent.parent / "data" / "adopted.csv"
 CONVENTIONS = json.loads((OUT.parent / "conventions.json").read_text(encoding="utf-8"))
 USD_PER_CNY = CONVENTIONS["usdPerCny"]
@@ -2071,6 +2073,65 @@ MODELDIAL_SUBS = [
 # ChatGPT Pro 500（$500/月，2026-09-29 DevDay 推出，额度最高的 Pro 档）为新增套餐
 MODELDIAL_NEW_PLANS = {"chatgpt_pro_500": ("ChatGPT Pro 500", 500, "USD")}
 
+# ---- 多来源额度综合（2026-12-19 维护者要求：Wokey / SemiAnalysis / quota-index / ModelDial / 本项目实测统一用算法综合）
+# 算法与权重见 scripts/allowance_consensus.py；第三方观测见 CONSENSUS_FILE；本项目当前采用值自动作为 method=own 观测加入。
+CONSENSUS_FILE = Path(__file__).resolve().parent.parent / "data" / "research" / "allowance-observations-2026-12-19.json"
+CONSENSUS_ANTHROPIC_LIST = {"claude-opus-5.5": (0.2, 20.0), "claude-sonnet-5.5": (0.1, 10.0), "claude-fable-5.2": (0.2, 40.0)}
+
+
+def consensus_blend(pid: str, model: str) -> tuple[float, float]:
+    """(本项目该单元格负载档混合价 $/MTok, 该档缓存读占比)。"""
+    wl = workload_of(pid, "subscription", model)
+    if wl == "anthropic":
+        cr, out = CONSENSUS_ANTHROPIC_LIST[model]
+        return blended_anthropic(cr, ANTHROPIC_CACHE_WRITE_5M[model], out), ANTHROPIC_MIX["cache"]
+    if wl == "gemini":
+        lst = {"gemini-4-neon": GEMINI_NEON_LIST, "gemini-4-carbon": GEMINI_CARBON_LIST}[model]
+        return blended_gemini(*lst), GEMINI_MIX["cache"]
+    assert wl == "standard", (pid, model, wl)
+    return {"gpt-6.2-sol": _SOL62_BLEND, "gpt-6.2-astra": _ASTRA_BLEND, "gpt-6.3-astra": _ASTRA_BLEND}[model], STANDARD_MIX["cache"]
+
+
+def apply_consensus(rows: list, done: set, anchor_date) -> None:
+    doc = consensus.load(CONSENSUS_FILE)
+    as_of = consensus.date.fromisoformat(doc["asOf"])
+    by_cell = {}
+    for o in doc["observations"]:
+        by_cell.setdefault((o["plan"], o["model"]), []).append(o)
+    idx = {(r["plan_id"], r["served_model"]): i for i, r in enumerate(rows)}
+    for key, third in by_cell.items():
+        if key in done or key not in idx:
+            continue
+        r = rows[idx[key]]
+        blend, our_cache = consensus_blend(*key)
+        own_date = DATA_DATES[key][0] if key in DATA_DATES else anchor_date(key)
+        own = {"source": "real-api-pricing 当前采用值", "method": "own", "confidence": r["confidence"],
+               "group": "modeldial" if "ModelDial" in r["decision_note"] else "real-api-pricing",
+               "value": r["monthly_yi"] * 100 * blend, "unit": "usd_per_4w_month", "date": own_date}
+        obs = [own] + third
+        for o in obs:
+            o["usd4w"] = consensus.to_usd4w(o)
+        res = consensus.combine(obs, as_of, our_cache)
+        CONSENSUS_REPORT[key] = res
+        done.add(key)
+        if not res["applied"]:
+            continue
+        yi = res["usd4w"] / blend / 100
+        parts = "、".join(f"{g} ${v:,.0f}（w={w:.2f}）" for g, v, w in res["kept"])
+        note = (f"多来源综合：{len(res['kept'])} 组独立来源加权几何平均 ${res['usd4w']:,.0f}/4周月 ÷ 混合价 ${blend:.4f}/MTok"
+                f" = {yi:.4g} 亿/月，对数离散度 {res['spread']:.2f}；各组 4 周月美元与权重：{parts}")
+        if res["droppedGroups"]:
+            note += f"；剔除偏离 >2× 的组：{'、'.join(res['droppedGroups'])}"
+        note += f"；原采用 {r['monthly_yi']:g} 亿（{r['confidence']}）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json"
+        rows[idx[key]] = sub_row(key[0], r["plan_name"], r["price"], r["currency"], key[1], yi, res["confidence"],
+                                 r["source"], note, r["chart_tier"])
+        dates = sorted({own_date[-10:]} | {o["date"][-10:] for o in third
+                                          if o["group"] in {g for g, _, _ in res["kept"]}})
+        DATA_DATES[key] = (dates[0] if dates[0] == dates[-1] else f"{dates[0]}~{dates[-1]}", "sample")
+
+
+CONSENSUS_REPORT = {}
+
 
 DERIVED = [
     # OpenAI：Terra/5.5仍按三段credits与项目统一标准负载从Sol换算；Luna已有独立实测，不再从Sol派生
@@ -2630,6 +2691,8 @@ def main() -> None:
         assert not any(r["plan_id"] == pid and r["served_model"] == model for r in rows), (pid, model)
         name, price, cur = plan_meta[pid]
         rows.append(sub_row(pid, name, price, cur, model, yi, conf, MODELDIAL_SRC, note))
+    consensus_done = set()
+    apply_consensus(rows, consensus_done, lambda k: None)  # 第 1 轮：锚点行先综合，派生行随锚点联动
     base = {(r["plan_id"], r["served_model"]): r for r in rows}
     derived_base = {}  # (派生行 plan_id, served_model) -> (锚点 plan_id, served_model)，数据日期沿用锚点
     for pid, bmodel, model, ratio, conf, how, main_ in DERIVED:
@@ -2640,6 +2703,8 @@ def main() -> None:
         rows.append(sub_row(pid, b["plan_name"], b["price"], b["currency"], model, anchor_yi * ratio, conf,
                             f"由同套餐 {bmodel} {anchor_yi} 亿 × {ratio}", how, "main" if main_ and is_main(pid, bmodel) else "full"))
         derived_base[(pid, model)] = (pid, bmodel)
+    # 第 2 轮：自身也有第三方观测的派生行（如 Ultra 20x × Carbon），以联动后的派生值作 own 观测再综合
+    apply_consensus(rows, consensus_done, lambda k: DATA_DATES[derived_base[k]][0])
     for pid in ("cursor_ultra", "cursor_pro", "cursor_pro_plus"):
         b = base[(pid, "grok-4.6")]
         rows.append(sub_row(

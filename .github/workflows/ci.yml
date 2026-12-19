@@ -101,6 +101,7 @@ jobs:
           python scripts/checks/verify_i18n.py
           python scripts/checks/verify_benchmark_configs.py
           python scripts/checks/verify_aa_snapshot.py
+          python scripts/checks/verify_allowance_consensus.py
           python scripts/checks/verify_deepswe.py
           python scripts/checks/verify_palette.py
 

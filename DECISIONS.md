@@ -3,6 +3,25 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-19 · 订阅额度改用多来源综合算法（Wokey / SemiAnalysis / quota-index / ModelDial / 本项目实测）
+
+- **规则变更**：维护者要求各来源「都可以用，用算法综合」。12-18 的「第三方不覆盖本项目 high/medium 实测」规则废止，改为本项目实测只是权重最高的一条观测，由 `scripts/allowance_consensus.py` 统一合成；第三方观测集中在 `data/research/allowance-observations-2026-12-19.json`（23 条，含原始出处、换算与排除理由），`scripts/checks/verify_allowance_consensus.py` 校验算法不变量与写回结果。
+- **算法**：① 统一为 4 周月 API 等值美元（周 ×4，平均月 ×12/13），÷ 本项目负载档混合价得 token；② 权重 = 方法（实测 1.0 / 上限实验 0.8 / 单账号 0.5 / 缩放 0.25）× 样本 √(n/5) × 时效（45 天半衰）× 负载（缓存占比差 >3pp ×0.5）× 模型纯度 × 原文核验（转述 ×0.7）；③ 同一来源组内合并不叠票；④ 对数空间加权中位数剔除偏离 >2× 的组（剔除后须仍 ≥2 组），余下加权几何平均；⑤ ≥2 个独立实测组且离散度 ≤0.15 → high，≤0.35 → medium，否则 low；只有 1 个有效来源组时不动原值。
+- **独立性判定**：AI Plan Diff 的 Claude / Gemini 数值与本项目逐字相同（含 2026-09-22~11-07 等日期区间），判为下游转载，权重 0；BenchLeader 明示转载本项目；ModelDial 的 Claude Opus/Sonnet 行即 SemiAnalysis 数据，并入 SemiAnalysis 组；ModelDial Google 行引用本项目上游 issue，按下游处理。Wokey 11-16~23 的 Pro 200 样本早于 11-26 Codex 计量修正，作废。
+- **12 个单元格综合结果**（亿 token/月，旧 → 新）：
+  - Claude Pro × Opus 5.5：30.46（high）→ **25.631（medium）**；本项目 $1,276 / Wokey $820 / SemiAnalysis $1,087。
+  - Claude Max 5x × Opus 5.5：183.34 → **86.326（medium）**；本项目 9/29–10/3 样本 $7,682 偏离其余三组 >2× 被剔除（Wokey $3,140、quota-index 单账号 $2,636、SemiAnalysis $5,285）。同档 Sonnet / Haiku 派生行随锚点联动（366.68 → 172.652、3580.49 → 1685.88）。
+  - Claude Ultra（Max 20x）× Opus 5.5：315.38 → **232.316（medium）**；派生 Sonnet 630.76 → 464.632、Haiku 6159.13 → 4536.96。
+  - Claude Pro × Sonnet 5.5：38.26 → **43.0（medium）**。
+  - Claude Ultra × Fable 5.2：43.783（low）→ **37.129（medium）**（ModelDial/Theo 与 SemiAnalysis 一致，离散 0.09）。
+  - ChatGPT Plus × GPT-6.2 Sol：10.721（medium）→ **15.381（low）**（Wokey $137/周 标注 rechecking，与 ModelDial 差 2.6×，离散 0.46）。
+  - ChatGPT Pro 200 × GPT-6.2 Sol：217.19（low）→ **200.211（high）**（ModelDial / Wokey / SemiAnalysis 三组离散 0.07）；× GPT-6.2 Astra 48.48 → **43.346（medium）**。
+  - ChatGPT Pro 200 × GPT-6.3 Astra：55.635（medium）→ **72.254（low）**：ModelDial 12-18 实测（6.3 计量同 6.2，$4,384）与 SemiAnalysis 12-14 复测（官方 3×，$9,668）冲突 2.2×，取加权几何平均并降为 low，待新数据。
+  - Google AI Pro × Neon：9.23 → **10.234（medium）**；Ultra 20x × Neon：183.91 → **215.363（medium → high）**（本项目 / Wokey / SemiAnalysis / tokenusage 四组离散 0.14）；联动 Helium、Argon、Carbon 派生行。
+  - Google Ultra 20x × Carbon：45.975 → **96.561（low）**（ModelDial 比值派生 vs SemiAnalysis $3,477/月，离散 0.40）。
+- **未综合（只有单一来源组）**：Pro 100 / Pro 500、Max 5x × Fable 5.2、GLM、MiniMax、Kimi、Step 等维持原值；`claude_pro × claude-haiku-5.5` 仍按固定锚点 30.46 亿推算（`CLAUDE_PRO_OPUS55_PRICE_RATIO_ANCHOR_YI`），未随综合值联动。
+- **已知偏差**：Wokey 等按 87–93% 缓存负载估值，若计量对缓存读另有折扣，其美元值会系统性偏低（已按负载差 ×0.5 降权，未做数值校正）；SemiAnalysis 为「满周烧完」上限实验且多为转述未核验。
+
 ## 2026-12-18 · 引入 ModelDial 额度数据、Gemini Helium 上线、榜单刷新（AA v5.1 / TB 4.1 / FrontierCS 2 / Arena）
 
 - **ModelDial 采纳规则**（维护者 2026-12-18 授权使用其额度数据；原始表与逐行来源见 `data/research/modeldial-subscriptions-2026-12-18.json`）：ModelDial「平均月」= 52/12 周，统一 × `4/(52/12) = 12/13` 换成本项目 4 周月；其 OpenAI 美元列与本项目同为 97/2.5/0.5 负载，可直接 ÷ 本项目混合价换算。**本项目已有 high/medium 实测的行不覆盖**，只作交叉对照；无数据或其样本明显更新、更受控时才采纳，置信度最高 medium。Kimi（K3.1 Pro/K3 比 0.953 与本项目 high 实测 0.655 冲突）、Grok、Step（与本项目完全一致）仅作对照不采。
