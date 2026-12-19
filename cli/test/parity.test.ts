@@ -148,8 +148,9 @@ test("allowance boundaries are inclusive at 30/100/300 and all preserves fees ab
 
 test("API and unmetered prices remain in price view and cannot enter the allowance ranking", () => {
   const api = data.points.find((p) => p.billing === "metered")!;
-  const promo = data.points.find((p) => p.unmetered && p.monthly_yi === null)!;
-  for (const point of [api, promo]) {
+  // This fork drops unmetered/promo rows (UNMETERED = [] in build_adopted.py), so the promo case may be absent.
+  const promo = data.points.find((p) => p.unmetered && p.monthly_yi === null);
+  for (const point of promo ? [api, promo] : [api]) {
     const price = query(["price", "--plan", point.plan_id, "--model", point.model]);
     assert.deepEqual(pointIds(price), [point.id]);
     const allowance = query(["allowance", "--plan", point.plan_id, "--model", point.model]);
