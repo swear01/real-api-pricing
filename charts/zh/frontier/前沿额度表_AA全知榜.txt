@@ -1,4 +1,4 @@
-AA-Omniscience v1.1 | Net Score | 2026-12-03
+AA-Omniscience v1.1 | Net Score | 2026-12-18
 前沿按全量订阅/API（含不计额度的 ≈$0 促销点，与帕累托图一致）的单价与得分筛选，非额度排名；同价同分套餐均保留；缺分模型不参与，估算不确定性未纳入筛选。
 订阅额度总览 · 套餐 × 实际服务模型
 默认月 = 4 周，Kimi独立月池 = 周池×5，Droid 月 = 周×2；饱和使用；全口径 token；按量 API 无月额度
@@ -9,8 +9,9 @@ AA-Omniscience v1.1 | Net Score | 2026-12-03
 汇率来源：https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html
 序号  套餐                            价格/月     服务模型          月额度(亿)  $/MTok   置信度  Net Score  得分版本                Harness  思考强度  映射
 ----  ------------------------------  ----------  ----------------  ----------  -------  ------  ---------  ----------------------  -------  --------  -----------------------------
-1     Claude Max 5x (9/14+)           USD 100     Claude Haiku 5.5  3580.49     0.00028  low     12.3       Claude Haiku 5.5 (max)  —        max       model_configuration_reference
-2     Step Plan Max (老客 ¥699) 闲时  CNY 699     Step 5            419.287     0.00246  medium  32.1333    Step 5                  —        —         model_configuration_reference
-3     Google AI Ultra 20x             USD 199.99  Gemini 4 Neon     183.91      0.01087  medium  54.7667    Gemini 4 Neon (xhigh)   —        xhigh     model_configuration_reference
-4     Claude Max 5x (9/14+)           USD 100     Claude Opus 5.5   183.34      0.00545  medium  48.1333    Claude Opus 5.5 (max)   —        max       model_configuration_reference
-5     Devin Max                       USD 200     Claude Fable 5.2  12.42       0.16103  low     66.7667    Claude Fable 5.2 (max)  —        max       model_configuration_reference
+1     Claude Pro                      USD 20      Claude Haiku 5.5  596.423     0.00034  low     12.3       Claude Haiku 5.5 (max)  —        max       model_configuration_reference
+2     Google AI Ultra 20x             USD 199.99  Gemini Helium     430.726     0.00464  low     47.9667    Gemini Helium (xhigh)   —        xhigh     model_configuration_reference
+3     Step Plan Max (老客 ¥699) 闲时  CNY 699     Step 5            419.287     0.00246  medium  32.1333    Step 5                  —        —         model_configuration_reference
+4     Google AI Ultra 20x             USD 199.99  Gemini 4 Neon     215.363     0.00929  high    54.7667    Gemini 4 Neon (xhigh)   —        xhigh     model_configuration_reference
+5     Claude Pro                      USD 20      Claude Opus 5.5   25.631      0.0078   medium  48.1333    Claude Opus 5.5 (max)   —        max       model_configuration_reference
+6     Claude Max 5x (9/14+)           USD 100     Claude Fable 5.2  22.429      0.04459  low     66.7667    Claude Fable 5.2 (max)  —        max       model_configuration_reference

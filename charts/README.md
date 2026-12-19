@@ -18,7 +18,6 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 | Terminal-Bench 4.1 / TB4终端榜 | [SVG](en/pareto/pareto-terminal-bench-4.svg) | [SVG](zh/pareto/帕累托_TB4终端榜.svg) | [PNG](en/pareto/pareto-terminal-bench-4.png) | [PNG](zh/pareto/帕累托_TB4终端榜.png) |
 | Terminal-Bench 4.1 (AA) / TB4·AA榜 | [SVG](en/pareto/pareto-aa-terminal-bench-4.svg) | [SVG](zh/pareto/帕累托_TB4·AA榜.svg) | [PNG](en/pareto/pareto-aa-terminal-bench-4.png) | [PNG](zh/pareto/帕累托_TB4·AA榜.png) |
 | FrontierCS 2 / FrontierCS2榜 | [SVG](en/pareto/pareto-frontier-cs-2.svg) | [SVG](zh/pareto/帕累托_FrontierCS2榜.svg) | [PNG](en/pareto/pareto-frontier-cs-2.png) | [PNG](zh/pareto/帕累托_FrontierCS2榜.png) |
-| DeepSWE v1.1 / DeepSWE榜 | [SVG](en/pareto/pareto-deepswe-1-1.svg) | [SVG](zh/pareto/帕累托_DeepSWE榜.svg) | [PNG](en/pareto/pareto-deepswe-1-1.png) | [PNG](zh/pareto/帕累托_DeepSWE榜.png) |
 
 ## Overviews / 总览
 
@@ -43,7 +42,6 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 | Frontier price · Terminal-Bench 4.1 / 前沿单价 · TB4终端榜 | [SVG](en/frontier/frontier-price-terminal-bench-4.svg) | [SVG](zh/frontier/前沿单价_TB4终端榜.svg) | [PNG](en/frontier/frontier-price-terminal-bench-4.png) | [PNG](zh/frontier/前沿单价_TB4终端榜.png) |
 | Frontier price · Terminal-Bench 4.1 (AA) / 前沿单价 · TB4·AA榜 | [SVG](en/frontier/frontier-price-aa-terminal-bench-4.svg) | [SVG](zh/frontier/前沿单价_TB4·AA榜.svg) | [PNG](en/frontier/frontier-price-aa-terminal-bench-4.png) | [PNG](zh/frontier/前沿单价_TB4·AA榜.png) |
 | Frontier price · FrontierCS 2 / 前沿单价 · FrontierCS2榜 | [SVG](en/frontier/frontier-price-frontier-cs-2.svg) | [SVG](zh/frontier/前沿单价_FrontierCS2榜.svg) | [PNG](en/frontier/frontier-price-frontier-cs-2.png) | [PNG](zh/frontier/前沿单价_FrontierCS2榜.png) |
-| Frontier price · DeepSWE v1.1 / 前沿单价 · DeepSWE榜 | [SVG](en/frontier/frontier-price-deepswe-1-1.svg) | [SVG](zh/frontier/前沿单价_DeepSWE榜.svg) | [PNG](en/frontier/frontier-price-deepswe-1-1.png) | [PNG](zh/frontier/前沿单价_DeepSWE榜.png) |
 | Frontier allowance · AA Intelligence / 前沿额度 · AA智力榜 | [SVG](en/frontier/frontier-allowance-aa-intelligence.svg) | [SVG](zh/frontier/前沿额度_AA智力榜.svg) | [PNG](en/frontier/frontier-allowance-aa-intelligence.png) | [PNG](zh/frontier/前沿额度_AA智力榜.png) |
 | Frontier allowance · AA-Omniscience v1.1 / 前沿额度 · AA全知榜 | [SVG](en/frontier/frontier-allowance-aa-omniscience.svg) | [SVG](zh/frontier/前沿额度_AA全知榜.svg) | [PNG](en/frontier/frontier-allowance-aa-omniscience.png) | [PNG](zh/frontier/前沿额度_AA全知榜.png) |
 | Frontier allowance · AA Coding Agent / 前沿额度 · AA编程Agent榜 | [SVG](en/frontier/frontier-allowance-aa-coding-agent.svg) | [SVG](zh/frontier/前沿额度_AA编程Agent榜.svg) | [PNG](en/frontier/frontier-allowance-aa-coding-agent.png) | [PNG](zh/frontier/前沿额度_AA编程Agent榜.png) |
@@ -52,7 +50,6 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 | Frontier allowance · Terminal-Bench 4.1 / 前沿额度 · TB4终端榜 | [SVG](en/frontier/frontier-allowance-terminal-bench-4.svg) | [SVG](zh/frontier/前沿额度_TB4终端榜.svg) | [PNG](en/frontier/frontier-allowance-terminal-bench-4.png) | [PNG](zh/frontier/前沿额度_TB4终端榜.png) |
 | Frontier allowance · Terminal-Bench 4.1 (AA) / 前沿额度 · TB4·AA榜 | [SVG](en/frontier/frontier-allowance-aa-terminal-bench-4.svg) | [SVG](zh/frontier/前沿额度_TB4·AA榜.svg) | [PNG](en/frontier/frontier-allowance-aa-terminal-bench-4.png) | [PNG](zh/frontier/前沿额度_TB4·AA榜.png) |
 | Frontier allowance · FrontierCS 2 / 前沿额度 · FrontierCS2榜 | [SVG](en/frontier/frontier-allowance-frontier-cs-2.svg) | [SVG](zh/frontier/前沿额度_FrontierCS2榜.svg) | [PNG](en/frontier/frontier-allowance-frontier-cs-2.png) | [PNG](zh/frontier/前沿额度_FrontierCS2榜.png) |
-| Frontier allowance · DeepSWE v1.1 / 前沿额度 · DeepSWE榜 | [SVG](en/frontier/frontier-allowance-deepswe-1-1.svg) | [SVG](zh/frontier/前沿额度_DeepSWE榜.svg) | [PNG](en/frontier/frontier-allowance-deepswe-1-1.png) | [PNG](zh/frontier/前沿额度_DeepSWE榜.png) |
 
 ## Data tables / 数据表
 
@@ -66,7 +63,6 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 | Frontier price · Terminal-Bench 4.1 / 前沿单价 · TB4终端榜 | [TXT](zh/frontier/前沿单价表_TB4终端榜.txt) | [TXT](en/frontier/frontier-price-terminal-bench-4-table.txt) |
 | Frontier price · Terminal-Bench 4.1 (AA) / 前沿单价 · TB4·AA榜 | [TXT](zh/frontier/前沿单价表_TB4·AA榜.txt) | [TXT](en/frontier/frontier-price-aa-terminal-bench-4-table.txt) |
 | Frontier price · FrontierCS 2 / 前沿单价 · FrontierCS2榜 | [TXT](zh/frontier/前沿单价表_FrontierCS2榜.txt) | [TXT](en/frontier/frontier-price-frontier-cs-2-table.txt) |
-| Frontier price · DeepSWE v1.1 / 前沿单价 · DeepSWE榜 | [TXT](zh/frontier/前沿单价表_DeepSWE榜.txt) | [TXT](en/frontier/frontier-price-deepswe-1-1-table.txt) |
 | Frontier allowance · AA Intelligence / 前沿额度 · AA智力榜 | [TXT](zh/frontier/前沿额度表_AA智力榜.txt) | [TXT](en/frontier/frontier-allowance-aa-intelligence-table.txt) |
 | Frontier allowance · AA-Omniscience v1.1 / 前沿额度 · AA全知榜 | [TXT](zh/frontier/前沿额度表_AA全知榜.txt) | [TXT](en/frontier/frontier-allowance-aa-omniscience-table.txt) |
 | Frontier allowance · AA Coding Agent / 前沿额度 · AA编程Agent榜 | [TXT](zh/frontier/前沿额度表_AA编程Agent榜.txt) | [TXT](en/frontier/frontier-allowance-aa-coding-agent-table.txt) |
@@ -75,7 +71,6 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 | Frontier allowance · Terminal-Bench 4.1 / 前沿额度 · TB4终端榜 | [TXT](zh/frontier/前沿额度表_TB4终端榜.txt) | [TXT](en/frontier/frontier-allowance-terminal-bench-4-table.txt) |
 | Frontier allowance · Terminal-Bench 4.1 (AA) / 前沿额度 · TB4·AA榜 | [TXT](zh/frontier/前沿额度表_TB4·AA榜.txt) | [TXT](en/frontier/frontier-allowance-aa-terminal-bench-4-table.txt) |
 | Frontier allowance · FrontierCS 2 / 前沿额度 · FrontierCS2榜 | [TXT](zh/frontier/前沿额度表_FrontierCS2榜.txt) | [TXT](en/frontier/frontier-allowance-frontier-cs-2-table.txt) |
-| Frontier allowance · DeepSWE v1.1 / 前沿额度 · DeepSWE榜 | [TXT](zh/frontier/前沿额度表_DeepSWE榜.txt) | [TXT](en/frontier/frontier-allowance-deepswe-1-1-table.txt) |
 | Monthly allowance · $0–30 / 月额度 · $0–30 | [TXT](zh/overview/额度总览表_月费0-30美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt) |
 | Monthly allowance · $30–100 / 月额度 · $30–100 | [TXT](zh/overview/额度总览表_月费30-100美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-30-100-usd-table.txt) |
 | Monthly allowance · $100–300 / 月额度 · $100–300 | [TXT](zh/overview/额度总览表_月费100-300美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-100-300-usd-table.txt) |
