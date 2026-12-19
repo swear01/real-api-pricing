@@ -1,6 +1,6 @@
 # Data / 数据
 
-Current snapshot: <!-- stat:snapshot -->2026-12-18<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->426<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->404<!-- /stat --> subscription rows (<!-- stat:points_allowance -->404<!-- /stat --> with a monthly allowance plus one unmetered row, Devin Pro × SWE-2 at ≈$0/MTok in Desktop/CLI) and <!-- stat:points_metered -->22<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
+Current snapshot: <!-- stat:snapshot -->2026-12-19<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->426<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->404<!-- /stat --> subscription rows (<!-- stat:points_allowance -->404<!-- /stat --> with a monthly allowance plus one unmetered row, Devin Pro × SWE-2 at ≈$0/MTok in Desktop/CLI) and <!-- stat:points_metered -->22<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
 
 These files are the public redacted edition. Original local evidence is backed up outside Git; see [PUBLICATION.md](../PUBLICATION.md). 本目录为公开脱敏版，保留数值、来源与取舍记录，原件仅存于 Git 忽略的本地备份。
 
