@@ -16,7 +16,6 @@ BOARDS = {
     'TB4终端榜': ('terminal-bench-4', 'Terminal-Bench 4.1'),
     'TB4·AA榜': ('aa-terminal-bench-4', 'Terminal-Bench 4.1 (AA)'),
     'FrontierCS2榜': ('frontier-cs-2', 'FrontierCS 2'),
-    'DeepSWE榜': ('deepswe-1-1', 'DeepSWE v1.1'),
 }
 OVERVIEWS = [
     ('monthly-allowance-overview-fee-0-30-usd', 'Monthly allowance · $0–30 / 月额度 · $0–30'),

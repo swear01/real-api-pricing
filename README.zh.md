@@ -17,7 +17,7 @@ AI 编程订阅只标月费，不标每 token 多少钱。本项目把每个套�
 - 黑线是帕累托前沿：线上的每个点，都找不到另一个点比它更便宜、分数又更高。
 - 订阅单价按用满额度计算。只用掉一半，实际单价就翻倍。
 
-快照日期 <!-- stat:snapshot -->2026-12-08<!-- /stat --> · 共 <!-- stat:points_total -->413<!-- /stat --> 个「套餐 × 模型」点 · [全部图表（中英文、SVG / PNG）](charts/README.md)
+快照日期 <!-- stat:snapshot -->2026-12-18<!-- /stat --> · 共 <!-- stat:points_total -->426<!-- /stat --> 个「套餐 × 模型」点 · [全部图表（中英文、SVG / PNG）](charts/README.md)
 
 ## 命令行查询
 
@@ -43,7 +43,7 @@ node cli/dist/main.js allowance --company Anthropic --fee-band 0-30
 - **置信度**：每行标 high / medium / low。high 是面板反推、受控实测或官方表；medium 是官方倍率乘一个 high 基准，或多个独立来源量级一致；low 是单一口述或跨档位假设。推算值不会当成实测来写。
 - **一个套餐多个模型**：同一套餐下每个模型各占一个点，这些额度是「选一个用」，不能相加。
 - **分数**直接取自各榜单，不同榜单不混用。静态图取每个模型存档里的最高配置。
-- **套餐内不计额度**：套餐明确不占额度且无并发上限的模型画在右端 ≈$0 的专用刻度上。目前有 <!-- stat:points_unmetered -->1<!-- /stat --> 个这样的点：Devin Pro 桌面与 CLI 的 SWE-2（2026-11-12 官方宣布常设免费，文档页仍残留 2026-11-30 字样）。
+- **套餐内不计额度**：套餐明确不占额度且无并发上限的模型画在右端 ≈$0 的专用刻度上。目前有 <!-- stat:points_unmetered -->0<!-- /stat --> 个这样的点：Devin Pro 桌面与 CLI 的 SWE-2（2026-11-12 官方宣布常设免费，文档页仍残留 2026-11-30 字样）。
 
 每个采用值的证据和取舍理由见 [DECISIONS.md](DECISIONS.md)，以及 [adopted.csv](data/adopted.csv) 的 `decision_note` 列。
 
@@ -95,7 +95,7 @@ Agent Arena Overall（快照 2026-12-17）。自 2026-11-18 起官方改用 Agen
 
 ![Terminal-Bench 4.1](charts/zh/pareto/帕累托_TB4终端榜.svg)
 
-Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方榜（快照 2026-12-17），<!-- stat:configs_terminal_bench_4 -->68<!-- /stat --> 个公开配置全部收录。
+Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方榜（快照 2026-12-17），<!-- stat:configs_terminal_bench_4 -->73<!-- /stat --> 个公开配置全部收录。
 
 ### Terminal-Bench 4.1（AA）
 
@@ -111,21 +111,13 @@ Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方
 
 ![FrontierCS 2](charts/zh/pareto/帕累托_FrontierCS2榜.svg)
 
-UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026-12-16），<!-- stat:configs_frontier_cs_2 -->25<!-- /stat --> 个公开模型 × harness 配置全部收录。采用官网主榜指标 FCI（FrontierCS Capabilities Index），通过率与单任务成本完整保留在配置存档中。
-
-### DeepSWE v1.1
-
-[SVG](charts/zh/pareto/帕累托_DeepSWE榜.svg) · [PNG](charts/zh/pareto/帕累托_DeepSWE榜.png) · [English SVG](charts/en/pareto/pareto-deepswe-1-1.svg) · [English PNG](charts/en/pareto/pareto-deepswe-1-1.png)
-
-![DeepSWE v1.1](charts/zh/pareto/帕累托_DeepSWE榜.svg)
-
-113 题的 Pass@1，官方行统一用 mini-swe-agent 跑（快照 2026-09-22）。厂商自报分作为补充收录，标 [self-reported]。
+UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026-12-16），<!-- stat:configs_frontier_cs_2 -->29<!-- /stat --> 个公开模型 × harness 配置全部收录。采用官网主榜指标 FCI（FrontierCS Capabilities Index），通过率与单任务成本完整保留在配置存档中。
 
 ## 全部套餐的单价与月额度
 
 ### 真实单价
 
-全部 <!-- stat:points_priced -->412<!-- /stat --> 个有价格的订阅和 API 点，放在同一把 $/MTok 尺子上。
+全部 <!-- stat:points_priced -->426<!-- /stat --> 个有价格的订阅和 API 点，放在同一把 $/MTok 尺子上。
 
 [SVG](charts/zh/overview/单价总览.svg) · [PNG](charts/zh/overview/单价总览.png) · [数据表](charts/zh/overview/单价总览表.txt) · [English SVG](charts/en/overview/real-price-overview.svg) · [English PNG](charts/en/overview/real-price-overview.png) · [English table](charts/en/overview/real-price-overview-table.txt)
 
@@ -133,7 +125,7 @@ UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026
 
 ### 月额度
 
-<!-- stat:points_allowance -->384<!-- /stat --> 个有月额度的订阅点，按美元月费分三档，各档单独排序。不分档的全量图和混合比例图见[图表目录](charts/README.md)。
+<!-- stat:points_allowance -->404<!-- /stat --> 个有月额度的订阅点，按美元月费分三档，各档单独排序。不分档的全量图和混合比例图见[图表目录](charts/README.md)。
 
 **$0–30** · [SVG](charts/zh/overview/额度总览_月费0-30美元.svg) · [PNG](charts/zh/overview/额度总览_月费0-30美元.png) · [数据表](charts/zh/overview/额度总览表_月费0-30美元.txt) · [English SVG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg) · [English PNG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png) · [English table](charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt)
 
@@ -153,28 +145,27 @@ UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026
 
 | 点 | 数量 |
 |---|---:|
-| 全部「套餐 × 模型」点 | <!-- stat:points_total -->413<!-- /stat --> |
-| 有月额度的订阅 | <!-- stat:points_allowance -->384<!-- /stat --> |
-| 促销期不计额度（≈$0） | <!-- stat:points_unmetered -->1<!-- /stat --> |
-| 按量 API（标价） | <!-- stat:points_metered -->28<!-- /stat --> |
+| 全部「套餐 × 模型」点 | <!-- stat:points_total -->426<!-- /stat --> |
+| 有月额度的订阅 | <!-- stat:points_allowance -->404<!-- /stat --> |
+| 促销期不计额度（≈$0） | <!-- stat:points_unmetered -->0<!-- /stat --> |
+| 按量 API（标价） | <!-- stat:points_metered -->22<!-- /stat --> |
 
 | 榜单 | 有分点 |
 |---|---:|
-| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->191<!-- /stat --> |
-| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->191<!-- /stat --> |
-| AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->138<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->331<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->257<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->260<!-- /stat --> |
-| Terminal-Bench 4.1（AA） | <!-- stat:scored_aa_terminal_bench_4 -->210<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->138<!-- /stat --> |
-| DeepSWE v1.1 | <!-- stat:scored_deepswe_1_1 -->218<!-- /stat --> |
+| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->208<!-- /stat --> |
+| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->232<!-- /stat --> |
+| AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->223<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->378<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->348<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->339<!-- /stat --> |
+| Terminal-Bench 4.1（AA） | <!-- stat:scored_aa_terminal_bench_4 -->232<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->226<!-- /stat --> |
 
-点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->70<!-- /stat --> 个、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->29<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->27<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->22<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->20<!-- /stat --> 个。
+点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->42<!-- /stat --> 个、MiMo Token Plan <!-- stat:plans_mimo_token -->32<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->27<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->19<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->12<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->10<!-- /stat --> 个。
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/)
 
-**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->614<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->3439<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
+**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->546<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->3894<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
 
 ## 已知局限
 

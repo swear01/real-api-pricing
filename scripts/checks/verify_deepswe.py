@@ -16,6 +16,17 @@ for row in archive["scores"]:
     assert sec["agentHarness"] == "mini-swe-agent"
 configs = json.loads((ROOT / "derived/benchmark-configurations.json").read_text(encoding="utf-8"))
 deep = [c for c in configs if c["board"] == "deepswe_1_1"]
+# 2026-12-14 起 DeepSWE 榜已退役（scripts/compute.py 的 BOARDS 不再包含 deepswe_1_1），归档仍逐行校验；退役期间派生数据中不应再出现该榜。
+import sys  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from compute import BOARDS  # noqa: E402
+
+RETIRED = "deepswe_1_1" not in BOARDS
+if RETIRED:
+    assert not deep, "DeepSWE board is retired but derived configurations still contain it"
+    print("PASS: DeepSWE archive rates, intervals and costs (board retired; no derived configurations)")
+    raise SystemExit(0)
 # Official snapshot rows map 1:1 to configurations. Vendor self-reports arrive as
 # supplements, so pin them by value rather than by a total that every supplement bumps.
 assert len([c for c in deep if not c["score_is_self_reported"]]) == len(archive["scores"])

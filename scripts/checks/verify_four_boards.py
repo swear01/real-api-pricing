@@ -16,7 +16,6 @@ BOARDS = {
     "terminal_bench_4": ("Terminal-Bench 4.1", "Resolution Rate %", "TB4终端榜"),
     "aa_terminal_bench_4": ("Terminal-Bench 4.1 (AA)", "Resolution Rate %", "TB4·AA榜"),
     "frontier_cs_2": ("FrontierCS 2", "FCI", "FrontierCS2榜"),
-    "deepswe_1_1": ("DeepSWE v1.1", "Pass@1 %", "DeepSWE榜"),
 }
 
 data = json.loads((ROOT / "derived/points.json").read_text(encoding="utf-8"))
