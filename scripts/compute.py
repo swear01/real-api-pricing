@@ -259,11 +259,6 @@ def main() -> None:
             points.append(p)
 
     adopted_models = {p["model"] for p in points}
-    # A subscription that has no current model keeps its old ones, so it doesn't disappear from the site.
-    current_plans = {p["id"].split("::")[0] for p in points if not p["superseded_by"]}
-    for p in points:
-        if p["billing"] != "metered" and p["id"].split("::")[0] not in current_plans:
-            p["superseded_by"] = None
     missing = {p["superseded_by"] for p in points if p["superseded_by"]} - adopted_models
     assert not missing, f"superseded_by points to models without rows: {missing}"
 

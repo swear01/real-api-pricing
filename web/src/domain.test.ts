@@ -1447,12 +1447,6 @@ test("superseded models are hidden by default and can be shown again", () => {
   for (const p of old)
     assert.ok(data.points.some((q) => q.model === p.superseded_by && !q.superseded_by), p.id);
 });
-test("every subscription keeps at least one visible model by default", () => {
-  const plan = (id: string) => id.split("::")[0];
-  const visible = new Set(visiblePoints(data, defaultState()).map((p) => plan(p.id)));
-  for (const p of data.points)
-    if (p.billing !== "metered") assert.ok(visible.has(plan(p.id)), p.id);
-});
 test("superseded setting survives links, and links from before it keep their points", () => {
   const old = data.points.find((p) => p.superseded_by)!;
   const on = { ...defaultState(), showSuperseded: true };
