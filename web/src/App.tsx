@@ -523,7 +523,7 @@ function Explorer({
     return () => clearTimeout(timer);
   }, [toast]);
   const {
-    board, harness, effort, modes, configuration, view, selected,
+    board, harness, effort, modes, configuration, view, selected, showSuperseded,
     models: selectedModels, vendors, channels, plans, billing, confidence, feeBand,
   } = state;
   // Pre-index the 2,469 benchmark mappings once per board/config change so
@@ -536,7 +536,7 @@ function Explorer({
     () => rowsFor(activeData, state, indexedMappings),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeData, indexedMappings, view, selected,
-      selectedModels, vendors, channels, plans, billing, confidence, feeBand],
+      selectedModels, vendors, channels, plans, billing, confidence, feeBand, showSuperseded],
   );
   const shown = useMemo(
     () => tableRows(rows, state),
@@ -554,12 +554,21 @@ function Explorer({
   const pts = useMemo(
     () => visiblePoints(activeData, state),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeData, view, selected, selectedModels, vendors, channels, plans, billing, confidence, feeBand],
+    [activeData, view, selected, selectedModels, vendors, channels, plans, billing, confidence, feeBand, showSuperseded],
   );
   const axis = useMemo(() => barAxis(activeData, view), [activeData, view]);
   const allowancePoints = useMemo(
-    () => activeData.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null),
-    [activeData],
+    () =>
+      activeData.points.filter(
+        (p) =>
+          p.billing !== "metered" &&
+          p.monthly_yi !== null &&
+          (showSuperseded ||
+            !p.superseded_by ||
+            state.cards.includes(p.id) ||
+            state.compare.includes(p.id)),
+      ),
+    [activeData, showSuperseded, state.cards, state.compare],
   );
   // Only slots with both a plan and a model count as compared items.
   const completeCompare = state.compare.filter((v) =>
@@ -580,7 +589,7 @@ function Explorer({
       counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, view, selected, selectedModels, vendors, plans, billing, confidence, feeBand]);
+  }, [data, view, selected, selectedModels, vendors, plans, billing, confidence, feeBand, showSuperseded]);
   const opts = useMemo(() => options(data), [data]);
   const selectedIds = useMemo(
     () => new Set(state.selected ?? data.points.map((p) => p.id)),
@@ -589,11 +598,12 @@ function Explorer({
   const models = useMemo(() => {
     const map = new Map<string, Point[]>();
     for (const p of activeData.points)
-      map.set(p.model, [...(map.get(p.model) || []), p]);
+      if (showSuperseded || !p.superseded_by)
+        map.set(p.model, [...(map.get(p.model) || []), p]);
     return [...map].sort((a, b) =>
       a[1][0].model_display.localeCompare(b[1][0].model_display),
     );
-  }, [activeData]);
+  }, [activeData, showSuperseded]);
   const modelNameBySlug = useMemo(() => {
     const map = new Map<string, string>();
     for (const p of data.points)
@@ -626,11 +636,14 @@ function Explorer({
         selected: [...s.picked],
         models: [],
         plans: [],
+        showSuperseded:
+          s.showSuperseded ||
+          data.points.some((p) => p.superseded_by && s.picked.includes(p.id)),
         view: "pareto",
       };
     });
     setOnlyPicked(false);
-  }, []);
+  }, [data]);
   const changeSelection = (ids: string[], checked: boolean) => {
     const next = new Set(selectedIds);
     for (const id of ids) checked ? next.add(id) : next.delete(id);
@@ -1739,6 +1752,16 @@ function Explorer({
                 />
               </label>
               <label>
+                <span>
+                  {t("Show superseded models", "顯示已被同級新模型取代的模型")}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={state.showSuperseded}
+                  onChange={(e) => patch({ showSuperseded: e.target.checked })}
+                />
+              </label>
+              <label>
                 <span>{t("Point labels", "資料點標籤")}</span>
                 <select
                   value={state.labels}
@@ -1755,8 +1778,8 @@ function Explorer({
               </label>
               <p className="panel-description">
                 {t(
-                  "These settings apply to the price–capability chart. All data remains visible regardless of label density. Drag to pan; double-click to reset the chart.",
-                  "設定作用於價格 × 能力圖。標籤密度不改變資料集。拖動平移，雙擊恢復圖表。",
+                  "The superseded-model setting applies to every view; the others apply to the price–capability chart. Label density doesn't change the data. Drag to pan; double-click to reset the chart.",
+                  "「已被取代的模型」適用於所有檢視；其餘設定作用於價格 × 能力圖。標籤密度不改變資料集。拖動平移，雙擊恢復圖表。",
                 )}
               </p>
             </div>

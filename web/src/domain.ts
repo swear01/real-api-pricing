@@ -52,6 +52,7 @@ export const defaultState = (): State => ({
   modes: [],
   configuration: "summary",
   frontier: true,
+  showSuperseded: false,
   labels: "frontier",
   find: "",
   lock: null,
@@ -90,6 +91,8 @@ export function visiblePoints(data: SiteData, s: State): Point[] {
   return data.points.filter(
     (p) =>
       (!chosen || chosen.has(p.id)) &&
+      // Picking an old model in the model filter is an explicit request to see it.
+      (s.showSuperseded || !p.superseded_by || s.models.includes(p.model)) &&
       matches(s.models, p.model) &&
       matches(s.vendors, p.vendor) &&
       matches(s.channels, p.channel) &&
@@ -556,6 +559,9 @@ export function serialize(s: State): string {
   if (s.sort !== d.sort) p.set("sort", s.sort);
   if (s.direction !== d.direction) p.set("dir", s.direction);
   if (!s.frontier) p.set("frontier", "0");
+  // Written with every explicit selection too: restore() reads a selection
+  // without this parameter as a link from before old models were hidden.
+  if (s.showSuperseded || s.selected !== null) p.set("old", s.showSuperseded ? "1" : "0");
   if (s.selected !== null) {
     // An explicit empty selection serializes as a lone "sel=" so it stays
     // distinct from an absent parameter (which means "select everything").
@@ -604,6 +610,23 @@ export function restore(
     if (frontier === "0") state.frontier = false;
     else if (frontier === "1") state.frontier = true;
     else warning = true;
+  }
+  const old = params.get("old");
+  if (old !== null) {
+    if (old === "1") state.showSuperseded = true;
+    else if (old !== "0") warning = true;
+  } else {
+    const shared = new Set([...params.getAll("sel"), ...params.getAll("pick")]);
+    const lock = parseLock(params.get("lock") ?? "");
+    state.showSuperseded =
+      params.has("sel") ||
+      data.points.some(
+        (p) =>
+          p.superseded_by &&
+          (shared.has(p.id) ||
+            (lock?.kind === "point" && lock.value === p.id) ||
+            (lock?.kind === "model" && lock.value === p.model)),
+      );
   }
   const query = params.get("q");
   if (query !== null) state.query = query;
@@ -704,6 +727,7 @@ function restoreLegacy(
     if (typeof raw.frontier === "boolean") state.frontier = raw.frontier;
     if (typeof raw.query === "string") state.query = raw.query;
     if (Array.isArray(raw.selected)) {
+      state.showSuperseded = true;
       const ids = new Set(data.points.map((p) => p.id));
       const selected: string[] = raw.selected.filter(
         (id: unknown) => typeof id === "string" && ids.has(id),

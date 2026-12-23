@@ -477,6 +477,15 @@ SUPERGROK47_WEEKLY_TOKENS = round(
     / blended(*GROK_LIST) * 1e6)
 
 
+# X Premium × Grok 4.7，raw token 口径（亿/四周月）
+X_PREMIUM_LEONARD_YI = 1.859 / 0.60 * MONTH_WEEKS
+X_PREMIUM_MODELDIAL_YI = 8.67 * MONTH_WEEKS / (52 / 12)
+
+
+def x_premium_monthly_yi() -> float:
+    return (X_PREMIUM_LEONARD_YI * X_PREMIUM_MODELDIAL_YI) ** 0.5
+
+
 def supergrok_monthly_yi(panel_usd: float, digits: int, weekly: float = SUPERGROK_WEEKLY_TOKENS) -> float:
     return round(weekly * MONTH_WEEKS / YI * panel_usd / SUPERGROK_PANEL_USD, digits)
 
@@ -1932,6 +1941,14 @@ SUBS = [
     # xAI —— 面板周额度（维护者面板：Super $25 / Plus $100 / Heavy $250）是 Grok 自己的额度美元，不等于公开标价美元
     #   （linux.do 按标价记出 Super $90~110 / Heavy $900，比例相同、整体 3.6×）。所以不用标价换算，而用 Super 档实测 token 标定：
     #   V2EX+#56 合并标定 1.196 亿/周 ÷ $25 = 面板 $1 ≈ 478 万 token，再套到 Plus / Heavy。
+    # The X Subscription（2026-10-12 起取代 SuperGrok / Cursor 个人套餐的新购入口）：官方只公布相对 Plus 的倍数 1/4/15/50。
+    *[(pid, name, price, "USD", "grok-4.7", round(x_premium_monthly_yi() * multiple / 4, 3), "low",
+       "https://docs.grok.com/x-subscription/pricing；https://x.com/Leoskie_L/status/2110943268032958938；https://modeldial.com/en/subscriptions；x-subscription-round1-2026-12-24.json",
+       f"新增{x_premium_monthly_yi() * multiple / 4:.3f}亿：X Premium 基准 {x_premium_monthly_yi():.3f}亿 × 官方倍数 {multiple}/4；"
+       f"基准取两来源几何平均：单账号 2026-10-16 实测 1.859 亿 token＝周池 60%（折 {X_PREMIUM_LEONARD_YI:.3f}亿/月），ModelDial Premium 8.67 亿/平均月（折 {X_PREMIUM_MODELDIAL_YI:.3f}亿/月）；"
+       "前者无缓存分项，后者未说明测法，且其各档比例与官方倍数不一致；未折算，待更多实测")
+      for pid, name, price, multiple in (("x_plus", "X Plus", 8, 1), ("x_premium", "X Premium", 30, 4),
+                                         ("x_super", "X Super", 100, 15), ("x_ultra", "X Ultra", 200, 50))],
     ("supergrok", "SuperGrok", 30, "USD", "grok-4.6", supergrok_monthly_yi(25, 2), "high", f"V2EX受控打满127,272,629 token=整周100%，与 issue #56（Grok Build _x.ai/billing 轮询）两平常周223.1M=+193pp 按百分点合并→周池{SUPERGROK_WEEKLY_TOKENS:,}；community-issues-round1-2026-09-29.json；workload-conversion-round1-2026-09-30.json", f"4.78→{supergrok_monthly_yi(25, 2):g}亿（2026-09-30 裁定带分项实测统一折算）：V2EX 段无分项按已是标准档计 worth（127,272,629×$0.565＝$71.909）＋#56 段 worth ${worth_usd(SUPERGROK46_ISSUE56_SEGMENT, GROK_LIST):.2f}（cache 206.4M×$0.5＋入15.3M×$2＋出1.29M×$6）÷293pp＝$0.7284/pp → 周$72.85×4周 ÷ 标准档混合价$0.565/MTok＝周池 {SUPERGROK_WEEKLY_TOKENS:,}；raw 口径 4.78 留作对照；疑似双倍活动周（236M、274M）与低命中周未计入。以下为 2026-09-29 原采用决策（raw 口径）——5.09→4.78亿，2026-09-29 裁定：issue #56（Grok Build _x.ai/billing 每 5 分钟周额度 %，对照 unified.jsonl）两个完整平常周 223.1M raw = +193 个百分点（+94%/120.9M、+99%/102.2M，单看 4.62），与 V2EX 受控打满 127,272,629 token（整周 100%）按百分点合并：(127.272629+223.1)÷(100+193)＝1.1958M/pp ×100×4周＝4.78亿。证据：community-issues-round1-2026-09-29.json。"),
     ("supergrok_plus", "SuperGrok Plus", 100, "USD", "grok-4.6", supergrok_monthly_yi(100, 1), "medium", f"面板周额度$100×Super精确标定×{MONTH_WEEKS:g}周", f"采用{supergrok_monthly_yi(100, 1):g}亿：{SUPERGROK_WEEKLY_TOKENS:,}×{MONTH_WEEKS:g}周×100/25，按一位小数取值；linux.do用户口述每用一刀涨1%与周$100吻合"),
     ("supergrok_heavy", "SuperGrok Heavy", 300, "USD", "grok-4.6", supergrok_monthly_yi(250, 1), "medium", f"面板周额度$250×Super精确标定×{MONTH_WEEKS:g}周", f"采用{supergrok_monthly_yi(250, 1):g}亿：{SUPERGROK_WEEKLY_TOKENS:,}×{MONTH_WEEKS:g}周×250/25，按一位小数取值；标价换算18亿作废（面板美元≠标价美元）；Zhang 208亿未采"),
@@ -2043,15 +2060,21 @@ DROID_OPUS55_MULTIPLIER = 1.6
 DROID_MULTIPLIERS = {
     "claude-fable-5.1": 4, "claude-fable-5": 4, "claude-opus-5": 2, "claude-opus-4.8": 2, "claude-sonnet-5.5": 0.8,
     "gpt-6-astra": 4, "gpt-6-sol": 0.8, "gpt-6-luna": 0.04,
-    "gpt-5.6-sol": 1.6, "gpt-5.6-terra": 0.8, "gpt-5.6-luna": 0.08,
+    "gpt-5.6-sol": 2, "gpt-5.6-terra": 0.8, "gpt-5.6-luna": 0.08,
     "gemini-3.8-flash": 0.3, "gemini-3.7-flash": 0.3, "grok-4.7": 0.8, "grok-4.6": 0.8,
     "inkling": 0.4, "mistral-medium-3.5": 0.6, "glm-5.3-flash": 0.06, "glm-5.3": 0.56, "glm-5.2": 0.56,
     "glm-5.2-fast": 0.84, "kimi-k3": 1.2, "qwen3.8-max": 0.8, "nemotron-3-ultra": 0.24,
     "deepseek-v4.1-flash": 0.12, "minimax-m3": 0.12,
+    # 2026-12-24 核对新增
+    "claude-opus-5.6": 1.6, "claude-sonnet-5.6": 0.8, "claude-fable-5.2": 3.2, "claude-haiku-5.5": 0.04,
+    "gpt-6.3-astra": 3.2, "gpt-6.2-astra": 3.2, "gpt-6.2-sol": 0.8, "gpt-6.1-sol": 0.8,
+    "gemini-4-helium": 0.6, "gemini-4-hydrogen": 0.6, "gemini-4-neon": 1.2, "gemini-4-carbon": 1.6, "gemini-4-argon": 1.6,
+    "glm-5.4": 0.56, "kimi-k3.1-pro": 0.8, "minimax-m3.1-flash": 0.06, "muse-spark-1.3": 0.5, "ergo-1.0": 0.4,
 }
-DROID_PROMO_MULTIPLIERS = {"gpt-5.6-sol": ("2026-11-22", 2), "gemini-3.8-flash": ("2027-01-01", 0.6),
+DROID_PROMO_MULTIPLIERS = {"gemini-3.8-flash": ("2027-01-01", 0.6),
                            "gemini-3.7-flash": ("2027-01-01", 0.6)}
-DROID_CORE_MODELS = {"inkling", "mistral-medium-3.5", "glm-5.3-flash", "glm-5.3", "glm-5.2", "glm-5.2-fast", "kimi-k3",
+DROID_CORE_MODELS = {"glm-5.4", "kimi-k3.1-pro", "minimax-m3.1-flash", "muse-spark-1.3", "ergo-1.0",
+                     "inkling", "mistral-medium-3.5", "glm-5.3-flash", "glm-5.3", "glm-5.2", "glm-5.2-fast", "kimi-k3",
                      "qwen3.8-max", "nemotron-3-ultra", "deepseek-v4.1-flash", "minimax-m3"}
 
 
@@ -2059,7 +2082,7 @@ def droid_derived_note(model: str) -> str:
     m = DROID_MULTIPLIERS[model]
     note = (f"Factory官方倍率 Opus 5.5 {DROID_OPUS55_MULTIPLIER:g}× / {model} {m:g}×：同一 Standard Usage 池按倍率折算，"
             f"非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；"
-            "droid-model-multipliers-2026-09-29.json")
+            "droid-model-multipliers-2026-12-24.json")
     promo = DROID_PROMO_MULTIPLIERS.get(model)
     if promo:
         note += f"；{m:g}×为促销倍率，{promo[0]}后恢复{promo[1]:g}×（届时约{DROID_OPUS55_MULTIPLIER / promo[1]:g}×Opus），到期须复核"
@@ -2218,11 +2241,17 @@ DERIVED = [
     ("claude_max_20x", "claude-opus-5.5", "claude-haiku-5.5", RATIO_HAIKU55, "low", f"新增{CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55:.2f}亿：20x Opus5.5 采用值 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI:g}亿 × 混合价比 {RATIO_HAIKU55:.4f}（Haiku5.5 90/10 分段混合），同 Pro 口径派生非实测；外推幅度大，若池权重偏离价格比须重推；不采：纯 ≤100K {CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55_LE100K:.2f}亿、50/50 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_HAIKU55_5050:.2f}亿；claude-haiku55-round1-2026-10-08.json", True),
     ("claude_max_5x", "claude-opus-5.5", "claude-sonnet-5.5", RATIO_SONNET55, "low", f"新增{claude_max5x_opus55_monthly_yi()*RATIO_SONNET55:.2f}亿：5x Opus5.5 直测锚 {claude_max5x_opus55_monthly_yi():g}亿 × 混合价比 {RATIO_SONNET55:g}，同 Pro 口径派生非实测；2026-10-08 裁定锚同套餐直测行，不用 20x÷2（得 {CLAUDE_OPUS55_MAX20X_MONTHLY_YI*RATIO_SONNET55/CLAUDE_WEEKLY_20X_TO_5X:.2f}亿，不采）；claude-haiku55-round1-2026-10-08.json", False),
     ("claude_max_5x", "claude-opus-5.5", "claude-haiku-5.5", RATIO_HAIKU55, "low", f"新增{claude_max5x_opus55_monthly_yi()*RATIO_HAIKU55:.2f}亿：5x Opus5.5 直测锚 {claude_max5x_opus55_monthly_yi():g}亿 × 混合价比 {RATIO_HAIKU55:.4f}（Haiku5.5 90/10 分段混合），同 Pro 口径派生非实测；2026-10-08 裁定锚同套餐直测行，不用 20x÷2；不采：纯 ≤100K {claude_max5x_opus55_monthly_yi()*RATIO_HAIKU55_LE100K:.2f}亿、50/50 {claude_max5x_opus55_monthly_yi()*RATIO_HAIKU55_5050:.2f}亿；claude-haiku55-round1-2026-10-08.json", False),
-    # Claude 5.6（2026-12-21 发布）：标价与 5.5 完全相同，官方未公布订阅计量变化，先按同池同价 1:1 派生，再与第三方观测综合。
+    ("supergrok_lite", "grok-4.6", "grok-4.7", 1.0, "low", "Grok 4.7 与 4.6 官方三段标价相同，按同级同价额度不变规则沿用同套餐 Grok 4.6，非独立实测", False),
+    # X Subscription：Grok 4.6 与 4.7 同价；Composer 2.5 按标价混合比（周池按成本加权）
+    *[(pid, "grok-4.7", "grok-4.6", 1.0, "low", "Grok 4.6 与 4.7 官方三段标价相同，同属 X Subscription 周池，按同价同额度沿用", False)
+      for pid in ("x_plus", "x_premium", "x_super", "x_ultra")],
+    *[(pid, "grok-4.7", "composer-2.5", RATIO_COMPOSER, "low", "X Subscription 周池按成本加权，Composer 2.5 按与 Grok 4.7 的标价混合比派生，非独立实测", False)
+      for pid in ("x_plus", "x_premium", "x_super", "x_ultra")],
+    # Claude 5.6（2026-12-21 发布）：标价与 5.5 完全相同，按「同级新模型同价则订阅额度不变」（CONVENTIONS，2026-12-24 裁定）1:1 沿用 5.5。
     #   发布期 2× 额度活动（至 2027-01-03 16:00 PT）属临时促销，不计入
     *[(pid, "claude-opus-5.5", "claude-opus-5.6", 1.0, "low",
        "Opus 5.6 与 Opus 5.5 官方标价完全相同，按同池同价 1:1 从同套餐 Opus 5.5 基准派生，非独立实测；不计 2027-01-03 前的临时 2× 活动", True)
-      for pid in ("claude_pro", "claude_max_5x", "claude_max_20x")],
+      for pid in ("claude_pro", "claude_max_5x", "claude_max_20x", "claude_team")],
     ("claude_pro", "claude-sonnet-5.5", "claude-sonnet-5.6", 1.0, "low",
      "Sonnet 5.6 与 Sonnet 5.5 官方标价完全相同，按同池同价 1:1 从同套餐 Sonnet 5.5 基准派生，非独立实测；不计 2027-01-03 前的临时 2× 活动", True),
     *[(pid, "claude-opus-5.5", "claude-sonnet-5.6", RATIO_SONNET55, "low",
@@ -2334,7 +2363,9 @@ DERIVED = [
        droid_derived_note(model), False)
       for model in ("claude-sonnet-5.5", "claude-fable-5.1", "gpt-6-astra", "gpt-6-sol", "gpt-6-luna",
                     "grok-4.7", "grok-4.6", "deepseek-v4.1-flash", "minimax-m3", "glm-5.3", "glm-5.3-flash",
-                    "kimi-k3", "qwen3.8-max", "nemotron-3-ultra")],
+                    "kimi-k3", "qwen3.8-max", "nemotron-3-ultra",
+                    "claude-opus-5.6", "claude-sonnet-5.6", "claude-fable-5.2", "claude-haiku-5.5", "gpt-6.3-astra", "gpt-6.2-sol",
+                    "gemini-4-helium", "gemini-4-neon", "glm-5.4", "kimi-k3.1-pro", "minimax-m3.1-flash")],
     # xAI：订阅面板额度与公开API标价不同；4.5暂按同订阅4.6额度，非API同价断言
     ("supergrok_heavy", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设51.6亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
     ("supergrok", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设5.16亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
@@ -2497,6 +2528,7 @@ DATA_DATES = {
     ("claude_pro", "claude-sonnet-5.5"): ("2026-12-06~2026-12-08", "sample"),
     ("claude_pro", "claude-haiku-5.5"): ("2026-09-22~2026-09-27", "derived", "Claude Pro · claude-opus-5.5"),
     ("claude_team", "claude-opus-5.5"): ("2026-09-30~2026-10-06", "sample"),
+    ("x_premium", "grok-4.7"): ("2026-10-16~2026-12-24", "sample"),
     ("supergrok", "grok-4.6"): ("2026-08-23~2026-09-20", "sample"),
     ("supergrok_lite", "grok-4.6"): ("2026-07", "sample"),
     ("supergrok", "grok-4.7"): ("2026-09-22", "sample"),
@@ -2581,6 +2613,7 @@ DATA_DATES.update({
 })
 
 DATA_DATE_INHERIT = {
+    **{(pid, "grok-4.7"): ("x_premium", "grok-4.7") for pid in ("x_plus", "x_super", "x_ultra")},
     ("minimax_m_plan_go_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
     ("minimax_m_plan_explore_cn", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
     ("minimax_m_plan_explore_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
@@ -2679,7 +2712,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
     if pid == "claude_pro" or pid.startswith("droid_") \
             or (pid in ("claude_max_20x", "claude_max_5x") and model in ("claude-opus-5.5", "claude-sonnet-5.5", "claude-haiku-5.5", "claude-fable-5.2", "claude-opus-5.6", "claude-sonnet-5.6")) \
             or (pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("claude-opus-5.6", "claude-sonnet-5.6")) \
-            or (pid, model) in (("claude_team", "claude-opus-5.5"), ("cursor_ultra", "claude-opus-5.5"),
+            or (pid, model) in (("claude_team", "claude-opus-5.5"), ("claude_team", "claude-opus-5.6"), ("cursor_ultra", "claude-opus-5.5"),
                                 ("cursor_pro", "claude-opus-5.5"), ("cursor_pro_plus", "claude-opus-5.5"),
                                 ("cursor_ultra", "claude-sonnet-5.5"), ("cursor_pro", "claude-sonnet-5.5"), ("cursor_pro_plus", "claude-sonnet-5.5"),
                                 ("cursor_ultra", "claude-fable-5.2"), ("cursor_pro", "claude-fable-5.2"), ("cursor_pro_plus", "claude-fable-5.2"),

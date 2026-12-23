@@ -132,12 +132,32 @@ DISPLAY = {
     "ling-3.1-flash": "Ling 3.1 Flash", "ling-3.1-flash-1019": "Ling 3.1 Flash 1019",
     "swe-2": "SWE-2",
 }
+# Same-tier model -> its direct successor. The website hides superseded models by default.
+SUPERSEDED_BY = {
+    "claude-opus-5.5": "claude-opus-5.6", "claude-sonnet-5.5": "claude-sonnet-5.6",
+    "gpt-6-astra": "gpt-6.2-astra", "gpt-6.2-astra": "gpt-6.3-astra",
+    "gpt-5.6-sol": "gpt-6-sol", "gpt-6-sol": "gpt-6.1-sol", "gpt-6.1-sol": "gpt-6.2-sol", "gpt-5.6-luna": "gpt-6-luna",
+    "gemini-4-argon": "gemini-4-carbon", "gemini-4-hydrogen": "gemini-4-helium",
+    "grok-4.6": "grok-4.7", "glm-5.3": "glm-5.4", "kimi-k3": "kimi-k3.1-pro",
+    "minimax-m3": "minimax-m4", "minimax-m3.1-flash-preview": "minimax-m3.1-flash",
+    "qwen3.8-max": "qwen4-max", "qwen3.8-max-0902": "qwen4-max",
+    "deepseek-v4.1-flash": "deepseek-v4.1-flash-1214", "hy4-preview": "hy4", "muse-ember": "muse-ember-1.1",
+    "inkling-small": "inkling-2-small", "ling-3.1-flash": "ling-3.1-flash-1019",
+}
 VENDOR = {
     "gpt": "OpenAI", "claude": "Anthropic", "grok": "SpaceXAI", "kimi": "Kimi", "glm": "Zhipu", "minimax": "MiniMax",
     "qwen": "Alibaba", "deepseek": "DeepSeek", "gemini": "Google", "mimo": "Xiaomi", "hy": "Tencent", "composer": "Cursor",
     "longcat": "Meituan", "muse": "Muse", "omen": "OpenCode", "step": "StepFun", "swe": "Cognition",
     "mistral": "Mistral", "ling": "inclusionAI", "inkling": "Thinking Machines", "ergo": "Amazon",
 }
+
+
+def superseded_by(model: str) -> str | None:
+    """Newest same-tier successor, or None when the model is current."""
+    newest = model
+    while newest in SUPERSEDED_BY:
+        newest = SUPERSEDED_BY[newest]
+    return None if newest == model else newest
 
 
 def vendor_of(model: str) -> str:
@@ -224,6 +244,7 @@ def main() -> None:
                 unmetered=r.get("unmetered") == "true", promo_until=r.get("promo_until") or None,
                 data_date=r.get("data_date") or None, data_date_kind=r.get("data_date_kind") or None,
                 data_date_from=r.get("data_date_from") or None,
+                superseded_by=superseded_by(model),
             )
             for b in BOARDS:
                 options = candidates(r, scores, b)
@@ -236,6 +257,15 @@ def main() -> None:
                 for option in options:
                     configuration_points.append(dict(point_id=p["id"], board=b, **score_fields(option)))
             points.append(p)
+
+    adopted_models = {p["model"] for p in points}
+    # A subscription that has no current model keeps its old ones, so it doesn't disappear from the site.
+    current_plans = {p["id"].split("::")[0] for p in points if not p["superseded_by"]}
+    for p in points:
+        if p["billing"] != "metered" and p["id"].split("::")[0] not in current_plans:
+            p["superseded_by"] = None
+    missing = {p["superseded_by"] for p in points if p["superseded_by"]} - adopted_models
+    assert not missing, f"superseded_by points to models without rows: {missing}"
 
     OUT.mkdir(exist_ok=True)
     (OUT / "benchmark-configurations.json").write_text(json.dumps(scores, ensure_ascii=False, indent=2), encoding="utf-8")

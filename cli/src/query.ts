@@ -203,6 +203,8 @@ export function executeQuery(ctx: DatasetContext, opts: QueryOptions): Result<Qu
     : null;
   const state: State = {
     ...defaultState(),
+    // The CLI feeds scripts, so it returns every adopted row; only the website hides superseded models.
+    showSuperseded: true,
     lang: "en",
     view: opts.view,
     board: opts.board ?? defaultState().board,
@@ -261,7 +263,7 @@ export function executeList(ctx: DatasetContext, resource: Resource, opts: ListO
   checkIds(opts.companies, unique(data.points.map((p) => p.vendor)), "company", data);
   checkIds(opts.channels, unique(data.points.map((p) => p.channel)), "channel");
   checkNumber(opts.limit, "limit", true, true);
-  const points = visiblePoints(data, { ...defaultState(), vendors: opts.companies, channels: opts.channels });
+  const points = visiblePoints(data, { ...defaultState(), showSuperseded: true, vendors: opts.companies, channels: opts.channels });
   const grouped = new Map<string, Point[]>();
   if (resource !== "boards")
     for (const point of points) {

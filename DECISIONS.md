@@ -6,7 +6,10 @@
 ## 2026-12-24 · 合并上游至 7aab95d，刷新额度、渠道目录、Claude 5.6 与全部榜单
 
 - **Gemini 4 Helium 统一为 `gemini-4-helium`**：原 `gemini-helium` 别名作废。Google AI Pro / Ultra 5x / Ultra 20x 不再单独写死，改由综合后的 Neon 行 × 1.5394（$0.3810 ÷ $0.2475）派生：16.79 / 93.06 / 371.84 亿/月。上游固定值 14.20 / 91.69 / 369.38 亿对应未综合的 Neon 基准，不再使用。Cursor 与 GOAT 同步新增 Helium 行。
-- **Claude Opus 5.6 / Sonnet 5.6（2026-12-21 发布）**：API 三段价与 5.5 相同（$0.20/$4/$20、$0.10/$2/$10）。订阅行先按 5.5 1:1 派生，再与 ModelDial 12-23 观测综合，全部 `low`。Opus 5.6 Pro / Max 5x / Max 20x = 23.10 / 90.43 / 217.00 亿；Sonnet 5.6 = 34.46 / 150.42 / 374.15 亿。发布期 2× 额度活动（至 2027-01-03 16:00 PT）按临时促销规则不计。Devin 文档未列 5.6、Droid 未核验，不加行。
+- **同级同价则额度不变（新规则，适用于所有订阅）**：同一层级的新模型取代旧模型、API 三段价不变，且官方未公布计量变化时，订阅额度默认沿用旧模型；只有新模型自己的可靠实测或官方倍率变更才改写。窗口外推、按档位或模型缩放的观测不算可靠实测。规则写入 `CONVENTIONS.md` §2.7。
+- **Claude Opus 5.6 / Sonnet 5.6（2026-12-21 发布）**：API 三段价与 5.5 相同（$0.20/$4/$20、$0.10/$2/$10），订阅行按上条规则 1:1 沿用 5.5。ModelDial 12-23 的 5.6 观测是 5 小时窗外推或缩放值，只留档。发布期 2× 额度活动（至 2027-01-03 16:00 PT）按临时促销规则不计。Devin 文档未列 5.6，不加行。
+- **按同一规则补列**：SuperGrok Lite × Grok 4.7、Claude Team × Opus 5.6。已有直接实测的后继模型（SuperGrok × Grok 4.7、ChatGPT × GPT-6.3 Astra）和官方改过计量权重的 Gemini 4 Carbon 不套用。
+- **Droid（`droid-model-multipliers-2026-12-24.json`）**：官方倍率表核对更新，新增 Opus / Sonnet 5.6、GPT-6.3 Astra、GPT-6.2 Sol、Gemini 4 Helium、GLM-5.4 等行；GPT-5.6 Sol 促销结束，1.6×→2×。
 - **额度观测更新（`allowance-observations-2026-12-24.json`）**：Wokey 换成 12-14~12-21 周，新增 Pro $100、Magpie、上游 PR #316、Huryn 与 Google 共享池观测。单位为 $/MTok：
   - Plus × GPT-6.2 Sol 0.01300→0.01561（Wokey 周值 $137→$82）；Pro $100 0.00921→0.00691；Pro $200 0.00999→0.00889。
   - Plus × GPT-6.3 Astra 0.03988→0.03810；Pro $200 0.02768→0.02492，来源相差约 2×，维持 `low`。Magpie 日志只标 pro，按量级归入 $200 档。
@@ -14,7 +17,8 @@
 - **OpenCode Go（`goat-opencode-catalogs-round5-2026-12-24.json`）**：下架 `mimo-v2.5`、`mimo-v2.5-pro`、`muse-spark-1.2/1.3-contributor`；`gemini-4-argon-contributor` 由不用于训练的 `gemini-4-argon` 取代，额度与价格不变；新增 `muse-ember-1.1`（$60）、`kimi-k3.2-flash`（$15）。速度变体不加。
 - **Command Code GOAT**：`qwen3.8-27b` $70→$15，`glm-5.3` $70→$60，`deepseek-v4.1-flash-fast` $60→$45；下架同上四个模型；新增 `kimi-k3.1-pro`（$60）、`claude-sonnet-5.6`（$10）、`gemini-4-helium`（$15）、`muse-ember-1.1`（$20）。
 - **榜单**：AA（12-24）、Terminal-Bench 4.1、FrontierCS 2（12-20）、Code Arena（12-21）、Agent Arena（12-22）整榜刷新。AA 排行页已不列 Claude 5.5，但其模型页仍以同一 v5.1 公布且分数未变，故由 `scores-aa-round11-carry-2026-12-24.json` 沿用。`deepseek-v4.1-flash-1214` 在本仓库是独立模型，不并入 `deepseek-v4.1-flash`。
-- **Cursor**：已并入新订阅体系（Plus $8 / Premium $30 / Super $100 / Ultra $200），原 Pro / Pro+ / Ultra 与 SuperGrok 只供既有用户；新档没有 token 实测，不加行。
+- **The X Subscription（`x-subscription-round1-2026-12-24.json`）**：2026-10-12 起取代 SuperGrok 与 Cursor 个人套餐，新增 X Plus $8 / Premium $30 / Super $100 / Ultra $200。官方只公布倍数 1 / 4 / 15 / 50，不公布周池大小。X Premium × Grok 4.7 取 9.959 亿/月，为两来源几何平均：@Leoskie_L 2026-10-16 单账号实测（1.859 亿 token ≈ 周池 60%，折 12.39 亿/月）与 ModelDial（折 8.00 亿/月，未说明测法，档位比例与官方不符）。其余档按官方倍数，Grok 4.6 按同价沿用，Composer 2.5 按标价比派生，全部 `low`。旧 Cursor / SuperGrok 行保留给既有用户。
+- **网站默认隐藏已被同级新模型取代的模型**：映射在 `scripts/compute.py` 的 `SUPERSEDED_BY`；显示设置可打开，在模型筛选中点选旧模型也会显示。某订阅若只有旧模型，则保留显示。
 - **未改**：OpenAI、DeepSeek、Gemini、xAI、GLM 官方 API 价核对一致。
 
 ## 2026-12-20 · 采纳 2026-12-05 换池后 Google AI Ultra 5x / Ultra 20x × Gemini 4 Neon & Helium 本机全量实测（`round8`）

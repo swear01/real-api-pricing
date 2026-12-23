@@ -6,7 +6,7 @@
     "本项目自身采用值由 build_adopted.py 自动作为 method=own 观测加入（ModelDial 来源行记 group=modeldial），此处不重复列出。",
     "aiplandiff 的 Claude / Gemini 数值与本项目逐字相同（含日期区间），判定为下游转载；BenchLeader 明示转载本项目。",
     "SemiAnalysis 数值多经 whichmodelhq / ModelDial / Wokey 页面转述，原文付费墙未核验（verified=false，权重 ×0.7）。",
-    "2026-12-24 更新：Wokey 换成 2026-12-14~12-21 周；新增 Claude 5.6、Magpie、上游 PR #316、Pro $100 与 Google 共享池观测。Claude 发布期 2× 额度活动至 2027-01-03，按临时促销规则不计。"
+    "2026-12-24 更新：Wokey 换成 2026-12-14~12-21 周；新增 Magpie、上游 PR #316、Pro $100 与 Google 共享池观测。Claude 发布期 2× 额度活动至 2027-01-03，按临时促销规则不计。Claude 5.6 观测只留档，不参与综合。"
   ],
   "observations": [
     {
@@ -432,7 +432,8 @@
       "cacheShare": 0.91,
       "verified": true,
       "url": "https://modeldial.com/en/subscriptions",
-      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存"
+      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存",
+      "excludedReason": "5 小时窗外推或按档位、模型缩放，不是整周直接实测；按同级同价额度不变规则沿用 5.5"
     },
     {
       "plan": "claude_max_5x",
@@ -446,7 +447,8 @@
       "cacheShare": 0.91,
       "verified": true,
       "url": "https://modeldial.com/en/subscriptions",
-      "note": "Max 单账号 5 小时窗样本外推；已除去发布期 2× 活动，91% 缓存"
+      "note": "Max 单账号 5 小时窗样本外推；已除去发布期 2× 活动，91% 缓存",
+      "excludedReason": "5 小时窗外推或按档位、模型缩放，不是整周直接实测；按同级同价额度不变规则沿用 5.5"
     },
     {
       "plan": "claude_max_20x",
@@ -460,7 +462,8 @@
       "cacheShare": 0.91,
       "verified": true,
       "url": "https://modeldial.com/en/subscriptions",
-      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存"
+      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存",
+      "excludedReason": "5 小时窗外推或按档位、模型缩放，不是整周直接实测；按同级同价额度不变规则沿用 5.5"
     },
     {
       "plan": "claude_pro",
@@ -474,7 +477,8 @@
       "cacheShare": 0.91,
       "verified": true,
       "url": "https://modeldial.com/en/subscriptions",
-      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存"
+      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存",
+      "excludedReason": "5 小时窗外推或按档位、模型缩放，不是整周直接实测；按同级同价额度不变规则沿用 5.5"
     },
     {
       "plan": "claude_max_5x",
@@ -488,7 +492,8 @@
       "cacheShare": 0.91,
       "verified": true,
       "url": "https://modeldial.com/en/subscriptions",
-      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存"
+      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存",
+      "excludedReason": "5 小时窗外推或按档位、模型缩放，不是整周直接实测；按同级同价额度不变规则沿用 5.5"
     },
     {
       "plan": "claude_max_20x",
@@ -502,7 +507,8 @@
       "cacheShare": 0.91,
       "verified": true,
       "url": "https://modeldial.com/en/subscriptions",
-      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存"
+      "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存",
+      "excludedReason": "5 小时窗外推或按档位、模型缩放，不是整周直接实测；按同级同价额度不变规则沿用 5.5"
     }
   ]
 }

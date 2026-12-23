@@ -40,6 +40,8 @@ export interface Point {
   data_date_from?: string | null;
   /** Official metered API list prices per MTok in the vendor's own currency. */
   list_price?: { cached: number; input: number; output: number; currency: string } | null;
+  /** Newest same-tier successor; such points are hidden unless showSuperseded is on. */
+  superseded_by?: string | null;
   source: string;
   note: string;
   decision_note: string;
@@ -151,6 +153,8 @@ export interface State {
   modes: string[];
   configuration: "all" | "summary";
   frontier: boolean;
+  /** Also show models replaced by a newer model of the same tier. */
+  showSuperseded: boolean;
   labels: "frontier" | "all" | "none";
   /** Chart search query: live-marks every matching point. */
   find: string;
