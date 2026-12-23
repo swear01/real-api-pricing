@@ -32,6 +32,9 @@ export default memo(function CacheRateSlider({
   const gemPct = Math.round(
     (conventions.geminiTokenMix?.cache ?? conventions.lowCacheTokenMix.cache) * 100,
   );
+  const heliumPct = conventions.geminiHeliumTokenMix
+    ? Math.round(conventions.geminiHeliumTokenMix.cache * 100)
+    : null;
   const lowPct = Math.round(conventions.lowCacheTokenMix.cache * 100);
 
   // Local optimistic state keeps thumb & readout at 0ms latency while heavy
@@ -152,12 +155,22 @@ export default memo(function CacheRateSlider({
           )
         ) : zh ? (
           <>
-            預設依渠道負載口徑：標準 <b>{stdPct}%</b> · Gemini <b>{gemPct}%</b> · 低快取 <b>{lowPct}%</b>
+            預設依渠道負載口徑：標準 <b>{stdPct}%</b> · Gemini <b>{gemPct}%</b>
+            {heliumPct !== null && (
+              <>
+                {" "}· Helium <b>{heliumPct}%</b>
+              </>
+            )}{" "}· 低快取 <b>{lowPct}%</b>
             <span>快捷檔位為不含冷啟動之 Coding Agent 實測；拖動滑桿可模擬任意命中率</span>
           </>
         ) : (
           <>
-            Per-channel defaults: Standard <b>{stdPct}%</b> · Gemini <b>{gemPct}%</b> · Low <b>{lowPct}%</b>
+            Per-channel defaults: Standard <b>{stdPct}%</b> · Gemini <b>{gemPct}%</b>
+            {heliumPct !== null && (
+              <>
+                {" "}· Helium <b>{heliumPct}%</b>
+              </>
+            )}{" "}· Low <b>{lowPct}%</b>
             <span>Presets exclude cold starts (coding-agent telemetry); drag slider for any rate</span>
           </>
         )}

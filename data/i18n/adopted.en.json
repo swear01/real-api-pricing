@@ -239,8 +239,8 @@
       "en": "Two standalone-account Antigravity measurements pooled by percentage points (109pp total, 1,158 calls, raw 250,266,508): (1) maintainer local #248 (2026-11-20 7:51 AM–6:40 PM PT, weekly remaining 100%→63% = 37pp, 277 pure Neon calls, input 6,657,933 / output 287,026 / cache read 49,013,359 / write 0, raw 55,958,318, 88.04% hit, worth $31.63); (2) community sample #279 (some-du6e, 2026-12-01 21:31Z–12-03 01:00Z, agy /quota weekly remaining 72%→0% = 72pp, 881 Neon calls at 99.98% of raw, input 7,985,105 / output 826,119 / cache read 185,496,966 / write 0, raw 194,308,190, 95.87% hit, worth $64.17); issue #248; issue #279; local-samples-round2-2026-11-20.json; google-ai-pro-neon-community-issue279-2026-12-02.json; gemini-token-mix-round2-2026-11-27.json"
     },
     {
-      "zh": "多来源综合：3 组独立来源加权几何平均 $390/4周月 ÷ 混合价 $0.3810/MTok = 10.23 亿/月，对数离散度 0.14；各组 4 周月美元与权重：real-api-pricing $352（w=0.50）、wokey $484（w=0.12）、forum-google $460（w=0.16）；原采用 9.23 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $390 per 4-week month ÷ blended price $0.3810/MTok = 1.023B/month, log spread 0.14; per-group 4-week-month USD and weight: real-api-pricing $352 (w=0.50), wokey $484 (w=0.12), forum-google $460 (w=0.16); previously adopted 923M (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：4 组独立来源加权几何平均 $415/4周月 ÷ 混合价 $0.3810/MTok = 10.9 亿/月，对数离散度 0.15；各组 4 周月美元与权重：real-api-pricing $352（w=0.46）、wokey $484（w=0.11）、forum-google $460（w=0.15）、semianalysis $481（w=0.31）；原采用 9.23 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 4 independent source groups $415 per 4-week month ÷ blended price $0.3810/MTok = 1.09B/month, log spread 0.15; per-group 4-week-month USD and weight: real-api-pricing $352 (w=0.46), wokey $484 (w=0.11), forum-google $460 (w=0.15), semianalysis $481 (w=0.31); previously adopted 923M (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "官方：Ultra $100 = 5× Pro token worth（antigravity.google/blog 2026-05-19）；gemini-token-mix-round2-2026-11-27.json",
@@ -251,12 +251,12 @@
       "en": "15.67B→18.915B (2026-11-27/12-05: updated with Pro 3.8 Flash moving to the Gemini 94% workload tier, 3.134B→3.783B): Pro adopted value × official worth multiplier 5; LLMDevs' Ultra ~5.0B/week is same-magnitude corroboration; not an independent measurement"
     },
     {
-      "zh": "维护者本机三段截屏核验实测按百分点加权合并（共 208pp、13,445 次纯 MODEL 调用、raw 3,016,233,556，跨两个独立 Google AI Ultra 5x $99.99/月账号，与 Pro #248 及 Ultra 20x #258 分开）：(1) #263（2026-11-23–11-25，36pp，1,904 次，raw 447,625,207，命中 94.17%，worth $191.84）；(2) round6 样本 A（2026-11-30 22:04–12-03 08:12 PT，周表打空 100pp，6,920 次，raw 1,750,779,487，命中 96.68%，worth $529.32）；(3) round6 样本 B（2026-12-01 02:06–12-05 00:04 PT，周表剩 28%＝72pp，4,621 次，raw 817,828,862，命中 92.08%，worth $394.03）；issue #263；local-samples-round5-2026-11-25.json；local-samples-round6-2026-12-05.json；gemini-token-mix-round2-2026-11-27.json",
-      "en": "Maintainer's local three-segment screenshot-verified measurements pooled by percentage points (208pp total, 13,445 pure MODEL calls, 3,016,233,556 raw tokens across two standalone Google AI Ultra 5x $99.99/month accounts, separate from Pro #248 and Ultra 20x #258): (1) #263 (2026-11-23 to 11-25, 36pp, 1,904 calls, 447,625,207 raw, 94.17% hit, $191.84 worth); (2) round6 Sample A (2026-11-30 22:04 to 12-03 08:12 PT, 100pp full weekly depletion, 6,920 calls, 1,750,779,487 raw, 96.68% hit, $529.32 worth); (3) round6 Sample B (2026-12-01 02:06 to 12-05 00:04 PT, 28% remaining = 72pp, 4,621 calls, 817,828,862 raw, 92.08% hit, $394.03 worth); issue #263; local-samples-round5-2026-11-25.json; local-samples-round6-2026-12-05.json; gemini-token-mix-round2-2026-11-27.json"
+      "zh": "维护者本机 2026-12-05 换池后四段独立完成周窗按百分点合池（共 352.39pp、23,376 次调用、raw 5,078,414,811，跨两个独立 Google AI Ultra 5x $99.99/月账号，纯本地订阅经维护者确认，与 Pro #248 及 Ultra 20x 分开）：(1) Account B W1（12-05 19:44–12-07 11:22 PT，HTTP 429 周打空 100pp，7,494 次，raw 1,627,820,493，命中 95.65%，worth $570.50）；(2) Account A W1（12-08 08:20–12-12 15:50 PT，HTTP 429 周打空 100pp，7,148 次，raw 1,673,722,687，命中 95.99%，worth $557.31）；(3) Account B W2（round7 Sample C，12-12 19:44–12-19 09:38 PT，API 精确 52.392972pp，3,747 次含 467 次 Helium，raw 737,383,023，命中 93.91%，worth $303.95 → 周 $580.13）；(4) Account A W2（12-14 03:52–12-19 19:25 PT，HTTP 429 周打空 100pp 且 12-20 00:30 PT 面板剩 0%，4,987 次含 173 次 Helium 与 19 次 Hydrogen，raw 1,039,488,608，命中 90.60%，worth $567.47）；local-samples-round8-2026-12-20.json；local-samples-round7-2026-12-19.json；gemini-token-mix-round2-2026-11-27.json",
+      "en": "Four completed post-2026-12-05 weekly windows from the maintainer's local machine pooled by percentage points (352.39pp total, 23,376 calls, 5,078,414,811 raw tokens across two standalone Google AI Ultra 5x $99.99/month accounts, pure local subscription confirmed by maintainer, separate from Pro #248 and Ultra 20x): (1) Account B W1 (12-05 19:44–12-07 11:22 PT, HTTP 429 full weekly depletion 100pp, 7,494 calls, raw 1,627,820,493, 95.65% hit rate, worth $570.50); (2) Account A W1 (12-08 08:20–12-12 15:50 PT, HTTP 429 full weekly depletion 100pp, 7,148 calls, raw 1,673,722,687, 95.99% hit rate, worth $557.31); (3) Account B W2 (round7 Sample C, 12-12 19:44–12-19 09:38 PT, exact API 52.392972pp, 3,747 calls including 467 Helium, raw 737,383,023, 93.91% hit rate, worth $303.95 → $580.13/week); (4) Account A W2 (12-14 03:52–12-19 19:25 PT, HTTP 429 full weekly depletion 100pp and 12-20 00:30 PT dashboard 0% remaining, 4,987 calls including 173 Helium and 19 Hydrogen, raw 1,039,488,608, 90.60% hit rate, worth $567.47); local-samples-round8-2026-12-20.json; local-samples-round7-2026-12-19.json; gemini-token-mix-round2-2026-11-27.json"
     },
     {
-      "zh": "43.06→56.29亿（2026-12-05 合并 round6 两个独立账号 100pp+72pp 至 208pp 并上调至 Gemini 94% 负载档，medium→high；原 #263 单段 36pp 90% 档 43.06亿与 208pp 90% 档 43.32亿留作历史）：三段截屏核验样本按百分点加权合池，总 worth $1,115.184542（#263 36pp $191.835760 → 周 $532.88；round6 样本 A 打空 100pp $529.317607 → 周 $529.32，已按 429 重置倒计时剔除重置前 30 分钟 $22.30；round6 样本 B 72pp $394.031176 → 周 $547.27）÷208pp＝$536.14641/周（6.10× Pro Neon 周 $87.89）。Gemini 94% 负载档混合价 $0.381/MTok（0.94×$0.15＋0.055×$3＋0.005×$15）。周 1,407,208,437 token（14.072亿）×4周＝5,628,833,749 token，未舍入 56.288亿，round(..., 2) 存 56.29亿。三段整数读数合并误差 ±1pp 对应 56.02~56.56亿/月。按美元计池实证：样本 A 命中 96.68% 跑出 17.51亿 raw、样本 B 命中 92.08% 折整周仅 11.36亿 raw（raw 差 +54%），但周 API 等价仅差 3.4%（$529.32 vs $547.27）。不含 43 次 SYSTEM/CHECKPOINT 压缩调用（若计入 +$9.83，周 $540.87 / 月 56.78亿）；5h 旁证：#263 4pp 推 $141.67/5h，round6 样本 A 两次完整 5h 打空实测 $125.38 与 $142.11/5h（4.82×/5.46× Pro 5h），均不入主值。对照不采：仅 round6 172pp 56.36亿、补入 11-29~30 无截屏 100pp 打空（$502.38/周）308pp 合池 55.14亿、原低缓存 85% 口径 33.64亿、raw 周 1,450,112,287（月 58.00亿）、标准 97% 口径 72.57亿。跨两账号三段 208pp（含 100pp 完整打空）、段间收敛 CV < 2% → high。证据：local-samples-round5-2026-11-25.json；local-samples-round6-2026-12-05.json；gemini-token-mix-round2-2026-11-27.json；issue #263。",
-      "en": "4.306B→5.629B (2026-12-05: pooled with round6 100pp+72pp across two standalone accounts to 208pp and raised to the Gemini 94% workload tier, medium→high; prior #263 single-segment 36pp 90%-tier 4.306B and 208pp 90%-tier 4.332B kept as history): three screenshot-verified segments pooled by percentage points, total worth $1,115.184542 (#263 36pp $191.835760 → $532.88/week; round6 Sample A 100pp full depletion $529.317607 → $529.32/week, excluding 30 minutes / $22.30 before the 429-confirmed reset; round6 Sample B 72pp $394.031176 → $547.27/week) ÷ 208pp = $536.14641/week (6.10× Pro Neon weekly $87.89). Gemini 94% workload blended price $0.381/MTok (0.94×$0.15 + 0.055×$3 + 0.005×$15). Weekly 1,407,208,437 tokens (1.4072B) × 4 weeks = 5,628,833,749 tokens, unrounded 5.6288B, round(..., 2) stored as 5.629B. Combined integer-reading ±1pp uncertainty across the three segments is 5.602B–5.656B/month. Direct proof of worth-based pooling: Sample A at 96.68% hit yielded 1.751B raw while Sample B at 92.08% hit scales to only 1.136B raw/week (+54% raw gap), yet weekly API-equivalent worth differs by only 3.4% ($529.32 vs $547.27). Excludes 43 SYSTEM/CHECKPOINT compaction calls (+$9.83 if included, $540.87/week / 5.678B/month); 5h corroboration: #263 4pp implies $141.67/5h, round6 Sample A two full 5h depletions measured $125.38 and $142.11/5h (4.82×/5.46× Pro 5h), none included in main value. Comparisons not adopted: round6-only 172pp 5.636B, 308pp pool including unverified 11-29–30 100pp depletion ($502.38/week) 5.514B, legacy low-cache 85% tier 3.364B, raw weekly 1,450,112,287 (5.800B/month), standard 97% tier 7.257B. Two standalone accounts, three segments totaling 208pp (including a 100pp full depletion), cross-segment CV < 2% → high. Evidence: local-samples-round5-2026-11-25.json; local-samples-round6-2026-12-05.json; gemini-token-mix-round2-2026-11-27.json; issue #263."
+      "zh": "多来源综合：2 组独立来源加权几何平均 $2,303/4周月 ÷ 混合价 $0.3810/MTok = 60.45 亿/月，对数离散度 0.03；各组 4 周月美元与权重：real-api-pricing $2,269（w=0.93）、semianalysis $2,407（w=0.31）；原采用 59.56 亿（high）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $2,303 per 4-week month ÷ blended price $0.3810/MTok = 6.045B/month, log spread 0.03; per-group 4-week-month USD and weight: real-api-pricing $2,269 (w=0.93), semianalysis $2,407 (w=0.31); previously adopted 5.956B (high); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "官方：Ultra $200 = 20× Pro token worth（antigravity.google/blog 2026-05-19）；gemini-token-mix-round2-2026-11-27.json",
@@ -267,44 +267,44 @@
       "en": "62.68B→75.66B (2026-11-27/12-05: updated with Pro 3.8 Flash moving to the Gemini 94% workload tier, 3.134B→3.783B): Pro adopted value × official worth multiplier 20; not an independent measurement"
     },
     {
-      "zh": "维护者本机 Antigravity 主端 + T3Code Antigravity ACP（同一 Google AI Ultra 20x 账号，与 Pro #248 及 Ultra 5x #263 分开）：2026-11-23 17:20:51 PT 起新周窗，五次面板读数 11-23 22:53 PT 剩 85%（15pp）/ 11-24 01:42 PT 剩 79%（21pp）/ 11-24 05:59 PT 剩 72%（28pp）/ 11-24 19:42 PT 剩 64%（36pp）/ 11-25 01:57 PT 剩 61%（累计 39pp，Claude/GPT 全程 100% 未动）；6,941 次纯 MODEL 调用（High 1,386 次 raw 281,459,338 / XHigh 5,555 次 raw 1,366,873,270；入 103,568,240 / 出 9,478,330 / 缓存读 1,535,286,038 / 缓存写 0，raw 1,648,332,608，命中 93.68%）；issue #258；local-samples-round4-2026-11-23.json；gemini-token-mix-round2-2026-11-27.json",
-      "en": "Maintainer's local Antigravity main app + T3Code Antigravity ACP (same Google AI Ultra 20x account, separate from Pro #248 and Ultra 5x #263): new weekly window starting 2026-11-23 17:20:51 PT, five dashboard readings at 11-23 22:53 PT 85% remaining (15pp) / 11-24 01:42 PT 79% remaining (21pp) / 11-24 05:59 PT 72% remaining (28pp) / 11-24 19:42 PT 64% remaining (36pp) / 11-25 01:57 PT 61% remaining (cumulative 39pp; Claude/GPT 100% untouched throughout); 6,941 pure MODEL calls (High 1,386 calls raw 281,459,338 / XHigh 5,555 calls raw 1,366,873,270; input 103,568,240 / output 9,478,330 / cache read 1,535,286,038 / cache write 0, raw 1,648,332,608, hit 93.68%); issue #258; local-samples-round4-2026-11-23.json; gemini-token-mix-round2-2026-11-27.json"
+      "zh": "维护者本机 2026-12-05 换池后连续两整周 100% 打空实测按百分点合池（共 200pp、54,207 次调用、raw 12,733,442,256，单一 Google AI Ultra 20x $199.99/月账号，覆盖全部本地 Antigravity 数据根并按 response ID 全局去重，纯本地订阅经维护者确认）：(1) Account E W1（12-05 13:52–12-10 19:21 PT，HTTP 429 周打空 100pp，24,774 次，raw 6,157,979,176，命中 94.98%，worth $2,244.71，Neon 占 99.92%）；(2) Account E W2（12-12 13:52–12-19 07:27 PT，HTTP 429 周打空 100pp 且维护者确认烧空，29,433 次，raw 6,575,463,080，命中 95.45%，worth $2,326.36，Neon 占 97.50%、Helium 2.33%、Hydrogen 0.17%）；另附 12-20 00:04:51–00:29:51 PT 同步 25 分钟精确浮点增量（5h +3.830540pp / Weekly +0.957638pp = 精确 4.0000×，推 $586.78/5h / $2,347.10/周）及 00:30 PT 面板截图（周剩 92% / 5h 剩 95%）；local-samples-round8-2026-12-20.json；gemini-token-mix-round2-2026-11-27.json",
+      "en": "Two consecutive post-2026-12-05 full 100% weekly depletions on the maintainer's local machine pooled by percentage points (200pp total, 54,207 calls, 12,733,442,256 raw tokens on a single Google AI Ultra 20x $199.99/month account across all local Antigravity roots, globally deduplicated by response ID, pure local subscription confirmed by maintainer): (1) Account E W1 (12-05 13:52–12-10 19:21 PT, HTTP 429 full weekly depletion 100pp, 24,774 calls, raw 6,157,979,176, 94.98% hit rate, worth $2,244.71, 99.92% Neon); (2) Account E W2 (12-12 13:52–12-19 07:27 PT, HTTP 429 full weekly depletion 100pp confirmed depleted by maintainer, 29,433 calls, raw 6,575,463,080, 95.45% hit rate, worth $2,326.36, 97.50% Neon, 2.33% Helium, 0.17% Hydrogen); plus 12-20 00:04:51–00:29:51 PT simultaneous 25-minute exact floating-point delta (5h +3.830540pp / Weekly +0.957638pp = exact 4.0000×, implying $586.78/5h / $2,347.10/week) and 00:30 PT dashboard screenshot (92% weekly / 95% 5h remaining); local-samples-round8-2026-12-20.json; gemini-token-mix-round2-2026-11-27.json"
     },
     {
-      "zh": "多来源综合：4 组独立来源加权几何平均 $8,205/4周月 ÷ 混合价 $0.3810/MTok = 215.4 亿/月，对数离散度 0.14；各组 4 周月美元与权重：real-api-pricing $7,007（w=0.44）、wokey $8,760（w=0.12）、semianalysis $9,633（w=0.26）、tokenusage $9,231（w=0.17）；原采用 183.91 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 4 independent source groups $8,205 per 4-week month ÷ blended price $0.3810/MTok = 21.54B/month, log spread 0.14; per-group 4-week-month USD and weight: real-api-pricing $7,007 (w=0.44), wokey $8,760 (w=0.12), semianalysis $9,633 (w=0.26), tokenusage $9,231 (w=0.17); previously adopted 18.391B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：4 组独立来源加权几何平均 $9,203/4周月 ÷ 混合价 $0.3810/MTok = 241.6 亿/月，对数离散度 0.02；各组 4 周月美元与权重：real-api-pricing $9,142（w=0.93）、wokey $8,760（w=0.11）、semianalysis $9,633（w=0.24）、tokenusage $9,231（w=0.16）；原采用 239.95 亿（high）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 4 independent source groups $9,203 per 4-week month ÷ blended price $0.3810/MTok = 24.16B/month, log spread 0.02; per-group 4-week-month USD and weight: real-api-pricing $9,142 (w=0.93), wokey $8,760 (w=0.11), semianalysis $9,633 (w=0.24), tokenusage $9,231 (w=0.16); previously adopted 23.995B (high); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "X @MiaAI_lab 推文（维护者提供截图）：xHigh 1h2m 烧 10.305亿 raw = ~75% of 5h limit；claude-opus55-round1-2026-09-23.json；round10 条目#15 Max 20x ≈5.5 满窗/周（claude-adoption-round10-2026-09-25.json）；Claude Pro × Opus 5.5 采用样本（issue #52 + Reddit 段）×10；claude-opus55-max20x-round2-2026-09-30.json",
       "en": "X @MiaAI_lab tweet (screenshot provided by the maintainer): xHigh burned 1.0305B raw in 1h2m = ~75% of the 5h limit; claude-opus55-round1-2026-09-23.json; round10 item #15 Max 20x ≈5.5 full windows/week (claude-adoption-round10-2026-09-25.json); Claude Pro × Opus 5.5 adopted sample (issue #52 + Reddit segment) ×10; claude-opus55-max20x-round2-2026-09-30.json"
     },
     {
-      "zh": "多来源综合：3 组独立来源加权几何平均 $9,734/4周月 ÷ 混合价 $0.4190/MTok = 232.3 亿/月，对数离散度 0.21；各组 4 周月美元与权重：real-api-pricing $13,214（w=0.18）、wokey $7,896（w=0.39）、semianalysis $10,824（w=0.26）；原采用 315.38 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $9,734 per 4-week month ÷ blended price $0.4190/MTok = 23.23B/month, log spread 0.21; per-group 4-week-month USD and weight: real-api-pricing $13,214 (w=0.18), wokey $7,896 (w=0.39), semianalysis $10,824 (w=0.26); previously adopted 31.538B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：3 组独立来源加权几何平均 $9,802/4周月 ÷ 混合价 $0.4190/MTok = 233.9 亿/月，对数离散度 0.19；各组 4 周月美元与权重：real-api-pricing $13,214（w=0.17）、wokey $8,180（w=0.41）、semianalysis $10,824（w=0.24）；原采用 315.38 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $9,802 per 4-week month ÷ blended price $0.4190/MTok = 23.39B/month, log spread 0.19; per-group 4-week-month USD and weight: real-api-pricing $13,214 (w=0.17), wokey $8,180 (w=0.41), semianalysis $10,824 (w=0.24); previously adopted 31.538B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "社区截图（维护者提供，2026-10-03）：Claude Code /usage 单会话 claude-opus-5-5 in 23.0k/out 3.0m/cache读 1.3b/cache写 5.6m（CC 标 $366.96）＝周额度（all models）19%，Fable 周 0%；claude-max5x-opus55-round1-2026-10-03.json",
       "en": "Community screenshot (provided by the maintainer, 2026-10-03): one Claude Code /usage session of claude-opus-5-5 with in 23.0k / out 3.0m / cache read 1.3b / cache write 5.6m (CC shows $366.96) = 19% of the weekly quota (all models), Fable weekly 0%; claude-max5x-opus55-round1-2026-10-03.json"
     },
     {
-      "zh": "多来源综合：3 组独立来源加权几何平均 $3,617/4周月 ÷ 混合价 $0.4190/MTok = 86.33 亿/月，对数离散度 0.29；各组 4 周月美元与权重：wokey $3,140（w=0.31）、quota-index $2,636（w=0.18）、semianalysis $5,285（w=0.26）；剔除偏离 >2× 的组：real-api-pricing；原采用 183.34 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $3,617 per 4-week month ÷ blended price $0.4190/MTok = 8.633B/month, log spread 0.29; per-group 4-week-month USD and weight: wokey $3,140 (w=0.31), quota-index $2,636 (w=0.18), semianalysis $5,285 (w=0.26); dropped groups deviating >2×: real-api-pricing; previously adopted 18.334B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：3 组独立来源加权几何平均 $3,617/4周月 ÷ 混合价 $0.4190/MTok = 86.33 亿/月，对数离散度 0.29；各组 4 周月美元与权重：wokey $3,140（w=0.29）、quota-index $2,636（w=0.16）、semianalysis $5,285（w=0.24）；剔除偏离 >2× 的组：real-api-pricing；原采用 183.34 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $3,617 per 4-week month ÷ blended price $0.4190/MTok = 8.633B/month, log spread 0.29; per-group 4-week-month USD and weight: wokey $3,140 (w=0.29), quota-index $2,636 (w=0.16), semianalysis $5,285 (w=0.24); dropped groups deviating >2×: real-api-pricing; previously adopted 18.334B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "issue #52（NTRYourWaifu）：两个 Pro 账号轮询 /api/oauth/usage seven_day %、按 message.id 去重，Opus 5.5 ≥95% 区段 1,396.81M raw = 周 +183pp；community-issues-round1-2026-09-29.json；另与 Reddit r/ClaudeCode 帖满窗段（grok_report 条目#1：151,193,723 raw = 周 13.333%）及维护者 2026-11-07 满 5h 窗（508 次，周份额 12.5%）按百分点合并；claude-adoption-round10-2026-09-25.json；local-samples-round1-2026-11-09.json",
       "en": "issue #52 (NTRYourWaifu): two Pro accounts polling /api/oauth/usage seven_day %, deduplicated by message.id — Opus 5.5 ≥95% segments 1,396.81M raw = +183pp of the week; community-issues-round1-2026-09-29.json; merged per percentage point with the Reddit r/ClaudeCode full-window segment (grok_report item #1: 151,193,723 raw = 13.333% of the week) and the maintainer's full 5h window on 2026-11-07 (508 calls, week share 12.5%); claude-adoption-round10-2026-09-25.json; local-samples-round1-2026-11-09.json"
     },
     {
-      "zh": "多来源综合：3 组独立来源加权几何平均 $1,074/4周月 ÷ 混合价 $0.4190/MTok = 25.63 亿/月，对数离散度 0.19；各组 4 周月美元与权重：real-api-pricing $1,276（w=0.52）、wokey $820（w=0.35）、semianalysis $1,087（w=0.26）；原采用 30.46 亿（high）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $1,074 per 4-week month ÷ blended price $0.4190/MTok = 2.563B/month, log spread 0.19; per-group 4-week-month USD and weight: real-api-pricing $1,276 (w=0.52), wokey $820 (w=0.35), semianalysis $1,087 (w=0.26); previously adopted 3.046B (high); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：3 组独立来源加权几何平均 $1,078/4周月 ÷ 混合价 $0.4190/MTok = 25.72 亿/月，对数离散度 0.18；各组 4 周月美元与权重：real-api-pricing $1,276（w=0.48）、wokey $852（w=0.36）、semianalysis $1,087（w=0.24）；原采用 30.46 亿（high）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $1,078 per 4-week month ÷ blended price $0.4190/MTok = 2.572B/month, log spread 0.18; per-group 4-week-month USD and weight: real-api-pricing $1,276 (w=0.48), wokey $852 (w=0.36), semianalysis $1,087 (w=0.24); previously adopted 3.046B (high); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "维护者本机 Claude Desktop（100% Claude Code，按 message.id 去重）：2026-12-06 19:09–12-08 00:26 PT 周进度 9%→31%（+22pp），930 次调用（929 次 Sonnet 5.5 + 1 次 Opus 5.5，raw 206.67M，读 202.29M/1h写 3.34M/入 1.9K/出 1.04M，命中 98.37%）；plan-usage-history.json + 2026-12-08 01:36 PT 截图；claude-pro-sonnet55-maintainer-2026-12-08.json",
       "en": "Maintainer local Claude Desktop (100% Claude Code, deduplicated by message.id): 2026-12-06 19:09–12-08 00:26 PT weekly bar 9%→31% (+22pp), 930 calls (929 Sonnet 5.5 + 1 Opus 5.5, 206.67M raw: 202.29M cache read / 3.34M 1h cache write / 1.9K input / 1.04M output, 98.37% cache hit); plan-usage-history.json + 2026-12-08 01:36 PT screenshot; claude-pro-sonnet55-maintainer-2026-12-08.json"
     },
     {
-      "zh": "多来源综合：2 组独立来源加权几何平均 $901/4周月 ÷ 混合价 $0.2095/MTok = 43 亿/月，对数离散度 0.17；各组 4 周月美元与权重：real-api-pricing $802（w=0.54）、semianalysis $1,146（w=0.26）；原采用 38.26 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $901 per 4-week month ÷ blended price $0.2095/MTok = 4.3B/month, log spread 0.17; per-group 4-week-month USD and weight: real-api-pricing $802 (w=0.54), semianalysis $1,146 (w=0.26); previously adopted 3.826B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：2 组独立来源加权几何平均 $901/4周月 ÷ 混合价 $0.2095/MTok = 43 亿/月，对数离散度 0.17；各组 4 周月美元与权重：real-api-pricing $802（w=0.50）、semianalysis $1,146（w=0.24）；原采用 38.26 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $901 per 4-week month ÷ blended price $0.2095/MTok = 4.3B/month, log spread 0.17; per-group 4-week-month USD and weight: real-api-pricing $802 (w=0.50), semianalysis $1,146 (w=0.24); previously adopted 3.826B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "X @leo114119 推文（维护者提供截图）：Claude Team「6.25x」席第三方 relay 使用统计，7d 窗 Opus 5.5 共 4,091,470,718 raw（12,836 次请求；命中读 40.29亿/创建写 4923.9万/新增输入 2.6万/输出 1341.6万，hit 98.8%），帖主称整周用满；面板总成本 $1,320.3794；https://claude.com/pricing（Premium 席 $125/月付、$100/月年付）；claude-team-opus55-round1-2026-10-06.json",
@@ -631,14 +631,6 @@
       "en": "Added 3.1056B/mo: $60 per-model monthly usage / standard-workload blended price; new paid row on 2026-11-23 replacing delisted longcat-2.0 (Go $60 / Plus $240 / Teams $65; cached/input/output $0.006/$0.30/$1.20, cache write $0; opencode-go-longcat25-round1-2026-11-23.json). Official request estimates are used for cross-checks only; per-model allowances are not additive."
     },
     {
-      "zh": "新增78.782亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Added 7.8782B: model monthly Usage $60 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
-    },
-    {
-      "zh": "旧14.196亿（请求估算）→8.004亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Old: 1.4196B (request estimate)→800.4M: model monthly Usage $15 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
-    },
-    {
       "zh": "新增78.782亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档；Usage $60。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Added 7.8782B: model monthly Usage $60 ÷ project standard-workload weighted price; single official tier; Usage $60. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
@@ -653,10 +645,6 @@
     {
       "zh": "新增1.786亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-04 新增付费行；Go 月限额 $15（Plus $60 / Teams $20），三段价 $0.05/$0.80/$3.10；opencode-go-glm54-m4-round1-2026-12-04.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Added 0.1786B: model monthly Usage $15 / unified standard-workload weighted price; 2026-12-04 new paid row; Go monthly limit $15 (Plus $60 / Teams $20), three-part price $0.05/$0.80/$3.10; opencode-go-glm54-m4-round1-2026-12-04.json. Official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
-    },
-    {
-      "zh": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Added 11.0294B: model monthly Usage $60 ÷ project standard-workload weighted price; single official tier. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
     {
       "zh": "新增1.13亿：模型月Usage $15 ÷ 统一标准负载加权价；new official row (2026-11-17); Go monthly $15; cache write $1.875/5m excluded from standard workload; opencode-go-qwen4-max-round2-2026-11-17.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
@@ -679,20 +667,28 @@
       "en": "Added 16.488B/mo: $100 per-model monthly usage / standard-workload blended price; moved from limited-time free to paid on 2026-12-01 (Go $100 / Plus $200 / Teams $105; cached/input/output $0.003/$0.07/$0.281; opencode-go-hy4-flash-step5-round1-2026-12-01.json). Official request estimates are used for cross-checks only; per-model allowances are not additive."
     },
     {
-      "zh": "旧0.761亿→0.381亿（2026-12-03）：models API 与落地页双双将月限额减半，Go $30→$15（Plus $120→$60 / Teams $35→$20）÷ 统一标准负载加权价 $0.394/MTok；三段价 $0.20/$4/$20 不变；Not ZDR；官方请求估算 5h 283→142（Plus 1,130→566）仅作交叉检查；同套餐各模型额度不可相加。证据：opencode-go-gemini4-argon-round4-2026-12-03.json",
-      "en": "Prior 76.1M→38.1M (2026-12-03): both the models API and landing page halved the monthly limit, Go $30→$15 (Plus $120→$60 / Teams $35→$20) / unified standard-workload weighted price $0.394/MTok; three-part price $0.20/$4/$20 unchanged; Not ZDR; official 5h request estimates 283→142 (Plus 1,130→566) serve only as a cross-check; allowances of different models in the same plan are not additive. Evidence: opencode-go-gemini4-argon-round4-2026-12-03.json"
+      "zh": "新增0.381亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-24 官网以不用于训练的 gemini-4-argon 取代 contributor 版；Go 月限额 $15、三段价 $0.20/$4/$20 均不变；goat-opencode-catalogs-round5-2026-12-24.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 38.1M: model monthly Usage $15 ÷ project standard-workload weighted price; on 2026-12-24 the official catalog replaced the contributor version with gemini-4-argon, which is not used for training; Go monthly limit $15 and three-part price $0.20/$4/$20 unchanged; goat-opencode-catalogs-round5-2026-12-24.json. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
     {
       "zh": "新增1.107亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-01 正式版替代 step-5-preview；Go 月限额 $15（Plus $60 / Teams $20）、三段价 $0.10/$1/$2.70 不变；opencode-go-hy4-flash-step5-round1-2026-12-01.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Added 110.7M/mo: $15 per-model monthly usage / standard-workload blended price; GA replaced step-5-preview on 2026-12-01 with unchanged monthly limit (Go $15 / Plus $60 / Teams $20) and rates ($0.10/$1/$2.70); opencode-go-hy4-flash-step5-round1-2026-12-01.json. Official request estimates are used for cross-checks only; per-model allowances are not additive."
     },
     {
+      "zh": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；2026-12-24 新增付费行；Go 月限额 $60；goat-opencode-catalogs-round5-2026-12-24.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 11.0294B: model monthly Usage $60 ÷ project standard-workload weighted price; new paid row on 2026-12-24; Go monthly limit $60; goat-opencode-catalogs-round5-2026-12-24.json. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
+      "zh": "新增7.764亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-24 新增付费行；Go 月限额 $15；goat-opencode-catalogs-round5-2026-12-24.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
+      "en": "Added 776.4M: model monthly Usage $15 ÷ project standard-workload weighted price; new paid row on 2026-12-24; Go monthly limit $15; goat-opencode-catalogs-round5-2026-12-24.json. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
+    },
+    {
       "zh": "新增0.263亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；credits $70→$20（2026-10-20）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 26.3M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing; credits $70→$20 (2026-10-20). Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增10.972亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 1.0972B: min(shared monthly pool $70, model allowance $70) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+      "zh": "新增2.351亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；per-model credits $70→$15 (2026-12-24); three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 235.1M: min(shared monthly pool $70, model allowance $15) ÷ project standard-workload weighted price; per-model credits $70→$15 (2026-12-24); three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
@@ -703,8 +699,8 @@
       "en": "6.2112B -> 7.2464B: min(shared monthly pool $70, per-model allowance $100) / project standard-workload blended price; official off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x. Per-model monthly allowance rose $60->$80 (2026-10-20)->$100 (2026-10-31), still capped by the $70 shared monthly pool so effective credits stay $70; goat-deepseek-glm-boost-round1-2026-10-31.json. Official request estimates are cross-checks only; processing fee ignored; per-model allowances within the plan do not add"
     },
     {
-      "zh": "新增26.762亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 2.6762B: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload weighted price; new official row 'V4.1 Flash Fast' at $60 (off-peak $0.016/$0.16/$0.58, 57,500 requests/mo); goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+      "zh": "新增20.071亿：min(共享月池$70, 模型allowance $45) ÷ 统一标准负载加权价；per-model credits $60→$45 (2026-12-24); off-peak three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 2.0071B: min(shared monthly pool $70, model allowance $45) ÷ project standard-workload weighted price; per-model credits $60→$45 (2026-12-24); off-peak three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增6.555亿：min(共享月池$70, 模型allowance $47) ÷ 统一标准负载加权价；官网页成交/折扣三段价（-50%类）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -719,20 +715,12 @@
       "en": "Added 181.4M: min(shared monthly pool $70, model allowance $40) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增39.391亿：min(共享月池$70, 模型allowance $30) ÷ 统一标准负载加权价；官网页成交/折扣三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 3.9391B: min(shared monthly pool $70, model allowance $30) ÷ project standard-workload weighted price; official-page deal/discount three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
       "zh": "新增6.579亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 657.9M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增0.62亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 62M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增10.685亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网页成交/折扣三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 1.0685B: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official-page deal/discount three-part pricing. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增0.354亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; $20 (moved to the New models table on 2026-09-30)。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -763,8 +751,8 @@
       "en": "Added 226.6M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official three-part price; New models table $20; goat-opencode-catalogs-round3-2026-09-30.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
-      "zh": "新增2.264亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价；per-model credits $20→$70（2026-11-13 无截止日常设档）；goat-glm53-boost-round1-2026-11-13.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 226.4M: min(shared monthly pool $70, per-model allowance $70) / project standard-workload blended price; official three-part price; per-model credits $20->$70 (2026-11-13 standing tier with no end date); goat-glm53-boost-round1-2026-11-13.json. Processing fee ignored; per-model allowances within the plan do not add; no panel token+% screenshot, computed from official absolute credits + price table"
+      "zh": "新增1.94亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；per-model credits $70→$60 (2026-12-24); three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 194M: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload weighted price; per-model credits $70→$60 (2026-12-24); three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增22.523亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row (2026-11-10); New models table $20; goat-muse-ember-round1-2026-11-10.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -785,10 +773,6 @@
     {
       "zh": "新增1.01亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网标准档三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 101M: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official standard-tier three-part pricing; New models default $20. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
-    },
-    {
-      "zh": "新增36.765亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网 contributor 三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
-      "en": "Added 3.6765B: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; official contributor three-part pricing; New models default $20. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "新增0.454亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; New models table $20 (temporary $60 promo through 10/7, not adopted per temp-promo policy)。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -853,6 +837,22 @@
     {
       "zh": "新增2.894亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；2026-12-02 新增付费行，2026-12-05 取消原 $1.25 缓存写入标价；每模型月额 $20，三段价 $0.03/$1.00/$3.00；goat-ergo-round1-2026-12-02.json；goat-ergo-cache-write-round2-2026-12-05.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 0.2894B: min(shared monthly pool $70, model allowance $20) / unified standard-workload weighted price; 2026-12-02 new paid row, 2026-12-05 dropped prior $1.25 cache-write list price; per-model monthly credits $20, three-part price $0.03/$1.00/$3.00; goat-ergo-round1-2026-12-02.json; goat-ergo-cache-write-round2-2026-12-05.json. Processing fee ignored; allowances of different models in the same plan are not additive; no panel token+% screenshot, based on official absolute credits and price list"
+    },
+    {
+      "zh": "新增2.041亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；new official row; $60 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 204.1M: min(shared monthly pool $70, model allowance $60) ÷ project standard-workload weighted price; new official row; $60 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增0.508亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；new official row; $10 per-model credits; cache write excluded from standard workload; goat-opencode-catalogs-round5-2026-12-24.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 50.8M: min(shared monthly pool $70, model allowance $10) ÷ project standard-workload weighted price; new official row; $10 per-model credits; cache write excluded from standard workload; goat-opencode-catalogs-round5-2026-12-24.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增1.015亿：min(共享月池$70, 模型allowance $15) ÷ 统一标准负载加权价；new official row; $15 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 101.5M: min(shared monthly pool $70, model allowance $15) ÷ project standard-workload weighted price; new official row; $15 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增36.765亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row; $20 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 3.6765B: min(shared monthly pool $70, model allowance $20) ÷ project standard-workload weighted price; new official row; $20 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json. Processing fee ignored; allowances of different models in the same plan are not additive; no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "https://ollama.com/pricing 官方 usage credits 与三段价；https://ollama.com/blog/transparent-pricing；code-subscriptions-round1-2026-09-06.json；ollama-deepseek-v41-round1-2026-09-11.json",
@@ -1155,32 +1155,32 @@
       "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×12 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier.Annual ¥4690; the monthly comparison fee = annual fee/12 — full-year prepayment required, not a per-month price. Assumes the same-tier annual and monthly plans share the same weekly pool — not a one-time grant of a full year of tokens.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
-      "zh": "ModelDial 平均月 API 等值 $428.13 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 5.015 亿/月；2026-12-12 Plus 隔离账号实测：30.94M token/$22.73（1× API 计价）对应周额度 -23%，溢出 71M token 计 1,225.42 credits 证实无 2× 长上下文加价；约为 6.2 Astra 的 2.1×（官方口径 3×）；单一来源但为受控实测",
-      "en": "ModelDial average-month API value $428.13 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 501.5M/month; 2026-12-12 isolated Plus account measurement: 30.94M tokens / $22.73 (1× API pricing) used 23% of the weekly allowance; 71M overflow tokens billed 1,225.42 credits, confirming no 2× long-context surcharge; about 2.1× GPT-6.2 Astra (official headline 3×); single source but a controlled measurement"
+      "zh": "多来源综合：2 组独立来源加权几何平均 $414/4周月 ÷ 混合价 $0.7880/MTok = 5.25 亿/月，对数离散度 0.09；各组 4 周月美元与权重：modeldial $395（w=0.53）、fei-craft-316 $488（w=0.15）；原采用 5.015 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $414 per 4-week month ÷ blended price $0.7880/MTok = 525M/month, log spread 0.09; per-group 4-week-month USD and weight: modeldial $395 (w=0.53), fei-craft-316 $488 (w=0.15); previously adopted 501.5M (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "ModelDial 平均月 API 等值 $2,374.67 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 27.82 亿/月；ModelDial 按其 12-18 Pro 200 实测 × 0.5（$1,096/周→$548/周）缩放，Pro 100 未独立打满",
       "en": "ModelDial average-month API value $2,374.67 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 2.782B/month; ModelDial scales its 12-18 Pro 200 measurement by 0.5 ($1,096/week → $548/week); Pro 100 not independently exhausted"
     },
     {
-      "zh": "多来源综合：2 组独立来源加权几何平均 $5,694/4周月 ÷ 混合价 $0.7880/MTok = 72.25 亿/月，对数离散度 0.37；各组 4 周月美元与权重：modeldial $4,384（w=0.63）、semianalysis $9,668（w=0.31）；原采用 55.635 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $5,694 per 4-week month ÷ blended price $0.7880/MTok = 7.225B/month, log spread 0.37; per-group 4-week-month USD and weight: modeldial $4,384 (w=0.63), semianalysis $9,668 (w=0.31); previously adopted 5.5635B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：3 组独立来源加权几何平均 $6,325/4周月 ÷ 混合价 $0.7880/MTok = 80.26 亿/月，对数离散度 0.38；各组 4 周月美元与权重：modeldial $4,384（w=0.58）、semianalysis $9,668（w=0.29）、magpie $9,171（w=0.25）；原采用 55.635 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $6,325 per 4-week month ÷ blended price $0.7880/MTok = 8.026B/month, log spread 0.38; per-group 4-week-month USD and weight: modeldial $4,384 (w=0.58), semianalysis $9,668 (w=0.29), magpie $9,171 (w=0.25); previously adopted 5.5635B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "ModelDial 平均月 API 等值 $11,128.00 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 130.4 亿/月；2026-12-18 Pro 500 受控 A-B-A 对照：6.2 为 3.40M/pt（$2,720/周）、6.3 为 3.21M/pt（$2,568/周），6.3 计量为 6.2 的 1.06×",
       "en": "ModelDial average-month API value $11,128.00 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 13.04B/month; 2026-12-18 controlled A-B-A Pro 500 test: 3.40M/pt ($2,720/week) on 6.2 vs 3.21M/pt ($2,568/week) on 6.3, i.e. 6.3 meters at 1.06× the 6.2 rate"
     },
     {
-      "zh": "多来源综合：2 组独立来源加权几何平均 $303/4周月 ÷ 混合价 $0.1970/MTok = 15.38 亿/月，对数离散度 0.46；各组 4 周月美元与权重：modeldial $211（w=0.53）、wokey $548（w=0.32）；原采用 10.721 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $303 per 4-week month ÷ blended price $0.1970/MTok = 1.538B/month, log spread 0.46; per-group 4-week-month USD and weight: modeldial $211 (w=0.53), wokey $548 (w=0.32); previously adopted 1.0721B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：2 组独立来源加权几何平均 $252/4周月 ÷ 混合价 $0.1970/MTok = 12.81 亿/月，对数离散度 0.22；各组 4 周月美元与权重：modeldial $211（w=0.49）、wokey $328（w=0.33）；原采用 10.721 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $252 per 4-week month ÷ blended price $0.1970/MTok = 1.281B/month, log spread 0.22; per-group 4-week-month USD and weight: modeldial $211 (w=0.49), wokey $328 (w=0.33); previously adopted 1.0721B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
-      "zh": "ModelDial 平均月 API 等值 $2,317.60 × 4/(52/12) ÷ 本项目混合价 $0.1970/MTok = 108.6 亿/月；11-20 基线 × 官方 11-26 修正（-20%）推得，Pro 档修正后未独立打满",
-      "en": "ModelDial average-month API value $2,317.60 × 4/(52/12) ÷ this project's blended price $0.1970/MTok = 10.86B/month; Derived from the 11-20 baseline × the official 11-26 fix (−20%); Pro tiers not independently exhausted after the fix"
+      "zh": "多来源综合：3 组独立来源加权几何平均 $2,851/4周月 ÷ 混合价 $0.1970/MTok = 144.7 亿/月，对数离散度 0.33；各组 4 周月美元与权重：modeldial $2,139（w=0.12）、wokey $3,952（w=0.33）、huryn $2,012（w=0.22）；原采用 108.595 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $2,851 per 4-week month ÷ blended price $0.1970/MTok = 14.47B/month, log spread 0.33; per-group 4-week-month USD and weight: modeldial $2,139 (w=0.12), wokey $3,952 (w=0.33), huryn $2,012 (w=0.22); previously adopted 10.8595B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
-      "zh": "多来源综合：3 组独立来源加权几何平均 $3,944/4周月 ÷ 混合价 $0.1970/MTok = 200.2 亿/月，对数离散度 0.07；各组 4 周月美元与权重：modeldial $4,279（w=0.12）、wokey $3,676（w=0.32）、semianalysis $4,139（w=0.26）；原采用 217.19 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $3,944 per 4-week month ÷ blended price $0.1970/MTok = 20.02B/month, log spread 0.07; per-group 4-week-month USD and weight: modeldial $4,279 (w=0.12), wokey $3,676 (w=0.32), semianalysis $4,139 (w=0.26); previously adopted 21.719B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：3 组独立来源加权几何平均 $4,434/4周月 ÷ 混合价 $0.1970/MTok = 225.1 亿/月，对数离散度 0.06；各组 4 周月美元与权重：modeldial $4,279（w=0.12）、wokey $4,720（w=0.33）、semianalysis $4,139（w=0.24）；原采用 217.19 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $4,434 per 4-week month ÷ blended price $0.1970/MTok = 22.51B/month, log spread 0.06; per-group 4-week-month USD and weight: modeldial $4,279 (w=0.12), wokey $4,720 (w=0.33), semianalysis $4,139 (w=0.24); previously adopted 21.719B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "ModelDial 平均月 API 等值 $11,128.00 × 4/(52/12) ÷ 本项目混合价 $0.1970/MTok = 521.4 亿/月；11-20 基线 × 官方 11-26 修正（-20%）推得，Pro 档修正后未独立打满",
@@ -1195,16 +1195,16 @@
       "en": "ModelDial average-month API value $2,069.29 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 2.424B/month; Derived from the 11-20 baseline × the official 11-26 fix (−28.6%); Pro tiers not independently exhausted after the fix"
     },
     {
-      "zh": "多来源综合：2 组独立来源加权几何平均 $3,416/4周月 ÷ 混合价 $0.7880/MTok = 43.35 亿/月，对数离散度 0.07；各组 4 周月美元与权重：modeldial $3,820（w=0.12）、semianalysis $3,266（w=0.31）；原采用 48.48 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $3,416 per 4-week month ÷ blended price $0.7880/MTok = 4.335B/month, log spread 0.07; per-group 4-week-month USD and weight: modeldial $3,820 (w=0.12), semianalysis $3,266 (w=0.31); previously adopted 4.848B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：2 组独立来源加权几何平均 $3,416/4周月 ÷ 混合价 $0.7880/MTok = 43.35 亿/月，对数离散度 0.07；各组 4 周月美元与权重：modeldial $3,820（w=0.12）、semianalysis $3,266（w=0.29）；原采用 48.48 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $3,416 per 4-week month ÷ blended price $0.7880/MTok = 4.335B/month, log spread 0.07; per-group 4-week-month USD and weight: modeldial $3,820 (w=0.12), semianalysis $3,266 (w=0.29); previously adopted 4.848B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "ModelDial 平均月 API 等值 $9,935.71 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 116.4 亿/月；11-20 基线 × 官方 11-26 修正（-28.6%）推得，Pro 档修正后未独立打满",
       "en": "ModelDial average-month API value $9,935.71 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 11.64B/month; Derived from the 11-20 baseline × the official 11-26 fix (−28.6%); Pro tiers not independently exhausted after the fix"
     },
     {
-      "zh": "多来源综合：2 组独立来源加权几何平均 $2,391/4周月 ÷ 混合价 $0.6440/MTok = 37.13 亿/月，对数离散度 0.09；各组 4 周月美元与权重：modeldial $2,820（w=0.08）、semianalysis $2,271（w=0.26）；原采用 43.783 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $2,391 per 4-week month ÷ blended price $0.6440/MTok = 3.713B/month, log spread 0.09; per-group 4-week-month USD and weight: modeldial $2,820 (w=0.08), semianalysis $2,271 (w=0.26); previously adopted 4.3783B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：2 组独立来源加权几何平均 $2,391/4周月 ÷ 混合价 $0.6440/MTok = 37.13 亿/月，对数离散度 0.09；各组 4 周月美元与权重：modeldial $2,820（w=0.08）、semianalysis $2,271（w=0.24）；原采用 43.783 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $2,391 per 4-week month ÷ blended price $0.6440/MTok = 3.713B/month, log spread 0.09; per-group 4-week-month USD and weight: modeldial $2,820 (w=0.08), semianalysis $2,271 (w=0.24); previously adopted 4.3783B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "ModelDial 平均月 API 等值 $1,564.77 × 4/(52/12) ÷ 本项目混合价 $0.6440/MTok = 22.43 亿/月；Ultra 样本按 SemiAnalysis 历史档比缩放，另有 Max 账单 5 小时窗 91% 对应 $33.84 佐证；替代旧由 Fable 5.1 推导口径按标价比派生",
@@ -1231,16 +1231,16 @@
       "en": "New 59.642B: Pro Opus 5.5 measured anchor 3.054B × blended-price ratio 19.5292 (Opus 5.5 $0.419 vs Haiku 5.5 90/10 tiered blend $0.021455: ≤100K tier $0.015325 at 90%, >100K tier $0.076625 at 10%; ruled on 2026-10-08 to approximate tokens at 90% falling in the ≤100K tier — community reports ~90% of requests <100K, and folding request counts into tokens would underestimate the >100K share); not adopted: pure ≤100K tier 83.499B, 50/50 27.833B; X @1kartikkabadi1 derivation chart; claude-haiku55-round1-2026-10-08.json"
     },
     {
-      "zh": "由同套餐 claude-opus-5.5 232.316 亿 × 2.0",
-      "en": "Derived from same-plan claude-opus-5.5 23.2316B × 2.0"
+      "zh": "由同套餐 claude-opus-5.5 233.937 亿 × 2.0",
+      "en": "Derived from same-plan claude-opus-5.5 23.3937B × 2.0"
     },
     {
       "zh": "新增630.76亿：20x Opus5.5 采用值 315.38亿 × 混合价比 2，同 Pro 口径派生非实测；claude-haiku55-round1-2026-10-08.json",
       "en": "New 63.076B: Max 20x Opus 5.5 adopted value 31.538B × blended-price ratio 2, same-basis derivation as Pro, not measured; claude-haiku55-round1-2026-10-08.json"
     },
     {
-      "zh": "由同套餐 claude-opus-5.5 232.316 亿 × 19.52924726171056",
-      "en": "Derived from same-plan claude-opus-5.5 23.2316B × 19.52924726171056"
+      "zh": "由同套餐 claude-opus-5.5 233.937 亿 × 19.52924726171056",
+      "en": "Derived from same-plan claude-opus-5.5 23.3937B × 19.52924726171056"
     },
     {
       "zh": "新增6159.13亿：20x Opus5.5 采用值 315.38亿 × 混合价比 19.5292（Haiku5.5 90/10 分段混合），同 Pro 口径派生非实测；外推幅度大，若池权重偏离价格比须重推；不采：纯 ≤100K 8622.79亿、50/50 2874.26亿；claude-haiku55-round1-2026-10-08.json",
@@ -1261,6 +1261,46 @@
     {
       "zh": "新增3580.49亿：5x Opus5.5 直测锚 183.34亿 × 混合价比 19.5292（Haiku5.5 90/10 分段混合），同 Pro 口径派生非实测；2026-10-08 裁定锚同套餐直测行，不用 20x÷2；不采：纯 ≤100K 5012.69亿、50/50 1670.90亿；claude-haiku55-round1-2026-10-08.json",
       "en": "New 358.049B: Max 5x Opus 5.5 direct-measurement anchor 18.334B × blended-price ratio 19.5292 (Haiku 5.5 90/10 tiered blend), same-basis derivation as Pro, not measured; ruled on 2026-10-08 to anchor to the same-plan directly measured row instead of 20x÷2; not adopted: pure ≤100K 501.269B, 50/50 167.09B; claude-haiku55-round1-2026-10-08.json"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 25.721 亿 × 1.0",
+      "en": "Derived from same-plan claude-opus-5.5 2.5721B × 1.0"
+    },
+    {
+      "zh": "多来源综合：2 组独立来源加权几何平均 $968/4周月 ÷ 混合价 $0.4190/MTok = 23.1 亿/月，对数离散度 0.15；各组 4 周月美元与权重：real-api-pricing $1,078（w=0.14）、modeldial $786（w=0.07）；原采用 25.721 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $968 per 4-week month ÷ blended price $0.4190/MTok = 2.31B/month, log spread 0.15; per-group 4-week-month USD and weight: real-api-pricing $1,078 (w=0.14), modeldial $786 (w=0.07); previously adopted 2.5721B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 86.326 亿 × 1.0",
+      "en": "Derived from same-plan claude-opus-5.5 8.6326B × 1.0"
+    },
+    {
+      "zh": "多来源综合：2 组独立来源加权几何平均 $3,789/4周月 ÷ 混合价 $0.4190/MTok = 90.43 亿/月，对数离散度 0.04；各组 4 周月美元与权重：real-api-pricing $3,617（w=0.12）、modeldial $3,929（w=0.15）；原采用 86.326 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $3,789 per 4-week month ÷ blended price $0.4190/MTok = 9.043B/month, log spread 0.04; per-group 4-week-month USD and weight: real-api-pricing $3,617 (w=0.12), modeldial $3,929 (w=0.15); previously adopted 8.6326B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 233.937 亿 × 1.0",
+      "en": "Derived from same-plan claude-opus-5.5 23.3937B × 1.0"
+    },
+    {
+      "zh": "多来源综合：2 组独立来源加权几何平均 $9,092/4周月 ÷ 混合价 $0.4190/MTok = 217 亿/月，对数离散度 0.10；各组 4 周月美元与权重：real-api-pricing $9,802（w=0.14）、modeldial $7,859（w=0.07）；原采用 233.937 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $9,092 per 4-week month ÷ blended price $0.4190/MTok = 21.7B/month, log spread 0.10; per-group 4-week-month USD and weight: real-api-pricing $9,802 (w=0.14), modeldial $7,859 (w=0.07); previously adopted 23.3937B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
+    },
+    {
+      "zh": "由同套餐 claude-sonnet-5.5 43.0 亿 × 1.0",
+      "en": "Derived from same-plan claude-sonnet-5.5 4.3B × 1.0"
+    },
+    {
+      "zh": "多来源综合：2 组独立来源加权几何平均 $722/4周月 ÷ 混合价 $0.2095/MTok = 34.46 亿/月，对数离散度 0.28；各组 4 周月美元与权重：real-api-pricing $901（w=0.12）、modeldial $508（w=0.07）；原采用 43 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $722 per 4-week month ÷ blended price $0.2095/MTok = 3.446B/month, log spread 0.28; per-group 4-week-month USD and weight: real-api-pricing $901 (w=0.12), modeldial $508 (w=0.07); previously adopted 4.3B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
+    },
+    {
+      "zh": "多来源综合：2 组独立来源加权几何平均 $3,151/4周月 ÷ 混合价 $0.2095/MTok = 150.4 亿/月，对数离散度 0.17；各组 4 周月美元与权重：real-api-pricing $3,617（w=0.12）、modeldial $2,541（w=0.07）；原采用 172.652 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $3,151 per 4-week month ÷ blended price $0.2095/MTok = 15.04B/month, log spread 0.17; per-group 4-week-month USD and weight: real-api-pricing $3,617 (w=0.12), modeldial $2,541 (w=0.07); previously adopted 17.2652B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
+    },
+    {
+      "zh": "多来源综合：2 组独立来源加权几何平均 $7,838/4周月 ÷ 混合价 $0.2095/MTok = 374.1 亿/月，对数离散度 0.31；各组 4 周月美元与权重：real-api-pricing $9,802（w=0.14）、modeldial $5,081（w=0.07）；原采用 467.874 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $7,838 per 4-week month ÷ blended price $0.2095/MTok = 37.41B/month, log spread 0.31; per-group 4-week-month USD and weight: real-api-pricing $9,802 (w=0.14), modeldial $5,081 (w=0.07); previously adopted 46.7874B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "由同套餐 gpt-5.6-sol 61.6 亿 × 0.295458068516509",
@@ -1323,6 +1363,10 @@
       "en": "Cursor Pro Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 1.0",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 1.0"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 0.6506211180124224",
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 0.6506211180124224"
     },
@@ -1363,6 +1407,10 @@
       "en": "Cursor Pro+ Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 1.0",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 1.0"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 0.6506211180124224",
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 0.6506211180124224"
     },
@@ -1401,6 +1449,10 @@
     {
       "zh": "Cursor Ultra Other Models 美元池按各模型 97% 缓存负载混合价比例从 Opus 5.5 基准换算",
       "en": "Cursor Ultra Other Models USD pool converted from Opus 5.5 baseline by each model's 97% cache workload blended price ratio"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 1.0",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 1.0"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 0.6506211180124224",
@@ -1447,20 +1499,20 @@
       "en": "Derived from same-plan gemini-4-neon 2.1B × 2.0"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 10.234 亿 × 2.0",
-      "en": "Derived from same-plan gemini-4-neon 1.0234B × 2.0"
+      "zh": "由同套餐 gemini-4-neon 10.904 亿 × 1.5393939393939393",
+      "en": "Derived from same-plan gemini-4-neon 1.0904B × 1.5393939393939393"
     },
     {
-      "zh": "Gemini Helium（2026-12-18 发布，取代 Gemini 应用内的 4 Hydrogen，标价同为 $0.075/$1.50/$7.50）由同套餐 Gemini 4 Neon 基准按官方标价比 2.0× 派生，非独立实测",
-      "en": "Gemini Helium (released 2026-12-18, replaces 4 Hydrogen in the Gemini app at the same $0.075/$1.50/$7.50 list price) derived from the same plan's Gemini 4 Neon baseline at the official 2.0× list-price ratio; not independently measured"
+      "zh": "由同套餐 Gemini 4 Neon 基准按同池 1:2 官方标价与独立 Gemini Helium 90% 负载档派生（$0.3810 ÷ $0.2475 = 1.5394×），同池机制与缓存档经维护者本机核验；local-samples-round7-2026-12-19.json",
+      "en": "Derived from the same plan's Gemini 4 Neon baseline using the 1:2 official list price in the same pool and the separate 90% Gemini Helium workload tier ($0.3810 ÷ $0.2475 = 1.5394×); the maintainer's local records confirmed the shared pool and the cache tier; local-samples-round7-2026-12-19.json"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 56.29 亿 × 2.0",
-      "en": "Derived from same-plan gemini-4-neon 5.629B × 2.0"
+      "zh": "由同套餐 gemini-4-neon 60.452 亿 × 1.5393939393939393",
+      "en": "Derived from same-plan gemini-4-neon 6.0452B × 1.5393939393939393"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 215.363 亿 × 2.0",
-      "en": "Derived from same-plan gemini-4-neon 21.5363B × 2.0"
+      "zh": "由同套餐 gemini-4-neon 241.552 亿 × 1.5393939393939393",
+      "en": "Derived from same-plan gemini-4-neon 24.1552B × 1.5393939393939393"
     },
     {
       "zh": "由同套餐 gemini-4-neon 2.02 亿 × 0.75",
@@ -1471,28 +1523,28 @@
       "en": "Derived from same-plan Gemini 4 Neon baseline by official standing list price ratio 0.75× (Carbon $0.20/$4/$20 vs Neon $0.15/$3/$15), not an independent measurement"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 10.234 亿 × 0.24940047961630696",
-      "en": "Derived from same-plan gemini-4-neon 1.0234B × 0.24940047961630696"
+      "zh": "由同套餐 gemini-4-neon 10.904 亿 × 0.24940047961630696",
+      "en": "Derived from same-plan gemini-4-neon 1.0904B × 0.24940047961630696"
     },
     {
       "zh": "按 ModelDial（2026-12-18）同档 Carbon/Neon token 比 2.08/8.34=0.2494 从本项目 Neon 基准派生：2026-12-01 起 Carbon 计量权重升至标价 3×（同池约减半），AI Pro 另有 Wokey 12/1–12/5 实测约 $40/周 佐证；旧按标价比 0.75× 派生作废；modeldial-subscriptions-2026-12-18.json",
       "en": "Derived from this project's Neon baseline at ModelDial's (2026-12-18) same-tier Carbon/Neon token ratio 2.08/8.34=0.2494: since 2026-12-01 Carbon meters at 3× list price (about half the allowance from the same pool), and AI Pro is corroborated by Wokey's 12/1–12/5 measurement of about $40/week; the old 0.75× list-price derivation is dropped; modeldial-subscriptions-2026-12-18.json"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 56.29 亿 × 0.25",
-      "en": "Derived from same-plan gemini-4-neon 5.629B × 0.25"
+      "zh": "由同套餐 gemini-4-neon 60.452 亿 × 0.25",
+      "en": "Derived from same-plan gemini-4-neon 6.0452B × 0.25"
     },
     {
       "zh": "按 ModelDial（2026-12-18）同档 Carbon/Neon token 比 10.86/43.44=0.2500 从本项目 Neon 基准派生：2026-12-01 起 Carbon 计量权重升至标价 3×（同池约减半），AI Pro 另有 Wokey 12/1–12/5 实测约 $40/周 佐证；旧按标价比 0.75× 派生作废；modeldial-subscriptions-2026-12-18.json",
       "en": "Derived from this project's Neon baseline at ModelDial's (2026-12-18) same-tier Carbon/Neon token ratio 10.86/43.44=0.2500: since 2026-12-01 Carbon meters at 3× list price (about half the allowance from the same pool), and AI Pro is corroborated by Wokey's 12/1–12/5 measurement of about $40/week; the old 0.75× list-price derivation is dropped; modeldial-subscriptions-2026-12-18.json"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 215.363 亿 × 0.24998561316682968",
-      "en": "Derived from same-plan gemini-4-neon 21.5363B × 0.24998561316682968"
+      "zh": "由同套餐 gemini-4-neon 241.552 亿 × 0.24998561316682968",
+      "en": "Derived from same-plan gemini-4-neon 24.1552B × 0.24998561316682968"
     },
     {
-      "zh": "多来源综合：2 组独立来源加权几何平均 $2,453/4周月 ÷ 混合价 $0.2540/MTok = 96.56 亿/月，对数离散度 0.40；各组 4 周月美元与权重：modeldial $1,367（w=0.12）、semianalysis $3,210（w=0.26）；原采用 53.838 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-19.json",
-      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $2,453 per 4-week month ÷ blended price $0.2540/MTok = 9.656B/month, log spread 0.40; per-group 4-week-month USD and weight: modeldial $1,367 (w=0.12), semianalysis $3,210 (w=0.26); previously adopted 5.3838B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-19.json"
+      "zh": "多来源综合：2 组独立来源加权几何平均 $2,454/4周月 ÷ 混合价 $0.2540/MTok = 96.61 亿/月，对数离散度 0.36；各组 4 周月美元与权重：modeldial $1,534（w=0.14）、semianalysis $3,210（w=0.24）；原采用 60.385 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $2,454 per 4-week month ÷ blended price $0.2540/MTok = 9.661B/month, log spread 0.36; per-group 4-week-month USD and weight: modeldial $1,534 (w=0.14), semianalysis $3,210 (w=0.24); previously adopted 6.0385B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "由同套餐 glm-5.3 2.06 亿 × 1.5225563909774436",
@@ -1543,16 +1595,16 @@
       "en": "Derived from same-plan glm-5.3 5.769B × 1.520268456375839"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 56.29 亿 × 0.75",
-      "en": "Derived from same-plan gemini-4-neon 5.629B × 0.75"
+      "zh": "由同套餐 gemini-4-neon 60.452 亿 × 0.75",
+      "en": "Derived from same-plan gemini-4-neon 6.0452B × 0.75"
     },
     {
       "zh": "由同套餐 Gemini 4 Neon 基准按官方常设标价比 0.75×（Argon $0.20/$4/$20 vs Neon $0.15/$3/$15）派生，非独立实测",
       "en": "Derived from same-plan Gemini 4 Neon baseline by official standing list price ratio 0.75× (Argon $0.20/$4/$20 vs Neon $0.15/$3/$15), not an independent measurement"
     },
     {
-      "zh": "由同套餐 gemini-4-neon 215.363 亿 × 0.75",
-      "en": "Derived from same-plan gemini-4-neon 21.5363B × 0.75"
+      "zh": "由同套餐 gemini-4-neon 241.552 亿 × 0.75",
+      "en": "Derived from same-plan gemini-4-neon 24.1552B × 0.75"
     },
     {
       "zh": "由同套餐 gpt-6.1-sol 40.61 亿 × 1.0",
@@ -1879,6 +1931,14 @@
       "en": "Anthropic tier blended price $0.021455/MTok = ≤100K tier $0.015325 (cached 0.01 / write-5m 0.125 / out 0.5) ×90% + >100K tier $0.076625 (cached 0.05 / write-5m 0.625 / out 2.5) ×10%; each tier × the Anthropic unified workload 97.0%/2.50%/0.50% (the fresh-input share priced at the 5-minute cache-write rate); the 90/10 split is the token approximation ruled on 2026-10-08 (community reports ~90% of requests <100K); the pure ≤100K basis $0.015325 and the 50/50 basis $0.045975 not adopted"
     },
     {
+      "zh": "https://platform.claude.com/docs/en/about-claude/pricing；2026-12-21 发布，三段价与缓存写价均与 Opus 5.5 相同；list-prices-dec2026-round3-2026-12-24.json",
+      "en": "https://platform.claude.com/docs/en/about-claude/pricing; released 2026-12-21 with the same three-part price and cache write price as Opus 5.5; list-prices-dec2026-round3-2026-12-24.json"
+    },
+    {
+      "zh": "https://platform.claude.com/docs/en/about-claude/pricing；2026-12-21 发布，三段价与缓存写价均与 Sonnet 5.5 相同；list-prices-dec2026-round3-2026-12-24.json",
+      "en": "https://platform.claude.com/docs/en/about-claude/pricing; released 2026-12-21 with the same three-part price and cache write price as Sonnet 5.5; list-prices-dec2026-round3-2026-12-24.json"
+    },
+    {
       "zh": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md；https://openai.com/index/introducing-gpt-6-2-astra-sol/；2026-11-17 发布，较 GPT-6 Astra 降价 20%，30m 缓存写 $10 不进标准负载；official-gpt-62-astra-sol-api-2026-11-19.json",
       "en": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md; https://openai.com/index/introducing-gpt-6-2-astra-sol/; launched 2026-11-17, 20% lower than GPT-6 Astra, 30m cache write $10 excluded from standard workload; official-gpt-62-astra-sol-api-2026-11-19.json"
     },
@@ -1935,16 +1995,24 @@
       "en": "https://ai.google.dev/gemini-api/docs/pricing; paid-tier standing list price $0.075/$1.50/$7.50 (Free tier is rate-limited and logs content for product improvement, excluded from metered pricing); list-prices-nov2026-round1-2026-11-21.json"
     },
     {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（v5.0.2 起替代 4.0，models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
-      "en": "Artificial Analysis independent Terminal-Bench 4.1 run on AA's own harness (replacing TB 4.0 from v5.0.2; scores['terminalbench-4-1'] x 100); tracked separately from the official tbench.ai leaderboard."
+      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
+      "en": "Artificial Analysis independent Terminal-Bench 4.1 run on AA's own harness (scores['terminalbench-4-1'] x 100); tracked separately from the official tbench.ai leaderboard."
     },
     {
       "zh": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。",
       "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100."
     },
     {
-      "zh": "Coding Agent Index v2.1（FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 等权）。分数属于该命名 agent/harness × 模型配置；indexScore 以百分数存储（原始小数 ×100）。",
-      "en": "Coding Agent Index v2.1 (FrontierCode v2.0 + SWE-Atlas-QnA + Terminal-Bench v4 equal weight). Score belongs to this named agent/harness × model configuration; indexScore stored as percent (raw fraction × 100)."
+      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model.",
+      "en": "Artificial Analysis independent Terminal-Bench 4.1 run on AA's own harness (scores['terminalbench-4-1'] x 100); tracked separately from the official tbench.ai leaderboard. Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+    },
+    {
+      "zh": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model.",
+      "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100. Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+    },
+    {
+      "zh": "沿用 2026-12-20 快照：2026-12-24 的榜单页已不再列出该模型。",
+      "en": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
     },
     {
       "zh": "Terminal-Bench 4.1 官方榜记录；分数属于对应的 harness × 模型 × 推理强度配置。",
@@ -1952,7 +2020,7 @@
     },
     {
       "zh": "FrontierCS 2 官方榜配置；分数为主榜核心指标 FCI。该记录对应具体的模型 × Agent 框架配置。",
-      "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site’s stated main leaderboard number. The row is specific to this model × agent harness configuration."
+      "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site's stated main leaderboard number. The row is specific to this model × agent harness configuration."
     }
   ]
 }
