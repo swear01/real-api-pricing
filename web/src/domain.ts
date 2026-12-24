@@ -559,9 +559,10 @@ export function serialize(s: State): string {
   if (s.sort !== d.sort) p.set("sort", s.sort);
   if (s.direction !== d.direction) p.set("dir", s.direction);
   if (!s.frontier) p.set("frontier", "0");
-  // Written with every explicit selection too: restore() reads a selection
+  // Written with every selection, pick and lock too: restore() reads those
   // without this parameter as a link from before old models were hidden.
-  if (s.showSuperseded || s.selected !== null) p.set("old", s.showSuperseded ? "1" : "0");
+  if (s.showSuperseded || s.selected !== null || s.picked.length > 0 || s.lock)
+    p.set("old", s.showSuperseded ? "1" : "0");
   if (s.selected !== null) {
     // An explicit empty selection serializes as a lone "sel=" so it stays
     // distinct from an absent parameter (which means "select everything").
@@ -945,8 +946,8 @@ export function workloadLine(
       ? `自定義快取命中率：快取讀 ${pct(m.cache)} / ${isAnth ? "快取寫" : "輸入"} ${pct(m.input)} / 輸出 ${pct(m.output)}`
       : `Custom cache hit rate: ${pct(m.cache)} cache reads / ${pct(m.input)} ${isAnth ? "cache writes" : "input"} / ${pct(m.output)} output`;
   }
-  if (p.workload === "geminiHelium" && conventions.geminiHeliumTokenMix) {
-    const m = conventions.geminiHeliumTokenMix;
+  if (p.workload === "geminiHelium") {
+    const m = baseTokenMix(p, conventions)!;
     return zh
       ? `Gemini Helium 負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
       : `Gemini Helium workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;

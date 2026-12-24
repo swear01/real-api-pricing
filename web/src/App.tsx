@@ -604,6 +604,12 @@ function Explorer({
       a[1][0].model_display.localeCompare(b[1][0].model_display),
     );
   }, [activeData, showSuperseded]);
+  // Tallies cover the points this panel lists, not the hidden old models.
+  const listedCount = models.reduce((n, [, ps]) => n + ps.length, 0);
+  const selectedCount = models.reduce(
+    (n, [, ps]) => n + ps.filter((p) => selectedIds.has(p.id)).length,
+    0,
+  );
   const modelNameBySlug = useMemo(() => {
     const map = new Map<string, string>();
     for (const p of data.points)
@@ -965,7 +971,8 @@ function Explorer({
                     opts={opts}
                     adjustedCount={adjustedCount}
                     totalCount={totalCount}
-                    selectedCount={selectedIds.size}
+                    selectedCount={selectedCount}
+                    listedCount={listedCount}
                     onPatch={patch}
                     onToggleFilter={toggleFilter}
                     onOpenExactModal={() => setPanel("models")}
@@ -1064,7 +1071,7 @@ function Explorer({
                         style={{ position: "relative" }}
                       >
                         {(() => {
-                          const EFFORT_ORDER = ["unknown", "default", "minimal", "low", "medium", "high", "xhigh", "max"];
+                          const EFFORT_ORDER = ["unknown", "default", "none", "non-reasoning", "minimal", "low", "medium", "high", "xhigh", "max"];
                           const sortedEfforts = [...opts.effort].sort(
                             (a, b) => (EFFORT_ORDER.indexOf(a) === -1 ? 99 : EFFORT_ORDER.indexOf(a)) - (EFFORT_ORDER.indexOf(b) === -1 ? 99 : EFFORT_ORDER.indexOf(b)),
                           );
@@ -1254,7 +1261,7 @@ function Explorer({
                     )}
                     {state.selected !== null && (
                       <button onClick={() => patch({ selected: null })}>
-                        {selectedIds.size} {t("selected points", "已選資料點")}
+                        {selectedCount} {t("selected points", "已選資料點")}
                         <X size={12} />
                       </button>
                     )}
@@ -1569,7 +1576,7 @@ function Explorer({
               </label>
               <div className="selection-actions">
                 <span>
-                  {selectedIds.size} / {activeData.points.length}{" "}
+                  {selectedCount} / {listedCount}{" "}
                   {t("selected", "已選擇")}
                 </span>
                 <button onClick={() => patch({ selected: null })}>

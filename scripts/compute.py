@@ -154,8 +154,11 @@ VENDOR = {
 
 def superseded_by(model: str) -> str | None:
     """Newest same-tier successor, or None when the model is current."""
-    newest = model
+    newest, seen = model, set()
     while newest in SUPERSEDED_BY:
+        if newest in seen:
+            raise ValueError(f"cycle in SUPERSEDED_BY at {newest}")
+        seen.add(newest)
         newest = SUPERSEDED_BY[newest]
     return None if newest == model else newest
 

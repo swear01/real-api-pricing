@@ -51,6 +51,21 @@
   "notes": [
     "Claude Opus 5.6 and Sonnet 5.6 have the same multipliers as 5.5 (1.6 and 0.8).",
     "The GPT-5.6 Sol promotion ended; its multiplier is now 2.",
-    "GLM-5.2 Fast, Inkling, Mistral Medium 3.5, Nemotron 3 Ultra and DeepSeek V4.1 Flash are marked deprecated but remain available."
-  ]
+    "GLM-5.2 Fast, Inkling, Mistral Medium 3.5, Nemotron 3 Ultra and DeepSeek V4.1 Flash are marked deprecated but remain available.",
+    "The Gemini 3.8/3.7 Flash promotion terms are carried over from the 2026-09-29 capture; the 0.3 multiplier still applies in this one."
+  ],
+  "promotions": {
+    "gemini-3.8-flash": {
+      "multiplier": 0.3,
+      "until": "2027-01-01",
+      "after": 0.6,
+      "source": "droid-model-multipliers-2026-09-29.json"
+    },
+    "gemini-3.7-flash": {
+      "multiplier": 0.3,
+      "until": "2027-01-01",
+      "after": 0.6,
+      "source": "droid-model-multipliers-2026-09-29.json"
+    }
+  }
 }

@@ -1454,6 +1454,10 @@ test("superseded setting survives links, and links from before it keep their poi
   assert.equal(restore(serialize(defaultState()), data).state.showSuperseded, false);
   const hidden = { ...defaultState(), selected: [old.id] };
   assert.equal(restore(serialize(hidden), data).state.showSuperseded, false);
+  const picked = { ...defaultState(), picked: [old.id] };
+  assert.equal(restore(serialize(picked), data).state.showSuperseded, false);
+  const locked = { ...defaultState(), lock: { kind: "model" as const, value: old.model } };
+  assert.equal(restore(serialize(locked), data).state.showSuperseded, false);
   for (const link of [`#sel=${old.id}`, `#pick=${old.id}`, `#lock=point:${old.id}`, `#lock=model:${old.model}`])
     assert.equal(restore(link, data).state.showSuperseded, true, link);
 });
