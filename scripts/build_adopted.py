@@ -2162,7 +2162,9 @@ def consensus_blend(pid: str, model: str) -> tuple[float, float]:
         cr, out = CONSENSUS_ANTHROPIC_LIST[model]
         return blended_anthropic(cr, ANTHROPIC_CACHE_WRITE_5M[model], out), ANTHROPIC_MIX["cache"]
     if wl == "gemini":
-        lst = {"gemini-4-neon": GEMINI_NEON_LIST, "gemini-4-carbon": GEMINI_CARBON_LIST}[model]
+        # Google plans bill Carbon at the standing price; the introductory one ended 2026-11-30 and only anchors Devin Max.
+        carbon = GEMINI_CARBON_REG_LIST if pid.startswith("google_") else GEMINI_CARBON_LIST
+        lst = {"gemini-4-neon": GEMINI_NEON_LIST, "gemini-4-carbon": carbon}[model]
         return blended_gemini(*lst), GEMINI_MIX["cache"]
     if wl == "geminiHelium":
         return blended_gemini_helium(*GEMINI_HELIUM_LIST), GEMINI_HELIUM_MIX["cache"]

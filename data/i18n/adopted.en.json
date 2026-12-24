@@ -1599,8 +1599,8 @@
       "en": "Derived from same-plan gemini-4-neon 24.1552B × 0.24998561316682968"
     },
     {
-      "zh": "多来源综合：2 组独立来源加权几何平均 $2,454/4周月 ÷ 混合价 $0.2540/MTok = 96.61 亿/月，对数离散度 0.36；各组 4 周月美元与权重：modeldial $1,534（w=0.14）、semianalysis $3,210（w=0.24）；原采用 60.385 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
-      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $2,454 per 4-week month ÷ blended price $0.2540/MTok = 9.661B/month, log spread 0.36; per-group 4-week-month USD and weight: modeldial $1,534 (w=0.14), semianalysis $3,210 (w=0.24); previously adopted 6.0385B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
+      "zh": "多来源综合：2 组独立来源加权几何平均 $3,157/4周月 ÷ 混合价 $0.5080/MTok = 62.15 亿/月，对数离散度 0.02；各组 4 周月美元与权重：modeldial $3,068（w=0.14）、semianalysis $3,210（w=0.24）；原采用 60.385 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $3,157 per 4-week month ÷ blended price $0.5080/MTok = 6.215B/month, log spread 0.02; per-group 4-week-month USD and weight: modeldial $3,068 (w=0.14), semianalysis $3,210 (w=0.24); previously adopted 6.0385B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "由同套餐 glm-5.3 2.06 亿 × 1.5225563909774436",
