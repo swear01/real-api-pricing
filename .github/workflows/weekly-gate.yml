@@ -1,0 +1,129 @@
+name: Weekly refresh gate
+
+# Merges a weekly data refresh (head branch weekly/*) by itself when CI passed
+# and scripts/checks/weekly_gate.py finds nothing for the maintainer to decide.
+# Otherwise it lists the reasons on the pull request and leaves it open.
+# workflow_run always uses the workflow and the gate from main, never from the PR.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'weekly/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+      result: ${{ steps.gate.outputs.result }}
+    steps:
+      - name: Find the pull request
+        id: pr
+        run: |
+          number=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$HEAD_BRANCH" --base main --state open \
+            --json number,headRefOid,isDraft,isCrossRepository \
+            --jq '[.[] | select(.headRefOid == env.HEAD_SHA and (.isDraft | not) and (.isCrossRepository | not))][0].number // empty')
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          [ -n "$number" ] || echo "No open, ready pull request has this head."
+      - uses: actions/checkout@v7
+        if: steps.pr.outputs.number
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        if: steps.pr.outputs.number
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        if: steps.pr.outputs.number
+        with:
+          python-version: "3.12"
+      - name: Compare with main
+        id: gate
+        if: steps.pr.outputs.number
+        run: |
+          python -m pip install -q -r main/requirements.txt
+          base=$(git -C head merge-base origin/main HEAD)
+          git -C head worktree add -q --detach ../base "$base"
+          gate=main/scripts/checks/weekly_gate.py
+          : > reasons.md
+          status=0
+          python "$gate" files base head > reasons.md || status=$?
+          # Head code runs only after the check above found nothing but literals changed.
+          if [ "$status" = 0 ]; then
+            for tree in base head; do
+              (cd "$tree" && python scripts/build_adopted.py > /dev/null && python scripts/compute.py > /dev/null)
+            done
+            python "$gate" data base head > reasons.md || status=$?
+          fi
+          case "$status" in
+            0) echo "result=merge" >> "$GITHUB_OUTPUT" ;;
+            3) echo "result=ask" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+          cat reasons.md
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.result == 'ask'
+        with:
+          name: reasons
+          path: reasons.md
+
+  merge:
+    needs: check
+    if: needs.check.outputs.result == 'merge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ needs.check.outputs.number }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - run: |
+          gh pr merge "$NUMBER" --merge --match-head-commit "$HEAD_SHA" --delete-branch
+          # A merge made with GITHUB_TOKEN starts no push workflows, so start them here.
+          gh workflow run deploy-pages.yml --ref main
+          gh workflow run rebuild-artifacts.yml --ref main
+
+  ask:
+    needs: check
+    if: needs.check.outputs.result == 'ask'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ needs.check.outputs.number }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: reasons
+      - run: |
+          { echo "This refresh needs a maintainer decision and was not merged:"; echo; head -c 50000 reasons.md; } > comment.md
+          gh pr comment "$NUMBER" --body-file comment.md

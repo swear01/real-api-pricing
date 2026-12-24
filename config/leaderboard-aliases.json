@@ -1,0 +1,11 @@
+{
+  "note": "Leaderboard label, model name or slug -> served_model, for names that no earlier snapshot has mapped. Only map a name to a model this repository already tracks as the same release.",
+  "aliases": {
+    "claude-opus-5-6": "claude-opus-5.6",
+    "claude-sonnet-5-6": "claude-sonnet-5.6",
+    "Opus 5.6": "claude-opus-5.6",
+    "Sonnet 5.6": "claude-sonnet-5.6",
+    "Gemini Helium": "gemini-4-helium",
+    "DeepSeek-V4.1-Flash-20261214": "deepseek-v4.1-flash-1214"
+  }
+}
