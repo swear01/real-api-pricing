@@ -12,6 +12,9 @@ A scheduled cloud agent runs this once a week. It opens at most one pull request
 - Do not edit workflows, checks, the website or the CLI, and do not merge the pull request.
 - Follow `CONVENTIONS.md`. In particular, a same-tier successor at an unchanged API price keeps the
   predecessor's allowance unless there is a reliable direct measurement (section 2.7).
+- List only plans that many people use and that give clearly more tokens than their fee buys through the API
+  (`CONVENTIONS.md`, section 4). Report a plan that newly qualifies; do not add it.
+- The upstream repository `Fei-Craft/real-api-pricing` is a reference for methods. Do not copy its values or merge it.
 - Individual plans only; no unmetered rows and no ultrafast/highspeed/ultraspeed variants.
 
 ## Steps
@@ -23,15 +26,17 @@ A scheduled cloud agent runs this once a week. It opens at most one pull request
      `config/leaderboard-aliases.json` and run it again. Otherwise only report it.
    - `FAILED`: report it. Do not repair the script in this pull request.
 3. Look for changes since the newest `collectedAt` in `data/research/`, for the sources listed in `SOURCES.md`:
-   - subscription prices, and plans added or withdrawn (Anthropic, OpenAI, Google, xAI, Cursor, Factory Droid,
-     OpenCode Go, GOAT, Kimi, GLM, MiniMax, StepFun, DeepSeek);
+   - subscription prices, and plans added or withdrawn (Anthropic, OpenAI, Google, SpaceXAI and Cursor,
+     Factory Droid, Devin, OpenCode Go, OpenDesign Go, Command Code GOAT, Ollama, Synthetic, Kimi, GLM, MiniMax,
+     StepFun, MiMo, Alibaba Cloud, Volcengine Ark, WorkBuddy);
    - usage multipliers, and published or measured token allowances;
    - API list prices, promotions that ended, and same-tier successors that were released.
 4. For each real change, add a **new** archive in `data/research/` (source URL, date read, quoted figures; never
-   edit an old archive) and change the value in `scripts/build_adopted.py`. New notes need an entry in
+   edit an old archive) and change the value in `scripts/build_adopted.py`, or in
+   `data/credit-plans.json` for plans that debit credits (WorkBuddy, Synthetic, Volcengine Ark). New notes need an entry in
    `data/i18n/adopted.en.json`. If two sources conflict, keep the current value and report both.
    Record a decision in `DECISIONS.md` only when a rule or method changed.
-5. Check:
+5. If any value or leaderboard changed, run `python3 scripts/bump_snapshot_date.py --force`; the website shows that date. Check:
 
    ```bash
    python3 scripts/build_adopted.py > /dev/null && python3 scripts/compute.py > /dev/null

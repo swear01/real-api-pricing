@@ -12,6 +12,7 @@ from __future__ import annotations
 import ast
 import csv
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -19,7 +20,8 @@ from pathlib import Path
 MAX_CHANGE = 0.15
 # Everything else, including workflows, this gate and the website, needs the maintainer.
 LITERALS_ONLY = {"scripts/build_adopted.py", "scripts/compute.py"}
-FREE = {"data/i18n/adopted.en.json", "DECISIONS.md", "SOURCES.md"}
+# Changes to credit-plans.json are judged by the rows that they produce.
+FREE = {"data/credit-plans.json", "data/i18n/adopted.en.json", "DECISIONS.md", "SOURCES.md"}
 FILE_LISTS = {"SCORE_FILES", "LIST_PRICE_FILES"}
 
 
@@ -44,6 +46,12 @@ def shape(path: Path) -> str:
     return ast.dump(Shape().visit(ast.parse(path.read_text(encoding="utf-8"))))
 
 
+def only_date_moved(base: Path, head: Path) -> bool:
+    old, new = (json.loads(p.read_text(encoding="utf-8")) for p in (base, head))
+    date = new.get("updatedAt")
+    return isinstance(date, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", date) is not None and {**old, "updatedAt": date} == new
+
+
 def check_files(base: Path, head: Path) -> list[str]:
     commit = subprocess.run(["git", "-C", str(base), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     out = subprocess.run(["git", "-C", str(head), "diff", "--no-renames", "--name-status", "-z", commit, "HEAD"],
@@ -58,6 +66,9 @@ def check_files(base: Path, head: Path) -> list[str]:
         elif path in LITERALS_ONLY:
             if status != "M" or shape(base / path) != shape(head / path):
                 reasons.append(f"{path}: more than literal values changed")
+        elif path == "data/conventions.json":
+            if status != "M" or not only_date_moved(base / path, head / path):
+                reasons.append(f"{path}: more than the snapshot date changed")
         elif path not in FREE or status != "M":
             reasons.append(f"{path}: outside the files that a weekly refresh may change")
     return reasons
