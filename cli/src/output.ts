@@ -10,6 +10,7 @@ import {
   number,
   price,
   priceExact,
+  scoreText,
   unmeteredNote,
   workloadLine,
 } from "../../web/src/domain.js";
@@ -227,7 +228,7 @@ function queryBenchmarks(rows: QueryRow[]): string {
     "Point ID", "Score", "Effort", "Harness", "Mode", "Variant", "Configuration ID",
     "Estimated", "Self-reported", "Mapping confidence", "Quota effort matched", "Best ties",
   ], rows.map(({ point, benchmark: b }) => [
-    point.id, number(b?.score ?? null, "en", 2), effortLabel(b?.reasoning_effort ?? null, "en") ?? "—", b?.agent_harness ?? "—", b?.service_mode ?? "—",
+    point.id, scoreText(b?.score ?? null, "en"), effortLabel(b?.reasoning_effort ?? null, "en") ?? "—", b?.agent_harness ?? "—", b?.service_mode ?? "—",
     b?.variant, b?.configuration_id, b ? (b.score_is_estimated ?? false) : null,
     b ? (b.score_is_self_reported ?? false) : null, b?.mapping_confidence ? confidenceLabel(b.mapping_confidence) : "—",
     b ? nullableBoolean(b.quota_effort_matched) : "N/A", b?.best_tie_count,

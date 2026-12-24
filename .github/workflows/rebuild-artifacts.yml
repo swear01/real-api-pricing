@@ -11,6 +11,7 @@ on:
     paths:
       - "scripts/**"
       - "data/conventions.json"
+      - "data/credit-plans.json"
       - "data/i18n/**"
       - "data/research/**"
       - "config/**"

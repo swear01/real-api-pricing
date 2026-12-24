@@ -6,14 +6,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { createPortal, flushSync } from "react-dom";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
   ArrowCounterClockwise,
-  ArrowsOutCardinal,
-  MagnifyingGlassMinus,
-  MagnifyingGlassPlus,
-  SelectionPlus,
 } from "@phosphor-icons/react";
 import dmSansUrl from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import type { Group, Row, State, SiteData } from "./types";
@@ -28,7 +24,7 @@ import {
   color,
   colorAlpha,
   price,
-  number,
+  scoreText,
   unmeteredNote,
   selfReportTag,
   variantLabel,
@@ -111,6 +107,21 @@ interface SceneProps {
   ariaLabel?: string;
 }
 
+/** The logos to draw: off-screen ones are skipped, and where two would overlap the first keeps its logo. */
+function clearBadges(groups: Group[], view: View, box: Box): Group[] {
+  const shown: Group[] = [];
+  for (const g of groups) {
+    const at = toPixel(view, box, g.plotPrice, g.score);
+    if (!inBox(box, at.x, at.y, -LOGO_SIZE / 2)) continue;
+    const clear = shown.every((o) => {
+      const b = toPixel(view, box, o.plotPrice, o.score);
+      return Math.max(Math.abs(at.x - b.x), Math.abs(at.y - b.y)) >= LOGO_SIZE;
+    });
+    if (clear) shown.push(g);
+  }
+  return shown;
+}
+
 /**
  * The whole chart as one SVG tree with explicit colours. The page renders it
  * live; the exporter renders the very same component off-screen, so a
@@ -128,7 +139,10 @@ function ChartScene(p: SceneProps) {
       : p.hits.size > 0 && !p.hits.has(g.key)
         ? 0.5
         : 1;
-  const badgeKeys = new Set(p.badges.map((g) => g.key));
+  const badges = clearBadges(p.badges, view, box);
+  const badgeKeys = new Set(badges.map((g) => g.key));
+  // Drawn above the logo they overlap, so they stay visible.
+  const tied = p.badges.filter((g) => !badgeKeys.has(g.key));
   const fence = p.zeroX !== null ? zeroFence(p.zeroX) : null;
   const xTicks = priceTicks(
     view,
@@ -150,7 +164,8 @@ function ChartScene(p: SceneProps) {
     : "";
   const hovered = p.hoverKey ? p.gs.find((g) => g.key === p.hoverKey) : null;
   const zeroPx = p.zeroX !== null ? xPixel(view, box, p.zeroX) : null;
-  const dots = p.gs.filter((g) => !badgeKeys.has(g.key));
+  const tiedKeys = new Set(tied.map((g) => g.key));
+  const dots = p.gs.filter((g) => !badgeKeys.has(g.key) && !tiedKeys.has(g.key));
   // Faded points first so emphasised ones stay on top.
   dots.sort((a, b) => fade(a) - fade(b));
   const titleY = box.bottom + 46;
@@ -218,7 +233,13 @@ function ChartScene(p: SceneProps) {
             ) : null,
           )}
           {xTicks.map((t) => (
-            <text key={`tx${t.label}`} x={t.pos} y={box.bottom + 18} textAnchor="middle">
+            <text
+              key={`tx${t.label}`}
+              x={t.pos}
+              y={box.bottom + 18}
+              textAnchor="middle"
+              fill={t.major ? c.ink : c.text}
+            >
               {t.label}
             </text>
           ))}
@@ -234,12 +255,10 @@ function ChartScene(p: SceneProps) {
         {/* axis titles */}
         <text x={box.left + box.width / 2} y={titleY} textAnchor="middle" fontSize={12} fill={c.text}>
           {p.xTitle}
-        </text>
-        {!p.mobile && (
-          <text x={box.right} y={titleY} textAnchor="end" fontSize={11.5} fontWeight={600} fill={c.ink}>
+          <tspan dx={14} fontWeight={600} fill={c.ink}>
             {p.cheaper}
-          </text>
-        )}
+          </tspan>
+        </text>
         <text
           transform={`translate(${p.mobile ? 12 : 16} ${box.top + box.height / 2}) rotate(-90)`}
           textAnchor="middle"
@@ -265,9 +284,9 @@ function ChartScene(p: SceneProps) {
                 cy={y.toFixed(1)}
                 r={isolated ? 4.4 : 3.8}
                 fill={col.fill}
-                fillOpacity={isolated ? 0.9 : (p.dark ? 0.55 : 0.48) * f}
+                fillOpacity={isolated ? 0.9 : 0.85 * f}
                 stroke={col.stroke}
-                strokeOpacity={isolated ? 1 : (p.dark ? 0.6 : 0.55) * f}
+                strokeOpacity={isolated ? 1 : 0.9 * f}
                 strokeWidth={0.9}
               />
             );
@@ -310,7 +329,7 @@ function ChartScene(p: SceneProps) {
             ) : null;
           })}
         </g>
-        {p.badges.map((g) => {
+        {badges.map((g) => {
           const { x, y } = toPixel(view, box, g.plotPrice, g.score);
           if (!inBox(box, x, y, -LOGO_SIZE / 2)) return null;
           const provider = g.rows[0].point.channel;
@@ -324,17 +343,16 @@ function ChartScene(p: SceneProps) {
             <g key={`badge-${g.rows[0].key}`} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} opacity={faded ? 0.3 : 1}>
               <g className={hover ? "chart-badge is-hovered" : "chart-badge"}>
                 {hit && (
-                  <rect x={-h - 3} y={-h - 3} width={LOGO_SIZE + 6} height={LOGO_SIZE + 6} rx={9} fill={colorAlpha(g.rows[0].point, p.dark ? 0.45 : 0.3)} />
+                  <rect x={-h - 3} y={-h - 3} width={LOGO_SIZE + 6} height={LOGO_SIZE + 6} fill={colorAlpha(g.rows[0].point, p.dark ? 0.45 : 0.3)} />
                 )}
                 <rect
                   x={-h + 0.5}
                   y={-h + 0.5}
                   width={LOGO_SIZE - 1}
                   height={LOGO_SIZE - 1}
-                  rx={7}
-                  fill={c.badgeBg}
-                  stroke={hit ? hitColor : c.badgeStroke}
-                  strokeWidth={hit ? 1.6 : 1}
+                  fill={c.surface}
+                  stroke={hit ? hitColor : "none"}
+                  strokeWidth={1.6}
                 />
                 {logo ? (
                   <image href={logo} x={-10} y={-10} width={20} height={20} preserveAspectRatio="xMidYMid meet" />
@@ -346,6 +364,12 @@ function ChartScene(p: SceneProps) {
               </g>
             </g>
           );
+        })}
+        {tied.map((g) => {
+          const { x, y } = toPixel(view, box, g.plotPrice, g.score);
+          if (!inBox(box, x, y, 0)) return null;
+          const col = dotColors(color(g.rows[0].point), p.dark);
+          return <circle key={`tied-${g.key}`} cx={x} cy={y} r={4.4} fill={col.fill} opacity={fade(g)} stroke={c.surface} strokeWidth={1.5} />;
         })}
         {p.placements.map((pl) => {
           const { x, y } = toPixel(view, box, pl.price, pl.score);
@@ -370,7 +394,6 @@ function ChartScene(p: SceneProps) {
                   y={rect.top - 3}
                   width={rect.right - rect.left + 6}
                   height={rect.bottom - rect.top + 6}
-                  rx={7}
                   fill={colorAlpha(g.rows[0].point, p.dark ? 0.4 : 0.25)}
                 />
               )}
@@ -379,9 +402,9 @@ function ChartScene(p: SceneProps) {
                 y={rect.top + 0.5}
                 width={rect.right - rect.left - 1}
                 height={rect.bottom - rect.top - 1}
-                rx={5}
-                fill={c.labelBg}
-                stroke={hit ? hitColor : front ? c.frontierLabel : p.hoverKey === pl.key ? c.labelHover : c.labelBorder}
+                fill={c.surface}
+                fillOpacity={0.85}
+                stroke={hit ? hitColor : p.hoverKey === pl.key ? c.labelHover : "none"}
               />
               {makerLogo && (
                 <image
@@ -399,6 +422,7 @@ function ChartScene(p: SceneProps) {
                 textAnchor={makerLogo ? "start" : "middle"}
                 dominantBaseline="central"
                 fontSize={font}
+                fontWeight={front ? 600 : 400}
                 fill={c.ink}
               >
                 {fitLabel(pl.label, p.mobile, makerLogo !== undefined)}
@@ -559,7 +583,6 @@ export default function Chart({
   onSelect,
   onSearch,
   handle,
-  toolsSlot = null,
 }: {
   rows: Row[];
   state: State;
@@ -569,8 +592,6 @@ export default function Chart({
   onSelect: (rows: Row[]) => void;
   onSearch: (find: string, lock: Lock | null) => void;
   handle: React.RefObject<ChartHandle | null>;
-  /** Toolbar element that hosts the navigation controls; inline when absent. */
-  toolsSlot?: HTMLElement | null;
 }) {
   const zh = state.lang === "zh";
   const dark = theme === "dark";
@@ -591,7 +612,6 @@ export default function Chart({
   const [settled, setSettled] = useState<View>(home);
   const [fontEpoch, setFontEpoch] = useState(0);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
-  const [dragMode, setDragMode] = useState<"pan" | "zoom">("pan");
   const [zoomRect, setZoomRect] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const gesture = useRef<Gesture | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -688,17 +708,18 @@ export default function Chart({
   const zeroX = zeroGroup ? zeroGroup.plotPrice : null;
 
   const board = data.boards[state.board];
-  const xTitle = zh ? "真實單價 · 美元 / 百萬 token（對數）" : "Real price · USD per million tokens (log scale)";
+  const xTitle = zh ? "真實單價（$/M tokens）" : "Real price ($/M tokens)";
   const cheaper = zh ? "更便宜 →" : "Cheaper →";
   const unmetered = zh ? "不計額度" : "unmetered";
+  const shownBadges = useMemo(() => clearBadges(badges, view, box), [badges, view, box]);
   const markable = useMemo(
     () =>
       gs.map((g) => {
         const { x, y } = toPixel(view, box, g.plotPrice, g.score);
-        const badge = badges.some((b) => b.key === g.key);
+        const badge = shownBadges.some((b) => b.key === g.key);
         return { key: g.key, x, y, r: badge ? FRONTIER_RADIUS + 3 : 9 };
       }),
-    [gs, view, box, badges],
+    [gs, view, box, shownBadges],
   );
 
   const local = (e: { clientX: number; clientY: number }) => {
@@ -784,7 +805,7 @@ export default function Chart({
     }
     if (!inBox(box, pt.x, pt.y)) return;
     gesture.current =
-      dragMode === "zoom" && e.pointerType === "mouse"
+      e.shiftKey && e.pointerType === "mouse"
         ? { kind: "zoom", id: e.pointerId, x: pt.x, y: pt.y, moved: false }
         : { kind: "pan", id: e.pointerId, x: pt.x, y: pt.y, view, moved: false };
   };
@@ -880,8 +901,8 @@ export default function Chart({
   };
 
   const ariaLabel = zh
-    ? `${board.name}：${gs.length} 個座標，前沿 ${front.length} 個。下方卡片可逐一檢視。`
-    : `${board.name}: ${gs.length} plotted coordinates, ${front.length} on the frontier. Use the cards below to inspect each.`;
+    ? `${board.name}：${gs.length} 個點，前沿 ${front.length} 個。下方表格可逐一查看。`
+    : `${board.name}: ${gs.length} points, ${front.length} on the frontier. Use the table below to inspect each.`;
   const sceneBase = {
     view,
     colors,
@@ -914,7 +935,7 @@ export default function Chart({
         const keyRows = cards.map((g, i) => ({
           n: i + 1,
           color: color(g.rows[0].point),
-          text: `${[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")} · ${price(g.price)} / MTok${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${number(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
+          text: `${[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")} · ${price(g.price)}/M tokens${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
         }));
         const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const m = marginsFor(base.view, plotH, state.lang, false);
@@ -987,7 +1008,7 @@ export default function Chart({
 
   const hoverGroup = hoverKey ? gs.find((g) => g.key === hoverKey) : undefined;
   const hoverPoint = hoverGroup?.rows[0]?.point;
-  const hoverBadge = hoverGroup ? badges.some((b) => b.key === hoverGroup.key) : false;
+  const hoverBadge = hoverGroup ? shownBadges.some((b) => b.key === hoverGroup.key) : false;
   const CARD_WIDTH = 256;
   const CARD_HEIGHT = 150;
   const hoverCard =
@@ -1003,49 +1024,18 @@ export default function Chart({
           };
         })()
       : null;
-  const hitStyle = (g: Group) =>
-    hits.keys.has(g.key)
-      ? ({
-          "--hit": color(g.rows[0].point),
-          "--hit-ring": colorAlpha(g.rows[0].point, dark ? 0.45 : 0.3),
-        } as React.CSSProperties)
-      : undefined;
   const zoomed =
     Math.abs(view.xl - home.xl) + Math.abs(view.xr - home.xr) > 1e-6 ||
     Math.abs(view.yt - home.yt) + Math.abs(view.yb - home.yb) > 1e-6;
 
   const controls = (
     <div className="plot-controls" role="toolbar" aria-label={zh ? "圖表操作" : "Chart navigation"}>
-      <div className="segmented" role="group" aria-label={zh ? "拖拽模式" : "Drag mode"}>
-        <button
-          aria-pressed={dragMode === "pan"}
-          title={zh ? "拖拽平移 · 滾輪縮放 · 雙擊復位" : "Drag to pan · scroll to zoom · double-click to reset"}
-          onClick={() => setDragMode("pan")}
-        >
-          <ArrowsOutCardinal size={15} />
-          <span>{zh ? "平移" : "Pan"}</span>
+      {zoomed && (
+        <button className="text-button" onClick={reset}>
+          <ArrowCounterClockwise size={14} />
+          {zh ? "重設縮放" : "Reset zoom"}
         </button>
-        <button
-          aria-pressed={dragMode === "zoom"}
-          title={zh ? "拖出矩形放大 · 雙擊復位" : "Drag a box to zoom in · double-click to reset"}
-          onClick={() => setDragMode("zoom")}
-        >
-          <SelectionPlus size={15} />
-          <span>{zh ? "框選縮放" : "Box zoom"}</span>
-        </button>
-      </div>
-      <div className="segmented" role="group" aria-label={zh ? "縮放" : "Zoom"}>
-        <button aria-label={zh ? "放大" : "Zoom in"} title={zh ? "放大" : "Zoom in"} onClick={() => zoomBy(0.8)}>
-          <MagnifyingGlassPlus size={15} />
-        </button>
-        <button aria-label={zh ? "縮小" : "Zoom out"} title={zh ? "縮小" : "Zoom out"} onClick={() => zoomBy(1.25)}>
-          <MagnifyingGlassMinus size={15} />
-        </button>
-        <button onClick={reset} disabled={!zoomed} title={zh ? "重置檢視（雙擊圖表）" : "Reset view (double-click the plot)"}>
-          <ArrowCounterClockwise size={15} />
-          <span>{zh ? "重置" : "Reset"}</span>
-        </button>
-      </div>
+      )}
       <div className="chart-search-slot">
         <ChartSearch
           query={state.find}
@@ -1061,11 +1051,11 @@ export default function Chart({
 
   return (
     <>
-      {toolsSlot ? createPortal(controls, toolsSlot) : controls}
       <div className="chart-shell" ref={shell}>
+        {controls}
         <div
           ref={svgWrap}
-          className={`plot${dragMode === "zoom" ? " is-zoom" : ""}${grabbing ? " is-grabbing" : ""}${hoverKey ? " is-over-point" : ""}`}
+          className={`plot${zoomRect ? " is-zoom" : ""}${grabbing ? " is-grabbing" : ""}${hoverKey ? " is-over-point" : ""}`}
           style={{ height }}
           tabIndex={0}
           aria-describedby="chart-help"
@@ -1095,8 +1085,8 @@ export default function Chart({
         </div>
         <p id="chart-help" className="sr-only">
           {zh
-            ? "鍵盤：方向鍵平移，加號/減號縮放，0 復位。"
-            : "Keyboard: arrow keys pan, plus and minus zoom, 0 resets."}
+            ? "滑鼠：滾輪縮放、拖曳平移、Shift+拖曳框選放大、連點兩下重設。鍵盤：方向鍵平移、+/- 縮放、0 重設。"
+            : "Mouse: scroll to zoom, drag to pan, Shift-drag to box-zoom, double-click to reset. Keyboard: arrow keys pan, +/- zoom, 0 resets."}
         </p>
         {hoverCard && hoverGroup && hoverPoint && (
           <div className="point-hover-card" style={hoverCard} aria-hidden="true">
@@ -1115,12 +1105,12 @@ export default function Chart({
             <div className="hover-stats">
               <span>
                 <small>{zh ? "真實單價" : "Real price"}</small>
-                {price(hoverGroup.price)} <i>/ MTok</i>
+                {price(hoverGroup.price)} <i>/M tokens</i>
                 {hoverGroup.price === 0 && <i> · {unmeteredNote(hoverPoint, state.lang)}</i>}
               </span>
               <span>
                 <small>{zh ? "分數" : "Score"}</small>
-                {number(hoverGroup.score, state.lang)}
+                {scoreText(hoverGroup.score, state.lang)}
                 {hoverGroup.rows[0]?.mapping?.score_is_self_reported && (
                   <i> · {selfReportTag(state.lang)}</i>
                 )}
@@ -1128,52 +1118,65 @@ export default function Chart({
             </div>
             <div className="hover-foot">
               {hoverGroup.rows.length > 1
-                ? `+${hoverGroup.rows.length - 1} ${zh ? "條參考 · " : "more references · "}`
+                ? `+${hoverGroup.rows.length - 1} ${zh ? "筆其他來源 · " : "more sources · "}`
                 : ""}
-              {zh ? "點選檢視來源" : "Click to inspect sources"}
+              {zh ? "點擊查看來源" : "Click to inspect sources"}
             </div>
           </div>
         )}
       </div>
       {cardList.length > 0 && (
-        <div className="point-key" aria-label={zh ? "前沿與標註模型" : "Frontier and marked models"}>
-          <div>
-            {cardList.map((g, i) => (
-              <button
-                key={g.key}
-                className={hits.keys.has(g.key) ? "is-hit" : undefined}
-                style={hitStyle(g)}
-                onClick={() => onSelect(g.rows)}
-                onMouseEnter={() => setHoverKey(g.key)}
-                onMouseLeave={() => setHoverKey(null)}
-                onFocus={() => setHoverKey(g.key)}
-                onBlur={() => setHoverKey(null)}
-              >
-                <b
-                  style={{
-                    background: color(g.rows[0].point),
-                    color: readableInk(color(g.rows[0].point)),
-                  }}
+        <table className="frontier-table" aria-label={zh ? "前沿與標註模型" : "Frontier and marked models"}>
+          <thead>
+            <tr>
+              <th>{zh ? "前沿模型" : "Frontier model"}</th>
+              <th>{zh ? "最便宜的方案" : "Cheapest plan"}</th>
+              <th className="numeric">$/M tokens</th>
+              <th className="numeric">{zh ? "分數" : "Score"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cardList.map((g) => {
+              const p = g.rows[0].point;
+              return (
+                <tr
+                  key={g.key}
+                  className={hits.keys.has(g.key) ? "is-hit" : undefined}
+                  onClick={() => onSelect(g.rows)}
+                  onMouseEnter={() => setHoverKey(g.key)}
+                  onMouseLeave={() => setHoverKey(null)}
                 >
-                  {i + 1}
-                </b>
-                <BrandMarks point={g.rows[0].point} size={22} />
-                <span>
-                  <strong>
-                    {[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")}
-                  </strong>
-                  <small>
-                    {price(g.price)} / MTok
-                    {g.price === 0 ? ` · ${unmeteredNote(g.rows[0].point, state.lang)}` : ""}
-                    {" · "}
-                    {number(g.score, state.lang)}
+                  <th scope="row">
+                    <button
+                      type="button"
+                      className="link-button"
+                      onFocus={() => setHoverKey(g.key)}
+                      onBlur={() => setHoverKey(null)}
+                    >
+                      {[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")}
+                    </button>
+                  </th>
+                  <td>
+                    {[...new Map(g.rows.map((r) => [r.point.plan, r.point])).values()].map((q) => (
+                      <div key={q.plan}>
+                        <i className="vendor-dot" style={{ background: dotColors(color(q), dark).fill }} />
+                        {displayPlan(q.plan, state.lang)}
+                      </div>
+                    ))}
+                  </td>
+                  <td className="numeric">
+                    {price(g.price)}
+                    {g.price === 0 ? ` · ${unmeteredNote(p, state.lang)}` : ""}
+                  </td>
+                  <td className="numeric">
+                    {scoreText(g.score, state.lang)}
                     {g.rows[0].mapping?.score_is_self_reported ? ` · ${selfReportTag(state.lang)}` : ""}
-                  </small>
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       )}
     </>
   );

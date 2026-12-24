@@ -34,7 +34,6 @@ export const defaultState = (): State => ({
   feeBand: "all",
   layout: "list",
   compare: [],
-  cards: [],
   picked: [],
   cacheRate: null,
   lang: "en",
@@ -71,18 +70,22 @@ export function colorAlpha(p: Point, alpha: number): string {
 }
 const matches = (items: string[], value: string | null) =>
   !items.length || items.includes(value ?? "unknown");
+/** Efforts and confidence read from strongest to weakest; names stay alphabetical. */
+const LEVELS = ["max", "xhigh", "high", "medium", "low", "minimal", "none", "non-reasoning", "unknown"];
+const levelRank = (v: string) => (LEVELS.includes(v) ? LEVELS.indexOf(v) : LEVELS.length);
 export function options(data: SiteData): Record<FilterKey, string[]> {
   const unique = (values: (string | null)[]) =>
     [...new Set(values.map((v) => v ?? "unknown"))].sort();
+  const byLevel = (values: (string | null)[]) => unique(values).sort((a, b) => levelRank(a) - levelRank(b));
   return {
     models: unique(data.points.map((p) => p.model)),
     vendors: unique(data.points.map((p) => p.vendor)),
     channels: unique(data.points.map((p) => p.channel)),
     plans: unique(data.points.map((p) => p.plan)),
     billing: unique(data.points.map((p) => p.billing)),
-    confidence: unique(data.points.map((p) => p.confidence)),
+    confidence: byLevel(data.points.map((p) => p.confidence)),
     harness: unique(data.mappings.map((m) => m.agent_harness)),
-    effort: unique(data.mappings.map((m) => m.reasoning_effort)),
+    effort: byLevel(data.mappings.map((m) => m.reasoning_effort)),
     modes: unique(data.mappings.map((m) => m.service_mode)),
   };
 }
@@ -550,7 +553,6 @@ export function serialize(s: State): string {
   if (s.feeBand !== d.feeBand) p.set("fee", s.feeBand);
   if (s.layout !== d.layout) p.set("layout", s.layout);
   for (const id of s.compare) p.append("cmp", id);
-  for (const id of s.cards) p.append("card", id);
   for (const id of s.picked) p.append("pick", id);
   if (s.cacheRate !== null) p.set("cache", String(Math.round(s.cacheRate * 1000) / 10));
   if (s.query) p.set("q", s.query);
@@ -591,15 +593,21 @@ export function restore(
     lang: ["lang", ["en", "zh"]],
     view: ["view", ["pareto", "price", "allowance", "table", "method"]],
     config: ["configuration", ["all", "summary"]],
-    labels: ["labels", ["frontier", "all", "none"]],
+    labels: ["labels", ["frontier", "all"]],
     fee: ["feeBand", ["all", ...feeBands.map((b) => b.id)]],
-    layout: ["layout", ["list", "cards", "compare"]],
+    layout: ["layout", ["list", "compare"]],
     sort: ["sort", ["price", "model", "plan", "score", "allowance", "fee"]],
     dir: ["direction", ["asc", "desc"]],
   };
   for (const [key, [field, values]] of Object.entries(enums)) {
     const value = params.get(key);
     if (value === null) continue;
+    // Values from older links that were renamed or dropped.
+    if (key === "layout" && value === "cards") {
+      state.layout = "compare";
+      continue;
+    }
+    if (key === "labels" && value === "none") continue;
     if (values.includes(value)) Object.assign(state, { [field]: value });
     else warning = true;
   }
@@ -662,8 +670,10 @@ export function restore(
   }
   if (params.has("card")) {
     const wanted = params.getAll("card");
-    state.cards = [...new Set(wanted.filter((id) => allowanceIds.has(id)))];
-    if (state.cards.length !== wanted.length) warning = true;
+    // The card layout is gone: its plans open in the comparison instead.
+    const ids = [...new Set(wanted.filter((id) => allowanceIds.has(id)))];
+    if (ids.length !== wanted.length || ids.length > COMPARE_MAX) warning = true;
+    if (!state.compare.length) state.compare = ids.slice(0, COMPARE_MAX);
   }
   if (params.has("pick")) {
     const ids = new Set(data.points.map((p) => p.id));
@@ -692,15 +702,16 @@ export function restore(
   const opts = options(data);
   for (const k of filterKeys) {
     if (!params.has(k)) continue;
-    const wanted = params.getAll(k).map(renameEntity);
+    const wanted = [...new Set(params.getAll(k).map((v) => renameEntity(v, opts[k])))];
     state[k] = wanted.filter((v) => opts[k].includes(v));
     if (state[k].length !== wanted.length) warning = true;
   }
   return { state, warning };
 }
-/** Display names that were renamed after links were shared (xAI → SpaceXAI). */
-const RENAMED: Record<string, string> = { xAI: "SpaceXAI" };
-const renameEntity = (v: string) => RENAMED[v] ?? v;
+/** Display names that were renamed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08). */
+const RENAMED: Record<string, string> = { xAI: "SpaceXAI", Cursor: "SpaceXAI" };
+/** Only names that are gone: "Cursor" is still the maker of Composer. */
+const renameEntity = (v: string, known: string[]) => (known.includes(v) ? v : (RENAMED[v] ?? v));
 /** The original "#s=<json>" share format; kept so old links still resolve. */
 function restoreLegacy(
   s: string,
@@ -716,11 +727,12 @@ function restoreLegacy(
       lang: ["en", "zh"],
       view: ["pareto", "price", "allowance", "method"],
       configuration: ["all", "summary"],
-      labels: ["frontier", "all", "none"],
+      labels: ["frontier", "all"],
       sort: ["price", "model", "plan", "score", "allowance", "fee"],
       direction: ["asc", "desc"],
     };
     for (const [key, values] of Object.entries(enums)) {
+      if (key === "labels" && raw[key] === "none") continue;
       if (values.includes(raw[key])) Object.assign(state, { [key]: raw[key] });
       else if (raw[key] !== undefined) warning = true;
     }
@@ -745,7 +757,7 @@ function restoreLegacy(
       if (Array.isArray(raw[k])) {
         state[k] = raw[k]
           .filter((v: unknown) => typeof v === "string")
-          .map(renameEntity)
+          .map((v: string) => renameEntity(v, opts[k]))
           .filter((v: string) => opts[k].includes(v));
         if (state[k].length !== raw[k].length) warning = true;
       } else if (raw[k] !== undefined) warning = true;
@@ -761,20 +773,27 @@ export const number = (n: number | null, lang = "en", digits = 3) =>
     : new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US", {
         maximumFractionDigits: digits,
       }).format(n);
+/** A leaderboard score at one precision everywhere: one decimal, none from 1,000 up. */
+export const scoreText = (n: number | null, lang = "en") => {
+  if (n === null) return "—";
+  const d = Math.abs(n) >= 1000 ? 0 : 1;
+  return new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US", {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  }).format(n);
+};
 /**
- * Short price for charts, rankings, tables and cards: at most 5 decimals and
- * 4 significant digits ("$0.0006", "$0.1157"). The data keeps 6 significant
- * digits, so ordering and the frontier always use the exact value.
+ * Short price with fixed decimals per size, so a column lines up: "$0.00300",
+ * "$0.1157", "$16.59", "$103". The data keeps 6 significant digits, so
+ * ordering and the frontier always use the exact value.
  */
-export const price = (n: number | null) =>
-  n === null
-    ? "—"
-    : n === 0
-      ? "≈$0"
-      : "$" +
-        new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4 }).format(
-          Math.round(n * 1e5) / 1e5 || n,
-        );
+export const price = (n: number | null) => {
+  if (n === null) return "—";
+  if (n === 0) return "≈$0";
+  if (n < 0.00001) return "$" + new Intl.NumberFormat("en-US", { maximumSignificantDigits: 2 }).format(n);
+  const d = n < 0.01 ? 5 : n < 1 ? 4 : Number.isInteger(n) || n >= 100 ? 0 : 2;
+  return "$" + new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+};
 /** Full-precision price for the detail dialog ("$0.000595538"). */
 export const priceExact = (n: number | null) =>
   n === null
@@ -783,17 +802,22 @@ export const priceExact = (n: number | null) =>
       ? "≈$0"
       : "$" +
         new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 }).format(n);
-export const allowance = (p: Point, lang: string) =>
-  p.monthly_yi === null
-    ? "—"
-    : number(lang === "zh" ? p.monthly_yi : p.monthly_yi / 10, lang, 3) +
-      (lang === "zh" ? " 億" : " B");
+/** Monthly tokens; estimates get one decimal, small ones two significant digits. */
+export const allowance = (p: Point, lang: string) => {
+  if (p.monthly_yi === null) return "—";
+  const v = lang === "zh" ? p.monthly_yi : p.monthly_yi / 10;
+  const d = v >= 1000 ? 0 : v >= 1 ? 1 : v >= 0.1 ? 2 : 3;
+  return (
+    new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v) +
+    (lang === "zh" ? " 億" : " B")
+  );
+};
 /** Anthropic 5-minute cache write surcharge over fresh input (platform.claude.com). */
 export const ANTHROPIC_CACHE_WRITE_FACTOR = 1.25;
 
-/** True when a point has 3-tier list prices and a workload-normalized basis. */
+/** True when a point has 3-tier rates and a workload-normalized basis. */
 export function isCacheAdjustable(p: Point): boolean {
-  if (isUnmetered(p) || !p.list_price) return false;
+  if (isUnmetered(p) || !(p.debit_rates ?? p.list_price)) return false;
   return (
     p.workload === "standard" ||
     p.workload === "anthropic" ||
@@ -844,7 +868,7 @@ export function cacheScaleFactor(
 ): number | null {
   if (cacheRate === null || !isCacheAdjustable(p)) return null;
   const base = baseTokenMix(p, conventions);
-  const lp = p.list_price;
+  const lp = p.debit_rates ?? p.list_price;
   if (!base || !lp) return null;
   const fresh =
     p.workload === "anthropic" && p.vendor === "Anthropic"
@@ -932,7 +956,7 @@ export function applyCacheRate(
   };
 }
 
-/** Quota-basis line for the detail panel: which workload the capacity assumes. */
+/** The token mix a converted price assumes, for the detail panel. */
 export function workloadLine(
   p: Point,
   conventions: SiteData["conventions"],
@@ -940,48 +964,18 @@ export function workloadLine(
   cacheRate: number | null = null,
 ): string {
   const zh = lang === "zh";
+  const base = baseTokenMix(p, conventions);
+  if (!base)
+    return zh
+      ? "直接採用實測或官方 token 總數，不另換算。"
+      : "Uses the measured or official token total as is, without conversion.";
+  const m = cacheRate !== null && isCacheAdjustable(p) ? customMixParts(cacheRate, base.output) : base;
   const pct = (n: number) => `${+(n * 100).toFixed(2)}%`;
-  if (cacheRate !== null && isCacheAdjustable(p)) {
-    const base = baseTokenMix(p, conventions);
-    const m = customMixParts(cacheRate, base?.output ?? 0.005);
-    const isAnth = p.workload === "anthropic" && p.vendor === "Anthropic";
-    return zh
-      ? `自定義快取命中率：快取讀 ${pct(m.cache)} / ${isAnth ? "快取寫" : "輸入"} ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Custom cache hit rate: ${pct(m.cache)} cache reads / ${pct(m.input)} ${isAnth ? "cache writes" : "input"} / ${pct(m.output)} output`;
-  }
-  if (p.workload === "geminiHelium") {
-    const m = baseTokenMix(p, conventions)!;
-    return zh
-      ? `Gemini Helium 負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Gemini Helium workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
-  }
-  if (p.workload === "gemini" && conventions.geminiTokenMix) {
-    const m = conventions.geminiTokenMix;
-    return zh
-      ? `Gemini 負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Gemini workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
-  }
-  if (p.workload === "lowCache") {
-    const m = conventions.lowCacheTokenMix;
-    return zh
-      ? `低快取負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Low-cache workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
-  }
-  if (p.workload === "anthropic") {
-    const m = conventions.anthropicTokenMix;
-    return zh
-      ? `Anthropic 統一負載：快取讀 ${pct(m.cache)} / 快取寫 ${pct(m.cacheWrite)} / 輸出 ${pct(m.output)}`
-      : `Anthropic workload: ${pct(m.cache)} cache reads / ${pct(m.cacheWrite)} cache writes / ${pct(m.output)} output`;
-  }
-  if (p.workload === "standard") {
-    const m = conventions.standardTokenMix;
-    return zh
-      ? `標準負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Standard workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
-  }
+  // A custom rate prices only Anthropic's own models with cache writes.
+  const writes = p.workload === "anthropic" && (m === base || p.vendor === "Anthropic");
   return zh
-    ? "未折算：樣本缺 token 分項（或為官方絕對 token 表），直接採用 raw token"
-    : "Not workload-normalized: sample lacks a token breakdown (or is an official absolute token table); raw tokens used as-is";
+    ? `用量比例：快取讀取 ${pct(m.cache)} · ${writes ? "快取寫入" : "輸入"} ${pct(m.input)} · 輸出 ${pct(m.output)}`
+    : `Token mix: ${pct(m.cache)} cache read · ${pct(m.input)} ${writes ? "cache write" : "input"} · ${pct(m.output)} output`;
 }
 
 /** Data-date line for the detail panel: when this quota data was sampled or published. */
@@ -993,14 +987,14 @@ export function dataDateLine(p: Point, lang: Lang): string {
     p.data_date_kind === "sample"
       ? zh
         ? "實測取樣"
-        : "sampled"
+        : "measured sample"
       : p.data_date_kind === "official"
         ? zh
           ? "官方來源日期"
           : "official source date"
         : p.data_date_kind === "derived"
           ? zh
-            ? `派生，沿用 ${p.data_date_from} 的資料日期`
+            ? `衍生，沿用 ${p.data_date_from} 的資料日期`
             : `derived; uses the data date of ${p.data_date_from}`
           : null;
   return kind ? `${date} · ${kind}` : date;
@@ -1015,8 +1009,8 @@ export function listPriceLine(p: Point, lang: string): string {
     sym + new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4 }).format(n);
   const parts = `${f(lp.cached)} / ${f(lp.input)} / ${f(lp.output)}`;
   return lang === "zh"
-    ? `官方 API 標價：快取讀 / 輸入 / 輸出 = ${parts}（每 MTok）`
-    : `Official API list (cached / in / out, per MTok): ${parts}`;
+    ? `API 標價（${sym}/M tokens）：快取讀取 / 輸入 / 輸出 ＝ ${parts}`
+    : `API list price (${sym}/M tokens): cache read / input / output = ${parts}`;
 }
 const METRIC_ZH: Record<string, string> = {
   "Intelligence Index": "智力指數",
@@ -1052,9 +1046,9 @@ const MAPPING_NOTE_ZH: Record<string, string> = {
   "Exact served-model reference; quota-measurement effort is unverified.":
     "精確對應所服務的模型；額度實測的推理強度未經驗證。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.":
-    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 渠道的評測結果。",
+    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 管道的評測結果。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. Vendor self-reported score, not an official leaderboard run.":
-    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 渠道的評測結果。廠商自報成績，非官方榜單資料。",
+    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 管道的評測結果。廠商自報成績，非官方榜單資料。",
 };
 export const mappingNoteLabel = (note: string, lang: string) =>
   lang === "zh" ? (MAPPING_NOTE_ZH[note] ?? note) : note;
@@ -1083,7 +1077,7 @@ export function unmeteredNote(p: Point, lang: string): string {
 }
 /** Short badge for a vendor self-reported score. */
 export function selfReportTag(lang: string): string {
-  return lang === "zh" ? "廠商自報" : "self-reported";
+  return lang === "zh" ? "廠商自報" : "vendor-reported";
 }
 /** Localize the bracketed provenance tags baked into variant names. */
 export function variantLabel(variant: string, lang: string): string {
@@ -1097,10 +1091,17 @@ export const accessLine = (p: Point) =>
   isThirdParty(p)
     ? `${p.channel} | ${manufacturer(p.vendor)}`
     : p.channel;
+/** Characters of the archived plan names that differ in Traditional Chinese. */
+const TRADITIONAL: Record<string, string> = {
+  时: "時", 闲: "閒", 间: "間", 会: "會", 员: "員", 云: "雲", 炼: "煉",
+};
 export function displayPlan(plan: string, lang: string): string {
   if (plan.startsWith("GLM "))
     plan = plan.replaceAll("老客", "v2").replaceAll("新客", "v3");
-  if (lang === "zh") return plan;
+  // No longer sold; existing subscribers keep them (docs.grok.com, 2026-12).
+  if (/^(Cursor|SuperGrok)\b/.test(plan)) plan += lang === "zh" ? "（舊制）" : " (legacy)";
+  if (lang === "zh")
+    return [...plan].map((c) => TRADITIONAL[c] ?? c).join("").replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
   const words: Record<string, string> = {
     // Same-name CN/global tiers are merged into one point priced at the
     // international USD list; English shows the international tier name.
@@ -1110,6 +1111,10 @@ export function displayPlan(plan: string, lang: string): string {
     "Kimi 会员 49": "Kimi Andante (CN)",
     "Kimi 会员 ": "Kimi CN CNY ",
     阿里云百炼: "Alibaba Cloud CN",
+    火山方舟: "Volcengine Ark",
+    標準版: "Standard",
+    高級版: "Premium",
+    旗艦版: "Flagship",
     新客: "New",
     老客: "Existing",
     闲时: "Off-peak",
@@ -1131,15 +1136,15 @@ export function csv(rows: Row[], lang: string): string {
       ? [
           "資料點ID",
           "模型",
-          "渠道",
-          "套餐",
+          "管道",
+          "方案",
           "計費",
           "月費 USD",
           "原幣價格",
           "幣種",
           "月 token",
           "真實單價 USD/MTok",
-          "額度置信度",
+          "額度可信度",
           "評測配置",
           "分數",
           "AA 估計值",

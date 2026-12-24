@@ -64,9 +64,9 @@ plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["svg.hashsalt"] = "real-api-pricing"
 
 # 色值与 id 前缀统一来自 config/channel-colors.json；此处只定图例顺序。
-VENDOR_COLORS = palette(["OpenAI", "Anthropic", "SpaceXAI", "Cursor", "Kimi", "Zhipu", "MiniMax", "Alibaba",
+VENDOR_COLORS = palette(["OpenAI", "Anthropic", "SpaceXAI", "Kimi", "Zhipu", "MiniMax", "Alibaba",
                          "OpenCode", "Command Code", "Ollama", "DeepSeek", "Google", "StepFun",
-                         "Xiaomi", "Devin", "Factory", "OpenDesign"])
+                         "Xiaomi", "Devin", "Factory", "OpenDesign", "Tencent", "Volcengine", "Synthetic"])
 # 图例沿用旧显示名（GLM/Gemini），内部键均为 canonical 渠道名。
 LABEL = {"Zhipu": "GLM", "Google": "Gemini"}
 VIEW_CN = {"quotas": "额度", "prices": "单价"}
@@ -96,11 +96,11 @@ def output_stem(view: str, board: dict | None, language: str, table: bool = Fals
 
 
 VENDOR_CODES = {
-    "OpenAI": "OA", "Anthropic": "AN", "SpaceXAI": "XA", "Cursor": "CU",
+    "OpenAI": "OA", "Anthropic": "AN", "SpaceXAI": "XA",
     "Kimi": "KI", "Zhipu": "GL", "MiniMax": "MM", "Alibaba": "AL",
     "OpenCode": "OC", "Command Code": "CC", "Ollama": "OL",
     "DeepSeek": "DS", "Google": "GE", "StepFun": "SF", "Devin": "DV",
-    "Xiaomi": "MI", "Factory": "FA", "OpenDesign": "OD",
+    "Xiaomi": "MI", "Factory": "FA", "OpenDesign": "OD", "Tencent": "TC", "Volcengine": "VE", "Synthetic": "SY",
 }
 TEXT = {
     "zh": {
@@ -155,6 +155,10 @@ def plan_name(row: dict, language: str) -> str:
             "新客": "New",
             "老客": "Existing",
             "阿里云百炼": "Alibaba Cloud CN",
+            "火山方舟": "Volcengine Ark",
+            "標準版": "Standard",
+            "高級版": "Premium",
+            "旗艦版": "Flagship",
             "闲时": "Off-peak",
             "中间值": "Midpoint",
             "忙时": "Peak",

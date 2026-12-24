@@ -40,6 +40,8 @@ export interface Point {
   data_date_from?: string | null;
   /** Official metered API list prices per MTok in the vendor's own currency. */
   list_price?: { cached: number; input: number; output: number; currency: string } | null;
+  /** What a credit plan debits per token, in its own unit; the cache rate rescales with these instead of list_price. */
+  debit_rates?: { cached: number; input: number; output: number } | null;
   /** Newest same-tier successor; such points are hidden unless showSuperseded is on. */
   superseded_by?: string | null;
   source: string;
@@ -122,7 +124,7 @@ export type FilterKey =
   | "harness"
   | "effort"
   | "modes";
-export type AllowanceLayout = "list" | "cards" | "compare";
+export type AllowanceLayout = "list" | "compare";
 export interface State {
   feeBand: string;
   /** Presentation of the monthly-allowance view; other views ignore it. */
@@ -132,8 +134,6 @@ export interface State {
    * `plan:<planKey>` while only the plan is chosen, "" while empty.
    */
   compare: string[];
-  /** Point ids shown as allowance cards, grouped by plan; empty shows none. */
-  cards: string[];
   /** Point ids checked directly inside list/table views for inline comparison. */
   picked: string[];
   /** Custom cache hit rate (0..0.99); null uses each point's adopted workload. */
@@ -155,7 +155,7 @@ export interface State {
   frontier: boolean;
   /** Also show models replaced by a newer model of the same tier. */
   showSuperseded: boolean;
-  labels: "frontier" | "all" | "none";
+  labels: "frontier" | "all";
   /** Chart search query: live-marks every matching point. */
   find: string;
   /** Locked scope from the suggestions: one point, one model across plans, or

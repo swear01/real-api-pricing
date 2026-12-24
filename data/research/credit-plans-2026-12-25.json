@@ -1,0 +1,190 @@
+{
+  "collectedAt": "2026-12-25",
+  "collectionMethod": "Read the public vendor pages directly; WorkBuddy per-token rates come from a third-party measurement.",
+  "tencentTokenPlan": {
+    "source": [
+      "https://cloud.tencent.com/document/product/1823/130060",
+      "https://cloud.tencent.com/document/product/1823/133811"
+    ],
+    "creditValue": "20 credits = CNY 1",
+    "rates": "see data/credit-plans.json; list (刊例价) rates, off-peak for DeepSeek",
+    "notUsed": "Limited-time discounted rates, e.g. DeepSeek V4.1 Flash 1214 off-peak 0.12/6/24, GLM-5.4 26/104/364"
+  },
+  "workbuddy": {
+    "official": "https://www.codebuddy.cn/docs/workbuddy/Pricing",
+    "monthlyCny": {
+      "standard": 99,
+      "premium": 199,
+      "flagship": 999
+    },
+    "autoRenewCny": {
+      "standard": 70,
+      "premium": 140,
+      "flagship": 700
+    },
+    "baseCredits": [
+      2000,
+      4000,
+      20000
+    ],
+    "limitedTimeBonus": [
+      2000,
+      5000,
+      30000
+    ],
+    "ratesSource": "https://codingplan.fyi/platforms/workbuddy/ (one paid account, CodeBuddy CLI, 2026-11-29/30)"
+  },
+  "githubCopilot": {
+    "credits": {
+      "pro": {
+        "base": 1000,
+        "flex": 500
+      },
+      "proPlus": {
+        "base": 3900,
+        "flex": 3100
+      },
+      "max": {
+        "base": 10000,
+        "flex": 10000
+      }
+    },
+    "creditUsd": 0.01,
+    "notOnPro": [
+      "Claude Opus 5.6",
+      "Claude Fable 5.2",
+      "Gemini 4 Carbon",
+      "Gemini 4 Neon",
+      "GPT-6.2 Sol",
+      "GPT-6.2/6.3 Astra"
+    ]
+  },
+  "synthetic": {
+    "plansUsd": [
+      9,
+      30,
+      90,
+      300
+    ],
+    "weeklyCreditUsd": "7 x monthly fee / 30 (vendor web code, 2026-11-16)"
+  },
+  "opencodeGoPlus": {
+    "feeUsd": 40,
+    "source": "https://opencode.ai/inference/go/v1/models field go.monthly_usage.go-plus",
+    "renamed": "hy4-flash is now named Hy4.1 flash"
+  },
+  "commandCodeGoat": {
+    "source": "https://commandcode.ai/docs/plans/goat",
+    "limits": {
+      "fiveHour": 20,
+      "week": 50,
+      "month": 100
+    },
+    "previouslyUsedMonthlyCap": 70,
+    "added": {
+      "minimax-m3.1-flash": [
+        20,
+        0.015,
+        0.15,
+        0.6
+      ],
+      "hy4.1-flash": [
+        15,
+        0.003,
+        0.07,
+        0.281
+      ],
+      "mistral-large-4": [
+        20,
+        0.14,
+        1.36,
+        4.18
+      ],
+      "inkling-2-mini": [
+        15,
+        0.015,
+        0.075,
+        0.3
+      ]
+    }
+  },
+  "openDesign": {
+    "source": [
+      "https://open-design.ai/pricing/",
+      "https://open-design.ai/model-credits/"
+    ],
+    "monthlyUsageUsd": {
+      "1x": [
+        60,
+        80,
+        180,
+        300
+      ],
+      "4x": [
+        15,
+        20,
+        45,
+        75
+      ],
+      "deepseek-v4.1-flash-1214": [
+        140,
+        190,
+        425,
+        710
+      ],
+      "deepseek-v4.1-flash-eco": [
+        220,
+        290,
+        660,
+        1110
+      ],
+      "kimi-k3.2-flash": [
+        100,
+        130,
+        300,
+        500
+      ]
+    },
+    "topModelCreditsUsd": {
+      "goPlus": 20,
+      "goPro": "100 (+20 limited time)",
+      "goMax": "200 (+100 limited time)"
+    },
+    "conflict": "model-credits lists a weekly Coding Plan maximum of $107 (Pro) and $178 (Max), too low to use the monthly $660 / $1,110; the pricing page's weekly request estimates imply $45 / $75 per week for 1x models, which matches the monthly usage.",
+    "notAdopted": "Hunyuan 4 Flash and Hy4.1 Flash: request estimates differ by 2x at the same credit multiplier, so the catalogue prices differ and were not visible."
+  },
+  "xAndCursor": {
+    "source": "https://docs.grok.com/x-subscription/pricing",
+    "status": "X Subscription plans are the only new plans on sale; Cursor and SuperGrok plans continue for existing subscribers only."
+  },
+  "notComputable": "Kiro, Qoder, TRAE (no per-token credit rates); Volcengine Ark Coding Plan (no numeric quota); Mistral Vibe (fair use). Amp, Zed and Augment give no more usage than the fee buys at API prices. ClinePass is closed to new sign-ups.",
+  "volcengineCodingPlan": {
+    "source": [
+      "https://codingplan.fyi/articles/quota_tests/bytedance-ark/",
+      "https://wokey.ai/volcengine-coding-plan-limits"
+    ],
+    "liteMonthlyTokensM": {
+      "glm-5.3-flash": 600,
+      "deepseek-v4.1-flash-1214": 285.71,
+      "kimi-k3.1-pro": 120,
+      "glm-5.4": 68.18
+    },
+    "measured": "2026-12-04, 52 requests on one Lite account, 7K-10K input each",
+    "discountsThen": {
+      "kimi-k3.1-pro": "50% until 2027-01-31",
+      "glm-5.4": "80% of the normal charge until 2027-01-31",
+      "deepseek-v4.1-flash-1214": "30% until 2027-01-31, 50% after that"
+    },
+    "conflict": "wokey.ai read a monthly cap of 10 five-hour windows (400M GLM-5.3 Flash tokens) in November; codingplan.fyi implies 15 windows (600M)."
+  },
+  "leftOut": {
+    "rule": "best current model below about 3 times the fee at API list prices, or few users",
+    "tencentTokenPlan": "0.9-2.0 times",
+    "githubCopilot": "1.4-2.0 times",
+    "mimoTokenPlan": "1.0-1.5 times on MiMo V2.6; only the replaced V2.5 Pro looked better",
+    "volcengineAgentPlan": "about 1.4 times without discounts",
+    "nanoGptPro": "USD 12, 60M input tokens a week with cached input counted in full: about 3 times on GLM-5.4 and below 1 on MiniMax M4",
+    "qoder": "about 0.8 times on GLM-5.4",
+    "keptByRequest": "WorkBuddy, 0.8-1.7 times without the bonus credits"
+  }
+}

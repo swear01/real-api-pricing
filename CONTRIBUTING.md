@@ -37,5 +37,6 @@ git checkout origin/main -- data/adopted.csv derived charts
    - Cite verifiable URLs, timestamps, plan/model names, and exact token breakdowns when available.
 2. **Adopted data PRs**:
    - Follow the rules in [CONVENTIONS.md](CONVENTIONS.md) and log rationale in [DECISIONS.md](DECISIONS.md).
+   - For a plan that sells credits at a published rate per token, edit `data/credit-plans.json` only (plus the English translation).
    - Update `scripts/build_adopted.py` (including `DATA_DATES`) and add/update the corresponding English translations in `data/i18n/adopted.en.json` whenever `source` or `decision_note` changes (`python scripts/checks/verify_i18n.py --sync`).
    - See [BUILD.md](BUILD.md) for local verification commands.

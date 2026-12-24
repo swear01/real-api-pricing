@@ -36,14 +36,14 @@ export default class ErrorBoundary extends Component<
         <h1>{zh ? "頁面出錯了" : "Something went wrong"}</h1>
         <p>
           {zh
-            ? "頁面渲染出錯，重新載入通常即可恢復。"
-            : "The page hit an error and stopped rendering. Reloading usually fixes it."}
+            ? "頁面發生錯誤，重新載入通常即可恢復。"
+            : "The page hit an error. Reloading usually fixes it."}
         </p>
         <div className="boot-actions">
           <button className="primary" onClick={() => location.reload()}>
             {zh ? "重試" : "Try again"}
           </button>
-          <a href={REPO}>{zh ? "開啟源資料" : "Open the source data"}</a>
+          <a href={REPO}>{zh ? "開啟原始資料" : "Open the source data"}</a>
         </div>
       </main>
     );

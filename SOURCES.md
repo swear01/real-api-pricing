@@ -52,6 +52,9 @@ What matters most is **measured usable value** (meter % ↔ tokens / API-equival
 **C. Measurement tools (for our own samples)**
 - ccusage, CC Switch, [agent-quota-tracker](https://github.com/JeanLescutMuller/agent-quota-tracker) (MIT; meter % ↔ tokens/$ for Claude Code and Codex), AI-usage-tracker, sipcode, codexwatch.
 
+**D. Credit plans (`data/credit-plans.json`)**
+- Synthetic publishes both the credit pool and the rate per token. WorkBuddy publishes only the pool, and Volcengine Ark publishes neither; their rates come from accounts measured by [codingplan.fyi](https://codingplan.fyi/) and [wokey.ai](https://wokey.ai/volcengine-coding-plan-limits). Pages, dates and the plans left out: `data/research/credit-plans-2026-12-25.json`.
+
 ## Lobe Icons / Simple Icons
 
 - [lobehub/lobe-icons](https://github.com/lobehub/lobe-icons), MIT, Copyright (c) 2023 LobeHub. Used for most provider SVG marks in `web/src/assets/provider-logos/`.

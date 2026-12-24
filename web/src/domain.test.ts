@@ -112,15 +112,15 @@ test("Anthropic workload line prices the input share as cache writes", () => {
   assert.equal(m.cache + m.cacheWrite + m.output, 1);
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Anthropic 統一負載：快取讀 97% / 快取寫 2.5% / 輸出 0.5%",
+    "用量比例：快取讀取 97% · 快取寫入 2.5% · 輸出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
-    "Anthropic workload: 97% cache reads / 2.5% cache writes / 0.5% output",
+    "Token mix: 97% cache read · 2.5% cache write · 0.5% output",
   );
   const api = data.points.find((q) => q.id === "anthropic_opus55_api::claude-opus-5.5");
   assert.equal(api?.workload, "anthropic");
-  assert.ok(workloadLine(api!, data.conventions, "zh").includes("快取寫"));
+  assert.ok(workloadLine(api!, data.conventions, "zh").includes("快取寫入"));
 });
 test("Gemini workload line applies 94% cache mix to active Gemini subscriptions while leaving APIs standard and 3.6 Flash lowCache", () => {
   const m = data.conventions.geminiTokenMix!;
@@ -129,11 +129,11 @@ test("Gemini workload line applies 94% cache mix to active Gemini subscriptions 
   const p = { workload: "gemini" } as Point;
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Gemini 負載：快取讀 94% / 輸入 5.5% / 輸出 0.5%",
+    "用量比例：快取讀取 94% · 輸入 5.5% · 輸出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
-    "Gemini workload: 94% cache reads / 5.5% input / 0.5% output",
+    "Token mix: 94% cache read · 5.5% input · 0.5% output",
   );
   const ultraNeon = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-neon");
   assert.equal(ultraNeon?.workload, "gemini");
@@ -151,11 +151,11 @@ test("Gemini Helium workload line applies independent 90% cache mix", () => {
   const p = { workload: "geminiHelium" } as Point;
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Gemini Helium 負載：快取讀 90% / 輸入 9.5% / 輸出 0.5%",
+    "用量比例：快取讀取 90% · 輸入 9.5% · 輸出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
-    "Gemini Helium workload: 90% cache reads / 9.5% input / 0.5% output",
+    "Token mix: 90% cache read · 9.5% input · 0.5% output",
   );
   const ultraHelium = data.points.find((q) => q.id === "google_ai_ultra_5x_us::gemini-4-helium");
   assert.equal(ultraHelium?.workload, "geminiHelium");
@@ -370,12 +370,17 @@ test("OpenCode Go includes paid Kimi and MiniMax models at standard workload", (
   assert.equal(kimi.real_usd_per_mtok, 0.04899559);
   assert.equal(minimax.real_usd_per_mtok, 0.010649627);
 });
-test("Command Code GOAT DeepSeek V4.1 Flash uses $80 credits capped by the $70 shared pool", () => {
+test("Command Code GOAT DeepSeek V4.1 Flash uses the full $100 monthly pool", () => {
   const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash")!;
-  // min($70 pool, $80 allowance) ÷ off-peak (97/2.5/0.5 × $0.003/$0.15/$0.60 = $0.00966/MTok).
-  assert.equal(p.monthly_yi, 72.464);
-  assert.equal(p.real_usd_per_mtok, 0.0013799956);
-  assert.equal(price(p.real_usd_per_mtok), "$0.00138");
+  // min($100 pool, $100 allowance) ÷ off-peak (97/2.5/0.5 × $0.003/$0.15/$0.60 = $0.00966/MTok).
+  assert.equal(p.monthly_yi, 103.52);
+  assert.equal(price(p.real_usd_per_mtok), "$0.00097");
+});
+test("Credit plans divide their pool by the published rates", () => {
+  const yi = (id: string) => data.points.find((p) => p.id === id)!.monthly_yi;
+  // 2,000 credits ÷ (97% × 0.70 + 2.5% × 33.98 + 0.5% × 137 = 2.2135 credits/MTok).
+  assert.equal(yi("workbuddy_standard_cn::deepseek-v4.1-flash-1214"), 9.035);
+  assert.equal(yi("volcengine_coding_pro_cn::kimi-k3.1-pro"), 3);
 });
 test("Default selection includes every adopted point, including unscored models", () => {
   const rows = rowsFor(data, allState());
@@ -526,8 +531,8 @@ test("Share links round-trip language, board, exact empty selection and all view
     view: "allowance" as const,
     selected: [],
     board: "aa_coding_agent_index",
-    channels: ["Cursor", "OpenAI"],
-    labels: "none" as const,
+    channels: ["SpaceXAI", "OpenAI"],
+    labels: "all" as const,
     frontier: false,
     query: "Luna / 中文 mix",
     direction: "desc" as const,
@@ -589,7 +594,7 @@ test("Legacy #s=<json> share links still restore with the same validation", () =
   const restored = restore(legacy, data);
   assert.equal(restored.warning, false);
   assert.equal(restored.state.view, "price");
-  assert.deepEqual(restored.state.channels, ["Cursor"]);
+  assert.deepEqual(restored.state.channels, ["SpaceXAI"]);
 });
 test("Share links using the old xAI name map to SpaceXAI without a warning", () => {
   const restored = restore("#channels=xAI&vendors=xAI", data);
@@ -678,8 +683,8 @@ test("Third-party access lines put the reseller before the model manufacturer", 
 });
 test("Language conversion only changes display units and labels", () => {
   const p = { ...data.points[0], monthly_yi: 77.37 };
-  assert.equal(allowance(p, "en"), "7.737 B");
-  assert.equal(allowance(p, "zh"), "77.37 億");
+  assert.equal(allowance(p, "en"), "7.7 B");
+  assert.equal(allowance(p, "zh"), "77.4 億");
   assert.equal(
     displayPlan("GLM (老客 ¥149) 闲时", "en"),
     "GLM (v2 ¥149) Off-peak",
@@ -921,11 +926,11 @@ test("Chart search candidates match each kind against its own scope", () => {
   const gs = groups(
     rowsFor(data, { ...allState(), configuration: "all" }),
   );
-  // "cursor" is a channel: it must list Cursor plans but never the Grok model,
+  // "cursor" is a plan family: it must list Cursor plans but never the Grok model,
   // whose model-level lock would mark Grok points on other channels too.
   const cursor = searchCandidates(gs, "cursor", "en");
   assert.ok(cursor.plans.length);
-  assert.ok(cursor.plans.every((c) => c.row.point.channel === "Cursor"));
+  assert.ok(cursor.plans.every((c) => c.row.point.plan_id.startsWith("cursor")));
   assert.equal(cursor.models.length, 0);
   assert.ok(searchCandidates(gs, "claude", "en").models.length);
   assert.ok(searchCandidates(gs, "anthropic", "en").models.length);
@@ -934,6 +939,21 @@ test("Chart search candidates match each kind against its own scope", () => {
     c.points.map((r) => r.point.id),
     searchMatches(gs, "kimi 199", "en").map((r) => r.point.id),
   );
+});
+test("Links from before Cursor joined SpaceXAI and from the card layout still work", () => {
+  const joined = restore("#channels=Cursor&channels=SpaceXAI&vendors=Cursor", data);
+  assert.equal(joined.warning, false);
+  assert.deepEqual(joined.state.channels, ["SpaceXAI"]);
+  assert.deepEqual(joined.state.vendors, ["Cursor"]);
+  const id = data.points.find((p) => p.monthly_yi !== null && p.billing === "subscription")!.id;
+  const cards = restore(`#view=allowance&layout=cards&card=${id}`, data);
+  assert.equal(cards.warning, false);
+  assert.equal(cards.state.layout, "compare");
+  assert.equal(restore("#view=allowance&layout=cards", data).state.layout, "compare");
+  const noLabels = restore("#labels=none", data);
+  assert.equal(noLabels.warning, false);
+  assert.equal(noLabels.state.labels, "frontier");
+  assert.deepEqual(cards.state.compare, [id]);
 });
 test("Model family labels strip only the plan-generation tag", () => {
   const k3 = data.points.find((p) => p.model_display === "Kimi K3 (v1)")!;
@@ -1054,9 +1074,9 @@ test("CSV escapes formula-like text and embedded quotes without changing numeric
 });
 test("colorAlpha renders a channel colour at the requested alpha", () => {
   const p = { ...data.points[0], channel: "SpaceXAI" };
-  assert.equal(color(p), "#9333EA");
-  assert.equal(colorAlpha(p, 0.3), "rgba(147, 51, 234, 0.3)");
-  assert.equal(colorAlpha(p, 0.45), "rgba(147, 51, 234, 0.45)");
+  assert.equal(color(p), "#6EC1FF");
+  assert.equal(colorAlpha(p, 0.3), "rgba(110, 193, 255, 0.3)");
+  assert.equal(colorAlpha(p, 0.45), "rgba(110, 193, 255, 0.45)");
   // Unknown channels fall back to color()'s default hex without crashing.
   assert.equal(
     colorAlpha({ ...data.points[0], channel: "NoSuchChannel" }, 0.3),
@@ -1170,10 +1190,10 @@ test("Real prices keep full precision for ordering; summaries stay short, detail
       const exact = (p.price_usd / p.monthly_tokens) * 1e6;
       assert.ok(Math.abs(exact - p.real_usd_per_mtok) / exact < 0.003, `${p.id} reproduces fee ÷ tokens`);
     }
-  // Short display: at most 5 decimals / 4 significant digits; exact: 6 significant digits.
-  assert.equal(price(0.000595501), "$0.0006");
+  // Short display: fixed decimals per size; exact: 6 significant digits.
+  assert.equal(price(0.000595501), "$0.00060");
   assert.equal(price(0.11574074), "$0.1157");
-  assert.equal(price(103.117), "$103.1");
+  assert.equal(price(103.117), "$103");
   assert.equal(priceExact(0.000595501), "$0.000595501");
   assert.equal(priceExact(0), "≈$0");
   // Two prices that look identical when shortened still sort by their true values.
@@ -1216,7 +1236,7 @@ test("Data date line renders the sample/official/derived kinds and stays empty w
   );
   assert.equal(
     dataDateLine({ ...p, data_date: "2026-09-27~2026-09-28", data_date_kind: "sample" }, "en"),
-    "2026-09-27 – 2026-09-28 · sampled",
+    "2026-09-27 – 2026-09-28 · measured sample",
   );
   assert.equal(
     dataDateLine({ ...p, data_date: "2026-09-05", data_date_kind: "official" }, "zh"),
@@ -1234,7 +1254,7 @@ test("Data date line renders the sample/official/derived kinds and stays empty w
   };
   assert.equal(
     dataDateLine(derived, "zh"),
-    "2026-07-30 · 派生，沿用 ChatGPT Plus · gpt-5.6-sol 的資料日期",
+    "2026-07-30 · 衍生，沿用 ChatGPT Plus · gpt-5.6-sol 的資料日期",
   );
   assert.equal(
     dataDateLine(derived, "en"),
@@ -1429,7 +1449,7 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
 
   // Custom workloadLine reflects the active custom cache rate.
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));
-  assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("快取寫"));
+  assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("快取寫入"));
   assert.ok(workloadLine(dsOff, data.conventions, "en", 0.8).includes("80%"));
 });
 
@@ -1467,6 +1487,17 @@ test("superseded setting survives links, and links from before it keep their poi
 test("Google plans' Carbon consensus uses the standing price", () => {
   const p = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-carbon")!;
   assert.ok(p.monthly_yi! > 55 && p.monthly_yi! < 70, String(p.monthly_yi));
+});
+test("credit plans rescale by their own debit rates", () => {
+  const at = (id: string, rate: number) => applyCacheRate(data, rate).data.points.find((p) => p.id === id)!.monthly_yi;
+  const flat = "volcengine_coding_lite_cn::glm-5.3-flash";
+  assert.equal(at(flat, 0), data.points.find((p) => p.id === flat)!.monthly_yi);
+  // Synthetic debits 0.02 / 0.1 / 0.25 per M tokens: 28 ÷ (0.995 × 0.1 + 0.005 × 0.25) M tokens.
+  assert.ok(Math.abs(at("synthetic_standard::glm-5.3-flash", 0)! - 28 / 0.10075 / 100) < 0.002);
+});
+test("derived rows keep the low confidence of the plan they copy", () => {
+  for (const pid of ["opendesign_go_pro", "opendesign_go_max"])
+    assert.equal(data.points.find((p) => p.id === `${pid}::deepseek-v4.1-flash-1214`)!.confidence, "low");
 });
 test("links with Helium's former id still resolve", () => {
   const id = "google_ai_pro_us::gemini-4-helium";

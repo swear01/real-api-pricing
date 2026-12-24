@@ -1,8 +1,8 @@
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "@phosphor-icons/react";
 import type { Lang, Row, State } from "./types";
 import type { ChartHandle } from "./Chart";
-import { BrandMarks } from "./ProviderLogo";
+import ProviderLogo from "./ProviderLogo";
 import ResizeHandle from "./ResizeHandle";
 import { useIncremental } from "./useIncremental";
 import { useTheme } from "./theme";
@@ -13,6 +13,7 @@ import {
   barWidth,
   color,
   displayPlan,
+  manufacturer,
   price,
   tableRows,
   feeBands,
@@ -45,9 +46,16 @@ const RankingRowItem = memo(function RankingRowItem({
   hasPick,
   onTogglePick,
   onOpenDetail,
+  others,
+  open,
+  onToggleOthers,
 }: {
   row: Row;
-  rank: number;
+  /** null for the further plans of the model above. */
+  rank: number | null;
+  others: number;
+  open: boolean;
+  onToggleOthers: (model: string) => void;
   isPrice: boolean;
   lang: Lang;
   dark: boolean;
@@ -67,7 +75,7 @@ const RankingRowItem = memo(function RankingRowItem({
 
   return (
     <div
-      className={`ranking-row-wrap${hasPick ? " has-pick" : ""}${faded ? " is-faded" : ""}${isPicked ? " is-picked" : ""}`}
+      className={`ranking-row-wrap${hasPick ? " has-pick" : ""}${faded ? " is-faded" : ""}${isPicked ? " is-picked" : ""}${rank === null ? " is-other" : ""}`}
     >
       {hasPick && onTogglePick && (
         <button
@@ -75,14 +83,14 @@ const RankingRowItem = memo(function RankingRowItem({
           className="rank-check-btn"
           role="checkbox"
           aria-checked={isPicked}
-          aria-label={`${zh ? "對比選擇" : "Select to compare"} ${p.model_display} · ${planName}`}
+          aria-label={`${zh ? "勾選比較" : "Select to compare"} ${p.model_display} · ${planName}`}
           title={
             isPicked
               ? zh
-                ? "移出對比"
+                ? "移出比較"
                 : "Remove from comparison"
               : zh
-                ? "加入對比"
+                ? "加入比較"
                 : "Add to comparison"
           }
           onClick={() => onTogglePick(p.id)}
@@ -99,17 +107,16 @@ const RankingRowItem = memo(function RankingRowItem({
       >
         <span className="rank-number">{rank}</span>
         <span className="rank-identity">
-          <strong className="model-with-logo">
-            <BrandMarks point={p} size={24} />
-            <span className="model-name">
+          {rank !== null && (
+            <strong>
+              <ProviderLogo provider={manufacturer(p.vendor)} size={18} />
               {p.model_display}
-              <span className="rank-plan">{planName}</span>
-            </span>
-          </strong>
-          <small>
-            <i style={{ background: fill }} />
-            {accessLine(p)}
-          </small>
+            </strong>
+          )}
+          <span className="rank-plan">
+            <i className="vendor-dot" style={{ background: fill }} />
+            {planName}
+          </span>
         </span>
         <span
           className="rank-bar"
@@ -120,19 +127,39 @@ const RankingRowItem = memo(function RankingRowItem({
         </span>
         <span className="rank-value">
           <strong>{isPrice ? price(val) : allowance(p, lang)}</strong>
-          <small>
-            {isPrice
-              ? p.billing === "metered"
-                ? zh
-                  ? "按量計費"
-                  : "Pay as you go"
-                : p.monthly_yi === null
-                  ? unmeteredNote(p, lang) + " · " + price(p.price_usd) + (zh ? " / 月" : " / mo")
-                  : allowance(p, lang) + (zh ? " token / 月" : " tokens / mo")
-              : price(p.price_usd) + (zh ? " / 月" : " / mo")}
-          </small>
+        </span>
+        <span className="rank-sub">
+          {isPrice
+            ? p.billing === "metered"
+              ? zh
+                ? "隨用隨付"
+                : "Pay as you go"
+              : p.monthly_yi === null
+                ? unmeteredNote(p, lang)
+                : allowance(p, lang)
+            : price(p.price_usd)}
         </span>
       </button>
+      {others > 0 ? (
+        <button
+          type="button"
+          className="rank-others"
+          aria-label={`${p.model_display}: ${zh ? `另 ${others} 個方案` : `${others} more plans`}`}
+          aria-expanded={open}
+          onClick={() => onToggleOthers(p.model)}
+        >
+          {open ? (
+            zh ? "收起" : "Less"
+          ) : (
+            <>
+              <span className="rank-others-long">{zh ? `另 ${others} 個方案` : `${others} more plans`}</span>
+              <span className="rank-others-short" aria-hidden="true">+{others}</span>
+            </>
+          )}
+        </button>
+      ) : (
+        <span className="rank-others" />
+      )}
     </div>
   );
 });
@@ -185,6 +212,35 @@ export default memo(function Ranking({
     [baseSorted, onlyPicked, pickedSet],
   );
 
+  // One line per model, its best plan; the other plans open below it.
+  const [openModels, setOpenModels] = useState<ReadonlySet<string>>(new Set());
+  const toggleOthers = useCallback((model: string) => {
+    setOpenModels((old) => {
+      const next = new Set(old);
+      if (!next.delete(model)) next.add(model);
+      return next;
+    });
+  }, []);
+  const { lines, modelCount } = useMemo(() => {
+    const byModel = new Map<string, Row[]>();
+    for (const r of sorted) {
+      const list = byModel.get(r.point.model);
+      if (list) list.push(r);
+      else byModel.set(r.point.model, [r]);
+    }
+    const lines = [...byModel.values()].flatMap((list, i) => {
+      const open = openModels.has(list[0].point.model);
+      return (open ? list : list.slice(0, 1)).map((row, k) => ({
+        row,
+        rank: k ? null : i + 1,
+        others: k ? 0 : list.length - 1,
+        open,
+      }));
+    });
+    return { lines, modelCount: byModel.size };
+  }, [sorted, openModels]);
+  const allOpen = lines.length === sorted.length;
+
   // Reset scroll position ONLY when switching views (Price <-> Allowance),
   // never when toggling subscriptions/models, adjusting cache hit rate, or picking rows.
   useEffect(() => {
@@ -194,16 +250,21 @@ export default memo(function Ranking({
     el.scrollLeft = 0;
   }, [state.view]);
 
-  const { limit, sentinel } = useIncremental(sorted.length, state.view, scrollRef, 80);
+  const { limit, sentinel } = useIncremental(lines.length, state.view, scrollRef, 80);
   const value = (r: Row) => (isPrice ? r.point.real_usd_per_mtok : r.point.monthly_yi!);
   const bar = (r: Row) => barWidth(value(r), axis);
   const decades = Math.round(Math.log10(axis.high / axis.low));
   const scaleNote = zh ? "對數刻度 · 每格 10 倍" : "log scale · 10× per tick";
+  // Header labels for the ten-fold gridlines behind the bars.
+  const tick = (k: number) => {
+    const v = axis.low * 10 ** k;
+    return isPrice ? `$${+v.toPrecision(1)}` : zh ? `${+v.toPrecision(1)} 億` : `${+(v / 10).toPrecision(1)} B`;
+  };
   const formatted = (r: Row) =>
     isPrice
       ? price(value(r)) + (value(r) === 0 ? " · " + unmeteredNote(r.point, state.lang) : "")
       : allowance(r.point, state.lang);
-  const unit = isPrice ? "USD / MTok" : zh ? "token / 月" : "tokens / month";
+  const unit = isPrice ? "$/M tokens" : zh ? "token / 月" : "tokens / month";
   const heading = isPrice
     ? zh
       ? "真實單價排名"
@@ -213,12 +274,12 @@ export default memo(function Ranking({
       : "Monthly allowance ranking";
   const band = feeBands.find((b) => b.id === state.feeBand);
   const title = heading + (!isPrice && band ? ` · ${zh ? "月費" : "Monthly fee"} ${band.label}` : "");
-  const regionLabel = zh ? `${title}，可滾動列表` : `${title}, scrollable list`;
+  const regionLabel = zh ? `${title}，可捲動清單` : `${title}, scrollable list`;
 
   useEffect(() => {
     handle.current = {
       download: async (format) => {
-        const bg = dark ? "#15181c" : "#ffffff";
+        const bg = dark ? "#0f1113" : "#ffffff";
         const ink = dark ? "#eceef1" : "#16191d";
         const muted = dark ? "#a0a8b3" : "#5b636e";
         const rule = dark ? "#262b31" : "#edf0f3";
@@ -230,7 +291,7 @@ export default memo(function Ranking({
           format === "png"
             ? Math.max(1, Math.min(2, Math.floor(16384 / Math.max(height, 1))))
             : 1;
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${bg}"/><g font-family="DM Sans, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="${ink}"><text x="32" y="44" font-size="23" font-weight="600">${escape(title)}</text><text x="32" y="72" font-size="12" fill="${muted}">${escape(`${sorted.length} ${zh ? "條篩選結果" : "filtered rows"} · ${unit} · ${zh ? "條形為對數刻度，每格 10 倍" : "Bars use a logarithmic scale, 10× per tick"} · Real API Pricing`)}</text>${sorted
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${bg}"/><g font-family="DM Sans, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="${ink}"><text x="32" y="44" font-size="23" font-weight="600">${escape(title)}</text><text x="32" y="72" font-size="12" fill="${muted}">${escape(`${sorted.length} ${zh ? "筆篩選結果" : "filtered results"} · ${unit} · ${zh ? "長條為對數刻度，每格 10 倍" : "Bars use a logarithmic scale, 10× per tick"} · Real API Pricing`)}</text>${sorted
           .map((r, i) => {
             const y = 112 + i * rowH;
             const titleSize = rowH < 70 ? 14 : 16,
@@ -287,30 +348,46 @@ export default memo(function Ranking({
         role="region"
         aria-label={regionLabel}
       >
-        <div className={`ranking-columns${hasPick ? " has-pick" : ""}`} aria-hidden={sorted.length === 0}>
-          {hasPick && <span className="rank-check-head">{zh ? "對比" : "Pick"}</span>}
+        <div className={`ranking-columns${hasPick ? " has-pick" : ""}`}>
+          {hasPick && <span />}
           <span>#</span>
-          <span>{zh ? "模型 · 套餐與渠道" : "Model · plan & channel"}</span>
-          <span>
-            {(isPrice
-              ? zh
-                ? "由低到高"
-                : "Cheapest first"
-              : zh
-                ? "由多到少"
-                : "Largest first") +
-              " · " +
-              scaleNote}
+          <span className="rank-identity">
+            <span>{zh ? "模型" : "Model"}</span>
+            <span>{isPrice ? (zh ? "最便宜的方案" : "Cheapest plan") : zh ? "額度最多的方案" : "Largest plan"}</span>
+          </span>
+          <span className="rank-ticks" title={scaleNote}>
+            {Array.from({ length: decades - 1 }, (_, k) => (
+              <span key={k} style={{ left: `${(100 * (k + 1)) / decades}%` }}>
+                {tick(k + 1)}
+              </span>
+            ))}
           </span>
           <span>{unit}</span>
+          <span>{isPrice ? (zh ? "token / 月" : "Tokens / month") : zh ? "月費" : "Monthly fee"}</span>
+          {modelCount < sorted.length ? (
+            <button
+              type="button"
+              className="link-button"
+              onClick={() =>
+                setOpenModels(allOpen ? new Set() : new Set(sorted.map((r) => r.point.model)))
+              }
+            >
+              {allOpen ? (zh ? "全部收起" : "Collapse all") : zh ? "全部展開" : "Expand all"}
+            </button>
+          ) : (
+            <span />
+          )}
         </div>
         {sorted.length ? (
           <>
-            {sorted.slice(0, limit).map((r, i) => (
+            {lines.slice(0, limit).map(({ row: r, rank, others, open }) => (
               <RankingRowItem
                 key={r.key}
                 row={r}
-                rank={i + 1}
+                rank={rank}
+                others={others}
+                open={open}
+                onToggleOthers={toggleOthers}
                 isPrice={isPrice}
                 lang={state.lang}
                 dark={dark}
@@ -323,17 +400,17 @@ export default memo(function Ranking({
                 onOpenDetail={openDetail}
               />
             ))}
-            {limit < sorted.length && (
+            {limit < lines.length && (
               <div className="sentinel-row" aria-hidden="true">
                 <span ref={(el) => void (sentinel.current = el)}>
-                  {zh ? "正在載入更多…" : "Loading more…"}
+                  {zh ? "載入更多…" : "Loading more…"}
                 </span>
               </div>
             )}
           </>
         ) : (
           <div className="empty">
-            <h3>{zh ? "沒有匹配的結果" : "No matching results"}</h3>
+            <h3>{zh ? "無符合結果" : "No matches"}</h3>
             <button onClick={() => onQuery("")}>
               {zh ? "清除搜尋" : "Clear search"}
             </button>
@@ -344,8 +421,8 @@ export default memo(function Ranking({
         target={scrollRef}
         label={
           zh
-            ? "拖動調整列表高度，雙擊恢復"
-            : "Drag to resize the list · double-click to reset"
+            ? "拖曳調整高度 · 連點兩下重設"
+            : "Drag to resize · double-click to reset"
         }
       />
       <small className="ranking-scale-note" aria-hidden="true">

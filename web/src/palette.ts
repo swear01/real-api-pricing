@@ -35,8 +35,8 @@ export function readableInk(background: string): string {
 
 /**
  * Scatter dot fill + outline. Light mode outlines each dot in a darker shade
- * of its own hue so pale channels (StepFun, Cursor, the pastel tints) stay
- * legible on white; dark mode lifts the outline instead. Zhipu's black turns
+ * of its own hue so pale channels (StepFun, the pastel tints) stay
+ * legible on white; dark mode lifts the outline instead. OpenAI's black turns
  * to ink-white on a dark surface, its natural inverse.
  */
 export function dotColors(color: string, dark: boolean) {
@@ -55,12 +55,8 @@ export interface ChartColors {
   gridMajor: string;
   axis: string;
   frontier: string;
-  frontierLabel: string;
-  labelBorder: string;
   labelHover: string;
-  labelBg: string;
   leader: string;
-  badgeBg: string;
   badgeStroke: string;
   fence: string;
   zoomFill: string;
@@ -74,31 +70,23 @@ const LIGHT: ChartColors = {
   gridMajor: "#dfe3e8",
   axis: "#c9ced6",
   frontier: FRONTIER_COLOR,
-  frontierLabel: FRONTIER_COLOR,
-  labelBorder: "#d9dee4",
   labelHover: "#8d96a1",
-  labelBg: "rgba(255,255,255,0.95)",
   leader: "#a3abb5",
-  badgeBg: "#ffffff",
   badgeStroke: FRONTIER_COLOR,
   fence: "#b8bfc8",
   zoomFill: "rgba(31,35,40,0.06)",
   zoomStroke: "#4b535d",
 };
 const DARK: ChartColors = {
-  surface: "#15181c",
+  surface: "#0f1113",
   ink: "#eceef1",
   text: "#a0a8b3",
   grid: "#22272d",
   gridMajor: "#2e343c",
   axis: "#3a414a",
   frontier: "#eceef1",
-  frontierLabel: "#c3cad2",
-  labelBorder: "#39404a",
   labelHover: "#7d8894",
-  labelBg: "rgba(27,31,36,0.95)",
   leader: "#65707c",
-  badgeBg: "#1b1f24",
   badgeStroke: "#eceef1",
   fence: "#4a525c",
   zoomFill: "rgba(236,238,241,0.07)",

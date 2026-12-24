@@ -124,11 +124,11 @@ DISPLAY = {
     "muse-spark-1.3": "Muse Spark 1.3", "muse-spark-1.3-contributor": "Muse Spark 1.3 Contributor",
     "muse-spark-1.2": "Muse Spark 1.2", "muse-spark-1.2-contributor": "Muse Spark 1.2 Contributor",
     "muse-wonder": "Muse Wonder", "muse-ember": "Muse Ember", "muse-ember-1.1": "Muse Ember 1.1", "kimi-k3.2-flash": "Kimi K3.2 Flash",
-    "glm-5.2-fast": "GLM 5.2 Fast", "inkling": "Inkling", "inkling-small": "Inkling Small", "inkling-2-small": "Inkling 2 Small", "mistral-medium-3.5": "Mistral Medium 3.5", "ergo-1.0": "Ergo 1.0",
+    "glm-5.2-fast": "GLM 5.2 Fast", "inkling": "Inkling", "inkling-small": "Inkling Small", "inkling-2-small": "Inkling 2 Small", "inkling-2-mini": "Inkling 2 Mini", "mistral-medium-3.5": "Mistral Medium 3.5", "mistral-large-4": "Mistral Large 4", "ergo-1.0": "Ergo 1.0",
     "kimi-k2.7-code-highspeed": "Kimi K2.7 Code HighSpeed", "nemotron-3-ultra": "Nemotron 3 Ultra",
     "qwen3.8-27b": "Qwen3.8 27B", "qwen3.8-max-0902": "Qwen3.8 Max 0902",
     "step-3.5-flash": "Step 3.5 Flash", "step-3.7-flash": "Step 3.7 Flash", "step-5-preview": "Step 5 Preview", "step-5": "Step 5", "jev": "Jev",
-    "hy3": "Hy3", "hy4": "Hy4", "hy4-flash": "Hy4 Flash", "hy4-preview": "Hy4 Preview", "omen-alpha": "Omen Alpha", "composer-2.5": "Composer 2.5",
+    "hy3": "Hy3", "hy4": "Hy4", "hy4-flash": "Hy4 Flash", "hy4.1-flash": "Hy4.1 Flash", "hy4-preview": "Hy4 Preview", "omen-alpha": "Omen Alpha", "composer-2.5": "Composer 2.5",
     "ling-3.1-flash": "Ling 3.1 Flash", "ling-3.1-flash-1019": "Ling 3.1 Flash 1019",
     "swe-2": "SWE-2",
 }
@@ -141,7 +141,7 @@ SUPERSEDED_BY = {
     "grok-4.6": "grok-4.7", "glm-5.3": "glm-5.4", "kimi-k3": "kimi-k3.1-pro",
     "minimax-m3": "minimax-m4", "minimax-m3.1-flash-preview": "minimax-m3.1-flash",
     "qwen3.8-max": "qwen4-max", "qwen3.8-max-0902": "qwen4-max",
-    "deepseek-v4.1-flash": "deepseek-v4.1-flash-1214", "hy4-preview": "hy4", "muse-ember": "muse-ember-1.1",
+    "deepseek-v4.1-flash": "deepseek-v4.1-flash-1214", "hy4-preview": "hy4", "hy4-flash": "hy4.1-flash", "muse-ember": "muse-ember-1.1",
     "inkling-small": "inkling-2-small", "ling-3.1-flash": "ling-3.1-flash-1019",
 }
 VENDOR = {
@@ -223,6 +223,13 @@ def main() -> None:
             for b in archive["boards"]:
                 boards_meta.setdefault(b["boardId"], b)
 
+    # Credit plans debit tokens at their own rates, which differ from the API list prices.
+    debit_rates = {
+        f"{plan[0]}::{model}": dict(zip(("cached", "input", "output"), rates))
+        for g in json.loads((DATA / "credit-plans.json").read_text(encoding="utf-8"))["groups"]
+        for plan in g["plans"]
+        for model, rates in g["rates"].items()
+    }
     points, configuration_points = [], []
     with (DATA / "adopted.csv").open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
@@ -240,6 +247,7 @@ def main() -> None:
                 label=r["plan_name"] if r["billing"] == "metered" else f"{DISPLAY.get(model, model)}{gen_tag} · {r['plan_name']}",
                 workload=r.get("workload") or "",
                 list_price={k: lp[k] for k in ("cached", "input", "output", "currency")} if lp else None,
+                debit_rates=debit_rates.get(f"{r['plan_id']}::{model}"),
                 price_usd=float(r["price_usd"]) if r["price_usd"] else None,
                 monthly_yi=float(r["monthly_yi"]) if r["monthly_yi"] else None,
                 real_usd_per_mtok=real, list_blended_usd_per_mtok=round(lb, 4) if lb else None,

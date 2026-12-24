@@ -1,30 +1,34 @@
 {
-  "_comment": "Single source of channel colours for the website and every Python chart. Hue families follow CONVENTIONS.md §5; exact values were chosen for perceptual separation (scripts/checks/verify_palette.py enforces the minimum CIEDE2000 distance). Keys are access channels; aliases map legacy script keys. The channels array is also the single ordered point/plan id-prefix → channel map shared by every script.",
+  "_comment": "Single source of channel colours for the website and every Python chart. Brand colours where possible (CONVENTIONS.md §5); brands without a hue of their own, or too close to another, get a separable tint (scripts/checks/verify_palette.py enforces the minimum CIEDE2000 distance). Keys are access channels; aliases map legacy script keys. The channels array is also the single ordered point/plan id-prefix → channel map shared by every script.",
   "colors": {
-    "OpenAI": "#16A34A",
-    "Anthropic": "#CC5A2E",
-    "SpaceXAI": "#9333EA",
-    "Cursor": "#FACC15",
-    "Kimi": "#0EA5E9",
-    "Zhipu": "#1E1E1E",
-    "MiniMax": "#E2167E",
-    "Alibaba": "#C0142F",
-    "OpenCode": "#0F766E",
-    "Command Code": "#DBA6FA",
-    "Ollama": "#FC8EA7",
-    "DeepSeek": "#4D6BFE",
-    "Google": "#84CC16",
-    "Xiaomi": "#FF8A00",
-    "Tencent": "#7DD3FC",
+    "OpenAI": "#101010",
+    "Anthropic": "#D97757",
+    "SpaceXAI": "#6EC1FF",
+    "Kimi": "#8C8117",
+    "Zhipu": "#FFC21A",
+    "MiniMax": "#E8286E",
+    "Alibaba": "#CC42FB",
+    "OpenCode": "#7A563F",
+    "Command Code": "#D3A8F8",
+    "Ollama": "#FCA0B2",
+    "DeepSeek": "#2F4BFF",
+    "Google": "#34A853",
+    "Xiaomi": "#FF6900",
+    "Tencent": "#1180D1",
+    "Volcengine": "#31726B",
+    "Synthetic": "#CBFE56",
     "StepFun": "#00F4E5",
-    "Devin": "#A1A1AA",
-    "Factory": "#0A0ABF",
-    "OpenDesign": "#087599"
+    "Devin": "#8D8D93",
+    "Factory": "#FDC5A0",
+    "OpenDesign": "#8E4C83"
   },
   "aliases": {
     "Claude": "Anthropic",
     "GLM": "Zhipu",
     "Gemini": "Google"
+  },
+  "brandPairs": {
+    "Anthropic|Xiaomi": 11
   },
   "channels": [
     ["chatgpt", "OpenAI"],
@@ -34,7 +38,7 @@
     ["supergrok", "SpaceXAI"],
     ["x_", "SpaceXAI"],
     ["xai", "SpaceXAI"],
-    ["cursor", "Cursor"],
+    ["cursor", "SpaceXAI"],
     ["kimi", "Kimi"],
     ["glm", "Zhipu"],
     ["minimax", "MiniMax"],
@@ -48,7 +52,10 @@
     ["devin", "Devin"],
     ["droid", "Factory"],
     ["google_ai", "Google"],
-    ["opendesign", "OpenDesign"]
+    ["opendesign", "OpenDesign"],
+    ["workbuddy_", "Tencent"],
+    ["volcengine_", "Volcengine"],
+    ["synthetic_", "Synthetic"]
   ],
   "fallback": "#8A94A6",
   "frontier": "#1F2328"

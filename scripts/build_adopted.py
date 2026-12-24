@@ -393,16 +393,7 @@ assert sum(CLAUDE_TEAM_OPUS55_WEEK_SEGMENT.values()) == CLAUDE_TEAM_OPUS55_WEEK_
 # 国内实付价保留在 price/currency 供展示层注明差价；额度仍国内档实测/派生口径，
 # 海外同名档绝对 token 未实测（国际 Code 倍率 1/5/15/30× ≠ 国内 1/4/20/60×），并点仅作价位展示。
 # Andante ¥49 无海外同名档，保持国内口径；Vivace $199 仅海外且无额度证据，不画。
-# MiMo Token Plan：mimo.mi.com 同档同池双币种标价（¥ 国内 / $ 国际），国内外并点口径与 Kimi 相同
 KIMI_INTL = {  # plan_id -> (国际版展示名, 国际版月费 USD)
-    "mimo_token_lite_day": ("MiMo Token Plan Lite (Day)", 6),
-    "mimo_token_lite_night": ("MiMo Token Plan Lite (Night 0.8x)", 6),
-    "mimo_token_standard_day": ("MiMo Token Plan Standard (Day)", 16),
-    "mimo_token_standard_night": ("MiMo Token Plan Standard (Night 0.8x)", 16),
-    "mimo_token_pro_day": ("MiMo Token Plan Pro (Day)", 50),
-    "mimo_token_pro_night": ("MiMo Token Plan Pro (Night 0.8x)", 50),
-    "mimo_token_max_day": ("MiMo Token Plan Max (Day)", 100),
-    "mimo_token_max_night": ("MiMo Token Plan Max (Night 0.8x)", 100),
     "kimi_moderato_cn": ("Kimi Moderato", 19),
     "kimi_allegretto_cn": ("Kimi Allegretto", 39),
     "kimi_allegro_cn": ("Kimi Allegro", 99),
@@ -1370,6 +1361,23 @@ OPENCODE_GO_NOTES = {
 }
 
 
+# Go Plus ($40): monthly limits per model from the official models API ("go-plus"), 2026-12-25.
+OPENCODE_GO_PLUS_USD = {
+    "grok-4.7": 60, "gpt-5.6-luna": 60, "claude-haiku-5.5": 60, "gpt-6-luna": 60, "glm-5.3-flash": 180, "glm-5.3": 400,
+    "glm-5.4": 60, "kimi-k3": 60, "kimi-k3.1-pro": 120, "longcat-2.5": 240, "mimo-v2.6-flash": 120, "mimo-v2.6-pro": 60,
+    "minimax-m3": 180, "minimax-m4": 60, "minimax-m3.1-flash": 80, "qwen4-max": 60, "qwen3.8-max": 60, "qwen3.8-flash": 90,
+    "qwen3.7-plus": 180, "deepseek-v4.1-flash": 200, "deepseek-v4-pro": 60, "hy4": 240, "hy4-flash": 200,
+    "gemini-4-argon": 60, "step-5": 60, "muse-ember-1.1": 240, "kimi-k3.2-flash": 60,
+}
+OPENCODE_GO_PLUS_SOURCE = (
+    "https://opencode.ai/docs/console/go/；https://opencode.ai/inference/go/v1/models；credit-plans-2026-12-25.json"
+)
+OPENCODE_GO_PLUS_NOTE = (
+    "官方每模型月限額（Go Plus）÷ 官方三段價，按統一標準負載加權。DeepSeek 以離峰價計，尖峰價為兩倍。"
+    "同一方案各模型共用額度，不可相加"
+)
+
+
 def opencode_go_rows() -> list[tuple]:
     rows = []
     for model, usage, cached, inp, out, variant_note in OPENCODE_GO_MODELS:
@@ -1393,26 +1401,32 @@ def opencode_go_rows() -> list[tuple]:
             "opencode_go", "OpenCode Go", 10, "USD", model, yi, "medium",
             source, note,
         ))
+        plus = OPENCODE_GO_PLUS_USD[model]
+        rows.append((
+            "opencode_go_plus", "OpenCode Go Plus", 40, "USD", model,
+            round(plus / blended(cached, inp, out) / 100, 3), "medium",
+            OPENCODE_GO_PLUS_SOURCE, OPENCODE_GO_PLUS_NOTE,
+        ))
     return rows
 
 
-# Command Code GOAT：共享月池 $70 + 每模型 monthly allowance；effective=min(70, allowance)。
+# Command Code GOAT：共享月池 $100 + 每模型 monthly allowance；effective=min(100, allowance)。
 # 元组：(model, allowance USD, cached, input, output, 采用价档说明)
 # 证据：https://commandcode.ai/docs/plans/goat 完整两表（Every model + New models）；
 #       data/research/code-subscriptions-round1-2026-09-06.json。cache write 不进统一标准负载。
-COMMAND_CODE_GOAT_SHARED_USD = 70
+COMMAND_CODE_GOAT_SHARED_USD = 100  # "Monthly limit - up to $100 of usage" (official page, read 2026-12-25; was 70)
 COMMAND_CODE_GOAT_MODELS = (
     # —— Every model 表（含既有 11 行，勿删）——
     ("gpt-5.6-sol", 20, 0.5, 5.0, 30.0, "官网三段价；credits $70→$20（2026-10-20）"),
     ("glm-5.2", 70, 0.26, 1.4, 4.4, "官网三段价"),
     ("hy3", 70, 0.035, 0.14, 0.58, "官网三段价"),
     ("qwen3.8-27b", 15, 0.04, 0.4, 3.0, "per-model credits $70→$15 (2026-12-24); three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json"),
-    ("deepseek-v4.1-flash", 100, 0.003, 0.15, 0.60, "官网 allowance $80→$100（2026-10-31），受 $70 共享池封顶；Off-Peak；Peak=2×保留在 research variants；goat-deepseek-glm-boost-round1-2026-10-31.json"),
+    ("deepseek-v4.1-flash", 100, 0.003, 0.15, 0.60, "官网 allowance $80→$100（2026-10-31）；Off-Peak；Peak=2×保留在 research variants；goat-deepseek-glm-boost-round1-2026-10-31.json"),
     ("kimi-k2.7-code", 60, 0.19, 0.95, 4.0, "官网三段价"),
     ("deepseek-v4-flash", 60, 0.003, 0.15, 0.60, "back in official catalog as 'V4 Flash (latest)' at $60 (restored after the 9/10 removal); Off-Peak; Peak=2x kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("deepseek-v4.1-flash-fast", 45, 0.016, 0.16, 0.58, "per-model credits $60→$45 (2026-12-24); off-peak three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json"),
     ("minimax-m3", 47, 0.06, 0.3, 1.2, "官网页成交/折扣三段价（-50%类）"),
-    ("glm-5.3-flash", 100, 0.03, 0.15, 0.5, "官网三段价；credits $80→$100（2026-10-31），受 $70 共享池封顶；goat-deepseek-glm-boost-round1-2026-10-31.json"),
+    ("glm-5.3-flash", 100, 0.03, 0.15, 0.5, "官网三段价；credits $80→$100（2026-10-31）；goat-deepseek-glm-boost-round1-2026-10-31.json"),
     ("gemini-3.8-flash", 40, 0.15, 1.5, 7.5, "官网三段价"),
     ("qwen3.7-max", 33, 0.5, 2.5, 7.5, "官网三段价"),
     ("qwen3.7-plus", 33, 0.08, 0.4, 1.6, "官网三段价（本渠道 cache read=$0.08）"),
@@ -1467,8 +1481,8 @@ COMMAND_CODE_GOAT_MODELS = (
     ("qwen3.6-max-preview", 20, 0.26, 1.3, 7.8, "official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("minimax-m2.7", 20, 0.06, 0.3, 1.2, "official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json"),
     ("minimax-m2.5", 20, 0.03, 0.3, 1.2, "official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json"),
-    ("ling-3.1-flash", 100, 0.06, 0.3, 0.9, "new official row; per-model credits $20->$100 (reverified 2026-10-16 ~10:36 Beijing: credits table shows a flat $100 with no was/through/creditDeal wording, and RSC budgetUsd=100 with budgetSteps carrying no down-step, so the $100 tier is adopted as the standing tier per the no-end-marker precedent, same as DeepSeek V4.1 Flash $15->$60; effective = min($70 shared pool, $100) = $70; the 2026-10-15T12:30Z scheduled $100 step that was not live at the round1 capture is now live and permanent; three-part price unchanged cached/input/output=$0.06/$0.30/$0.90; goat-ling31-flash-round1-2026-10-15.json; goat-ling31-flash-round2-2026-10-16.json"),
-    ("ling-3.1-flash-1019", 100, 0.06, 0.3, 0.9, "new official paid row (2026-11-04, after free trial ended Nov 3); per-model credits $100 with no end date, capped at $70 shared pool; goat-ling31-flash-1019-round1-2026-11-04.json"),
+    ("ling-3.1-flash", 100, 0.06, 0.3, 0.9, "new official row; per-model credits $20->$100 (reverified 2026-10-16 ~10:36 Beijing: credits table shows a flat $100 with no was/through/creditDeal wording, and RSC budgetUsd=100 with budgetSteps carrying no down-step, so the $100 tier is adopted as the standing tier per the no-end-marker precedent, same as DeepSeek V4.1 Flash $15->$60; effective = min($100 shared pool, $100) = $100 since the shared pool reads $100 on 2026-12-25; the 2026-10-15T12:30Z scheduled $100 step that was not live at the round1 capture is now live and permanent; three-part price unchanged cached/input/output=$0.06/$0.30/$0.90; goat-ling31-flash-round1-2026-10-15.json; goat-ling31-flash-round2-2026-10-16.json"),
+    ("ling-3.1-flash-1019", 100, 0.06, 0.3, 0.9, "new official paid row (2026-11-04, after free trial ended Nov 3); per-model credits $100 with no end date; goat-ling31-flash-1019-round1-2026-11-04.json"),
     ("glm-5.4", 15, 0.26, 1.4, 4.4, "2026-12-03 新增付费行；每模型月额 $15，三段价 $0.26/$1.40/$4.40；goat-glm54-round1-2026-12-03.json"),
     ("minimax-m4", 20, 0.05, 0.8, 3.1, "2026-12-04 新增付费行；每模型月额 $20，三段价 $0.05/$0.80/$3.10；goat-inkling-m4-savant-round1-2026-12-04.json"),
     ("inkling-2-small", 20, 0.03, 0.3, 1.0, "2026-12-04 新增付费行；每模型月额 $20，三段价 $0.03/$0.30/$1.00；goat-inkling-m4-savant-round1-2026-12-04.json"),
@@ -1477,35 +1491,39 @@ COMMAND_CODE_GOAT_MODELS = (
     ("kimi-k3.1-pro", 60, 0.2, 2.0, 10.0, "new official row; $60 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json"),
     ("claude-sonnet-5.6", 10, 0.1, 2.0, 10.0, "new official row; $10 per-model credits; cache write excluded from standard workload; goat-opencode-catalogs-round5-2026-12-24.json"),
     ("gemini-4-helium", 15, 0.075, 1.5, 7.5, "new official row; $15 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json"),
+    ("minimax-m3.1-flash", 20, 0.015, 0.15, 0.60, "new official row (2026-12-25); $20 per-model credits; credit-plans-2026-12-25.json"),
+    ("hy4.1-flash", 15, 0.003, 0.07, 0.281, "new official row (2026-12-25); $15 per-model credits; credit-plans-2026-12-25.json"),
+    ("mistral-large-4", 20, 0.14, 1.36, 4.18, "new official row (2026-12-25); $20 per-model credits; credit-plans-2026-12-25.json"),
+    ("inkling-2-mini", 15, 0.015, 0.075, 0.30, "new official row (2026-12-25); $15 per-model credits; credit-plans-2026-12-25.json"),
     ("muse-ember-1.1", 20, 0.002, 0.07, 0.35, "new official row; $20 per-model credits; goat-opencode-catalogs-round5-2026-12-24.json"),
 )
 
 
 COMMAND_CODE_GOAT_DEFAULT_SOURCE = (
     "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; "
-    "https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; "
+    "https://commandcode.ai/pricing; $10->$100 credits; code-subscriptions-round1-2026-09-06.json; "
     "goat-opencode-catalogs-round3-2026-09-30.json"
 )
 COMMAND_CODE_GOAT_DEEPSEEK_SOURCE = (
     "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；"
-    "https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json"
+    "https://commandcode.ai/pricing；$10→$100 credits；command-code-goat-deepseek-round2-2026-09-30.json"
 )
 COMMAND_CODE_GOAT_NOTES = {
     "deepseek-v4.1-flash": (
-        "62.112→72.464亿：min(共享月池$70, 模型allowance $100) ÷ 统一标准负载加权价；"
+        "72.464→103.52亿：min(共享月池$100, 模型allowance $100) ÷ 统一标准负载加权价；"
         "官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。"
-        "模型月allowance由$60→$80（2026-10-20）→$100（2026-10-31），均受$70共享月池封顶，有效额度维持$70；goat-deepseek-glm-boost-round1-2026-10-31.json。"
+        "模型月allowance由$60→$80（2026-10-20）→$100（2026-10-31）；共享月池上限 $70→$100（官方页 2026-12-25 读取，更早的调整日期未知）；credit-plans-2026-12-25.json；goat-deepseek-glm-boost-round1-2026-10-31.json。"
         "官方请求数仅作交叉检查，不作为额度主值；忽略 processing fee；同套餐各模型额度不可相加"
     ),
     "deepseek-v4-flash": (
         "restored: official 'V4 Flash (latest)' allowance $60 (reverified 2026-09-30; removed 09-10 as confirmed offline); "
-        "min(shared monthly pool $70, model allowance $60) / standard-workload blended price; "
+        "min(shared monthly pool $100, model allowance $60) / standard-workload blended price; "
         "off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x; official estimate 154,000 requests/mo. "
         "Processing fee ignored; per-model allowances within the plan do not add"
     ),
     "deepseek-v4-flash-vision-exp": (
         "restored: official 'V4 Flash Vision (exp)' allowance $20 (reverified 2026-09-30; removed 09-10 as confirmed offline); "
-        "min(shared monthly pool $70, model allowance $20) / standard-workload blended price; "
+        "min(shared monthly pool $100, model allowance $20) / standard-workload blended price; "
         "off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x. "
         "Processing fee ignored; per-model allowances within the plan do not add"
     ),
@@ -1520,7 +1538,7 @@ def command_code_goat_rows() -> list[tuple]:
         source = COMMAND_CODE_GOAT_DEEPSEEK_SOURCE if model.startswith("deepseek-") else COMMAND_CODE_GOAT_DEFAULT_SOURCE
         note = COMMAND_CODE_GOAT_NOTES.get(
             model,
-            f"新增{yi:g}亿：min(共享月池$70, 模型allowance ${allowance:g}) ÷ 统一标准负载加权价；{variant_note}。"
+            f"新增{yi:g}亿：min(共享月池$100, 模型allowance ${allowance:g}) ÷ 统一标准负载加权价；{variant_note}。"
             "忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
         )
         rows.append((
@@ -1668,63 +1686,6 @@ def glm_rows() -> list[tuple]:
     return rows
 
 
-# 小米 MiMo Token Plan：官方月度 Credits 池 ÷ 分模型分类型 burn 率折 token（mimo.mi.com 订阅文档）。
-# Credits 为虚拟计量单位（cached/input/output 每 token 所扣 credits 各不相同），非固定美元面值。
-# 套餐覆盖 8 款：v2.6-pro / v2.6-flash / v2.5-pro / v2.5 / v2.5-asr / tts×3（ASR 按时长、TTS 免费不入图）；
-# V2.6 于 2026-09-22 列入官方支持清单（发布次日文档更新，维护者面板截图互证），burn 率与 v2.5 对应档一致。
-# 夜间 00:00-08:00（北京）consumption 0.8× → 同 credits 多换 25% token，与 GLM/DeepSeek 闲时同型，
-# 按惯例拆独立情景点（日间基准 / 夜间0.8×）。首购88折、年付88折不采（一次性/换约折扣）。
-# ¥价与$价同档同池：国内外并点、月费按国际版美元标价（Kimi 并点口径），¥价记入决策注。
-# 证据：data/research/mimo-token-plan-round1-2026-09-22.json
-MIMO_TOKEN_TIERS = (
-    # (tier_slug, name, price_cny, price_usd, monthly_credits)
-    ("lite", "Lite", 39, 6, 4_100_000_000),
-    ("standard", "Standard", 99, 16, 11_000_000_000),
-    ("pro", "Pro", 329, 50, 38_000_000_000),
-    ("max", "Max", 659, 100, 82_000_000_000),
-)
-MIMO_CREDIT_RATES = {  # model -> (cached_input, input, output) credits/token
-    "mimo-v2.6-pro": (2.5, 300, 600),
-    "mimo-v2.6-flash": (2, 100, 200),
-    "mimo-v2.5-pro": (2.5, 300, 600),
-    "mimo-v2.5": (2, 100, 200),
-}
-MIMO_SOURCE = (
-    "https://mimo.mi.com/docs Token Plan 官方档位/Credits池/burn率/夜间0.8×/首购88折；"
-    "mimo-token-plan-round1-2026-09-22.json"
-)
-MIMO_OPENCODE_TOKENS = (67_848_448, 4_479_135, 1_388_760)  # OpenCode harness 单日 cache读/缓外输入/输出，对照保留
-MIMO_OPENCODE_MIX = tuple(t / sum(MIMO_OPENCODE_TOKENS) for t in MIMO_OPENCODE_TOKENS)
-
-
-def mimo_rows() -> list[tuple]:
-    rows = []
-    for slug, name, price_cny, price_usd, credits in MIMO_TOKEN_TIERS:
-        for model, rates in MIMO_CREDIT_RATES.items():
-            burn = blended(*rates)
-            oc_burn = sum(m * r for m, r in zip(MIMO_OPENCODE_MIX, rates))
-            base_yi = credits / burn / YI
-            for band, band_label, factor in (("day", "日间", 1.0), ("night", "夜间0.8×", 1 / 0.8)):
-                monthly_yi = round(base_yi * factor, 2)
-                oc_yi = round(credits / oc_burn / YI * factor, 2)
-                rows.append((
-                    f"mimo_token_{slug}_{band}", f"MiMo Token Plan {name} {band_label}",
-                    price_cny, "CNY", model, monthly_yi, "medium", MIMO_SOURCE,
-                    f"新增{monthly_yi:g}亿：月池{credits / 1e9:g}B Credits÷统一标准负载混合burn {burn:g} credits/token"
-                    f"（该模型 cached/input/output={rates[0]:g}/{rates[1]:g}/{rates[2]:g} credits/token）"
-                    + ("；夜间00:00-08:00（北京）consumption×0.8，同credits多换25% token" if band == "night" else "；日间基准消耗档")
-                    + "；套餐覆盖 v2.6-pro/v2.6-flash/v2.5-pro/v2.5 共4款文本模型（2026-09-22文档更新+维护者面板互证）；"
-                    "耗尽即停不透支；同套餐各模型额度不可相加（共享 Credits 池按单模型打满）；"
-                    "面板互证：2026-09-22 单日按官方 burn 率应扣 23.47 亿 vs 面板实扣 21.91 亿"
-                    "（−6.6%，夜间0.8×与时区归属解释），burn 率获面板级互证；"
-                    f"对照：OpenCode harness 单日实测 mix（cache读{MIMO_OPENCODE_MIX[0]:.2%}/输入{MIMO_OPENCODE_MIX[1]:.2%}/输出{MIMO_OPENCODE_MIX[2]:.2%}）"
-                    f"下为 {oc_yi:g}亿，不采用——2026-09-23 裁定低缓存系 OpenCode harness 所致，"
-                    "另一客户端两题 35.72M tok 实测 cache 95.0%，按标准负载；"
-                    "证据 mimo-token-plan-panel-round2-2026-09-23.json、mimo-client-sample-round3-2026-09-23.json",
-                ))
-    return rows
-
-
 # 千问 / 阿里云百炼 Token Plan 个人版国内站（2026-11-09 20:00 UTC+8 扩容调价口径）：
 # 官方月度 Credits 池 × 1 Credit=¥0.01（100 Credits=¥1 实时推理人民币标价），按项目统一标准负载折算。
 # 双向互证：①官方《用量与额度》qwen3.6-plus 示例（入 8,349/缓存 40,794/出 573 tok × ¥2/¥0.2/¥12 = ¥0.0317328 ≈ 3.18 Credits）；
@@ -1777,56 +1738,67 @@ def aliyun_token_rows() -> list[tuple]:
     return rows
 
 
-# OpenDesign Go：官方 $10/月 = 月度 $60 基础 Coding Plan credits（7 天窗 $15、5 小时窗 $5），
-# 每模型按官方 credit multiplier 扣 credits：0.5× 模型同一份 credits 换 2 倍用量，4× 模型换 1/4。
-# 饱和使用口径：单模型打满整月 credits → 月 token = min($220, $60 ÷ multiplier) ÷ 标准负载混合价。
-# 卡片上的 $220 / $55 / $18 是 0.27×（Eco）档的等效上限：60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18，
-# 不能再除以倍率（2026-11-24 维护者裁定；旧口径误把 $220 当基础池再除倍率，全部虚高 3.67×）。
-# multiplier 与模型清单：https://open-design.ai/model-credits/（2026-11-23 抓取，11 款全量收录）。
-# 列价（cached/input/output，USD/MTok）取 OpenDesign 云端目录价（2026-11-18 抓取、2026-11-23 逐行复核；
-# GLM-5.3 Flash 在其目录为厂商价的一半），只用于把 credits 折成 token，不另作按量 API 行。
-OPEN_DESIGN_PLAN = ("opendesign_go", "OpenDesign Go", 10, "USD", 60.0)
-OPEN_DESIGN_CAP_USD = 220.0
+# OpenDesign：官方定價頁列出每個模型在各檔的「每月用量」（美元，已含倍率與上限），直接除以混合價。
+# 目錄價（cached/input/output，USD/MTok）取雲端目錄（2026-11-18 讀取、2026-11-23 複核）。
+# 2026-12-25 新增的模型沒有讀到目錄價，改用廠商標價：Kimi K3.2 Flash 的官方請求數估計與同價的 Eco 完全一致，
+# 其餘三款只是假設，故可信度為低。Hunyuan 4 Flash / Hy4.1 Flash 的請求數顯示兩者目錄價不同，無法確認，未收錄。
+OPEN_DESIGN_PLANS = (
+    # (plan_id, name, 月費, Top Model Credits：扣完 Coding Plan 後可續用，不含限時加贈)
+    ("opendesign_go", "OpenDesign Go", 10, 0),
+    ("opendesign_go_plus", "OpenDesign Go Plus", 20, 20),
+    ("opendesign_go_pro", "OpenDesign Go Pro", 100, 100),
+    ("opendesign_go_max", "OpenDesign Go Max", 200, 200),
+)
+OD_1X, OD_4X = (60, 80, 180, 300), (15, 20, 45, 75)
 OPEN_DESIGN_MODELS = (
-    # (model, multiplier, cached, input, output, 采用说明)
-    ("deepseek-v4.1-flash", 0.5, 0.006, 0.30, 1.20, "0.25× 谷价活动已于 2026-10-27 18:00（UTC+8）结束，按常设 0.5× 计"),
-    ("deepseek-v4.1-flash-eco", 0.27, 0.006, 0.30, 1.20, "Eco 独立档 0.27×，三段价与 V4.1 Flash 相同"),
-    ("minimax-m3.1-flash", 1.0, 0.015, 0.15, 0.60, "1× 基准"),
-    ("mimo-v2.6-pro", 4.0, 0.0036, 0.435, 0.87, "4× 倍率，2026-11-18 由 1× 上调"),
-    ("mimo-v2.6-flash", 4.0, 0.0028, 0.14, 0.28, "4× 倍率，2026-11-18 由 1× 上调"),
-    ("deepseek-v4-pro", 1.0, 0.044, 1.32, 3.96, "1× 基准；DeepSeek 标准（峰时）价"),
-    ("deepseek-v4-flash", 1.0, 0.014, 0.44, 1.32, "1× 基准；DeepSeek 标准（峰时）价"),
-    ("glm-5.3-flash", 1.0, 0.015, 0.075, 0.25, "1× 基准；按 OpenDesign 目录价（$0.075/$0.25，为厂商价一半）"),
-    ("kimi-k2.7-code", 1.0, 0.19, 0.95, 4.00, "1× 基准"),
-    ("hy4-preview", 1.0, 0.042, 0.834, 2.501, "1× 基准"),
-    ("deepseek-v4-flash-vision-exp", 1.0, 0.014, 0.44, 1.32, "1× 基准；V4 Flash 的实验视觉行"),
+    # (model, 各檔官方每月用量 USD, cached, input, output, 目錄價是否為假設)
+    ("deepseek-v4.1-flash", (140, 190, 425, 710), 0.006, 0.30, 1.20, False),
+    ("deepseek-v4.1-flash-eco", (220, 290, 660, 1110), 0.006, 0.30, 1.20, False),
+    ("kimi-k3.2-flash", (100, 130, 300, 500), 0.006, 0.30, 1.20, False),
+    ("minimax-m3.1-flash", OD_1X, 0.015, 0.15, 0.60, False),
+    ("mimo-v2.6-pro", OD_4X, 0.0036, 0.435, 0.87, False),
+    ("mimo-v2.6-flash", OD_4X, 0.0028, 0.14, 0.28, False),
+    ("glm-5.3-flash", OD_1X, 0.015, 0.075, 0.25, False),
+    ("hy4-preview", OD_1X, 0.042, 0.834, 2.501, False),
+    ("minimax-m4", OD_1X, 0.05, 0.80, 3.10, True),
+    ("claude-haiku-5.5", OD_4X, 0.01, 0.10, 0.50, True),
+    ("gpt-6-luna", OD_4X, 0.01, 0.10, 0.50, True),
 )
 OPEN_DESIGN_SOURCE = (
-    "https://open-design.ai/pricing/ 官方 $10/月、月度基础 $60 Coding Plan credits（7 天窗 $15、5 小时窗 $5），"
-    "卡片 $220/$55/$18 为 0.27× 档的等效上限；https://open-design.ai/model-credits/ 官方 11 款模型 credit "
-    "multiplier 与窗口规则；https://open-design.ai/cloud/workspace/models 云端目录（50 款，2026-11-23）；"
-    "opendesign-go-round1-2026-11-23.json"
+    "https://open-design.ai/pricing/；https://open-design.ai/model-credits/；"
+    "opendesign-go-round1-2026-11-23.json；credit-plans-2026-12-25.json"
 )
+OPEN_DESIGN_NOTE = "官方定價頁的每模型每月用量 ÷ 目錄價，按統一標準負載加權。同一方案各模型共用額度，不可相加"
+OPEN_DESIGN_TIER_NOTE = (
+    "；另加方案內的 Top Model Credits（按目錄價，不含限時加贈）。官方兩頁的每週上限互相矛盾："
+    "積分說明頁的 Pro 與 Max 每週上限換算後用不完月額度，這裡採用定價頁的每月用量"
+)
+OPEN_DESIGN_ASSUMED_NOTE = "；此模型的目錄價沒有公開讀到，以廠商標價代替"
 
 
 def open_design_rows() -> list[tuple]:
     rows = []
-    pid, name, price, cur, credits = OPEN_DESIGN_PLAN
-    for model, mult, cached, inp, out, extra in OPEN_DESIGN_MODELS:
-        raw_usd = credits / mult
-        usage_usd = min(OPEN_DESIGN_CAP_USD, raw_usd)
-        blend = blended(cached, inp, out)
-        yi = round(usage_usd / blend / 100, 3)
-        cap_note = (f"（60÷{mult:g}={raw_usd:.2f}，触卡片上限 $220，按 220 计）"
-                    if raw_usd > OPEN_DESIGN_CAP_USD else "")
-        rows.append((
-            pid, name, price, cur, model, yi, "medium", OPEN_DESIGN_SOURCE,
-            f"新增{yi:g}亿：月基础池 ${credits:g} Coding Plan credits ÷ {mult:g}× 倍率 = "
-            f"${raw_usd:g} 等效目录用量{cap_note} ÷ 统一标准负载混合价 ${blend:.6f}/MTok。"
-            f"Go 是单一共享池（7 天窗 $15、5 小时窗 $5）；卡片上的 $220/$55/$18 是 0.27× 档的等效上限"
-            f"（60÷0.27≈222→220、15÷0.27≈55、5÷0.27≈18），不能再除以倍率。{extra}。"
-            f"证据：opendesign-go-round1-2026-11-23.json（2026-11-24 按维护者裁定校正池口径）"
-        ))
+    for tier, (pid, name, price, top) in enumerate(OPEN_DESIGN_PLANS):
+        for model, usage, cached, inp, out, assumed in OPEN_DESIGN_MODELS:
+            conf = "low" if assumed or price >= 100 else "medium"
+            note = OPEN_DESIGN_NOTE + (OPEN_DESIGN_TIER_NOTE if top else "") + (OPEN_DESIGN_ASSUMED_NOTE if assumed else "")
+            yi = round((usage[tier] + top) / blended(cached, inp, out) / 100, 3)
+            rows.append((pid, name, price, "USD", model, yi, conf, OPEN_DESIGN_SOURCE, note))
+    return rows
+
+
+# 以積分計量的方案（WorkBuddy、Synthetic、火山方舟）：數字全在 data/credit-plans.json。
+CREDIT_PLANS = json.loads((OUT.parent / "credit-plans.json").read_text(encoding="utf-8"))["groups"]
+CREDIT_PLAN_IDS = {plan[0]: group for group in CREDIT_PLANS for plan in group["plans"]}
+
+
+def credit_plan_rows() -> list[tuple]:
+    rows = []
+    for g in CREDIT_PLANS:
+        for pid, name, price, credits in g["plans"]:
+            for model, rates in g["rates"].items():
+                rows.append((pid, name, price, g["currency"], model, round(credits / blended(*rates) / 100, 3),
+                             g["confidence"], g["source"], g["note"]))
     return rows
 
 
@@ -2015,19 +1987,17 @@ SUBS = [
     ("aliyun_coding_pro_global", "Alibaba Cloud Coding Plan Pro", 50, "USD", "qwen3.7-plus", 1.98, "low", "同 CN 档额度", "未折算：CN 档同源（《财经》¥101/亿），无分项"),
     # OpenCode Go —— 官网全量模型；美元额度 × 项目统一标准负载，旧请求估算仅作旁证。
     *opencode_go_rows(),
-    # Command Code GOAT —— 官网每模型 allowance + 三段价；effective=min($70, allowance)；不含 Muse Code（仅5h请求窗）。
+    # Command Code GOAT —— 官网每模型 allowance + 三段价；effective=min($100, allowance)；不含 Muse Code（仅5h请求窗）。
     *command_code_goat_rows(),
     # Ollama Cloud Pro/Max —— 官方 credits × 官方价表；DeepSeek 用 off-peak。
     *ollama_rows("ollama_pro", "Ollama Pro", 20, OLLAMA_PRO_CREDITS_USD),
     *ollama_rows("ollama_max", "Ollama Max", 100, OLLAMA_MAX_CREDITS_USD),
     # 阶跃 Step Plan 国内站 —— 官方 Credit 月池 × 人民币三段价；国际站月费不同、不另画。
     *stepfun_rows(),
-    # 小米 MiMo Token Plan —— Credits 月池 × 分模型 burn 率；日/夜两情景点。
-    *mimo_rows(),
     # 千问/阿里云百炼 Token Plan 个人版国内站 —— 官方月度 Credits（1 Credit=¥0.01，#247 遥测逐位闭环）× 人民币实时三段价。
     *aliyun_token_rows(),
-    # OpenDesign Go —— 官方 $10/月共享 $60 credits（卡片 $220 为 0.27× 等效上限）× 官方 11 款 credit multiplier × 目录三段价。
     *open_design_rows(),
+    *credit_plan_rows(),
 ]
 
 # ---- 不计额度（unmetered）订阅点：月费 ÷ 无界可用量 → $0/MTok。无 token 分母，图上用专用刻度位，不进对数换算。
@@ -2347,10 +2317,15 @@ DERIVED = [
        "GPT-6.3 Astra（2026-12-11 发布）沿用 $0.40/$8.00/$40.00 标价（较 GPT-6 Astra 降价 20%），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测", False)
       for pid in ("devin_max",)],
     # DeepSeek-V4.1-Flash-1214（2026-12-14 发布）：沿用原 DeepSeek V4.1 Flash 官方标价与订阅额度
-    *[(pid, "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", 1.0, "medium",
+    *[(pid, "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", 1.0,
+       "low" if pid in ("opendesign_go_pro", "opendesign_go_max") else "medium",
        "DeepSeek-V4.1-Flash-1214（2026-12-14 发布）沿用原 DeepSeek V4.1 Flash 官方标价与订阅池额度", False)
-      for pid in ("command_code_goat", "opencode_go", "ollama_pro", "ollama_max", "opendesign_go",
+      for pid in ("command_code_goat", "opencode_go", "opencode_go_plus", "ollama_pro", "ollama_max",
+                  "opendesign_go", "opendesign_go_plus", "opendesign_go_pro", "opendesign_go_max",
                   "aliyun_token_lite_cn", "aliyun_token_essential_cn", "aliyun_token_standard_cn", "aliyun_token_pro_cn")],
+    *[(pid, "hy4-flash", "hy4.1-flash", 1.0, "medium",
+       "OpenCode 的 hy4-flash 已改為 Hy4.1 Flash，標價與每模型月限額不變", False)
+      for pid in ("opencode_go", "opencode_go_plus")],
     # Devin Pro 补齐 Fable 5.2 与 GPT-6.2
     ("devin_pro", "claude-fable-5.1", "claude-fable-5.2",
      blended_anthropic(FABLE51_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.1"], FABLE51_LIST[2])
@@ -2436,9 +2411,7 @@ METERED_PROMO_UNTIL = {}
 MAIN_PLANS = {"chatgpt_plus", "chatgpt_pro_20x", "claude_pro", "claude_max_20x", "claude_team", "cursor_ultra", "cursor_ultra_fast", "cursor_pro",
               "google_ai_pro_us",
               "supergrok_heavy", "supergrok", "kimi_allegretto_cn", "kimi_pro_cn", "glm_coding_pro_cn_new_peak", "glm_coding_pro_cn_new_mid", "glm_coding_pro_cn_new_offpeak", "glm_coding_pro_cn_old_peak", "glm_coding_pro_cn_old_mid", "glm_coding_pro_cn_old_offpeak",
-              "minimax_token_plus_cn", "minimax_token_plus_global", "aliyun_coding_pro_cn", "aliyun_token_lite_cn", "aliyun_token_pro_cn", "devin_max", "devin_pro", "droid_max",
-              "mimo_token_lite_day", "mimo_token_standard_day", "mimo_token_pro_day", "mimo_token_max_day",
-              "mimo_token_lite_night", "mimo_token_standard_night", "mimo_token_pro_night", "mimo_token_max_night"}
+              "minimax_token_plus_cn", "minimax_token_plus_global", "aliyun_coding_pro_cn", "aliyun_token_lite_cn", "aliyun_token_pro_cn", "devin_max", "devin_pro", "droid_max"}
 MAIN_EXTRA = {
     ("opencode_go", "deepseek-v4.1-flash"),
     ("opencode_go", "glm-5.3-flash"),
@@ -2494,11 +2467,6 @@ DATA_DATES = {
     ("stepfun_plus_cn_offpeak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("stepfun_plus_cn_peak", "step-5"): ("2026-12-01~2026-12-02", "sample"),
     ("aliyun_token_lite_cn", "deepseek-v4.1-flash"): ("2026-11-19", "sample"),
-    # OpenDesign Go：官方定价页与 model-credits 页于 2026-11-23 核对；目录列价为 console 2026-11-18 抓取、2026-11-23 云端目录全量复核。
-    **{("opendesign_go", m): ("2026-11-23", "official")
-       for m in ("deepseek-v4.1-flash", "deepseek-v4.1-flash-eco", "minimax-m3.1-flash", "mimo-v2.6-pro",
-                 "mimo-v2.6-flash", "deepseek-v4-pro", "deepseek-v4-flash", "glm-5.3-flash",
-                 "kimi-k2.7-code", "hy4-preview", "deepseek-v4-flash-vision-exp")},
     ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"): ("2026-10-01", "sample"),
     ("chatgpt_plus", "gpt-5.6-sol"): ("2026-07-30", "sample"),
     ("chatgpt_pro_20x", "gpt-5.6-sol"): ("2026-06-10~2026-09-06", "sample"),
@@ -2664,8 +2632,6 @@ def family_data_date(pid: str, model: str) -> str | None:
     """官方价表族（每模型行共用一次核对）：返回核对日期；不属于这些族返回 None。"""
     if pid.startswith("glm_coding_"):
         return "2026-09-03"
-    if pid.startswith("mimo_token_"):
-        return "2026-09-22"
     if pid.startswith("stepfun_"):
         if model == "step-5":
             return "2026-12-02"
@@ -2676,8 +2642,11 @@ def family_data_date(pid: str, model: str) -> str | None:
         return "2026-09-11" if model == "deepseek-v4.1-flash" else "2026-09-06"
     if pid == "opencode_go":
         return "2026-09-30"
+    if pid == "opencode_go_plus" or pid.startswith("opendesign_"):
+        return "2026-12-25"
     if pid == "command_code_goat":
-        return "2026-09-30"
+        return "2026-12-25" if model in ("minimax-m3.1-flash", "hy4.1-flash", "mistral-large-4", "inkling-2-mini",
+                                         "deepseek-v4.1-flash", "glm-5.3-flash", "ling-3.1-flash", "ling-3.1-flash-1019") else "2026-09-30"
     if pid.startswith("aliyun_token_"):
         return "2026-11-16" if model == "qwen4-max" else "2026-11-09"
     return None
@@ -2750,7 +2719,9 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid == "kimi_allegretto_cn" and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k2.8"):
         return "standard"
-    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_", "opendesign_")):
+    if pid in CREDIT_PLAN_IDS:
+        return "standard"
+    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "aliyun_token_", "opendesign_")):
         return "standard"
     return "measured"
 
@@ -2865,7 +2836,10 @@ def main() -> None:
             resolved[key] = (entry[0], entry[1], entry[2] if len(entry) > 2 else "")
         else:
             fam = family_data_date(*key)
-            if fam is not None:
+            group = CREDIT_PLAN_IDS.get(key[0])
+            if group is not None:
+                resolved[key] = (group.get("dataDate", group["checked"]), group["dateKind"], "")
+            elif fam is not None:
                 resolved[key] = (fam, "official", "")
 
     def inherit_date(key: tuple, base_key: tuple) -> None:

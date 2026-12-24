@@ -182,7 +182,7 @@ export default function CustomProvidersPanel({
       confirm(
         t(
           `Delete "${p.name}" and its ${p.models.length} model(s)? This cannot be undone.`,
-          `刪除「${p.name}」及其 ${p.models.length} 個模型？此操作不可撤銷。`,
+          `刪除「${p.name}」及其 ${p.models.length} 個模型？刪除後無法復原。`,
         ),
       )
     )
@@ -227,7 +227,7 @@ export default function CustomProvidersPanel({
       setError(
         t(
           "Pricing page URL must start with http:// or https://.",
-          "定價頁連結必須以 http:// 或 https:// 開頭。",
+          "定價頁網址必須以 http:// 或 https:// 開頭。",
         ),
       );
       return;
@@ -237,7 +237,7 @@ export default function CustomProvidersPanel({
       setError(
         t(
           "Each model slug can appear only once per provider.",
-          "同一供應商裡模型標識不能重複。",
+          "同一供應商的模型代碼不可重複。",
         ),
       );
       return;
@@ -246,14 +246,14 @@ export default function CustomProvidersPanel({
     for (const [i, m] of draft.models.entries()) {
       const label = m.model.trim() || `#${i + 1}`;
       if (!m.model.trim()) {
-        setError(t(`Model row ${i + 1}: slug is required.`, `第 ${i + 1} 行：請填寫模型標識。`));
+        setError(t(`Model row ${i + 1}: model slug is required.`, `第 ${i + 1} 列模型：請填寫模型代碼。`));
         return;
       }
       if (!(Number.isFinite(num(m.input)) && num(m.input) > 0) || !(Number.isFinite(num(m.output)) && num(m.output) > 0)) {
         setError(
           t(
-            `${label}: input and output prices must be positive numbers (per MTok).`,
-            `${label}：輸入與輸出價格必須是正數（每 MTok）。`,
+            `${label}: input and output prices must be > 0 (per M tokens).`,
+            `${label}：輸入與輸出價格須 > 0（每 M tokens）。`,
           ),
         );
         return;
@@ -261,8 +261,8 @@ export default function CustomProvidersPanel({
       if (m.cached.trim() !== "" && !(Number.isFinite(num(m.cached)) && num(m.cached) >= 0)) {
         setError(
           t(
-            `${label}: cached price must be a number ≥ 0, or leave it empty to use the input price.`,
-            `${label}：快取讀價格必須是 ≥ 0 的數字，留空則按輸入價計。`,
+            `${label}: cache read price must be ≥ 0, or leave empty to use the input price.`,
+            `${label}：快取讀取價格須 ≥ 0，留空則沿用輸入價格。`,
           ),
         );
         return;
@@ -313,8 +313,8 @@ export default function CustomProvidersPanel({
       <div className="providers-form">
         <p className="panel-description">
           {t(
-            "Prices are per million tokens (MTok) in the provider's own listing. The site weights cached/input/output by the standard workload and converts CNY at the project's exchange rate, exactly like the official API points. An unfinished edit is kept as a draft until you save or go back. Unsaved copies are discarded on close.",
-            "價格按供應商標價填寫（每百萬 token）。站點會用與官方 API 點相同的口徑折算：快取讀/輸入/輸出按標準負載加權，人民幣按專案匯率換算。未儲存的編輯會保留為草稿，直到儲存或返回；未儲存的副本在關閉時丟棄。",
+            "Prices are per million tokens (M tokens) as listed by the provider. This site weights cache read/input/output by the standard token mix and converts CNY at the site's exchange rate, matching official API points. Unsaved edits stay as drafts until you save or go back; unsaved copies are discarded on close.",
+            "請依供應商標價填寫每百萬 token（M tokens）價格。本站按官方 API 資料點的同一基準換算：快取讀取／輸入／輸出依標準用量比例加權，人民幣依本站匯率換算。未儲存的編輯會保留為草稿，直到儲存或返回；未儲存的副本於關閉時捨棄。",
           )}
         </p>
         <div className="form-fields">
@@ -324,11 +324,11 @@ export default function CustomProvidersPanel({
               autoFocus
               value={draft.name}
               onChange={(e) => patchDraft({ name: e.target.value })}
-              placeholder={t("e.g. some relay station", "例如：某某中轉站")}
+              placeholder={t("e.g. some API relay", "例如：某某 API 中繼站")}
             />
           </label>
           <label>
-            <span>{t("Pricing page URL (optional)", "定價頁連結（可選）")}</span>
+            <span>{t("Pricing page URL (optional)", "定價頁網址（選填）")}</span>
             <input
               value={draft.url}
               onChange={(e) => patchDraft({ url: e.target.value })}
@@ -344,37 +344,37 @@ export default function CustomProvidersPanel({
           <div className="model-row" key={i}>
             <div className="model-row-head">
               <label>
-                <span>{t("Model slug", "模型標識")}</span>
+                <span>{t("Model slug", "模型代碼")}</span>
                 <GlassCombobox
                   value={m.model}
                   onChange={(v) => patchModel(i, { model: v })}
                   options={slugOptions}
                   placeholder="deepseek-v4.1-flash"
-                  ariaLabel={t("Model slug", "模型標識")}
+                  ariaLabel={t("Model slug", "模型代碼")}
                 />
               </label>
               <label>
-                <span>{t("Display name", "顯示名")}</span>
+                <span>{t("Display name", "顯示名稱")}</span>
                 <input
                   value={m.displayName}
                   onChange={(e) => patchModel(i, { displayName: e.target.value })}
-                  placeholder={t("Defaults to the known model's name", "預設同已知模型名")}
+                  placeholder={t("Defaults to the known model's name", "預設同已知模型名稱")}
                 />
               </label>
               <label>
-                <span>{t("Currency", "幣種")}</span>
+                <span>{t("Currency", "幣別")}</span>
                 <GlassSelect
                   value={m.currency}
                   groups={CURRENCY_GROUPS}
                   onChange={(v) => patchModel(i, { currency: v as "USD" | "CNY" })}
-                  placeholder={t("Currency", "幣種")}
-                  ariaLabel={t("Currency", "幣種")}
+                  placeholder={t("Currency", "幣別")}
+                  ariaLabel={t("Currency", "幣別")}
                 />
               </label>
               <button
                 className="icon-button danger"
-                title={t("Remove this model", "移除此模型")}
-                aria-label={t("Remove this model", "移除此模型")}
+                title={t("Remove model", "移除模型")}
+                aria-label={t("Remove model", "移除模型")}
                 onClick={() =>
                   patchDraft({ models: draft.models.filter((_, j) => j !== i) })
                 }
@@ -385,14 +385,14 @@ export default function CustomProvidersPanel({
             <div className="model-row-prices">
               {(
                 [
-                  ["cached", t("Cached read", "快取讀"), t("empty = input price", "留空=輸入價")],
+                  ["cached", t("Cache read", "快取讀取"), t("empty = input price", "留空=輸入價")],
                   ["input", t("Input", "輸入"), ""],
                   ["output", t("Output", "輸出"), ""],
                 ] as const
               ).map(([key, label, hint]) => (
                 <label key={key}>
                   <span>
-                    {label} / MTok{hint ? ` (${hint})` : ""}
+                    {label} / M tokens{hint ? ` (${hint})` : ""}
                   </span>
                   <input
                     inputMode="decimal"
@@ -408,11 +408,11 @@ export default function CustomProvidersPanel({
                 {knownSlugs.has(m.model.trim())
                   ? t(
                       "Known model — leaderboard scores attach automatically.",
-                      "已知模型 —— 將自動關聯榜單分數。",
+                      "已知模型 — 自動套用榜單分數。",
                     )
                   : t(
-                      "Unknown model — appears in the price ranking only, no scores.",
-                      "未知模型 —— 僅進入單價排名，無榜單分數。",
+                      "Unknown model — appears in the real price ranking only, without leaderboard scores.",
+                      "未知模型 — 僅列入真實單價排名，無榜單分數。",
                     )}
               </small>
             )}
@@ -420,7 +420,7 @@ export default function CustomProvidersPanel({
         ))}
         <button onClick={() => patchDraft({ models: [...draft.models, blankModel()] })}>
           <Plus size={15} />
-          {t("Add a model", "新增模型")}
+          {t("Add model", "新增模型")}
         </button>
         {error && (
           <p className="form-error" role="alert">
@@ -444,8 +444,8 @@ export default function CustomProvidersPanel({
     <div className="providers-panel">
       <p className="panel-description">
         {t(
-          "Your own providers (relay stations, resellers) with their models and token prices. They join every view as metered points and reuse the leaderboard scores of known models. Stored only in this browser's localStorage — use export/import to back up or move them.",
-          "在這裡錄入你自己的供應商（各類中轉站）及其模型和價格。它們會以按量計費點進入所有檢視，命中已知模型時自動複用榜單分數。資料只儲存在本瀏覽器 localStorage，可用匯出/匯入備份或遷移。",
+          "Custom providers (API relays, resellers) with their models and token prices. They appear in every chart as metered points and reuse leaderboard scores for known models. Stored only in this browser's localStorage — export/import to back up or transfer.",
+          "自訂供應商（API 中繼站、轉售商）及其模型與 token 價格。會以計量資料點顯示於各圖表，對應到已知模型時自動套用榜單分數。僅存於本瀏覽器 localStorage，可匯出／匯入以備份或轉移。",
         )}
       </p>
       {notice && <p className="form-notice" role="status">{notice}</p>}
@@ -454,14 +454,14 @@ export default function CustomProvidersPanel({
         <p className="form-error" role="alert">
           {t(
             "Couldn't write to browser storage — these providers will be lost on reload. Export a JSON backup first.",
-            "無法寫入瀏覽器儲存，重新整理頁面後這些供應商會丟失，請先匯出 JSON 備份。",
+            "無法寫入瀏覽器儲存空間，重新整理後這些供應商會遺失，請先匯出 JSON 備份。",
           )}
         </p>
       )}
       <div className="providers-list">
         {providers.length === 0 && (
           <p className="providers-empty">
-            {t("No custom providers yet.", "還沒有自定義供應商。")}
+            {t("No custom providers yet.", "尚無自訂供應商。")}
           </p>
         )}
         {providers.map((p) => (
@@ -510,7 +510,7 @@ export default function CustomProvidersPanel({
                     <small>
                       {m.currency === "CNY" ? "¥" : "$"}
                       {m.cached ?? m.input} / {m.input} / {m.output}
-                      {t(" per MTok (cached/in/out)", " 每 MTok（快取/輸入/輸出）")}
+                      {t(" per M tokens (cache read/in/out)", " 每 M tokens（快取讀取/輸入/輸出）")}
                     </small>
                   </span>
                   <span className="provider-model-meta">
@@ -520,7 +520,7 @@ export default function CustomProvidersPanel({
                       <em className="unscored-tag">{t("price only", "僅價格")}</em>
                     )}
                     <strong>{price(realPriceUsd(m, data.conventions))}</strong>
-                    <small>/ MTok</small>
+                    <small>/ M tokens</small>
                   </span>
                 </div>
               ))}
@@ -561,7 +561,7 @@ export default function CustomProvidersPanel({
           }}
         >
           <Plus size={15} />
-          {t("New provider", "新建供應商")}
+          {t("New provider", "新增供應商")}
         </button>
       </div>
       <PricingPrompt knownModels={knownModels} lang={lang} />

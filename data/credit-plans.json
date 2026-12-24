@@ -1,0 +1,77 @@
+{
+ "_doc": "Plans that sell a pool of credits and publish (or were measured at) a credit rate per million tokens. monthly tokens = credits / blended rate. rates are [cached read, uncached input, output] per 1M tokens in the plan's own credits. Edit this file when a vendor changes a pool or a rate; scripts/build_adopted.py turns it into rows.",
+ "groups": [
+  {
+   "checked": "2026-12-25",
+   "dataDate": "2026-11-30",
+   "dateKind": "sample",
+   "confidence": "low",
+   "source": "https://www.codebuddy.cn/docs/workbuddy/Pricing；https://codingplan.fyi/platforms/workbuddy/；credit-plans-2026-12-25.json",
+   "sourceEn": "https://www.codebuddy.cn/docs/workbuddy/Pricing; https://codingplan.fyi/platforms/workbuddy/; credit-plans-2026-12-25.json",
+   "note": "官方基礎月積分 ÷ 第三方以個人付費帳號在 CodeBuddy CLI 實測的扣分率（官方沒有公布分項扣分率）。月費用自動續訂價。官方另有限時加贈積分，沒有公布結束日，不計入：標準版加贈後是 2 倍，高級版 2.25 倍，旗艦版 2.5 倍。WorkBuddy 與 CodeBuddy 共用同一份積分",
+   "noteEn": "Official base monthly credits / credit rates that a third party measured with one paid account in CodeBuddy CLI (the vendor publishes no per-token rates). The fee is the auto-renewal price. The vendor also gives limited-time bonus credits with no published end date, which are not counted: with them the Standard plan has 2 times the credits, Premium 2.25 times and Flagship 2.5 times. WorkBuddy and CodeBuddy share the same credits",
+   "currency": "CNY",
+   "plans": [
+    ["workbuddy_standard_cn", "WorkBuddy 標準版", 70, 2000],
+    ["workbuddy_premium_cn", "WorkBuddy 高級版", 140, 4000],
+    ["workbuddy_flagship_cn", "WorkBuddy 旗艦版", 700, 20000]
+   ],
+   "rates": {
+    "hy4": [6.8, 170.21, 339.69],
+    "deepseek-v4.1-flash-1214": [0.7, 33.98, 137.0],
+    "glm-5.4": [46.74, 190.76, 666.47],
+    "glm-5.3": [47.26, 191.47, 670.03],
+    "glm-5.3-flash": [5.34, 17.7, 61.53],
+    "minimax-m3.1-flash": [3.27, 34.08, 133.22],
+    "kimi-k3.1-pro": [37.18, 375.6, 1974.11],
+    "kimi-k3": [59.2, 578.38, 2865.57],
+    "mimo-v2.6-pro": [0.82, 102.14, 204.34]
+   }
+  },
+  {
+   "checked": "2026-12-25",
+   "dateKind": "official",
+   "confidence": "medium",
+   "source": "https://synthetic.new/pricing；https://synthetic.new/pricing/models；synthetic-new-plans-round1-2026-11-16.json；credit-plans-2026-12-25.json",
+   "sourceEn": "https://synthetic.new/pricing; https://synthetic.new/pricing/models; synthetic-new-plans-round1-2026-11-16.json; credit-plans-2026-12-25.json",
+   "note": "每週額度（月費 × 7/30 美元）× 4 週 ÷ 官方訂閱折扣價。沒有 5 小時或每月上限，額度每週持續回補。每週額度公式取自官方網頁程式，2026-11-16 讀取",
+   "noteEn": "Weekly credits (monthly fee × 7/30, in dollars) × 4 weeks / the official discounted subscription rates. There is no 5-hour or monthly limit, and credits regenerate over the week. The weekly formula comes from the vendor's web code, read on 2026-11-16",
+   "currency": "USD",
+   "plans": [
+    ["synthetic_go", "Synthetic Go", 9, 8.4],
+    ["synthetic_standard", "Synthetic Standard", 30, 28],
+    ["synthetic_big", "Synthetic Big", 90, 84],
+    ["synthetic_bigger", "Synthetic Bigger", 300, 280]
+   ],
+   "rates": {
+    "deepseek-v4.1-flash-1214": [0.003, 0.06, 0.3],
+    "glm-5.3-flash": [0.02, 0.1, 0.25],
+    "glm-5.3": [0.07, 0.4, 2.2],
+    "kimi-k3.1-pro": [0.07, 0.75, 6.0],
+    "qwen3.8-27b": [0.05, 0.23, 1.1],
+    "ergo-1.0": [0.01, 0.5, 2.2]
+   }
+  },
+  {
+   "checked": "2026-12-25",
+   "dataDate": "2026-12-04",
+   "dateKind": "sample",
+   "confidence": "low",
+   "source": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/；https://codingplan.fyi/platforms/bytedance-ark/；https://wokey.ai/volcengine-coding-plan-limits；credit-plans-2026-12-25.json",
+   "sourceEn": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/; https://codingplan.fyi/platforms/bytedance-ark/; https://wokey.ai/volcengine-coding-plan-limits; credit-plans-2026-12-25.json",
+   "note": "第三方以 Lite 帳號實測的每月用量，Pro 按官方的 5 倍推算；官方沒有公布數字。輸入、快取、輸出的扣量相同。已換算回沒有優惠的扣量：到 2027-01-31 為止，Kimi K3.1 Pro 的實際用量是此數的 2 倍，GLM-5.4 是 1.25 倍，DeepSeek 是 1.67 倍。另一個來源測到的每月總量是此數的三分之二。同一方案各模型共用額度，不可相加",
+   "noteEn": "Monthly usage measured by a third party on a Lite account; Pro is taken as the official 5 times. The vendor publishes no numbers. Input, cache and output are charged alike. Converted back to the charge without discounts: until 2027-01-31 the actual usage is 2 times this for Kimi K3.1 Pro, 1.25 times for GLM-5.4 and 1.67 times for DeepSeek. Another source measured a monthly total of two thirds of this. Models in one plan share the allowance, so it cannot be added",
+   "currency": "CNY",
+   "plans": [
+    ["volcengine_coding_lite_cn", "火山方舟 Coding Plan Lite", 40, 600],
+    ["volcengine_coding_pro_cn", "火山方舟 Coding Plan Pro", 200, 3000]
+   ],
+   "rates": {
+    "glm-5.3-flash": [1, 1, 1],
+    "deepseek-v4.1-flash-1214": [3.5, 3.5, 3.5],
+    "kimi-k3.1-pro": [10, 10, 10],
+    "glm-5.4": [11, 11, 11]
+   }
+  }
+ ]
+}

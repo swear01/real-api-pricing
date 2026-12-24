@@ -80,8 +80,8 @@ Keep these fork-specific rules intact when syncing upstream or adding new data:
   - Exclude `ultrafast`, `highspeed`, and `ultraspeed` variants (`kimi-k3.1-pro-highspeed`, `deepseek-v4.1-flash-ultrafast`, `mimo-v2.6-pro-ultraspeed`).
   - Exclude Enterprise/Team plans when expanding tiers; focus on individual Pro / Max / Ultra plans and latest models.
 - **Website UI (`web/`)**:
-  - Repo & Star links point to `swear01/real-api-pricing` (`web/src/HeaderActions.tsx` uses namespaced `STARS_KEY`).
+  - Repo & Star links point to `swear01/real-api-pricing` (header and footer in `web/src/App.tsx`).
   - Data fetches and download links use Vite `BASE_URL` (`%BASE_URL%` / `import.meta.env.BASE_URL`) for `/real-api-pricing/`.
   - Keep "My providers" custom-provider UI and the chart-footer unscored-points list removed.
   - Default reasoning effort filter is `["medium", "high", "xhigh"]` with multi-select checkboxes in `web/src/App.tsx`.
-  - `web/src/CacheRateSlider.tsx` includes telemetry-backed cache hit rate presets (`80%`, `91%`, `94%`, `97%`, `98%`).
+  - The cache hit rate is a plain slider inside the "Filter & display" panel, without presets.

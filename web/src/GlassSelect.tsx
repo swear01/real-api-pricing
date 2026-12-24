@@ -718,8 +718,8 @@ export function GlassMultiSelect({
             role="button"
             tabIndex={-1}
             className="gs-clear"
-            aria-label={zh ? `清空${label}` : `Clear ${label}`}
-            title={zh ? "清空" : "Clear"}
+            aria-label={zh ? `清除${label}` : `Clear ${label}`}
+            title={zh ? "清除" : "Clear"}
             onMouseDown={(e) => e.preventDefault()}
             onClick={(e) => {
               e.stopPropagation();
@@ -765,7 +765,7 @@ export function GlassMultiSelect({
           </span>
           {tokens.length > 0 && visibleOptions.length > 0 && (
             <button type="button" onClick={selectVisible}>
-              {zh ? `全選匹配 (${visibleOptions.length})` : `Select matches (${visibleOptions.length})`}
+              {zh ? `全選所列 (${visibleOptions.length})` : `Select listed (${visibleOptions.length})`}
             </button>
           )}
           {values.length > 0 && (
