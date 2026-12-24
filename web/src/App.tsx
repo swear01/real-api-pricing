@@ -63,6 +63,8 @@ import {
   number,
   options,
   pareto,
+  PLAN_SLOT,
+  planKey,
   pointMappingsIndex,
   price,
   priceExact,
@@ -538,7 +540,8 @@ function Explorer({
           p.monthly_yi !== null &&
           (showSuperseded ||
             !p.superseded_by ||
-            state.compare.includes(p.id)),
+            state.compare.includes(p.id) ||
+            state.compare.includes(PLAN_SLOT + planKey(p))),
       ),
     [activeData, showSuperseded, state.compare],
   );
