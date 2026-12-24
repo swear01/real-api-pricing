@@ -93,6 +93,9 @@ def check_data(base: Path, head: Path) -> list[str]:
         for field in ("billing", "price", "currency", "price_usd", "unmetered", "promo_until"):
             if old[field] != new[field]:
                 reasons.append(f"{name}: {field} {old[field] or '-'} -> {new[field] or '-'}")
+        if new["billing"] == "metered" and old["real_usd_per_mtok"] != new["real_usd_per_mtok"]:
+            reasons.append(f"{name}: API price {old['real_usd_per_mtok']} -> {new['real_usd_per_mtok']} USD per million tokens")
+            continue
         a, b = (float(r["monthly_yi"] or 0) for r in (old, new))
         c, d = (float(r["real_usd_per_mtok"] or 0) for r in (old, new))
         for label, x, y in (("allowance (100M tokens/month)", a, b), ("USD per million tokens", c, d)):

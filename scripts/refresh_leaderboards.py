@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "data" / "research"
 COMPUTE = ROOT / "scripts" / "compute.py"
 sys.path.insert(0, str(ROOT / "scripts"))
+from benchmark_configs import configuration  # noqa: E402
 from compute import SCORE_FILES, current_score_records  # noqa: E402
 
 ALIASES = json.loads((ROOT / "config" / "leaderboard-aliases.json").read_text(encoding="utf-8"))["aliases"]
@@ -168,7 +169,13 @@ def refresh_aa(day: str):
     versions = set(re.findall(r"Intelligence Index (v\d+(?:\.\d+)*)", payload))
     if versions and known_version not in versions:
         raise SourceChanged(f"Intelligence Index is now {sorted(versions)}, archive has {known_version}")
-    payload = flight(get(f"{AA}/agents/coding-agents"))
+    page = get(f"{AA}/agents/coding-agents")
+    payload = flight(page)
+    known_version = re.search(r"v\d[\d.]*", next(b["name"] for b in newest("aa_coding_agent_index")[1]["boards"]
+                                                  if b["boardId"] == "aa_coding_agent_index"))[0]
+    versions = set(re.findall(r"Coding Agent Index (v\d+(?:\.\d+)*)", page + payload))
+    if versions != {known_version}:
+        raise SourceChanged(f"Coding Agent Index is now {sorted(versions) or 'unversioned'}, archive has {known_version}")
     best = grab(payload, '{"rows":')
     code = grab(payload, '"benchmarkRows":')
     code = resolve(code, **{"best:props:rows": best, "benchmarkRows": code})
@@ -471,14 +478,18 @@ def refresh_frontier_cs(day: str):
 
 # ---- Compare, write, register -------------------------------------------------
 
+PUBLISHED = ("model", "score", "score_low", "score_high", "score_is_estimated", "score_is_self_reported", "agent_harness",
+             "reasoning_effort", "service_mode", "mean_cost_usd_per_task", "median_cost_usd_per_task")
+
+
 def numbers(rows, boards) -> dict:
-    """What readers see per configuration: model, score and cost."""
+    """What readers see per configuration."""
     out = {}
     for row in rows:
         if row["boardId"] in boards:
             x = row["secondary"]
             out[(row["boardId"], row["variantLabel"], x.get("entryId") or x.get("hostConfigId") or x.get("modelId"))] = (
-                row["model"], row["score"], x.get("meanCostUsdPerTask"), x.get("medianCostPerTaskUsd"))
+                tuple(r4(v) if isinstance(v, float) else v for v in map(configuration(row, None).get, PUBLISHED)))
     return out
 
 
@@ -502,6 +513,14 @@ def write(name: str, archive: dict) -> None:
     compact = "rawRecords" in archive
     text = json.dumps(archive, ensure_ascii=False, **({"separators": (",", ":")} if compact else {"indent": 2}))
     (RESEARCH / name).write_text(text + "\n", encoding="utf-8")
+
+
+def unused(stem: str) -> str:
+    """A new archive name; an existing archive is evidence and is never overwritten."""
+    name, n = f"{stem}.json", 2
+    while (RESEARCH / name).exists():
+        name, n = f"{stem}-{n}.json", n + 1
+    return name
 
 
 def register(names: list[str]) -> None:
@@ -543,15 +562,16 @@ def main() -> int:
         for line in [f"  + {a}" for a in added] + [f"  - {r}" for r in removed]:
             print(line)
         for key in sorted(changed, key=str)[:15]:
-            print(f"  ~ {key[1]}: {before[key]} -> {after[key]}")
+            print(f"  ~ {key[1]}: " + ", ".join(f"{field} {old} -> {new}" for field, old, new
+                                                in zip(PUBLISHED, before[key], after[key]) if old != new))
         for label in unmapped:
             print(f"  ? unmapped {label}")
         if not (added or removed or changed) or args.dry_run:
             continue
-        written.append(f"scores-{slug}-weekly-{day}.json")
+        written.append(unused(f"scores-{slug}-weekly-{day}"))
         write(written[-1], archive)
         if extra:
-            written.append(f"scores-{slug}-weekly-carry-{day}.json")
+            written.append(unused(f"scores-{slug}-weekly-carry-{day}"))
             write(written[-1], extra)
     register(written)
     print("wrote " + (", ".join(written) if written else "nothing"))
