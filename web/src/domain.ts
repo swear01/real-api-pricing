@@ -815,9 +815,9 @@ export const allowance = (p: Point, lang: string) => {
 /** Anthropic 5-minute cache write surcharge over fresh input (platform.claude.com). */
 export const ANTHROPIC_CACHE_WRITE_FACTOR = 1.25;
 
-/** True when a point has 3-tier list prices and a workload-normalized basis. */
+/** True when a point has 3-tier rates and a workload-normalized basis. */
 export function isCacheAdjustable(p: Point): boolean {
-  if (isUnmetered(p) || !p.list_price) return false;
+  if (isUnmetered(p) || !(p.debit_rates ?? p.list_price)) return false;
   return (
     p.workload === "standard" ||
     p.workload === "anthropic" ||
@@ -868,7 +868,7 @@ export function cacheScaleFactor(
 ): number | null {
   if (cacheRate === null || !isCacheAdjustable(p)) return null;
   const base = baseTokenMix(p, conventions);
-  const lp = p.list_price;
+  const lp = p.debit_rates ?? p.list_price;
   if (!base || !lp) return null;
   const fresh =
     p.workload === "anthropic" && p.vendor === "Anthropic"

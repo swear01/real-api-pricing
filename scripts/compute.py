@@ -223,6 +223,13 @@ def main() -> None:
             for b in archive["boards"]:
                 boards_meta.setdefault(b["boardId"], b)
 
+    # Credit plans debit tokens at their own rates, which differ from the API list prices.
+    debit_rates = {
+        f"{plan[0]}::{model}": dict(zip(("cached", "input", "output"), rates))
+        for g in json.loads((DATA / "credit-plans.json").read_text(encoding="utf-8"))["groups"]
+        for plan in g["plans"]
+        for model, rates in g["rates"].items()
+    }
     points, configuration_points = [], []
     with (DATA / "adopted.csv").open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
@@ -240,6 +247,7 @@ def main() -> None:
                 label=r["plan_name"] if r["billing"] == "metered" else f"{DISPLAY.get(model, model)}{gen_tag} · {r['plan_name']}",
                 workload=r.get("workload") or "",
                 list_price={k: lp[k] for k in ("cached", "input", "output", "currency")} if lp else None,
+                debit_rates=debit_rates.get(f"{r['plan_id']}::{model}"),
                 price_usd=float(r["price_usd"]) if r["price_usd"] else None,
                 monthly_yi=float(r["monthly_yi"]) if r["monthly_yi"] else None,
                 real_usd_per_mtok=real, list_blended_usd_per_mtok=round(lb, 4) if lb else None,

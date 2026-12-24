@@ -40,6 +40,8 @@ export interface Point {
   data_date_from?: string | null;
   /** Official metered API list prices per MTok in the vendor's own currency. */
   list_price?: { cached: number; input: number; output: number; currency: string } | null;
+  /** What a credit plan debits per token, in its own unit; the cache rate rescales with these instead of list_price. */
+  debit_rates?: { cached: number; input: number; output: number } | null;
   /** Newest same-tier successor; such points are hidden unless showSuperseded is on. */
   superseded_by?: string | null;
   source: string;

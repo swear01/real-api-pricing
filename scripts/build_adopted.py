@@ -2317,7 +2317,8 @@ DERIVED = [
        "GPT-6.3 Astra（2026-12-11 发布）沿用 $0.40/$8.00/$40.00 标价（较 GPT-6 Astra 降价 20%），按 1.25× 从同套餐 GPT-6 Astra 基准派生，非独立实测", False)
       for pid in ("devin_max",)],
     # DeepSeek-V4.1-Flash-1214（2026-12-14 发布）：沿用原 DeepSeek V4.1 Flash 官方标价与订阅额度
-    *[(pid, "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", 1.0, "medium",
+    *[(pid, "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", 1.0,
+       "low" if pid in ("opendesign_go_pro", "opendesign_go_max") else "medium",
        "DeepSeek-V4.1-Flash-1214（2026-12-14 发布）沿用原 DeepSeek V4.1 Flash 官方标价与订阅池额度", False)
       for pid in ("command_code_goat", "opencode_go", "opencode_go_plus", "ollama_pro", "ollama_max",
                   "opendesign_go", "opendesign_go_plus", "opendesign_go_pro", "opendesign_go_max",

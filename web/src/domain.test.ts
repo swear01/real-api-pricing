@@ -1488,6 +1488,17 @@ test("Google plans' Carbon consensus uses the standing price", () => {
   const p = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-carbon")!;
   assert.ok(p.monthly_yi! > 55 && p.monthly_yi! < 70, String(p.monthly_yi));
 });
+test("credit plans rescale by their own debit rates", () => {
+  const at = (id: string, rate: number) => applyCacheRate(data, rate).data.points.find((p) => p.id === id)!.monthly_yi;
+  const flat = "volcengine_coding_lite_cn::glm-5.3-flash";
+  assert.equal(at(flat, 0), data.points.find((p) => p.id === flat)!.monthly_yi);
+  // Synthetic debits 0.02 / 0.1 / 0.25 per M tokens: 28 ÷ (0.995 × 0.1 + 0.005 × 0.25) M tokens.
+  assert.ok(Math.abs(at("synthetic_standard::glm-5.3-flash", 0)! - 28 / 0.10075 / 100) < 0.002);
+});
+test("derived rows keep the low confidence of the plan they copy", () => {
+  for (const pid of ["opendesign_go_pro", "opendesign_go_max"])
+    assert.equal(data.points.find((p) => p.id === `${pid}::deepseek-v4.1-flash-1214`)!.confidence, "low");
+});
 test("links with Helium's former id still resolve", () => {
   const id = "google_ai_pro_us::gemini-4-helium";
   const old = "google_ai_pro_us::gemini-helium";
