@@ -613,7 +613,10 @@ function Explorer({
   const changeSelection = (ids: string[], checked: boolean) => {
     const next = new Set(selectedIds);
     for (const id of ids) checked ? next.add(id) : next.delete(id);
-    patch({ selected: next.size === data.points.length ? null : [...next] });
+    // Judge "all" and "none" by the listed points, so hidden old models never linger in the selection.
+    const listed = models.flatMap(([, ps]) => ps.map((p) => p.id));
+    const on = listed.filter((id) => next.has(id)).length;
+    patch({ selected: on === 0 ? [] : on === listed.length ? null : [...next] });
   };
   const subFeeTiers = useMemo(() => {
     const tiers = [
