@@ -25,7 +25,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -48,7 +48,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -71,7 +71,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -94,7 +94,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -117,7 +117,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -140,7 +140,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -163,7 +163,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -186,7 +186,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -209,7 +209,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -232,7 +232,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -250,7 +250,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -268,7 +268,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -286,7 +286,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -304,7 +304,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -322,7 +322,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -340,7 +340,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -358,7 +358,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -376,7 +376,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -394,7 +394,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -412,7 +412,7 @@
       },
       "source": "https://artificialanalysis.ai/leaderboards/models",
       "checkedAt": "2026-12-20",
-      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -436,7 +436,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -460,7 +460,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -484,7 +484,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -508,7 +508,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-opus-5.5",
@@ -532,7 +532,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -556,7 +556,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -580,7 +580,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -604,7 +604,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -628,7 +628,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
       "model": "claude-sonnet-5.5",
@@ -652,7 +652,7 @@
       },
       "source": "https://artificialanalysis.ai/evaluations/omniscience",
       "checkedAt": "2026-12-20",
-      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from the 2026-12-20 snapshot: the 2026-12-24 leaderboard page no longer lists this model."
+      "note": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     }
   ]
 }
