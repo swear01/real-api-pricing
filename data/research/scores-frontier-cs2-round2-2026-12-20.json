@@ -470,7 +470,7 @@
     },
     {
       "boardId": "frontier_cs_2",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1214",
       "variantLabel": "DeepSeek Harness - DeepSeek V4.1 Flash 1214",
       "score": 49,
       "secondary": {
@@ -504,7 +504,7 @@
         "fallbackHarness": null,
         "fallbackHarnessTaskCount": 0,
         "fallbackHarnessTasks": [],
-        "canonicalMappingNote": "Dated-build alias (ds1214 -> deepseek-v4.1-flash)."
+        "canonicalMappingNote": "The 1214 build is a separate served model in this fork."
       },
       "source": "https://frontier-cs.org/assets/js/fcs2-data.js?v=1797692070",
       "checkedAt": "2026-12-20",

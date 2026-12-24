@@ -628,7 +628,8 @@ export function restore(
           p.superseded_by &&
           (shared.has(p.id) ||
             (lock?.kind === "point" && lock.value === p.id) ||
-            (lock?.kind === "model" && lock.value === p.model)),
+            (lock?.kind === "model" && lock.value === p.model) ||
+            (lock?.kind === "plan" && lock.value === p.plan_id)),
       );
   }
   const query = params.get("q");
@@ -733,8 +734,9 @@ function restoreLegacy(
     else if (raw.board !== undefined) warning = true;
     if (typeof raw.frontier === "boolean") state.frontier = raw.frontier;
     if (typeof raw.query === "string") state.query = raw.query;
+    // These links predate hiding superseded models, so they always showed them.
+    state.showSuperseded = true;
     if (Array.isArray(raw.selected)) {
-      state.showSuperseded = true;
       const ids = new Set(data.points.map((p) => p.id));
       const selected: string[] = raw.selected.filter(
         (id: unknown) => typeof id === "string" && ids.has(id),
