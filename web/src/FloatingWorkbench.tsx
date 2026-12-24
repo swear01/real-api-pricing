@@ -15,7 +15,6 @@ import {
   CreditCard,
   FunnelSimple,
   MagnifyingGlass,
-  Sliders,
   X,
 } from "@phosphor-icons/react";
 import type { FilterKey, Lang, Point, SiteData, State } from "./types";
@@ -31,7 +30,7 @@ import {
   price,
 } from "./domain";
 
-type ActivePop = "models" | "plans" | "cache" | "more" | null;
+type ActivePop = "models" | "plans" | "more" | null;
 
 type PopoverDiv = HTMLDivElement & {
   showPopover?: () => void;
@@ -252,8 +251,6 @@ export default memo(function FloatingWorkbench({
   state,
   theme,
   opts,
-  adjustedCount,
-  totalCount,
   selectedCount,
   listedCount,
   onPatch,
@@ -266,8 +263,6 @@ export default memo(function FloatingWorkbench({
   state: State;
   theme: "light" | "dark";
   opts: Record<FilterKey, string[]>;
-  adjustedCount: number;
-  totalCount: number;
   selectedCount: number;
   listedCount: number;
   onPatch: (update: Partial<State>) => void;
@@ -288,7 +283,6 @@ export default memo(function FloatingWorkbench({
   const barRef = useRef<HTMLDivElement>(null);
   const modelsBtnRef = useRef<HTMLButtonElement>(null);
   const plansBtnRef = useRef<HTMLButtonElement>(null);
-  const cacheBtnRef = useRef<HTMLButtonElement>(null);
   const moreBtnRef = useRef<HTMLButtonElement>(null);
 
   const cheapestByModel = useMemo(() => {
@@ -526,7 +520,6 @@ export default memo(function FloatingWorkbench({
     if (refocus) {
       if (prev === "models") modelsBtnRef.current?.focus();
       else if (prev === "plans") plansBtnRef.current?.focus();
-      else if (prev === "cache") cacheBtnRef.current?.focus();
       else if (prev === "more") moreBtnRef.current?.focus();
     }
   };
@@ -647,47 +640,7 @@ export default memo(function FloatingWorkbench({
         )}
       </button>
 
-      {/* 3. Cache Hit Rate Studio Trigger Pill */}
-      <button
-        ref={cacheBtnRef}
-        type="button"
-        className={`lg-pill${state.cacheRate !== null ? " is-active" : ""}`}
-        aria-expanded={openPop === "cache"}
-        aria-haspopup="dialog"
-        onClick={() => togglePop("cache")}
-      >
-        <span className="lg-pill-ic">
-          <Sliders size={14} />
-        </span>
-        <span className="lg-pill-label">{zh ? "快取" : "Cache"}</span>
-        <span className="lg-pill-val">
-          {state.cacheRate !== null
-            ? `${Math.round(state.cacheRate * 100)}%`
-            : zh
-              ? "預設"
-              : "Default"}
-        </span>
-        {state.cacheRate !== null ? (
-          <span
-            role="button"
-            tabIndex={-1}
-            className="lg-pill-clear"
-            title={zh ? "恢復預設快取口徑" : "Restore default cache rate"}
-            aria-label={zh ? "恢復預設快取口徑" : "Restore default cache rate"}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={(e) => {
-              e.stopPropagation();
-              onPatch({ cacheRate: null });
-            }}
-          >
-            <X size={11} weight="bold" />
-          </span>
-        ) : (
-          <CaretDown size={12} className="lg-pill-caret" />
-        )}
-      </button>
-
-      {/* 4. Extra Filters Trigger Pill */}
+      {/* 3. Extra Filters Trigger Pill */}
       <button
         ref={moreBtnRef}
         type="button"
@@ -1135,29 +1088,7 @@ export default memo(function FloatingWorkbench({
         </div>
       </FloatingGlassWindow>
 
-      {/* ==================== FLOATING WINDOW 3: CACHE HIT RATE STUDIO ==================== */}
-      <FloatingGlassWindow
-        open={openPop === "cache"}
-        anchor={cacheBtnRef.current}
-        width={368}
-        maxHeight={360}
-        alignRight
-        className="lg-cache-pop"
-        ariaLabel={zh ? "自定義快取命中率" : "Customize cache hit rate"}
-        onClose={closePop}
-        triggerGroupRef={barRef}
-      >
-        <CacheRateSlider
-          cacheRate={state.cacheRate}
-          onChange={(cacheRate) => onPatch({ cacheRate })}
-          adjustedCount={adjustedCount}
-          totalCount={totalCount}
-          conventions={activeData.conventions}
-          lang={state.lang}
-        />
-      </FloatingGlassWindow>
-
-      {/* ==================== FLOATING WINDOW 4: EXTRA FILTERS ==================== */}
+      {/* ==================== FLOATING WINDOW 3: EXTRA FILTERS ==================== */}
       <FloatingGlassWindow
         open={openPop === "more"}
         anchor={moreBtnRef.current}
@@ -1202,6 +1133,13 @@ export default memo(function FloatingWorkbench({
             </>
           )}
         </div>
+
+        <CacheRateSlider
+          cacheRate={state.cacheRate}
+          onChange={(cacheRate) => onPatch({ cacheRate })}
+          conventions={activeData.conventions}
+          lang={state.lang}
+        />
 
         {EXTRA_KEYS.map((k) => (
           <div key={k} className="lg-more-group">

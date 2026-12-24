@@ -97,15 +97,14 @@ const boardLabels: Record<string, string> = {
   frontier_cs_2: "FrontierCS 2",
 };
 const boardZh: Record<string, string> = {
-  arena_code: "Code Arena · 網頁開發",
-  arena_agent_mode: "Agent Arena",
+  ...boardLabels,
   aa_intelligence_index: "AA 智力榜",
-  aa_omniscience: "AA 全知榜（世界知識）",
-  aa_coding_agent_index: "AA 程式設計 Agent",
-  terminal_bench_4: "Terminal-Bench 4.1 終端榜",
-  aa_terminal_bench_4: "TB4.1（AA 實測）",
-  frontier_cs_2: "FrontierCS 2",
+  aa_omniscience: "AA 全知榜",
 };
+/** The reference board comes first; the rest keep the data order. */
+const FIRST_BOARD = "aa_intelligence_index";
+const boardOrder = (ids: string[]) =>
+  [...ids].sort((a, b) => Number(b === FIRST_BOARD) - Number(a === FIRST_BOARD));
 const filterLabels: Record<FilterKey, [string, string]> = {
   models: ["Model", "模型"],
   vendors: ["Model developer", "模型廠商"],
@@ -459,11 +458,7 @@ function Explorer({
   useEffect(() => {
     if (!state.picked.length && onlyPicked) setOnlyPicked(false);
   }, [state.picked.length, onlyPicked]);
-  const {
-    data: activeData,
-    adjustedCount,
-    totalCount,
-  } = useMemo(
+  const { data: activeData } = useMemo(
     () => applyCacheRate(data, state.cacheRate),
     [data, state.cacheRate],
   );
@@ -907,7 +902,7 @@ function Explorer({
                 {scored && (
                   <div className="workspace-subbar">
                     <div className="board-tabs" role="group" aria-label={t("Leaderboards", "榜單")}>
-                      {Object.keys(activeData.boards).map((id) => (
+                      {boardOrder(Object.keys(activeData.boards)).map((id) => (
                         <button
                           key={id}
                           className={state.board === id ? "board-tab selected" : "board-tab"}
@@ -940,8 +935,6 @@ function Explorer({
                     state={state}
                     theme={theme}
                     opts={opts}
-                    adjustedCount={adjustedCount}
-                    totalCount={totalCount}
                     selectedCount={selectedCount}
                     listedCount={listedCount}
                     onPatch={patch}

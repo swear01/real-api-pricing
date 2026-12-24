@@ -434,12 +434,6 @@ input[type="search"]::-webkit-search-cancel-button {
   color: inherit;
 }
 
-.wb-cache {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-l);
-  background: var(--surface);
-  box-shadow: var(--shadow-1);
-}
 
 /* Custom crisp checkbox shared by sidebar, ranking, and table */
 .ui-check {
@@ -464,70 +458,21 @@ input[type="search"]::-webkit-search-cancel-button {
   color: #0b1913;
 }
 
-/* Sidebar: Cache Hit Rate Card */
-.wb-cache {
-  padding: 13px 14px 12px;
-  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
-}
-.wb-cache.is-custom {
-  border-color: var(--accent-line);
-  background: color-mix(in srgb, var(--accent-soft) 36%, var(--surface));
-}
-.wb-cache-head {
+/* Cache hit rate in the filter panel */
+.cache-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
 }
-.wb-section-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 600;
-}
-.wb-cache-readout {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.wb-cache-reset {
-  min-height: 0;
-  padding: 2px 6px;
-  border: 0;
-  border-radius: var(--radius-xs);
-  background: transparent;
-  color: var(--muted);
-  font-size: 11.5px;
-  gap: 4px;
-}
-.wb-cache-reset:hover {
-  background: var(--surface-3);
-  color: var(--ink);
-}
-.wb-cache-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 52px;
-  padding: 2px 8px;
-  border-radius: 2px;
-  background: var(--surface-3);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 650;
+.cache-row output {
+  min-width: 36px;
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.wb-cache-badge.is-custom {
-  background: var(--accent);
-  color: #ffffff;
-}
-:root[data-theme="dark"] .wb-cache-badge.is-custom {
-  color: #0b1913;
-}
-.wb-slider-row {
-  margin: 11px 0 8px;
+.cache-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
 }
 .cache-range {
   -webkit-appearance: none;
@@ -547,7 +492,7 @@ input[type="search"]::-webkit-search-cancel-button {
   outline: none;
   cursor: pointer;
 }
-.wb-cache.is-custom .cache-range {
+.cache-row.is-custom .cache-range {
   background: linear-gradient(
     to right,
     var(--accent) 0%,
@@ -567,7 +512,7 @@ input[type="search"]::-webkit-search-cancel-button {
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
   transition: transform 0.1s var(--ease), background-color 0.12s var(--ease);
 }
-.wb-cache.is-custom .cache-range::-webkit-slider-thumb {
+.cache-row.is-custom .cache-range::-webkit-slider-thumb {
   background: var(--accent);
 }
 .cache-range:hover::-webkit-slider-thumb {
@@ -581,72 +526,8 @@ input[type="search"]::-webkit-search-cancel-button {
   background: var(--ink);
   box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
 }
-.wb-cache.is-custom .cache-range::-moz-range-thumb {
+.cache-row.is-custom .cache-range::-moz-range-thumb {
   background: var(--accent);
-}
-.wb-mix-strip {
-  display: flex;
-  height: 4px;
-  gap: 2px;
-  margin-bottom: 9px;
-  border-radius: 2px;
-  overflow: hidden;
-}
-.mix-seg-cache {
-  background: var(--accent);
-  border-radius: 2px;
-}
-.mix-seg-input {
-  background: #d97706;
-  border-radius: 2px;
-}
-.mix-seg-output {
-  background: var(--ink-2);
-  border-radius: 2px;
-}
-.wb-cache-presets {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 2px;
-  padding: 2px;
-  border-radius: var(--radius-s);
-  background: var(--surface-3);
-}
-.wb-cache-presets button {
-  min-height: 25px;
-  padding: 2px 4px;
-  border: 1px solid transparent;
-  border-radius: 2px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-}
-.wb-cache-presets button:hover {
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  color: var(--ink);
-}
-.wb-cache-presets button.is-active {
-  background: var(--surface);
-  border-color: var(--line-2);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: var(--shadow-1);
-}
-.wb-cache-foot {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 11.5px;
-  line-height: 1.45;
-  font-variant-numeric: tabular-nums;
-}
-.wb-cache-foot b {
-  color: var(--ink);
-  font-weight: 600;
-}
-.wb-cache-foot span {
-  display: block;
-  color: var(--faint);
 }
 
 /* Sidebar: Direct Model & Plan Selector Tree */

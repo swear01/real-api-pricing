@@ -887,17 +887,6 @@
   background: var(--surface);
 }
 
-/* Cache Studio Floating Window */
-.lg-cache-pop {
-  padding: 15px 17px 14px;
-}
-.lg-cache-pop .wb-cache {
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-}
 
 /* More Filters Floating Window */
 .lg-more-pop {
