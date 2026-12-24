@@ -559,20 +559,19 @@ function Explorer({
     [activeData, view, selected, selectedModels, vendors, channels, plans, billing, confidence, feeBand, showSuperseded],
   );
   const axis = useMemo(() => barAxis(activeData, view), [activeData, view]);
-  const allowancePoints = useMemo(
-    () =>
-      activeData.points.filter(
-        (p) =>
-          p.billing !== "metered" &&
-          p.monthly_yi !== null &&
-          (showSuperseded ||
-            !p.superseded_by ||
-            state.cards.includes(p.id) ||
-            state.compare.includes(p.id) ||
-            state.compare.includes(PLAN_SLOT + planKey(p))),
-      ),
-    [activeData, showSuperseded, state.cards, state.compare],
-  );
+  const allowancePoints = useMemo(() => {
+    const listed = activeData.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null);
+    const current = new Set(listed.filter((p) => !p.superseded_by).map(planKey));
+    return listed.filter(
+      (p) =>
+        showSuperseded ||
+        !p.superseded_by ||
+        state.cards.includes(p.id) ||
+        state.compare.includes(p.id) ||
+        // A shared plan slot stays usable when the plan only has old models.
+        (!current.has(planKey(p)) && state.compare.includes(PLAN_SLOT + planKey(p))),
+    );
+  }, [activeData, showSuperseded, state.cards, state.compare]);
   // Only slots with both a plan and a model count as compared items.
   const completeCompare = state.compare.filter((v) =>
     allowancePoints.some((p) => p.id === v),
@@ -601,12 +600,12 @@ function Explorer({
   const models = useMemo(() => {
     const map = new Map<string, Point[]>();
     for (const p of activeData.points)
-      if (showSuperseded || !p.superseded_by)
+      if (showSuperseded || !p.superseded_by || selectedModels.includes(p.model))
         map.set(p.model, [...(map.get(p.model) || []), p]);
     return [...map].sort((a, b) =>
       a[1][0].model_display.localeCompare(b[1][0].model_display),
     );
-  }, [activeData, showSuperseded]);
+  }, [activeData, showSuperseded, selectedModels]);
   // Tallies cover the points this panel lists, not the hidden old models.
   const listedCount = models.reduce((n, [, ps]) => n + ps.length, 0);
   const selectedCount = models.reduce(
