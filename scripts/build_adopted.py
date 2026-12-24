@@ -393,16 +393,7 @@ assert sum(CLAUDE_TEAM_OPUS55_WEEK_SEGMENT.values()) == CLAUDE_TEAM_OPUS55_WEEK_
 # 国内实付价保留在 price/currency 供展示层注明差价；额度仍国内档实测/派生口径，
 # 海外同名档绝对 token 未实测（国际 Code 倍率 1/5/15/30× ≠ 国内 1/4/20/60×），并点仅作价位展示。
 # Andante ¥49 无海外同名档，保持国内口径；Vivace $199 仅海外且无额度证据，不画。
-# MiMo Token Plan：mimo.mi.com 同档同池双币种标价（¥ 国内 / $ 国际），国内外并点口径与 Kimi 相同
 KIMI_INTL = {  # plan_id -> (国际版展示名, 国际版月费 USD)
-    "mimo_token_lite_day": ("MiMo Token Plan Lite (Day)", 6),
-    "mimo_token_lite_night": ("MiMo Token Plan Lite (Night 0.8x)", 6),
-    "mimo_token_standard_day": ("MiMo Token Plan Standard (Day)", 16),
-    "mimo_token_standard_night": ("MiMo Token Plan Standard (Night 0.8x)", 16),
-    "mimo_token_pro_day": ("MiMo Token Plan Pro (Day)", 50),
-    "mimo_token_pro_night": ("MiMo Token Plan Pro (Night 0.8x)", 50),
-    "mimo_token_max_day": ("MiMo Token Plan Max (Day)", 100),
-    "mimo_token_max_night": ("MiMo Token Plan Max (Night 0.8x)", 100),
     "kimi_moderato_cn": ("Kimi Moderato", 19),
     "kimi_allegretto_cn": ("Kimi Allegretto", 39),
     "kimi_allegro_cn": ("Kimi Allegro", 99),
@@ -1695,63 +1686,6 @@ def glm_rows() -> list[tuple]:
     return rows
 
 
-# 小米 MiMo Token Plan：官方月度 Credits 池 ÷ 分模型分类型 burn 率折 token（mimo.mi.com 订阅文档）。
-# Credits 为虚拟计量单位（cached/input/output 每 token 所扣 credits 各不相同），非固定美元面值。
-# 套餐覆盖 8 款：v2.6-pro / v2.6-flash / v2.5-pro / v2.5 / v2.5-asr / tts×3（ASR 按时长、TTS 免费不入图）；
-# V2.6 于 2026-09-22 列入官方支持清单（发布次日文档更新，维护者面板截图互证），burn 率与 v2.5 对应档一致。
-# 夜间 00:00-08:00（北京）consumption 0.8× → 同 credits 多换 25% token，与 GLM/DeepSeek 闲时同型，
-# 按惯例拆独立情景点（日间基准 / 夜间0.8×）。首购88折、年付88折不采（一次性/换约折扣）。
-# ¥价与$价同档同池：国内外并点、月费按国际版美元标价（Kimi 并点口径），¥价记入决策注。
-# 证据：data/research/mimo-token-plan-round1-2026-09-22.json
-MIMO_TOKEN_TIERS = (
-    # (tier_slug, name, price_cny, price_usd, monthly_credits)
-    ("lite", "Lite", 39, 6, 4_100_000_000),
-    ("standard", "Standard", 99, 16, 11_000_000_000),
-    ("pro", "Pro", 329, 50, 38_000_000_000),
-    ("max", "Max", 659, 100, 82_000_000_000),
-)
-MIMO_CREDIT_RATES = {  # model -> (cached_input, input, output) credits/token
-    "mimo-v2.6-pro": (2.5, 300, 600),
-    "mimo-v2.6-flash": (2, 100, 200),
-    "mimo-v2.5-pro": (2.5, 300, 600),
-    "mimo-v2.5": (2, 100, 200),
-}
-MIMO_SOURCE = (
-    "https://mimo.mi.com/docs Token Plan 官方档位/Credits池/burn率/夜间0.8×/首购88折；"
-    "mimo-token-plan-round1-2026-09-22.json"
-)
-MIMO_OPENCODE_TOKENS = (67_848_448, 4_479_135, 1_388_760)  # OpenCode harness 单日 cache读/缓外输入/输出，对照保留
-MIMO_OPENCODE_MIX = tuple(t / sum(MIMO_OPENCODE_TOKENS) for t in MIMO_OPENCODE_TOKENS)
-
-
-def mimo_rows() -> list[tuple]:
-    rows = []
-    for slug, name, price_cny, price_usd, credits in MIMO_TOKEN_TIERS:
-        for model, rates in MIMO_CREDIT_RATES.items():
-            burn = blended(*rates)
-            oc_burn = sum(m * r for m, r in zip(MIMO_OPENCODE_MIX, rates))
-            base_yi = credits / burn / YI
-            for band, band_label, factor in (("day", "日间", 1.0), ("night", "夜间0.8×", 1 / 0.8)):
-                monthly_yi = round(base_yi * factor, 2)
-                oc_yi = round(credits / oc_burn / YI * factor, 2)
-                rows.append((
-                    f"mimo_token_{slug}_{band}", f"MiMo Token Plan {name} {band_label}",
-                    price_cny, "CNY", model, monthly_yi, "medium", MIMO_SOURCE,
-                    f"新增{monthly_yi:g}亿：月池{credits / 1e9:g}B Credits÷统一标准负载混合burn {burn:g} credits/token"
-                    f"（该模型 cached/input/output={rates[0]:g}/{rates[1]:g}/{rates[2]:g} credits/token）"
-                    + ("；夜间00:00-08:00（北京）consumption×0.8，同credits多换25% token" if band == "night" else "；日间基准消耗档")
-                    + "；套餐覆盖 v2.6-pro/v2.6-flash/v2.5-pro/v2.5 共4款文本模型（2026-09-22文档更新+维护者面板互证）；"
-                    "耗尽即停不透支；同套餐各模型额度不可相加（共享 Credits 池按单模型打满）；"
-                    "面板互证：2026-09-22 单日按官方 burn 率应扣 23.47 亿 vs 面板实扣 21.91 亿"
-                    "（−6.6%，夜间0.8×与时区归属解释），burn 率获面板级互证；"
-                    f"对照：OpenCode harness 单日实测 mix（cache读{MIMO_OPENCODE_MIX[0]:.2%}/输入{MIMO_OPENCODE_MIX[1]:.2%}/输出{MIMO_OPENCODE_MIX[2]:.2%}）"
-                    f"下为 {oc_yi:g}亿，不采用——2026-09-23 裁定低缓存系 OpenCode harness 所致，"
-                    "另一客户端两题 35.72M tok 实测 cache 95.0%，按标准负载；"
-                    "证据 mimo-token-plan-panel-round2-2026-09-23.json、mimo-client-sample-round3-2026-09-23.json",
-                ))
-    return rows
-
-
 # 千问 / 阿里云百炼 Token Plan 个人版国内站（2026-11-09 20:00 UTC+8 扩容调价口径）：
 # 官方月度 Credits 池 × 1 Credit=¥0.01（100 Credits=¥1 实时推理人民币标价），按项目统一标准负载折算。
 # 双向互证：①官方《用量与额度》qwen3.6-plus 示例（入 8,349/缓存 40,794/出 573 tok × ¥2/¥0.2/¥12 = ¥0.0317328 ≈ 3.18 Credits）；
@@ -1853,7 +1787,7 @@ def open_design_rows() -> list[tuple]:
     return rows
 
 
-# 以積分計量的方案（騰訊雲、WorkBuddy、GitHub Copilot、Synthetic）：數字全在 data/credit-plans.json。
+# 以積分計量的方案（WorkBuddy、Synthetic、火山方舟）：數字全在 data/credit-plans.json。
 CREDIT_PLANS = json.loads((OUT.parent / "credit-plans.json").read_text(encoding="utf-8"))["groups"]
 CREDIT_PLAN_IDS = {plan[0]: group for group in CREDIT_PLANS for plan in group["plans"]}
 
@@ -1861,13 +1795,9 @@ CREDIT_PLAN_IDS = {plan[0]: group for group in CREDIT_PLANS for plan in group["p
 def credit_plan_rows() -> list[tuple]:
     rows = []
     for g in CREDIT_PLANS:
-        for pid, name, price, credits, *excluded in g["plans"]:
-            for model, (cached, inp, out) in g["rates"].items():
-                if excluded and model in excluded[0]:
-                    continue
-                # Claude 的輸入按 5 分鐘快取寫入計價（輸入價的 1.25 倍）
-                blend = blended_anthropic(cached, inp * 1.25, out) if model.startswith("claude-") else blended(cached, inp, out)
-                rows.append((pid, name, price, g["currency"], model, round(credits / blend / 100, 3),
+        for pid, name, price, credits in g["plans"]:
+            for model, rates in g["rates"].items():
+                rows.append((pid, name, price, g["currency"], model, round(credits / blended(*rates) / 100, 3),
                              g["confidence"], g["source"], g["note"]))
     return rows
 
@@ -2064,8 +1994,6 @@ SUBS = [
     *ollama_rows("ollama_max", "Ollama Max", 100, OLLAMA_MAX_CREDITS_USD),
     # 阶跃 Step Plan 国内站 —— 官方 Credit 月池 × 人民币三段价；国际站月费不同、不另画。
     *stepfun_rows(),
-    # 小米 MiMo Token Plan —— Credits 月池 × 分模型 burn 率；日/夜两情景点。
-    *mimo_rows(),
     # 千问/阿里云百炼 Token Plan 个人版国内站 —— 官方月度 Credits（1 Credit=¥0.01，#247 遥测逐位闭环）× 人民币实时三段价。
     *aliyun_token_rows(),
     *open_design_rows(),
@@ -2480,9 +2408,7 @@ METERED_PROMO_UNTIL = {}
 MAIN_PLANS = {"chatgpt_plus", "chatgpt_pro_20x", "claude_pro", "claude_max_20x", "claude_team", "cursor_ultra", "cursor_ultra_fast", "cursor_pro",
               "google_ai_pro_us",
               "supergrok_heavy", "supergrok", "kimi_allegretto_cn", "kimi_pro_cn", "glm_coding_pro_cn_new_peak", "glm_coding_pro_cn_new_mid", "glm_coding_pro_cn_new_offpeak", "glm_coding_pro_cn_old_peak", "glm_coding_pro_cn_old_mid", "glm_coding_pro_cn_old_offpeak",
-              "minimax_token_plus_cn", "minimax_token_plus_global", "aliyun_coding_pro_cn", "aliyun_token_lite_cn", "aliyun_token_pro_cn", "devin_max", "devin_pro", "droid_max",
-              "mimo_token_lite_day", "mimo_token_standard_day", "mimo_token_pro_day", "mimo_token_max_day",
-              "mimo_token_lite_night", "mimo_token_standard_night", "mimo_token_pro_night", "mimo_token_max_night"}
+              "minimax_token_plus_cn", "minimax_token_plus_global", "aliyun_coding_pro_cn", "aliyun_token_lite_cn", "aliyun_token_pro_cn", "devin_max", "devin_pro", "droid_max"}
 MAIN_EXTRA = {
     ("opencode_go", "deepseek-v4.1-flash"),
     ("opencode_go", "glm-5.3-flash"),
@@ -2703,8 +2629,6 @@ def family_data_date(pid: str, model: str) -> str | None:
     """官方价表族（每模型行共用一次核对）：返回核对日期；不属于这些族返回 None。"""
     if pid.startswith("glm_coding_"):
         return "2026-09-03"
-    if pid.startswith("mimo_token_"):
-        return "2026-09-22"
     if pid.startswith("stepfun_"):
         if model == "step-5":
             return "2026-12-02"
@@ -2793,8 +2717,8 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
     if pid == "kimi_allegretto_cn" and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k2.8"):
         return "standard"
     if pid in CREDIT_PLAN_IDS:
-        return "anthropic" if model.startswith("claude-") else "standard"
-    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "mimo_token_", "aliyun_token_", "opendesign_")):
+        return "standard"
+    if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "aliyun_token_", "opendesign_")):
         return "standard"
     return "measured"
 

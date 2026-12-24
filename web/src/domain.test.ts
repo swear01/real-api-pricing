@@ -378,12 +378,9 @@ test("Command Code GOAT DeepSeek V4.1 Flash uses the full $100 monthly pool", ()
 });
 test("Credit plans divide their pool by the published rates", () => {
   const yi = (id: string) => data.points.find((p) => p.id === id)!.monthly_yi;
-  // 1,980 credits ÷ (97% × 0.4 + 2.5% × 20 + 0.5% × 80 = 1.288 credits/MTok).
-  assert.equal(yi("tencent_token_standard_cn::deepseek-v4.1-flash-1214"), 15.373);
-  // Claude input is charged as a cache write: $70 ÷ (.97 × .2 + .025 × 5 + .005 × 20).
-  assert.equal(yi("copilot_pro_plus::claude-opus-5.6"), 1.671);
-  // Pro does not include Opus.
-  assert.ok(!data.points.some((p) => p.id === "copilot_pro::claude-opus-5.6"));
+  // 2,000 credits ÷ (97% × 0.70 + 2.5% × 33.98 + 0.5% × 137 = 2.2135 credits/MTok).
+  assert.equal(yi("workbuddy_standard_cn::deepseek-v4.1-flash-1214"), 9.035);
+  assert.equal(yi("volcengine_coding_pro_cn::kimi-k3.1-pro"), 3);
 });
 test("Default selection includes every adopted point, including unscored models", () => {
   const rows = rowsFor(data, allState());

@@ -157,5 +157,34 @@
     "source": "https://docs.grok.com/x-subscription/pricing",
     "status": "X Subscription plans are the only new plans on sale; Cursor and SuperGrok plans continue for existing subscribers only."
   },
-  "notComputable": "Kiro, Qoder, TRAE (no per-token credit rates); Volcengine Ark Coding Plan (no numeric quota); Mistral Vibe (fair use). Amp, Zed and Augment give no more usage than the fee buys at API prices. ClinePass is closed to new sign-ups."
+  "notComputable": "Kiro, Qoder, TRAE (no per-token credit rates); Volcengine Ark Coding Plan (no numeric quota); Mistral Vibe (fair use). Amp, Zed and Augment give no more usage than the fee buys at API prices. ClinePass is closed to new sign-ups.",
+  "volcengineCodingPlan": {
+    "source": [
+      "https://codingplan.fyi/articles/quota_tests/bytedance-ark/",
+      "https://wokey.ai/volcengine-coding-plan-limits"
+    ],
+    "liteMonthlyTokensM": {
+      "glm-5.3-flash": 600,
+      "deepseek-v4.1-flash-1214": 285.71,
+      "kimi-k3.1-pro": 120,
+      "glm-5.4": 68.18
+    },
+    "measured": "2026-12-04, 52 requests on one Lite account, 7K-10K input each",
+    "discountsThen": {
+      "kimi-k3.1-pro": "50% until 2027-01-31",
+      "glm-5.4": "80% of the normal charge until 2027-01-31",
+      "deepseek-v4.1-flash-1214": "30% until 2027-01-31, 50% after that"
+    },
+    "conflict": "wokey.ai read a monthly cap of 10 five-hour windows (400M GLM-5.3 Flash tokens) in November; codingplan.fyi implies 15 windows (600M)."
+  },
+  "leftOut": {
+    "rule": "best current model below about 3 times the fee at API list prices, or few users",
+    "tencentTokenPlan": "0.9-2.0 times",
+    "githubCopilot": "1.4-2.0 times",
+    "mimoTokenPlan": "1.0-1.5 times on MiMo V2.6; only the replaced V2.5 Pro looked better",
+    "volcengineAgentPlan": "about 1.4 times without discounts",
+    "nanoGptPro": "USD 12, 60M input tokens a week with cached input counted in full: about 3 times on GLM-5.4 and below 1 on MiniMax M4",
+    "qoder": "about 0.8 times on GLM-5.4",
+    "keptByRequest": "WorkBuddy, 0.8-1.7 times without the bonus credits"
+  }
 }

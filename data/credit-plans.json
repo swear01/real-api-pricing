@@ -3,37 +3,6 @@
  "groups": [
   {
    "checked": "2026-12-25",
-   "dateKind": "official",
-   "confidence": "medium",
-   "source": "https://cloud.tencent.com/document/product/1823/130060；https://cloud.tencent.com/document/product/1823/133811；credit-plans-2026-12-25.json",
-   "sourceEn": "https://cloud.tencent.com/document/product/1823/130060; https://cloud.tencent.com/document/product/1823/133811; credit-plans-2026-12-25.json",
-   "note": "月積分 ÷ 官方積分抵扣價（刊例價，按統一標準負載加權）。限時優惠價沒有採用，優惠期間實際可用量更多；DeepSeek 以空閒時段計，高峰時段扣兩倍。同一方案各模型共用積分，不可相加",
-   "noteEn": "Monthly credits / the official credit rates (list rates, weighted by the standard workload). Limited-time discounted rates are not used, so the usable amount is higher while they last. DeepSeek uses the off-peak rate; peak hours cost twice as much. Models in one plan share the credits, so their allowances cannot be added",
-   "currency": "CNY",
-   "plans": [
-    ["tencent_token_lite_cn", "騰訊雲 Token Plan Lite", 39, 780],
-    ["tencent_token_standard_cn", "騰訊雲 Token Plan Standard", 99, 1980],
-    ["tencent_token_pro_cn", "騰訊雲 Token Plan Pro", 299, 5980],
-    ["tencent_token_max_cn", "騰訊雲 Token Plan Max", 599, 11980]
-   ],
-   "rates": {
-    "hy4": [6, 120, 360],
-    "deepseek-v4.1-flash-1214": [0.4, 20, 80],
-    "glm-5.4": [40, 160, 560],
-    "glm-5.3-flash": [4.6, 16, 56],
-    "glm-5.3": [40, 160, 560],
-    "kimi-k3.1-pro": [26, 260, 1360],
-    "kimi-k3": [40, 400, 2000],
-    "minimax-m4": [6, 100, 400],
-    "minimax-m3.1-flash": [2, 20, 80],
-    "minimax-m3": [8.4, 42, 168],
-    "mimo-v2.6-flash": [0.4, 20, 40],
-    "step-5": [14, 140, 400],
-    "hy4.1-flash": [0.4, 10, 40]
-   }
-  },
-  {
-   "checked": "2026-12-25",
    "dataDate": "2026-11-30",
    "dateKind": "sample",
    "confidence": "low",
@@ -63,41 +32,6 @@
    "checked": "2026-12-25",
    "dateKind": "official",
    "confidence": "medium",
-   "source": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing；https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing；https://docs.github.com/en/copilot/reference/ai-models/supported-models；credit-plans-2026-12-25.json",
-   "sourceEn": "https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing; https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing; https://docs.github.com/en/copilot/reference/ai-models/supported-models; credit-plans-2026-12-25.json",
-   "note": "每月 AI credits（含浮動額度）÷ 官方模型標價。只有等同月費的基本額度是固定的，其餘是官方可隨時調整的浮動額度；只算基本額度時，Pro 為此數的 67%，Pro+ 為 56%，Max 為 50%。較長的上下文另有加價，沒有計入",
-   "noteEn": "Monthly AI credits (including the flex allotment) / official model prices. Only the base credits, equal to the fee, are fixed; the rest is a flex allotment that GitHub can change at any time. With base credits alone, Pro has 67% of this amount, Pro+ 56% and Max 50%. Higher long-context prices are not included",
-   "currency": "USD",
-   "plans": [
-    [
-     "copilot_pro",
-     "GitHub Copilot Pro",
-     10,
-     15,
-     ["claude-opus-5.6", "claude-fable-5.2", "gemini-4-carbon", "gemini-4-neon", "gpt-6.3-astra", "gpt-6.2-sol"]
-    ],
-    ["copilot_pro_plus", "GitHub Copilot Pro+", 39, 70],
-    ["copilot_max", "GitHub Copilot Max", 100, 200]
-   ],
-   "rates": {
-    "claude-opus-5.6": [0.2, 4, 20],
-    "claude-fable-5.2": [0.2, 8, 40],
-    "claude-sonnet-5.6": [0.1, 2, 10],
-    "claude-haiku-5.5": [0.01, 0.1, 0.5],
-    "gpt-6.3-astra": [0.4, 8, 40],
-    "gpt-6.2-sol": [0.1, 2, 10],
-    "gpt-6-luna": [0.01, 0.1, 0.5],
-    "gemini-4-carbon": [0.2, 4, 20],
-    "gemini-4-neon": [0.15, 3, 15],
-    "gemini-4-helium": [0.075, 1.5, 7.5],
-    "grok-4.7": [0.5, 2, 6],
-    "kimi-k3.1-pro": [0.2, 2, 10]
-   }
-  },
-  {
-   "checked": "2026-12-25",
-   "dateKind": "official",
-   "confidence": "medium",
    "source": "https://synthetic.new/pricing；https://synthetic.new/pricing/models；synthetic-new-plans-round1-2026-11-16.json；credit-plans-2026-12-25.json",
    "sourceEn": "https://synthetic.new/pricing; https://synthetic.new/pricing/models; synthetic-new-plans-round1-2026-11-16.json; credit-plans-2026-12-25.json",
    "note": "每週額度（月費 × 7/30 美元）× 4 週 ÷ 官方訂閱折扣價。沒有 5 小時或每月上限，額度每週持續回補。每週額度公式取自官方網頁程式，2026-11-16 讀取",
@@ -116,6 +50,27 @@
     "kimi-k3.1-pro": [0.07, 0.75, 6.0],
     "qwen3.8-27b": [0.05, 0.23, 1.1],
     "ergo-1.0": [0.01, 0.5, 2.2]
+   }
+  },
+  {
+   "checked": "2026-12-25",
+   "dataDate": "2026-12-04",
+   "dateKind": "sample",
+   "confidence": "low",
+   "source": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/；https://codingplan.fyi/platforms/bytedance-ark/；https://wokey.ai/volcengine-coding-plan-limits；credit-plans-2026-12-25.json",
+   "sourceEn": "https://codingplan.fyi/articles/quota_tests/bytedance-ark/; https://codingplan.fyi/platforms/bytedance-ark/; https://wokey.ai/volcengine-coding-plan-limits; credit-plans-2026-12-25.json",
+   "note": "第三方以 Lite 帳號實測的每月用量，Pro 按官方的 5 倍推算；官方沒有公布數字。輸入、快取、輸出的扣量相同。已換算回沒有優惠的扣量：到 2027-01-31 為止，Kimi K3.1 Pro 的實際用量是此數的 2 倍，GLM-5.4 是 1.25 倍，DeepSeek 是 1.67 倍。另一個來源測到的每月總量是此數的三分之二。同一方案各模型共用額度，不可相加",
+   "noteEn": "Monthly usage measured by a third party on a Lite account; Pro is taken as the official 5 times. The vendor publishes no numbers. Input, cache and output are charged alike. Converted back to the charge without discounts: until 2027-01-31 the actual usage is 2 times this for Kimi K3.1 Pro, 1.25 times for GLM-5.4 and 1.67 times for DeepSeek. Another source measured a monthly total of two thirds of this. Models in one plan share the allowance, so it cannot be added",
+   "currency": "CNY",
+   "plans": [
+    ["volcengine_coding_lite_cn", "火山方舟 Coding Plan Lite", 40, 600],
+    ["volcengine_coding_pro_cn", "火山方舟 Coding Plan Pro", 200, 3000]
+   ],
+   "rates": {
+    "glm-5.3-flash": [1, 1, 1],
+    "deepseek-v4.1-flash-1214": [3.5, 3.5, 3.5],
+    "kimi-k3.1-pro": [10, 10, 10],
+    "glm-5.4": [11, 11, 11]
    }
   }
  ]

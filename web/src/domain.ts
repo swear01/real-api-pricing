@@ -1120,7 +1120,7 @@ export function displayPlan(plan: string, lang: string): string {
     "Kimi 会员 49": "Kimi Andante (CN)",
     "Kimi 会员 ": "Kimi CN CNY ",
     阿里云百炼: "Alibaba Cloud CN",
-    騰訊雲: "Tencent Cloud",
+    火山方舟: "Volcengine Ark",
     標準版: "Standard",
     高級版: "Premium",
     旗艦版: "Flagship",
