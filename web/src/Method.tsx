@@ -9,12 +9,14 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
   const t = (en: string, cn: string) => (zh ? cn : en);
   const c = data.conventions;
   const pct = (v: number) => `${number(v * 100, "en", 3)}%`;
-  const example = data.points.find((p) => p.id === EXAMPLE) ?? data.points.find((p) => p.monthly_yi && p.price_usd)!;
+  const example = data.points.find((p) => p.id === EXAMPLE) ?? data.points.find((p) => p.monthly_yi && p.price_usd);
   const gemini = c.geminiTokenMix;
+  const helium = c.geminiHeliumTokenMix;
   const mixes: [string, string, number, number, number][] = [
     [t("Standard", "標準"), t("Most plans and all metered APIs", "多數方案與所有計量 API"), c.standardTokenMix.cache, c.standardTokenMix.input, c.standardTokenMix.output],
     ["Anthropic", t("Claude; input is billed as a 5-minute cache write", "Claude；輸入按 5 分鐘快取寫入計價"), c.anthropicTokenMix.cache, c.anthropicTokenMix.cacheWrite, c.anthropicTokenMix.output],
     ...(gemini ? [["Gemini", t("Current Gemini subscriptions", "現行 Gemini 訂閱"), gemini.cache, gemini.input, gemini.output] as [string, string, number, number, number]] : []),
+    ...(helium ? [["Gemini 4 Helium", t("Gemini 4 Helium in Google plans", "Google 方案中的 Gemini 4 Helium"), helium.cache, helium.input, helium.output] as [string, string, number, number, number]] : []),
     [t("Low cache", "低快取"), t("Plans measured with few cache hits", "實測快取命中偏低的方案"), c.lowCacheTokenMix.cache, c.lowCacheTokenMix.input, c.lowCacheTokenMix.output],
   ];
   const confidence: [string, string][] = [
@@ -28,7 +30,7 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       <p className="method-formula">
         {t("Real price = monthly fee ÷ tokens you can use in a month", "真實單價 ＝ 月費 ÷ 一個月用得到的 token")}
       </p>
-      <p>
+      {example && <p>
         {t("For example, ", "例如 ")}
         {displayPlan(example.plan, lang)} {t("with", "使用")} {example.model_display}
         {t(": ", "：")}
@@ -38,7 +40,7 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
           ". This assumes the whole allowance goes to that one model.",
           "。這是把整月額度全部用在這個模型的結果。",
         )}
-      </p>
+      </p>}
 
       <h2>{t("What counts as a token", "token 怎麼計")}</h2>
       <p>
@@ -115,7 +117,7 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
         <thead>
           <tr>
             <th>{t("Leaderboard", "榜單")}</th>
-            <th>{t("Score", "分數")}</th>
+            <th>{t("Metric", "指標")}</th>
             <th className="numeric">{t("Snapshot date", "快照日期")}</th>
           </tr>
         </thead>
@@ -135,11 +137,11 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       </table>
 
       <p className="method-meta">
-        1 USD = {c.usdPerCny} CNY（{c.exchangeRate.date}，
+        1 USD = {c.usdPerCny} CNY{t(" (", "（")}{c.exchangeRate.date}{t(", ", "，")}
         <a href={c.exchangeRate.source} target="_blank" rel="noreferrer">
           {zh ? c.exchangeRate.labelZh : c.exchangeRate.labelEn}
         </a>
-        ） ·{" "}
+        {t(")", "）")} ·{" "}
         <a href={`${REPO}/blob/main/SOURCES.md`} target="_blank" rel="noreferrer">
           {t("Sources and licences", "來源與授權")}
         </a>{" "}

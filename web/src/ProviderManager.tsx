@@ -392,7 +392,7 @@ export default function CustomProvidersPanel({
               ).map(([key, label, hint]) => (
                 <label key={key}>
                   <span>
-                    {label} / MTok{hint ? ` (${hint})` : ""}
+                    {label} / M tokens{hint ? ` (${hint})` : ""}
                   </span>
                   <input
                     inputMode="decimal"
@@ -520,7 +520,7 @@ export default function CustomProvidersPanel({
                       <em className="unscored-tag">{t("price only", "僅價格")}</em>
                     )}
                     <strong>{price(realPriceUsd(m, data.conventions))}</strong>
-                    <small>/ MTok</small>
+                    <small>/ M tokens</small>
                   </span>
                 </div>
               ))}

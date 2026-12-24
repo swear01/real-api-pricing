@@ -1,7 +1,7 @@
 import type { Group } from "./types";
 import { isThirdParty, manufacturer } from "./domain";
 
-export type LabelMode = "frontier" | "all" | "none";
+export type LabelMode = "frontier" | "all";
 
 export const LOGO_SIZE = 28;
 /** Clearance radius of a frontier logo badge and of a plain scatter dot. */
@@ -78,7 +78,6 @@ export function textLabelGroups(
   front: Group[],
   mode: LabelMode,
 ): Group[] {
-  if (mode === "none") return [];
   if (mode === "frontier") return front;
   return densify(gs, front);
 }

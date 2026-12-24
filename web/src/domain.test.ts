@@ -532,7 +532,7 @@ test("Share links round-trip language, board, exact empty selection and all view
     selected: [],
     board: "aa_coding_agent_index",
     channels: ["SpaceXAI", "OpenAI"],
-    labels: "none" as const,
+    labels: "all" as const,
     frontier: false,
     query: "Luna / 中文 mix",
     direction: "desc" as const,
@@ -949,6 +949,10 @@ test("Links from before Cursor joined SpaceXAI and from the card layout still wo
   const cards = restore(`#view=allowance&layout=cards&card=${id}`, data);
   assert.equal(cards.warning, false);
   assert.equal(cards.state.layout, "compare");
+  assert.equal(restore("#view=allowance&layout=cards", data).state.layout, "compare");
+  const noLabels = restore("#labels=none", data);
+  assert.equal(noLabels.warning, false);
+  assert.equal(noLabels.state.labels, "frontier");
   assert.deepEqual(cards.state.compare, [id]);
 });
 test("Model family labels strip only the plan-generation tag", () => {

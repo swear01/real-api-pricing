@@ -72,21 +72,20 @@ const matches = (items: string[], value: string | null) =>
   !items.length || items.includes(value ?? "unknown");
 /** Efforts and confidence read from strongest to weakest; names stay alphabetical. */
 const LEVELS = ["max", "xhigh", "high", "medium", "low", "minimal", "none", "non-reasoning", "unknown"];
-const levelRank = (v: string) => LEVELS.indexOf(v);
+const levelRank = (v: string) => (LEVELS.includes(v) ? LEVELS.indexOf(v) : LEVELS.length);
 export function options(data: SiteData): Record<FilterKey, string[]> {
   const unique = (values: (string | null)[]) =>
-    [...new Set(values.map((v) => v ?? "unknown"))].sort(
-      (a, b) => levelRank(a) - levelRank(b) || (a < b ? -1 : a > b ? 1 : 0),
-    );
+    [...new Set(values.map((v) => v ?? "unknown"))].sort();
+  const byLevel = (values: (string | null)[]) => unique(values).sort((a, b) => levelRank(a) - levelRank(b));
   return {
     models: unique(data.points.map((p) => p.model)),
     vendors: unique(data.points.map((p) => p.vendor)),
     channels: unique(data.points.map((p) => p.channel)),
     plans: unique(data.points.map((p) => p.plan)),
     billing: unique(data.points.map((p) => p.billing)),
-    confidence: unique(data.points.map((p) => p.confidence)),
+    confidence: byLevel(data.points.map((p) => p.confidence)),
     harness: unique(data.mappings.map((m) => m.agent_harness)),
-    effort: unique(data.mappings.map((m) => m.reasoning_effort)),
+    effort: byLevel(data.mappings.map((m) => m.reasoning_effort)),
     modes: unique(data.mappings.map((m) => m.service_mode)),
   };
 }
@@ -592,7 +591,7 @@ export function restore(
     lang: ["lang", ["en", "zh"]],
     view: ["view", ["pareto", "price", "allowance", "table", "method"]],
     config: ["configuration", ["all", "summary"]],
-    labels: ["labels", ["frontier", "all", "none"]],
+    labels: ["labels", ["frontier", "all"]],
     fee: ["feeBand", ["all", ...feeBands.map((b) => b.id)]],
     layout: ["layout", ["list", "compare"]],
     sort: ["sort", ["price", "model", "plan", "score", "allowance", "fee"]],
@@ -600,7 +599,13 @@ export function restore(
   };
   for (const [key, [field, values]] of Object.entries(enums)) {
     const value = params.get(key);
-    if (value === null || (key === "layout" && value === "cards")) continue;
+    if (value === null) continue;
+    // Values from older links that were renamed or dropped.
+    if (key === "layout" && value === "cards") {
+      state.layout = "compare";
+      continue;
+    }
+    if (key === "labels" && value === "none") continue;
     if (values.includes(value)) Object.assign(state, { [field]: value });
     else warning = true;
   }
@@ -667,7 +672,6 @@ export function restore(
     const ids = [...new Set(wanted.filter((id) => allowanceIds.has(id)))];
     if (ids.length !== wanted.length || ids.length > COMPARE_MAX) warning = true;
     if (!state.compare.length) state.compare = ids.slice(0, COMPARE_MAX);
-    if (params.get("layout") === "cards") state.layout = "compare";
   }
   if (params.has("pick")) {
     const ids = new Set(data.points.map((p) => p.id));
@@ -721,11 +725,12 @@ function restoreLegacy(
       lang: ["en", "zh"],
       view: ["pareto", "price", "allowance", "method"],
       configuration: ["all", "summary"],
-      labels: ["frontier", "all", "none"],
+      labels: ["frontier", "all"],
       sort: ["price", "model", "plan", "score", "allowance", "fee"],
       direction: ["asc", "desc"],
     };
     for (const [key, values] of Object.entries(enums)) {
+      if (key === "labels" && raw[key] === "none") continue;
       if (values.includes(raw[key])) Object.assign(state, { [key]: raw[key] });
       else if (raw[key] !== undefined) warning = true;
     }
@@ -795,11 +800,11 @@ export const priceExact = (n: number | null) =>
       ? "≈$0"
       : "$" +
         new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 }).format(n);
-/** Monthly tokens; estimates do not carry more than one decimal. */
+/** Monthly tokens; estimates get one decimal, small ones two significant digits. */
 export const allowance = (p: Point, lang: string) => {
   if (p.monthly_yi === null) return "—";
   const v = lang === "zh" ? p.monthly_yi : p.monthly_yi / 10;
-  const d = v >= 1000 ? 0 : v >= 1 ? 1 : 2;
+  const d = v >= 1000 ? 0 : v >= 1 ? 1 : v >= 0.1 ? 2 : 3;
   return (
     new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v) +
     (lang === "zh" ? " 億" : " B")
@@ -964,7 +969,8 @@ export function workloadLine(
       : "Uses the measured or official token total as is, without conversion.";
   const m = cacheRate !== null && isCacheAdjustable(p) ? customMixParts(cacheRate, base.output) : base;
   const pct = (n: number) => `${+(n * 100).toFixed(2)}%`;
-  const writes = p.workload === "anthropic";
+  // A custom rate prices only Anthropic's own models with cache writes.
+  const writes = p.workload === "anthropic" && (m === base || p.vendor === "Anthropic");
   return zh
     ? `用量比例：快取讀取 ${pct(m.cache)} · ${writes ? "快取寫入" : "輸入"} ${pct(m.input)} · 輸出 ${pct(m.output)}`
     : `Token mix: ${pct(m.cache)} cache read · ${pct(m.input)} ${writes ? "cache write" : "input"} · ${pct(m.output)} output`;

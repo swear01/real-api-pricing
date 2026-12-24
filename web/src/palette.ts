@@ -55,12 +55,8 @@ export interface ChartColors {
   gridMajor: string;
   axis: string;
   frontier: string;
-  frontierLabel: string;
-  labelBorder: string;
   labelHover: string;
-  labelBg: string;
   leader: string;
-  badgeBg: string;
   badgeStroke: string;
   fence: string;
   zoomFill: string;
@@ -74,12 +70,8 @@ const LIGHT: ChartColors = {
   gridMajor: "#dfe3e8",
   axis: "#c9ced6",
   frontier: FRONTIER_COLOR,
-  frontierLabel: FRONTIER_COLOR,
-  labelBorder: "#d9dee4",
   labelHover: "#8d96a1",
-  labelBg: "rgba(255,255,255,0.95)",
   leader: "#a3abb5",
-  badgeBg: "#ffffff",
   badgeStroke: FRONTIER_COLOR,
   fence: "#b8bfc8",
   zoomFill: "rgba(31,35,40,0.06)",
@@ -93,12 +85,8 @@ const DARK: ChartColors = {
   gridMajor: "#2e343c",
   axis: "#3a414a",
   frontier: "#eceef1",
-  frontierLabel: "#c3cad2",
-  labelBorder: "#39404a",
   labelHover: "#7d8894",
-  labelBg: "rgba(27,31,36,0.95)",
   leader: "#65707c",
-  badgeBg: "#1b1f24",
   badgeStroke: "#eceef1",
   fence: "#4a525c",
   zoomFill: "rgba(236,238,241,0.07)",

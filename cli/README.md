@@ -104,7 +104,7 @@ Tables use the website's English display conventions: dollar amounts such as
 `$200`, original CNY fees in the same cell, `Subscription` / `Metered API`,
 `High` / `Medium` / `Low`, and `—` for missing monthly fees or allowances.
 Rankings and table queries use compact prices; details and comparisons use up
-to six significant digits. Query scores use up to two decimal places, while
+to six significant digits. Query scores use one decimal place, while
 detail scores use up to four. Effort labels display as `Max`, `High`, etc.
 Promotional unmetered notes appear below their record. JSON and CSV retain the
 original numeric precision, enum IDs and null handling.

@@ -153,7 +153,7 @@ export interface State {
   frontier: boolean;
   /** Also show models replaced by a newer model of the same tier. */
   showSuperseded: boolean;
-  labels: "frontier" | "all" | "none";
+  labels: "frontier" | "all";
   /** Chart search query: live-marks every matching point. */
   find: string;
   /** Locked scope from the suggestions: one point, one model across plans, or

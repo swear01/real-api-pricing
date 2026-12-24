@@ -494,13 +494,15 @@ export default memo(function FloatingWorkbench({
   const extraActiveCount =
     EXTRA_KEYS.reduce((n, k) => n + state[k].length, 0) +
     state.vendors.length +
-    (state.selected !== null ? 1 : 0);
+    (state.selected !== null ? 1 : 0) +
+    (state.cacheRate !== null ? 1 : 0) +
+    (state.showSuperseded ? 1 : 0) +
+    (state.view === "pareto" ? (state.frontier ? 0 : 1) + (state.labels === "all" ? 1 : 0) : 0);
 
   const hasAnyFilter =
     state.models.length > 0 ||
     state.plans.length > 0 ||
     state.channels.length > 0 ||
-    state.cacheRate !== null ||
     extraActiveCount > 0;
 
   const firstModelName = state.models.length
@@ -1096,7 +1098,7 @@ export default memo(function FloatingWorkbench({
         maxHeight={620}
         alignRight
         className="lg-more-pop"
-        ariaLabel={zh ? "更多篩選" : "More filters"}
+        ariaLabel={zh ? "篩選與顯示" : "Filter & display"}
         onClose={closePop}
         triggerGroupRef={barRef}
       >

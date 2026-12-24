@@ -107,6 +107,21 @@ interface SceneProps {
   ariaLabel?: string;
 }
 
+/** The logos to draw: off-screen ones are skipped, and where two would overlap the first keeps its logo. */
+function clearBadges(groups: Group[], view: View, box: Box): Group[] {
+  const shown: Group[] = [];
+  for (const g of groups) {
+    const at = toPixel(view, box, g.plotPrice, g.score);
+    if (!inBox(box, at.x, at.y, -LOGO_SIZE / 2)) continue;
+    const clear = shown.every((o) => {
+      const b = toPixel(view, box, o.plotPrice, o.score);
+      return Math.max(Math.abs(at.x - b.x), Math.abs(at.y - b.y)) >= LOGO_SIZE;
+    });
+    if (clear) shown.push(g);
+  }
+  return shown;
+}
+
 /**
  * The whole chart as one SVG tree with explicit colours. The page renders it
  * live; the exporter renders the very same component off-screen, so a
@@ -124,17 +139,9 @@ function ChartScene(p: SceneProps) {
       : p.hits.size > 0 && !p.hits.has(g.key)
         ? 0.5
         : 1;
-  // Where two logos would overlap, the first keeps its logo and the other is a plain dot.
-  const badges: Group[] = [];
-  for (const g of p.badges) {
-    const at = toPixel(view, box, g.plotPrice, g.score);
-    const clear = badges.every((o) => {
-      const b = toPixel(view, box, o.plotPrice, o.score);
-      return Math.max(Math.abs(at.x - b.x), Math.abs(at.y - b.y)) >= LOGO_SIZE;
-    });
-    if (clear) badges.push(g);
-  }
+  const badges = clearBadges(p.badges, view, box);
   const badgeKeys = new Set(badges.map((g) => g.key));
+  // Drawn above the logo they overlap, so they stay visible.
   const tied = p.badges.filter((g) => !badgeKeys.has(g.key));
   const fence = p.zeroX !== null ? zeroFence(p.zeroX) : null;
   const xTicks = priceTicks(
@@ -157,7 +164,8 @@ function ChartScene(p: SceneProps) {
     : "";
   const hovered = p.hoverKey ? p.gs.find((g) => g.key === p.hoverKey) : null;
   const zeroPx = p.zeroX !== null ? xPixel(view, box, p.zeroX) : null;
-  const dots = p.gs.filter((g) => !badgeKeys.has(g.key));
+  const tiedKeys = new Set(tied.map((g) => g.key));
+  const dots = p.gs.filter((g) => !badgeKeys.has(g.key) && !tiedKeys.has(g.key));
   // Faded points first so emphasised ones stay on top.
   dots.sort((a, b) => fade(a) - fade(b));
   const titleY = box.bottom + 46;
@@ -361,7 +369,7 @@ function ChartScene(p: SceneProps) {
           const { x, y } = toPixel(view, box, g.plotPrice, g.score);
           if (!inBox(box, x, y, 0)) return null;
           const col = dotColors(color(g.rows[0].point), p.dark);
-          return <circle key={`tied-${g.key}`} cx={x} cy={y} r={4.4} fill={col.fill} stroke={c.surface} strokeWidth={1.5} />;
+          return <circle key={`tied-${g.key}`} cx={x} cy={y} r={4.4} fill={col.fill} opacity={fade(g)} stroke={c.surface} strokeWidth={1.5} />;
         })}
         {p.placements.map((pl) => {
           const { x, y } = toPixel(view, box, pl.price, pl.score);
@@ -584,7 +592,6 @@ export default function Chart({
   onSelect: (rows: Row[]) => void;
   onSearch: (find: string, lock: Lock | null) => void;
   handle: React.RefObject<ChartHandle | null>;
-  /** Toolbar element that hosts the navigation controls; inline when absent. */
 }) {
   const zh = state.lang === "zh";
   const dark = theme === "dark";
@@ -704,14 +711,15 @@ export default function Chart({
   const xTitle = zh ? "真實單價（$/M tokens）" : "Real price ($/M tokens)";
   const cheaper = zh ? "更便宜 →" : "Cheaper →";
   const unmetered = zh ? "不計額度" : "unmetered";
+  const shownBadges = useMemo(() => clearBadges(badges, view, box), [badges, view, box]);
   const markable = useMemo(
     () =>
       gs.map((g) => {
         const { x, y } = toPixel(view, box, g.plotPrice, g.score);
-        const badge = badges.some((b) => b.key === g.key);
+        const badge = shownBadges.some((b) => b.key === g.key);
         return { key: g.key, x, y, r: badge ? FRONTIER_RADIUS + 3 : 9 };
       }),
-    [gs, view, box, badges],
+    [gs, view, box, shownBadges],
   );
 
   const local = (e: { clientX: number; clientY: number }) => {
@@ -894,7 +902,7 @@ export default function Chart({
 
   const ariaLabel = zh
     ? `${board.name}：${gs.length} 個點，前沿 ${front.length} 個。下方表格可逐一查看。`
-    : `${board.name}: ${gs.length} points, ${front.length} on the frontier. Use the cards below to inspect each.`;
+    : `${board.name}: ${gs.length} points, ${front.length} on the frontier. Use the table below to inspect each.`;
   const sceneBase = {
     view,
     colors,
@@ -1000,7 +1008,7 @@ export default function Chart({
 
   const hoverGroup = hoverKey ? gs.find((g) => g.key === hoverKey) : undefined;
   const hoverPoint = hoverGroup?.rows[0]?.point;
-  const hoverBadge = hoverGroup ? badges.some((b) => b.key === hoverGroup.key) : false;
+  const hoverBadge = hoverGroup ? shownBadges.some((b) => b.key === hoverGroup.key) : false;
   const CARD_WIDTH = 256;
   const CARD_HEIGHT = 150;
   const hoverCard =
@@ -1140,6 +1148,7 @@ export default function Chart({
                 >
                   <th scope="row">
                     <button
+                      type="button"
                       className="link-button"
                       onFocus={() => setHoverKey(g.key)}
                       onBlur={() => setHoverKey(null)}

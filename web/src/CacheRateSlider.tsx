@@ -18,12 +18,24 @@ export default memo(function CacheRateSlider({
   const [draft, setDraft] = useState<number | null>(cacheRate);
   const raf = useRef(0);
   useEffect(() => setDraft(cacheRate), [cacheRate]);
-  useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  // A change still waiting for its frame is applied when the panel closes.
+  const flush = useRef<(() => void) | null>(null);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(raf.current);
+      flush.current?.();
+    },
+    [],
+  );
 
   const commit = (next: number | null) => {
     setDraft(next);
     cancelAnimationFrame(raf.current);
-    raf.current = requestAnimationFrame(() => startTransition(() => onChange(next)));
+    flush.current = () => {
+      flush.current = null;
+      startTransition(() => onChange(next));
+    };
+    raf.current = requestAnimationFrame(() => flush.current?.());
   };
   const pct = Math.round((draft ?? conventions.standardTokenMix.cache) * 100);
   const title = zh ? "快取命中率" : "Cache hit rate";

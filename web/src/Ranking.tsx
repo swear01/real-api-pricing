@@ -144,6 +144,7 @@ const RankingRowItem = memo(function RankingRowItem({
         <button
           type="button"
           className="rank-others"
+          aria-label={`${p.model_display}: ${zh ? `另 ${others} 個方案` : `${others} more plans`}`}
           aria-expanded={open}
           onClick={() => onToggleOthers(p.model)}
         >
@@ -278,7 +279,7 @@ export default memo(function Ranking({
   useEffect(() => {
     handle.current = {
       download: async (format) => {
-        const bg = dark ? "#15181c" : "#ffffff";
+        const bg = dark ? "#0f1113" : "#ffffff";
         const ink = dark ? "#eceef1" : "#16191d";
         const muted = dark ? "#a0a8b3" : "#5b636e";
         const rule = dark ? "#262b31" : "#edf0f3";

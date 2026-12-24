@@ -350,18 +350,8 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#0f1113" : "#f5f3ed");
+      ?.setAttribute("content", theme === "dark" ? "#0f1113" : "#ffffff");
   }, [theme]);
-  // Until the user picks a theme explicitly, follow the OS preference.
-  useEffect(() => {
-    if (typeof matchMedia === "undefined") return;
-    const media = matchMedia("(prefers-color-scheme: dark)");
-    const change = () => {
-      if (!storedTheme()) setTheme(media.matches ? "dark" : "light");
-    };
-    media.addEventListener("change", change);
-    return () => media.removeEventListener("change", change);
-  }, []);
   useEffect(() => {
     let cancelled = false;
     // index.html starts this request before the bundle arrives; reuse it.

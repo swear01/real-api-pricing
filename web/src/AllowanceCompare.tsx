@@ -207,7 +207,7 @@ export default function AllowanceCompare({
                   {" · "}
                   {max / min >= 1.1
                     ? `${zh ? "最高為最低的 " : "vs. smallest: "}${number(max / min, state.lang, 2)}×`
-                    : `${zh ? "最高比最低多 " : "above smallest by "}${number((100 * (max - min)) / min, state.lang, 2)}%${zh ? "" : " more"}`}
+                    : `${zh ? "最高比最低多 " : "above smallest by "}${number((100 * (max - min)) / min, state.lang, 2)}%`}
                 </>
               ) : zh ? (
                 "額度相同"

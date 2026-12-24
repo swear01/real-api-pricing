@@ -719,7 +719,7 @@ export function GlassMultiSelect({
             tabIndex={-1}
             className="gs-clear"
             aria-label={zh ? `清除${label}` : `Clear ${label}`}
-            title={zh ? "清空" : "Clear"}
+            title={zh ? "清除" : "Clear"}
             onMouseDown={(e) => e.preventDefault()}
             onClick={(e) => {
               e.stopPropagation();
