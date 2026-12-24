@@ -764,20 +764,27 @@ export const number = (n: number | null, lang = "en", digits = 3) =>
     : new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US", {
         maximumFractionDigits: digits,
       }).format(n);
+/** A leaderboard score at one precision everywhere: one decimal, none from 1,000 up. */
+export const scoreText = (n: number | null, lang = "en") => {
+  if (n === null) return "—";
+  const d = Math.abs(n) >= 1000 ? 0 : 1;
+  return new Intl.NumberFormat(lang === "zh" ? "zh-CN" : "en-US", {
+    minimumFractionDigits: d,
+    maximumFractionDigits: d,
+  }).format(n);
+};
 /**
- * Short price for charts, rankings, tables and cards: at most 5 decimals and
- * 4 significant digits ("$0.0006", "$0.1157"). The data keeps 6 significant
- * digits, so ordering and the frontier always use the exact value.
+ * Short price with fixed decimals per size, so a column lines up: "$0.00300",
+ * "$0.1157", "$16.59", "$103". The data keeps 6 significant digits, so
+ * ordering and the frontier always use the exact value.
  */
-export const price = (n: number | null) =>
-  n === null
-    ? "—"
-    : n === 0
-      ? "≈$0"
-      : "$" +
-        new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4 }).format(
-          Math.round(n * 1e5) / 1e5 || n,
-        );
+export const price = (n: number | null) => {
+  if (n === null) return "—";
+  if (n === 0) return "≈$0";
+  if (n < 0.00001) return "$" + new Intl.NumberFormat("en-US", { maximumSignificantDigits: 2 }).format(n);
+  const d = n < 0.01 ? 5 : n < 1 ? 4 : Number.isInteger(n) || n >= 100 ? 0 : 2;
+  return "$" + new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+};
 /** Full-precision price for the detail dialog ("$0.000595538"). */
 export const priceExact = (n: number | null) =>
   n === null
@@ -786,11 +793,16 @@ export const priceExact = (n: number | null) =>
       ? "≈$0"
       : "$" +
         new Intl.NumberFormat("en-US", { maximumSignificantDigits: 6 }).format(n);
-export const allowance = (p: Point, lang: string) =>
-  p.monthly_yi === null
-    ? "—"
-    : number(lang === "zh" ? p.monthly_yi : p.monthly_yi / 10, lang, 3) +
-      (lang === "zh" ? " 億" : " B");
+/** Monthly tokens; estimates do not carry more than one decimal. */
+export const allowance = (p: Point, lang: string) => {
+  if (p.monthly_yi === null) return "—";
+  const v = lang === "zh" ? p.monthly_yi : p.monthly_yi / 10;
+  const d = v >= 1000 ? 0 : v >= 1 ? 1 : 2;
+  return (
+    new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v) +
+    (lang === "zh" ? " 億" : " B")
+  );
+};
 /** Anthropic 5-minute cache write surcharge over fresh input (platform.claude.com). */
 export const ANTHROPIC_CACHE_WRITE_FACTOR = 1.25;
 
@@ -935,7 +947,7 @@ export function applyCacheRate(
   };
 }
 
-/** Quota-basis line for the detail panel: which workload the capacity assumes. */
+/** The token mix a converted price assumes, for the detail panel. */
 export function workloadLine(
   p: Point,
   conventions: SiteData["conventions"],
@@ -943,48 +955,17 @@ export function workloadLine(
   cacheRate: number | null = null,
 ): string {
   const zh = lang === "zh";
+  const base = baseTokenMix(p, conventions);
+  if (!base)
+    return zh
+      ? "直接採用實測或官方 token 總數，不另換算。"
+      : "Uses the measured or official token total as is, without conversion.";
+  const m = cacheRate !== null && isCacheAdjustable(p) ? customMixParts(cacheRate, base.output) : base;
   const pct = (n: number) => `${+(n * 100).toFixed(2)}%`;
-  if (cacheRate !== null && isCacheAdjustable(p)) {
-    const base = baseTokenMix(p, conventions);
-    const m = customMixParts(cacheRate, base?.output ?? 0.005);
-    const isAnth = p.workload === "anthropic" && p.vendor === "Anthropic";
-    return zh
-      ? `自定義快取命中率：快取讀 ${pct(m.cache)} / ${isAnth ? "快取寫" : "輸入"} ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Custom cache hit rate: ${pct(m.cache)} cache reads / ${pct(m.input)} ${isAnth ? "cache writes" : "input"} / ${pct(m.output)} output`;
-  }
-  if (p.workload === "geminiHelium") {
-    const m = baseTokenMix(p, conventions)!;
-    return zh
-      ? `Gemini Helium 負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Gemini Helium workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
-  }
-  if (p.workload === "gemini" && conventions.geminiTokenMix) {
-    const m = conventions.geminiTokenMix;
-    return zh
-      ? `Gemini 負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Gemini workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
-  }
-  if (p.workload === "lowCache") {
-    const m = conventions.lowCacheTokenMix;
-    return zh
-      ? `低快取負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Low-cache workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
-  }
-  if (p.workload === "anthropic") {
-    const m = conventions.anthropicTokenMix;
-    return zh
-      ? `Anthropic 統一負載：快取讀 ${pct(m.cache)} / 快取寫 ${pct(m.cacheWrite)} / 輸出 ${pct(m.output)}`
-      : `Anthropic workload: ${pct(m.cache)} cache reads / ${pct(m.cacheWrite)} cache writes / ${pct(m.output)} output`;
-  }
-  if (p.workload === "standard") {
-    const m = conventions.standardTokenMix;
-    return zh
-      ? `標準負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
-      : `Standard workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
-  }
+  const writes = p.workload === "anthropic";
   return zh
-    ? "未折算：樣本缺 token 分項（或為官方絕對 token 表），直接採用 raw token"
-    : "Not workload-normalized: sample lacks a token breakdown (or is an official absolute token table); raw tokens used as-is";
+    ? `用量比例：快取讀取 ${pct(m.cache)} · ${writes ? "快取寫入" : "輸入"} ${pct(m.input)} · 輸出 ${pct(m.output)}`
+    : `Token mix: ${pct(m.cache)} cache read · ${pct(m.input)} ${writes ? "cache write" : "input"} · ${pct(m.output)} output`;
 }
 
 /** Data-date line for the detail panel: when this quota data was sampled or published. */
@@ -996,14 +977,14 @@ export function dataDateLine(p: Point, lang: Lang): string {
     p.data_date_kind === "sample"
       ? zh
         ? "實測取樣"
-        : "sampled"
+        : "measured sample"
       : p.data_date_kind === "official"
         ? zh
           ? "官方來源日期"
           : "official source date"
         : p.data_date_kind === "derived"
           ? zh
-            ? `派生，沿用 ${p.data_date_from} 的資料日期`
+            ? `衍生，沿用 ${p.data_date_from} 的資料日期`
             : `derived; uses the data date of ${p.data_date_from}`
           : null;
   return kind ? `${date} · ${kind}` : date;
@@ -1018,8 +999,8 @@ export function listPriceLine(p: Point, lang: string): string {
     sym + new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4 }).format(n);
   const parts = `${f(lp.cached)} / ${f(lp.input)} / ${f(lp.output)}`;
   return lang === "zh"
-    ? `官方 API 標價：快取讀 / 輸入 / 輸出 = ${parts}（每 MTok）`
-    : `Official API list (cached / in / out, per MTok): ${parts}`;
+    ? `API 標價（${sym}/M tokens）：快取讀取 / 輸入 / 輸出 ＝ ${parts}`
+    : `API list price (${sym}/M tokens): cache read / input / output = ${parts}`;
 }
 const METRIC_ZH: Record<string, string> = {
   "Intelligence Index": "智力指數",
@@ -1055,9 +1036,9 @@ const MAPPING_NOTE_ZH: Record<string, string> = {
   "Exact served-model reference; quota-measurement effort is unverified.":
     "精確對應所服務的模型；額度實測的推理強度未經驗證。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.":
-    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 渠道的評測結果。",
+    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 管道的評測結果。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. Vendor self-reported score, not an official leaderboard run.":
-    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 渠道的評測結果。廠商自報成績，非官方榜單資料。",
+    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 管道的評測結果。廠商自報成績，非官方榜單資料。",
 };
 export const mappingNoteLabel = (note: string, lang: string) =>
   lang === "zh" ? (MAPPING_NOTE_ZH[note] ?? note) : note;
@@ -1086,7 +1067,7 @@ export function unmeteredNote(p: Point, lang: string): string {
 }
 /** Short badge for a vendor self-reported score. */
 export function selfReportTag(lang: string): string {
-  return lang === "zh" ? "廠商自報" : "self-reported";
+  return lang === "zh" ? "廠商自報" : "vendor-reported";
 }
 /** Localize the bracketed provenance tags baked into variant names. */
 export function variantLabel(variant: string, lang: string): string {
@@ -1145,8 +1126,8 @@ export function csv(rows: Row[], lang: string): string {
       ? [
           "資料點ID",
           "模型",
-          "渠道",
-          "套餐",
+          "管道",
+          "方案",
           "計費",
           "月費 USD",
           "原幣價格",

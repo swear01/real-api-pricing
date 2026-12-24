@@ -351,7 +351,7 @@
     },
     {
       "boardId": "arena_code",
-      "model": "deepseek-v4.1-flash",
+      "model": "deepseek-v4.1-flash-1214",
       "variantLabel": "DeepSeek-V4.1-Flash-20261214 (Max)",
       "score": 1710,
       "secondary": {

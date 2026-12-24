@@ -35,8 +35,8 @@ export default function PricingPrompt({ knownModels, lang }: {
     } catch {
       setPrompt("");
       setError(t(
-        "Enter a public http:// or https:// pricing URL without login credentials.",
-        "請填寫公開的 http:// 或 https:// 定價頁連結，不要包含登入憑據。",
+        "Enter a public http:// or https:// pricing page URL without login credentials.",
+        "請輸入公開的 http:// 或 https:// 定價頁網址，勿含登入憑證。",
       ));
       return;
     }
@@ -46,8 +46,8 @@ export default function PricingPrompt({ knownModels, lang }: {
     if (current !== request.current) return;
     setBusy(false);
     setNotice(copied
-      ? t("Prompt copied. Paste it into an agent with browsing, then review and import its JSON.", "已複製提示詞。貼上給能瀏覽網頁的智慧體，核對結果後匯入 JSON。")
-      : t("Clipboard unavailable. Select the prompt below and copy it manually.", "剪貼簿不可用。請選中下方提示詞並手動複製。"));
+      ? t("Prompt copied. Paste it into an agent with web browsing, then review and import its JSON.", "已複製提示詞。貼給能瀏覽網頁的 Agent，核對後匯入 JSON。")
+      : t("Clipboard unavailable. Select the prompt below and copy manually.", "無法存取剪貼簿，請選取下方提示詞手動複製。"));
     if (!copied) {
       textArea.current?.focus();
       textArea.current?.select();
@@ -55,23 +55,23 @@ export default function PricingPrompt({ knownModels, lang }: {
   };
   return (
     <details className="pricing-prompt">
-      <summary>{t("Get prices with an AI prompt", "用提示詞查價")}</summary>
+      <summary>{t("Get prices with a prompt", "用提示詞查價")}</summary>
       <div className="providers-form">
         <p className="panel-description">
           {t(
-            "For New API / Sub2API sites. This only copies instructions for another agent; this site does not fetch the URL. /pricing is an example page path, not a standard API. Check the prices before importing.",
-            "適用於 New API / Sub2API 站點。這裡只生成給其他智慧體的提示詞，本站不會請求該連結。/pricing 只是示例頁面路徑，不是通用 API；匯入前請核對報價。",
+            "For New API / Sub2API sites. This only copies a prompt for another agent; this site never fetches the URL. /pricing is an example path, not a standard API. Check prices before importing.",
+            "適用於 New API / Sub2API 網站。此處僅複製給其他 Agent 的提示詞，本站不會存取該網址。/pricing 只是範例路徑，並非標準 API；匯入前請核對價格。",
           )}
         </p>
         <div className="form-fields">
           <label>
-            <span>{t("Public pricing page URL", "公開定價頁連結")}</span>
+            <span>{t("Public pricing page URL", "公開定價頁網址")}</span>
             <input inputMode="url" value={url} placeholder="https://example.com/pricing"
               onChange={(e) => { reset(); setUrl(e.target.value); }} />
           </label>
           <label>
-            <span>{t("Groups / models (optional)", "分組 / 模型範圍（可選）")}</span>
-            <input value={scope} placeholder={t("All public groups and models", "所有公開分組和模型")}
+            <span>{t("Groups / models (optional)", "群組 / 模型（選填）")}</span>
+            <input value={scope} placeholder={t("All public groups and models", "所有公開群組與模型")}
               onChange={(e) => { reset(); setScope(e.target.value); }} />
           </label>
         </div>
@@ -81,7 +81,7 @@ export default function PricingPrompt({ knownModels, lang }: {
         {error && <p className="form-error" role="alert">{error}</p>}
         {notice && <p className="form-notice" role="status">{notice}</p>}
         {prompt && <label className="pricing-prompt-output">
-          <span>{t("Generated prompt (select to copy)", "生成的提示詞（可選中複製）")}</span>
+          <span>{t("Generated prompt (select to copy)", "產生的提示詞（選取後複製）")}</span>
           <textarea ref={textArea} readOnly value={prompt} rows={10} />
         </label>}
       </div>

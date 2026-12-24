@@ -83,14 +83,14 @@ const RankingRowItem = memo(function RankingRowItem({
           className="rank-check-btn"
           role="checkbox"
           aria-checked={isPicked}
-          aria-label={`${zh ? "對比選擇" : "Select to compare"} ${p.model_display} · ${planName}`}
+          aria-label={`${zh ? "勾選比較" : "Select to compare"} ${p.model_display} · ${planName}`}
           title={
             isPicked
               ? zh
-                ? "移出對比"
+                ? "移出比較"
                 : "Remove from comparison"
               : zh
-                ? "加入對比"
+                ? "加入比較"
                 : "Add to comparison"
           }
           onClick={() => onTogglePick(p.id)}
@@ -132,7 +132,7 @@ const RankingRowItem = memo(function RankingRowItem({
           {isPrice
             ? p.billing === "metered"
               ? zh
-                ? "按量計費"
+                ? "隨用隨付"
                 : "Pay as you go"
               : p.monthly_yi === null
                 ? unmeteredNote(p, lang)
@@ -254,6 +254,11 @@ export default memo(function Ranking({
   const bar = (r: Row) => barWidth(value(r), axis);
   const decades = Math.round(Math.log10(axis.high / axis.low));
   const scaleNote = zh ? "對數刻度 · 每格 10 倍" : "log scale · 10× per tick";
+  // Header labels for the ten-fold gridlines behind the bars.
+  const tick = (k: number) => {
+    const v = axis.low * 10 ** k;
+    return isPrice ? `$${+v.toPrecision(1)}` : zh ? `${+v.toPrecision(1)} 億` : `${+(v / 10).toPrecision(1)} B`;
+  };
   const formatted = (r: Row) =>
     isPrice
       ? price(value(r)) + (value(r) === 0 ? " · " + unmeteredNote(r.point, state.lang) : "")
@@ -268,7 +273,7 @@ export default memo(function Ranking({
       : "Monthly allowance ranking";
   const band = feeBands.find((b) => b.id === state.feeBand);
   const title = heading + (!isPrice && band ? ` · ${zh ? "月費" : "Monthly fee"} ${band.label}` : "");
-  const regionLabel = zh ? `${title}，可滾動列表` : `${title}, scrollable list`;
+  const regionLabel = zh ? `${title}，可捲動清單` : `${title}, scrollable list`;
 
   useEffect(() => {
     handle.current = {
@@ -285,7 +290,7 @@ export default memo(function Ranking({
           format === "png"
             ? Math.max(1, Math.min(2, Math.floor(16384 / Math.max(height, 1))))
             : 1;
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${bg}"/><g font-family="DM Sans, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="${ink}"><text x="32" y="44" font-size="23" font-weight="600">${escape(title)}</text><text x="32" y="72" font-size="12" fill="${muted}">${escape(`${sorted.length} ${zh ? "條篩選結果" : "filtered rows"} · ${unit} · ${zh ? "條形為對數刻度，每格 10 倍" : "Bars use a logarithmic scale, 10× per tick"} · Real API Pricing`)}</text>${sorted
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${bg}"/><g font-family="DM Sans, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="${ink}"><text x="32" y="44" font-size="23" font-weight="600">${escape(title)}</text><text x="32" y="72" font-size="12" fill="${muted}">${escape(`${sorted.length} ${zh ? "筆篩選結果" : "filtered results"} · ${unit} · ${zh ? "長條為對數刻度，每格 10 倍" : "Bars use a logarithmic scale, 10× per tick"} · Real API Pricing`)}</text>${sorted
           .map((r, i) => {
             const y = 112 + i * rowH;
             const titleSize = rowH < 70 ? 14 : 16,
@@ -343,22 +348,21 @@ export default memo(function Ranking({
         aria-label={regionLabel}
       >
         <div className={`ranking-columns${hasPick ? " has-pick" : ""}`}>
-          {hasPick && <span className="rank-check-head">{zh ? "對比" : "Pick"}</span>}
+          {hasPick && <span />}
           <span>#</span>
-          <span>{zh ? "模型 · 方案" : "Model · plan"}</span>
-          <span>
-            {(isPrice
-              ? zh
-                ? "由低到高"
-                : "Cheapest first"
-              : zh
-                ? "由多到少"
-                : "Largest first") +
-              " · " +
-              scaleNote}
+          <span className="rank-identity">
+            <span>{zh ? "模型" : "Model"}</span>
+            <span>{isPrice ? (zh ? "最便宜的方案" : "Cheapest plan") : zh ? "額度最多的方案" : "Largest plan"}</span>
+          </span>
+          <span className="rank-ticks" title={scaleNote}>
+            {Array.from({ length: decades - 1 }, (_, k) => (
+              <span key={k} style={{ left: `${(100 * (k + 1)) / decades}%` }}>
+                {tick(k + 1)}
+              </span>
+            ))}
           </span>
           <span>{unit}</span>
-          <span>{isPrice ? (zh ? "每月 token" : "Tokens / month") : zh ? "月費" : "Monthly fee"}</span>
+          <span>{isPrice ? (zh ? "token / 月" : "Tokens / month") : zh ? "月費" : "Monthly fee"}</span>
           {modelCount < sorted.length ? (
             <button
               type="button"
@@ -398,14 +402,14 @@ export default memo(function Ranking({
             {limit < lines.length && (
               <div className="sentinel-row" aria-hidden="true">
                 <span ref={(el) => void (sentinel.current = el)}>
-                  {zh ? "正在載入更多…" : "Loading more…"}
+                  {zh ? "載入更多…" : "Loading more…"}
                 </span>
               </div>
             )}
           </>
         ) : (
           <div className="empty">
-            <h3>{zh ? "沒有匹配的結果" : "No matching results"}</h3>
+            <h3>{zh ? "無符合結果" : "No matches"}</h3>
             <button onClick={() => onQuery("")}>
               {zh ? "清除搜尋" : "Clear search"}
             </button>
@@ -416,8 +420,8 @@ export default memo(function Ranking({
         target={scrollRef}
         label={
           zh
-            ? "拖動調整列表高度，雙擊恢復"
-            : "Drag to resize the list · double-click to reset"
+            ? "拖曳調整高度 · 連點兩下重設"
+            : "Drag to resize · double-click to reset"
         }
       />
       <small className="ranking-scale-note" aria-hidden="true">

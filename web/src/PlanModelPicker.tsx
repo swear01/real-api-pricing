@@ -74,7 +74,7 @@ export default function PlanModelPicker({
           {
             value: ALL_MODELS,
             label: zh
-              ? `該套餐全部模型（${models.length}）`
+              ? `此方案全部模型（${models.length}）`
               : `All models in this plan (${models.length})`,
           },
         ]
@@ -88,16 +88,16 @@ export default function PlanModelPicker({
   return (
     <>
       <label>
-        <span className="sr-only">{zh ? "套餐" : "Plan"}</span>
+        <span className="sr-only">{zh ? "方案" : "Plan"}</span>
         <GlassSelect
           value={plan}
           groups={planGroups}
           onChange={onPlan}
-          placeholder={zh ? "選擇套餐…" : "Choose a plan…"}
-          ariaLabel={zh ? "套餐" : "Plan"}
+          placeholder={zh ? "選擇方案…" : "Choose a plan…"}
+          ariaLabel={zh ? "方案" : "Plan"}
           searchable
-          searchPlaceholder={zh ? "搜尋套餐或渠道…" : "Search plans or channels…"}
-          emptyText={zh ? "無匹配" : "No matches"}
+          searchPlaceholder={zh ? "搜尋方案或管道…" : "Search plans or channels…"}
+          emptyText={zh ? "無符合結果" : "No matches"}
         />
       </label>
       <label>
@@ -107,11 +107,11 @@ export default function PlanModelPicker({
           groups={[{ label: "", options: modelOptions }]}
           onChange={onModel}
           placeholder={
-            plan ? (zh ? "選擇模型…" : "Choose a model…") : zh ? "先選套餐" : "Plan first"
+            plan ? (zh ? "選擇模型…" : "Choose a model…") : zh ? "先選方案" : "Choose a plan first"
           }
           ariaLabel={zh ? "模型" : "Model"}
           disabled={!plan}
-          emptyText={zh ? "無匹配" : "No matches"}
+          emptyText={zh ? "無符合結果" : "No matches"}
         />
       </label>
     </>

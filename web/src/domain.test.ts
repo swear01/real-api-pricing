@@ -112,15 +112,15 @@ test("Anthropic workload line prices the input share as cache writes", () => {
   assert.equal(m.cache + m.cacheWrite + m.output, 1);
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Anthropic 統一負載：快取讀 97% / 快取寫 2.5% / 輸出 0.5%",
+    "用量比例：快取讀取 97% · 快取寫入 2.5% · 輸出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
-    "Anthropic workload: 97% cache reads / 2.5% cache writes / 0.5% output",
+    "Token mix: 97% cache read · 2.5% cache write · 0.5% output",
   );
   const api = data.points.find((q) => q.id === "anthropic_opus55_api::claude-opus-5.5");
   assert.equal(api?.workload, "anthropic");
-  assert.ok(workloadLine(api!, data.conventions, "zh").includes("快取寫"));
+  assert.ok(workloadLine(api!, data.conventions, "zh").includes("快取寫入"));
 });
 test("Gemini workload line applies 94% cache mix to active Gemini subscriptions while leaving APIs standard and 3.6 Flash lowCache", () => {
   const m = data.conventions.geminiTokenMix!;
@@ -129,11 +129,11 @@ test("Gemini workload line applies 94% cache mix to active Gemini subscriptions 
   const p = { workload: "gemini" } as Point;
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Gemini 負載：快取讀 94% / 輸入 5.5% / 輸出 0.5%",
+    "用量比例：快取讀取 94% · 輸入 5.5% · 輸出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
-    "Gemini workload: 94% cache reads / 5.5% input / 0.5% output",
+    "Token mix: 94% cache read · 5.5% input · 0.5% output",
   );
   const ultraNeon = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-neon");
   assert.equal(ultraNeon?.workload, "gemini");
@@ -151,11 +151,11 @@ test("Gemini Helium workload line applies independent 90% cache mix", () => {
   const p = { workload: "geminiHelium" } as Point;
   assert.equal(
     workloadLine(p, data.conventions, "zh"),
-    "Gemini Helium 負載：快取讀 90% / 輸入 9.5% / 輸出 0.5%",
+    "用量比例：快取讀取 90% · 輸入 9.5% · 輸出 0.5%",
   );
   assert.equal(
     workloadLine(p, data.conventions, "en"),
-    "Gemini Helium workload: 90% cache reads / 9.5% input / 0.5% output",
+    "Token mix: 90% cache read · 9.5% input · 0.5% output",
   );
   const ultraHelium = data.points.find((q) => q.id === "google_ai_ultra_5x_us::gemini-4-helium");
   assert.equal(ultraHelium?.workload, "geminiHelium");
@@ -683,8 +683,8 @@ test("Third-party access lines put the reseller before the model manufacturer", 
 });
 test("Language conversion only changes display units and labels", () => {
   const p = { ...data.points[0], monthly_yi: 77.37 };
-  assert.equal(allowance(p, "en"), "7.737 B");
-  assert.equal(allowance(p, "zh"), "77.37 億");
+  assert.equal(allowance(p, "en"), "7.7 B");
+  assert.equal(allowance(p, "zh"), "77.4 億");
   assert.equal(
     displayPlan("GLM (老客 ¥149) 闲时", "en"),
     "GLM (v2 ¥149) Off-peak",
@@ -1186,10 +1186,10 @@ test("Real prices keep full precision for ordering; summaries stay short, detail
       const exact = (p.price_usd / p.monthly_tokens) * 1e6;
       assert.ok(Math.abs(exact - p.real_usd_per_mtok) / exact < 0.003, `${p.id} reproduces fee ÷ tokens`);
     }
-  // Short display: at most 5 decimals / 4 significant digits; exact: 6 significant digits.
-  assert.equal(price(0.000595501), "$0.0006");
+  // Short display: fixed decimals per size; exact: 6 significant digits.
+  assert.equal(price(0.000595501), "$0.00060");
   assert.equal(price(0.11574074), "$0.1157");
-  assert.equal(price(103.117), "$103.1");
+  assert.equal(price(103.117), "$103");
   assert.equal(priceExact(0.000595501), "$0.000595501");
   assert.equal(priceExact(0), "≈$0");
   // Two prices that look identical when shortened still sort by their true values.
@@ -1232,7 +1232,7 @@ test("Data date line renders the sample/official/derived kinds and stays empty w
   );
   assert.equal(
     dataDateLine({ ...p, data_date: "2026-09-27~2026-09-28", data_date_kind: "sample" }, "en"),
-    "2026-09-27 – 2026-09-28 · sampled",
+    "2026-09-27 – 2026-09-28 · measured sample",
   );
   assert.equal(
     dataDateLine({ ...p, data_date: "2026-09-05", data_date_kind: "official" }, "zh"),
@@ -1250,7 +1250,7 @@ test("Data date line renders the sample/official/derived kinds and stays empty w
   };
   assert.equal(
     dataDateLine(derived, "zh"),
-    "2026-07-30 · 派生，沿用 ChatGPT Plus · gpt-5.6-sol 的資料日期",
+    "2026-07-30 · 衍生，沿用 ChatGPT Plus · gpt-5.6-sol 的資料日期",
   );
   assert.equal(
     dataDateLine(derived, "en"),
@@ -1445,7 +1445,7 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
 
   // Custom workloadLine reflects the active custom cache rate.
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));
-  assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("快取寫"));
+  assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("快取寫入"));
   assert.ok(workloadLine(dsOff, data.conventions, "en", 0.8).includes("80%"));
 });
 

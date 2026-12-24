@@ -34,7 +34,7 @@ export default memo(function CacheRateSlider({
         <span>{title}</span>
         {draft !== null && (
           <button type="button" className="lg-text-btn" onClick={() => commit(null)}>
-            {zh ? "恢復預設" : "Reset"}
+            {zh ? "重設" : "Reset"}
           </button>
         )}
       </div>

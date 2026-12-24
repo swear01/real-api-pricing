@@ -179,24 +179,24 @@ export default function AllowanceCompare({
   );
 
   return (
-    <section className="web-ranking compare-view" aria-label={zh ? "月額度對比" : "Monthly allowance comparison"}>
+    <section className="web-ranking compare-view" aria-label={zh ? "月額度比較" : "Monthly allowance comparison"}>
       <article className="plan-card compare-card">
         <header className="compare-head">
           <div>
             <span className="plan-card-channel">
-              {zh ? "月額度對比 · 線性刻度" : "Allowance comparison · linear scale"}
+              {zh ? "額度比較 · 線性刻度" : "Allowance comparison · linear scale"}
             </span>
             <h3>
               {ready
                 ? items.map((x) => x.p.model_display).join(" vs ")
                 : zh
-                  ? "選擇要對比的套餐和模型"
+                  ? "選擇要比較的方案與模型"
                   : "Choose plans and models to compare"}
             </h3>
             <p className="plan-card-fee">
               {!ready ? (
                 zh ? (
-                  "每一項都要先選套餐、再選模型，至少兩項後顯示對比。"
+                  "每一項都先選方案、再選模型，至少兩項後顯示比較。"
                 ) : (
                   "Pick a plan, then a model, for at least two items."
                 )
@@ -206,8 +206,8 @@ export default function AllowanceCompare({
                   {yi(max - min)}
                   {" · "}
                   {max / min >= 1.1
-                    ? `${zh ? "最高是最低的 " : "largest is "}${number(max / min, state.lang, 2)}×`
-                    : `${zh ? "最高比最低多 " : "largest is "}${number((100 * (max - min)) / min, state.lang, 2)}%${zh ? "" : " more"}`}
+                    ? `${zh ? "最高為最低的 " : "vs. smallest: "}${number(max / min, state.lang, 2)}×`
+                    : `${zh ? "最高比最低多 " : "above smallest by "}${number((100 * (max - min)) / min, state.lang, 2)}%${zh ? "" : " more"}`}
                 </>
               ) : zh ? (
                 "額度相同"
@@ -256,7 +256,7 @@ export default function AllowanceCompare({
           {slots.length < COMPARE_MAX && (
             <button className="compare-add" onClick={() => update([...slots, EMPTY])}>
               <Plus size={14} />
-              {zh ? "新增對比項" : "Add item"}
+              {zh ? "新增項目" : "Add item"}
             </button>
           )}
         </div>
@@ -359,7 +359,7 @@ export default function AllowanceCompare({
         ) : (
           <div className="compare-placeholder">
             {zh
-              ? `已選好 ${items.length} / 2 項。套餐和模型都選定後，這裡顯示並排對比條。`
+              ? `已選好 ${items.length} / 2 項。每項都選定方案與模型後即顯示長條圖。`
               : `${items.length} of 2 items ready. Bars appear once each has a plan and a model.`}
           </div>
         )}

@@ -194,8 +194,8 @@ export function mergeCustomProviders(
       const id = `custom::${provider.id}::${mod.model}`;
       const url = safeHttpUrl(provider.url);
       const sourceZh = url
-        ? `自定義供應商「${provider.name}」報價（使用者本地錄入，未經公開核實）：${url}`
-        : `自定義供應商「${provider.name}」報價（使用者本地錄入，未經公開核實）`;
+        ? `自訂供應商「${provider.name}」報價（使用者自行輸入，未經查核）：${url}`
+        : `自訂供應商「${provider.name}」報價（使用者自行輸入，未經查核）`;
       const sourceEn = url
         ? `Custom provider "${provider.name}" pricing (user-local entry, not publicly verified): ${url}`
         : `Custom provider "${provider.name}" pricing (user-local entry, not publicly verified)`;

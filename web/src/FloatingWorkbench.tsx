@@ -528,8 +528,8 @@ export default memo(function FloatingWorkbench({
     const isZh = lang === "zh";
     if (k === "effort" && v !== "unknown") return effortLabel(v, lang) ?? v;
     if (v === "unknown") return isZh ? "未知" : "Unknown";
-    if (v === "subscription") return isZh ? "訂閱套餐" : "Subscription";
-    if (v === "metered") return isZh ? "按量 API" : "Metered API";
+    if (v === "subscription") return isZh ? "訂閱" : "Subscription";
+    if (v === "metered") return isZh ? "計量 API" : "Metered API";
     if (v === "high") return isZh ? "高" : "High";
     if (v === "medium") return isZh ? "中" : "Medium";
     if (v === "low") return isZh ? "低" : "Low";
@@ -552,8 +552,8 @@ export default memo(function FloatingWorkbench({
   const formatPlanMeta = (p: PlanOptionItem) =>
     p.billing === "metered"
       ? zh
-        ? "按量 API"
-        : "API"
+        ? "計量 API"
+        : "Metered API"
       : p.fee === 0 && p.unmetered
         ? zh
           ? "免費"
@@ -586,8 +586,8 @@ export default memo(function FloatingWorkbench({
             role="button"
             tabIndex={-1}
             className="lg-pill-clear"
-            title={zh ? "清空已選模型" : "Clear selected models"}
-            aria-label={zh ? "清空已選模型" : "Clear selected models"}
+            title={zh ? "清除已選模型" : "Clear selected models"}
+            aria-label={zh ? "清除已選模型" : "Clear selected models"}
             onMouseDown={(e) => e.preventDefault()}
             onClick={(e) => {
               e.stopPropagation();
@@ -613,7 +613,7 @@ export default memo(function FloatingWorkbench({
         <span className="lg-pill-ic">
           <CreditCard size={14} />
         </span>
-        <span className="lg-pill-label">{zh ? "訂閱" : "Plans"}</span>
+        <span className="lg-pill-label">{zh ? "方案" : "Plans"}</span>
         <span className="lg-pill-val">
           {state.plans.length > 0 ? firstPlanName : zh ? "全部" : "All"}
         </span>
@@ -625,8 +625,8 @@ export default memo(function FloatingWorkbench({
             role="button"
             tabIndex={-1}
             className="lg-pill-clear"
-            title={zh ? "清空已選訂閱" : "Clear selected plans"}
-            aria-label={zh ? "清空已選訂閱" : "Clear selected plans"}
+            title={zh ? "清除已選方案" : "Clear selected plans"}
+            aria-label={zh ? "清除已選方案" : "Clear selected plans"}
             onMouseDown={(e) => e.preventDefault()}
             onClick={(e) => {
               e.stopPropagation();
@@ -648,7 +648,7 @@ export default memo(function FloatingWorkbench({
         aria-expanded={openPop === "more"}
         aria-haspopup="dialog"
         onClick={() => togglePop("more")}
-        title={zh ? "計費方式、可信度與評測配置篩選" : "Billing, confidence & benchmark filters"}
+        title={zh ? "計費方式、可信度與評測篩選" : "Billing, confidence & benchmark filters"}
       >
         <span className="lg-pill-ic">
           <FunnelSimple size={14} />
@@ -680,7 +680,7 @@ export default memo(function FloatingWorkbench({
               onChange={(e) => setModelSearch(e.target.value)}
               placeholder={
                 zh
-                  ? "搜尋模型或廠商（如 opus, neon, deepseek）…"
+                  ? "搜尋模型或廠商（如 opus、neon）…"
                   : "Search models or makers (e.g. opus, neon)…"
               }
               aria-label={zh ? "搜尋模型" : "Search models"}
@@ -728,7 +728,7 @@ export default memo(function FloatingWorkbench({
         )}
 
         <div className="lg-columns" style={{ height: 340 }}>
-          <div className="lg-rail" role="tablist" aria-label={zh ? "按模型廠商瀏覽" : "Browse by maker"}>
+          <div className="lg-rail" role="tablist" aria-label={zh ? "依廠商瀏覽" : "Browse by maker"}>
             <button
               type="button"
               role="tab"
@@ -767,7 +767,7 @@ export default memo(function FloatingWorkbench({
               <span>
                 {modelMaker === "all"
                   ? zh
-                    ? `共 ${visibleModels.length} 款模型`
+                    ? `${visibleModels.length} 個模型`
                     : `${visibleModels.length} models`
                   : `${modelMaker} · ${visibleModels.length}`}
               </span>
@@ -780,10 +780,10 @@ export default memo(function FloatingWorkbench({
                   >
                     {allVisibleModelsChecked
                       ? zh
-                        ? "取消當前全選"
+                        ? "取消選取所列"
                         : "Deselect listed"
                       : zh
-                        ? `全選當前 (${visibleModels.length})`
+                        ? `全選所列 (${visibleModels.length})`
                         : `Select listed (${visibleModels.length})`}
                   </button>
                 </div>
@@ -793,7 +793,7 @@ export default memo(function FloatingWorkbench({
             <div className="lg-list" role="listbox" aria-multiselectable="true">
               {visibleModels.length === 0 ? (
                 <div className="gs-empty">
-                  {zh ? "沒有匹配的模型" : "No matching models"}
+                  {zh ? "沒有符合的模型" : "No matching models"}
                 </div>
               ) : (
                 visibleModels.map((m) => {
@@ -804,8 +804,8 @@ export default memo(function FloatingWorkbench({
                       value={m.slug}
                       checked={selectedModelsSet.has(m.slug)}
                       title={m.name}
-                      sub={`${m.maker} · ${m.planCount}${zh ? " 個套餐/渠道" : " plans"}`}
-                      meta={cheapest === 0 ? (zh ? "免費" : "Free") : `${zh ? "最低 " : ""}${price(cheapest)}`}
+                      sub={`${m.maker} · ${m.planCount}${zh ? " 個方案" : " plans"}`}
+                      meta={cheapest === 0 ? (zh ? "免費" : "Free") : `${zh ? "最低 " : "from "}${price(cheapest)}`}
                       icon={<ProviderLogo provider={m.maker} size={20} />}
                       onlyLabel={zh ? "只看" : "Only"}
                       onToggle={toggleModel}
@@ -826,7 +826,7 @@ export default memo(function FloatingWorkbench({
         width={556}
         maxHeight={620}
         alignRight
-        ariaLabel={zh ? "選擇訂閱或套餐" : "Select subscriptions or plans"}
+        ariaLabel={zh ? "選擇方案" : "Select plans"}
         onClose={closePop}
         triggerGroupRef={barRef}
       >
@@ -840,10 +840,10 @@ export default memo(function FloatingWorkbench({
               onChange={(e) => setPlanSearch(e.target.value)}
               placeholder={
                 zh
-                  ? "搜訂閱、套餐或渠道（如 max, pro, opencode）…"
-                  : "Search subscriptions or channels…"
+                  ? "搜尋方案或管道（如 max、pro、opencode）…"
+                  : "Search plans or channels (e.g. max, pro, opencode)…"
               }
-              aria-label={zh ? "搜尋訂閱或套餐" : "Search plans"}
+              aria-label={zh ? "搜尋方案" : "Search plans"}
             />
             {planSearch && (
               <button
@@ -858,11 +858,11 @@ export default memo(function FloatingWorkbench({
           </label>
 
           {state.view !== "allowance" && (
-            <div className="lg-seg" role="group" aria-label={zh ? "計費篩選" : "Billing scope"}>
+            <div className="lg-seg" role="group" aria-label={zh ? "計費方式" : "Billing"}>
               {(
                 [
                   ["all", zh ? "全部" : "All"],
-                  ["subscription", zh ? "訂閱" : "Subs"],
+                  ["subscription", zh ? "訂閱" : "Subscriptions"],
                   ["metered", "API"],
                 ] as const
               ).map(([val, label]) => (
@@ -885,8 +885,8 @@ export default memo(function FloatingWorkbench({
 
         {planBillingScope !== "metered" && (
           <div className="lg-fee-strip">
-            <span className="lg-fee-label">{zh ? "訂閱金額" : "Sub fee"}</span>
-            <div className="lg-seg lg-fee-seg" role="group" aria-label={zh ? "依訂閱月費篩選" : "Filter by subscription fee"}>
+            <span className="lg-fee-label">{zh ? "月費" : "Monthly fee"}</span>
+            <div className="lg-seg lg-fee-seg" role="group" aria-label={zh ? "依月費篩選" : "Filter by monthly fee"}>
               {feeTiers.map((tier) => {
                 const isAll = tier.id === "all";
                 const active = isAll ? planFeeTiers.length === 0 : planFeeTiers.includes(tier.id);
@@ -946,7 +946,7 @@ export default memo(function FloatingWorkbench({
         )}
 
         <div className="lg-columns" style={{ height: 348 }}>
-          <div className="lg-rail" role="tablist" aria-label={zh ? "按訂閱渠道瀏覽" : "Browse by channel"}>
+          <div className="lg-rail" role="tablist" aria-label={zh ? "依管道瀏覽" : "Browse by channel"}>
             <button
               type="button"
               role="tab"
@@ -954,7 +954,7 @@ export default memo(function FloatingWorkbench({
               className={planChannel === "all" ? "lg-rail-btn is-active" : "lg-rail-btn"}
               onClick={() => setPlanChannel("all")}
             >
-              <span className="lg-rail-name">{zh ? "全部渠道" : "All channels"}</span>
+              <span className="lg-rail-name">{zh ? "全部管道" : "All channels"}</span>
               <span className={`lg-rail-count${state.plans.length > 0 ? " has-sel" : ""}`}>
                 {state.plans.length || planCatalog.items.length}
               </span>
@@ -988,7 +988,7 @@ export default memo(function FloatingWorkbench({
               <span>
                 {planChannel === "all"
                   ? zh
-                    ? `共 ${visiblePlans.length} 個套餐`
+                    ? `${visiblePlans.length} 個方案`
                     : `${visiblePlans.length} plans`
                   : `${planChannel} · ${visiblePlans.length}`}
               </span>
@@ -1002,11 +1002,11 @@ export default memo(function FloatingWorkbench({
                     >
                       {visibleSubPlans.every((p) => selectedPlansSet.has(p.plan))
                         ? zh
-                          ? "取消訂閱全選"
-                          : "Deselect subs"
+                          ? "取消全選訂閱"
+                          : "Deselect subscriptions"
                         : zh
                           ? `全選訂閱 (${visibleSubPlans.length})`
-                          : `Select subs (${visibleSubPlans.length})`}
+                          : `Select subscriptions (${visibleSubPlans.length})`}
                     </button>
                   )}
                   <button
@@ -1029,13 +1029,13 @@ export default memo(function FloatingWorkbench({
             <div className="lg-list" role="listbox" aria-multiselectable="true">
               {visiblePlans.length === 0 ? (
                 <div className="gs-empty">
-                  {zh ? "沒有匹配的訂閱或套餐" : "No matching plans"}
+                  {zh ? "沒有符合的方案" : "No matching plans"}
                 </div>
               ) : (
                 <>
                   {visibleSubPlans.length > 0 && visibleApiPlans.length > 0 && (
                     <div className="lg-section-label">
-                      {zh ? `訂閱套餐 (${visibleSubPlans.length})` : `Subscriptions (${visibleSubPlans.length})`}
+                      {zh ? `訂閱 (${visibleSubPlans.length})` : `Subscriptions (${visibleSubPlans.length})`}
                     </div>
                   )}
                   {visibleSubPlans.map((p) => (
@@ -1044,7 +1044,7 @@ export default memo(function FloatingWorkbench({
                       value={p.plan}
                       checked={selectedPlansSet.has(p.plan)}
                       title={p.display}
-                      sub={`${p.channel} · ${p.modelCount}${zh ? " 款模型" : " models"}`}
+                      sub={`${p.channel} · ${p.modelCount}${zh ? " 個模型" : " models"}`}
                       meta={formatPlanMeta(p)}
                       icon={
                         <i
@@ -1059,7 +1059,7 @@ export default memo(function FloatingWorkbench({
                   ))}
                   {visibleSubPlans.length > 0 && visibleApiPlans.length > 0 && (
                     <div className="lg-section-label">
-                      {zh ? `按量計費 API (${visibleApiPlans.length})` : `Metered APIs (${visibleApiPlans.length})`}
+                      {zh ? `計量 API (${visibleApiPlans.length})` : `Metered APIs (${visibleApiPlans.length})`}
                     </div>
                   )}
                   {visibleApiPlans.map((p) => (
@@ -1068,7 +1068,7 @@ export default memo(function FloatingWorkbench({
                       value={p.plan}
                       checked={selectedPlansSet.has(p.plan)}
                       title={p.display}
-                      sub={`${p.channel} · ${p.modelCount}${zh ? " 款模型" : " models"}`}
+                      sub={`${p.channel} · ${p.modelCount}${zh ? " 個模型" : " models"}`}
                       meta={formatPlanMeta(p)}
                       icon={
                         <i
@@ -1096,7 +1096,7 @@ export default memo(function FloatingWorkbench({
         maxHeight={620}
         alignRight
         className="lg-more-pop"
-        ariaLabel={zh ? "更多篩選條件" : "More filters"}
+        ariaLabel={zh ? "更多篩選" : "More filters"}
         onClose={closePop}
         triggerGroupRef={barRef}
       >
@@ -1110,7 +1110,7 @@ export default memo(function FloatingWorkbench({
               checked={state.showSuperseded}
               onChange={(e) => onPatch({ showSuperseded: e.target.checked })}
             />
-            {zh ? "已被同級新模型取代的舊模型" : "Models replaced by a newer one of the same tier"}
+            {zh ? "被同級新模型取代的模型" : "Models replaced by a newer one of the same tier"}
           </label>
           {state.view === "pareto" && (
             <>
@@ -1128,7 +1128,7 @@ export default memo(function FloatingWorkbench({
                   checked={state.labels === "all"}
                   onChange={(e) => onPatch({ labels: e.target.checked ? "all" : "frontier" })}
                 />
-                {zh ? "標出所有點的模型名稱" : "Label every point"}
+                {zh ? "標示所有點" : "Label every point"}
               </label>
             </>
           )}
@@ -1185,7 +1185,7 @@ export default memo(function FloatingWorkbench({
           >
             <CheckSquare size={14} />
             {zh
-              ? `逐點精細勾選 (${selectedCount}/${listedCount})`
+              ? `逐點勾選 (${selectedCount}/${listedCount})`
               : `Exact points (${selectedCount}/${listedCount})`}
           </button>
           {hasAnyFilter && (
@@ -1197,15 +1197,15 @@ export default memo(function FloatingWorkbench({
                 setOpenPop(null);
               }}
             >
-              {zh ? "重置全部" : "Reset all"}
+              {zh ? "全部重設" : "Reset all"}
             </button>
           )}
         </div>
 
         {planBillingScope !== "metered" && (
           <div className="lg-fee-strip">
-            <span className="lg-fee-label">{zh ? "訂閱金額" : "Sub fee"}</span>
-            <div className="lg-seg lg-fee-seg" role="group" aria-label={zh ? "依訂閱月費篩選" : "Filter by subscription fee"}>
+            <span className="lg-fee-label">{zh ? "月費" : "Monthly fee"}</span>
+            <div className="lg-seg lg-fee-seg" role="group" aria-label={zh ? "依月費篩選" : "Filter by monthly fee"}>
               {feeTiers.map((tier) => {
                 const isAll = tier.id === "all";
                 const active = isAll ? planFeeTiers.length === 0 : planFeeTiers.includes(tier.id);

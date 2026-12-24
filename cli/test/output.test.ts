@@ -129,7 +129,7 @@ test("table distinguishes Model, Company, Channel and Plan while rankings never 
   assert.ok(output.stdout.includes("Factory"));
   assert.ok(output.stdout.includes("Droid Max"));
   assert.ok(output.stdout.includes(point.id));
-  assert.ok(output.stdout.includes("$0.03959"));
+  assert.ok(output.stdout.includes("$0.0396"));
   assert.ok(output.stdout.includes("5.052 B"));
   assert.ok(!output.stdout.includes(String(benchmark.score)));
 });
@@ -276,8 +276,8 @@ test("table scores and effort labels follow website table precision while detail
   const b = { ...benchmark, score: 57.6223698102963 };
   const query = result([{ point, benchmark: b }], { command: "query", view: "table", board: b.board });
   const out = renderResult(query, "table").stdout;
-  assert.ok(out.includes("57.62"));
-  assert.ok(!out.includes("57.622"));
+  assert.ok(out.includes("57.6"));
+  assert.ok(!out.includes("57.62"));
   assert.ok(out.includes("Max"));
   assert.ok(out.includes("Medium"));
   const show = result([{ point, benchmarks: [b] }], { command: "show", view: null });
