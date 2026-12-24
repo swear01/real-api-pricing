@@ -164,8 +164,8 @@ export default function ChartSearch({
     const small =
       e.kind === "model"
         ? zh
-          ? `${c.points} 個套餐 · 最低 ${price(c.cheapest)}/MTok · 分數 ${number(c.score, lang)}`
-          : `${c.points} plans · from ${price(c.cheapest)}/MTok · score ${number(c.score, lang)}`
+          ? `${c.points} 個套餐 · 最低 ${price(c.cheapest)}/M tokens · 分數 ${number(c.score, lang)}`
+          : `${c.points} plans · from ${price(c.cheapest)}/M tokens · score ${number(c.score, lang)}`
         : (() => {
             const fee =
               c.row.point.billing === "metered"

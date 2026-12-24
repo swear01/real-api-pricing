@@ -344,7 +344,7 @@ export default function AllowanceCompare({
                   <span className="plan-card-model">{p.model_display}</span>
                   <small>
                     {displayPlan(p.plan, state.lang)} · {price(p.price_usd)}
-                    {zh ? "/月" : "/mo"} · {price(p.real_usd_per_mtok)} / MTok
+                    {zh ? "/月" : "/mo"} · {price(p.real_usd_per_mtok)}/M tokens
                   </small>
                 </span>
                 <span className="plan-card-value">

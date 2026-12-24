@@ -38,16 +38,16 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       </p>
       <p>
         {t(
-          "This is the lowest price you can reach, by using the whole allowance. If you use half of it, your price doubles. Models in one plan share the same allowance, so their token counts are alternatives and cannot be added.",
-          "這是把額度全部用完才有的最低價；只用一半，單價就變兩倍。同一方案的各個模型共用額度，token 數是擇一，不能相加。",
+          "Assumes the whole allowance is used, all of it on that one model.",
+          "以整月額度用滿、且全用在這個模型計算。",
         )}
       </p>
 
       <h2>{t("What counts as a token", "token 怎麼計")}</h2>
       <p>
         {t(
-          "Input, output and cache reads count equally. Plans that give dollars or credits have to be converted to tokens, and that depends on how much is read from cache. Every plan of a kind uses the same mix so that they compare fairly; it is a yardstick, not anyone's actual usage.",
-          "輸入、輸出和快取讀取都算 token。有些方案給的是美元或點數，要換算成 token，結果取決於快取命中的比例，所以同一類方案一律用相同比例換算。它是共同的尺，不代表任何人的實際用量。",
+          "Input, output and cache reads count 1:1. Plans that give dollars or credits are converted with the fixed mixes below. Separate cache-write fees are only included for Claude, so other converted allowances may be slightly high.",
+          "輸入、輸出與快取讀取以 1:1 計入總量。給美元或點數的方案，依下表的固定比例折算成 token。只有 Claude 計入快取寫入費，其他方案折算出的額度可能略高。",
         )}
       </p>
       <table>
@@ -110,8 +110,8 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       <h2>{t("Capability scores", "能力分數")}</h2>
       <p>
         {t(
-          "Scores come from independent leaderboards. Each board uses a single snapshot, and benchmark versions are never mixed. A model shows its best configuration unless you filter by reasoning effort. Boards do not test a subscription itself, and a missing score stays missing.",
-          "分數取自獨立榜單，每張榜只用一份快照，不混用不同版本。沒有篩選思考強度時，取該模型分數最高的設定。榜單測的不是訂閱方案本身；沒有分數的就留空。",
+          "Benchmark versions are never mixed within a board. Unless you filter by reasoning effort, a model shows its best configuration.",
+          "同一張榜不混用不同版本。沒有篩選思考強度時，取該模型分數最高的設定。",
         )}
       </p>
       <table>
@@ -137,13 +137,6 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
         </tbody>
       </table>
 
-      <h2>{t("Limitations", "限制")}</h2>
-      <p>
-        {t(
-          "Most allowances are not published, so many are estimates and vendors can change them without notice. Outside Claude, separate cache-write fees are not modelled, which can overstate allowances. Models also split the same text into different numbers of tokens; this is not corrected.",
-          "多數廠商不公布額度，所以很多數字是推估，廠商也可能不經通知就調整。除了 Claude，另收的快取寫入費沒有計入，額度可能高估。各模型切分 token 的方式不同，這裡沒有校正。",
-        )}
-      </p>
       <p className="method-meta">
         1 USD = {c.usdPerCny} CNY（{c.exchangeRate.date}，
         <a href={c.exchangeRate.source} target="_blank" rel="noreferrer">

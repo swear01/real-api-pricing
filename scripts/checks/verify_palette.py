@@ -70,6 +70,11 @@ def main() -> None:
             errors.append(f"alias {alias!r} points to unknown channel {target!r}")
     present = [c for c in channels if c in COLORS]
     pairs = sorted((delta_e(COLORS[a], COLORS[b]), a, b) for a, b in itertools.combinations(present, 2))
+    # 黑色渠道在深色背景显示为近白（web/src/palette.ts dotColors），也要与其他渠道分得开。
+    for ink in (c for c in present if lab(COLORS[c])[0] < 20):
+        for c in present:
+            if c != ink and (d := delta_e("#E6E8EB", COLORS[c])) < MIN_DELTA_E:
+                errors.append(f"{ink} (white on dark) vs {c} {COLORS[c]}: ΔE2000 {d:.1f} < {MIN_DELTA_E}")
     for d, a, b in pairs:
         floor = BRAND_PAIRS.get(f"{a}|{b}", BRAND_PAIRS.get(f"{b}|{a}", MIN_DELTA_E))
         if d < floor:

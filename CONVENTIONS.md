@@ -68,7 +68,7 @@
 - 免费档不画（对数轴画不了）；Y 轴没分的模型不画，但要在输出里列出来。
 - 每张榜单一张图，标题写清榜单名和快照日期；不同榜单的分数不混合。
 - 公开 README 和 charts 默认使用全量图；精选图只作内部对照，不作为默认公开视图。
-- **配色**：盡量用各品牌的原色。同色系太接近的渠道調整明度或色調（例如 Kimi 用亮藍、GLM 用淺藍、Factory 用淺橘）；SpaceXAI 為黑色，深色背景時顯示為白色，2026-08 併入的 Cursor 方案也算在這個渠道。前沿線用近黑色。具體色值只在 [`config/channel-colors.json`](config/channel-colors.json) 維護（網站與全部 Python 圖共用），同檔 `channels` 陣列也是唯一的 id 前綴 → 渠道映射。改色後跑 `scripts/checks/verify_palette.py`：資料中出現的渠道兩兩 CIEDE2000 色差須 ≥ 15，品牌原色本來就接近的例外登記在 `brandPairs`。
+- **配色**：主要幾家各佔一個色系：OpenAI 黑色（深色背景時顯示為白色）、Anthropic 陶土橘、Google 綠、SpaceXAI（Grok 與 2026-08 併入的 Cursor）淺藍、DeepSeek 深藍、GLM 黃、MiniMax 桃紅、Qwen 紫。其他渠道避開這些色系，並在深淺兩種背景上都看得清楚。點的顏色代表渠道，不代表模型：DeepSeek 沒有訂閱方案，深藍只用在它的官方 API；別家方案裡的 DeepSeek 模型用該渠道的顏色。前沿線用近黑色。具體色值只在 [`config/channel-colors.json`](config/channel-colors.json) 維護（網站與全部 Python 圖共用），同檔 `channels` 陣列也是唯一的 id 前綴 → 渠道映射。改色後跑 `scripts/checks/verify_palette.py`：資料中出現的渠道兩兩 CIEDE2000 色差須 ≥ 15，品牌原色本來就接近的例外登記在 `brandPairs`。
 - **单价精度**：`real_usd_per_mtok` 存 8 位有效数字，排序与前沿判定都用原值；图表、排名、表格按至多 5 位小数的短格式显示，网页详情弹窗显示 6 位有效数字完整值。不要为了显示好看在数据里截短单价。
 - **额度/单价总览**：双栏对数轴，不分量级面板；中文额度用"亿"，英文用 billion；每行数值旁加渠道缩写，图例置顶。
 - **按榜前沿精简版**：从全量订阅/API（含不计额度的 ≈$0 促销点，与帕累托图一致）中按"单价越低、分数越高"筛选，至少一项严格更好才算支配；同价同分的不同套餐都保留。

@@ -681,7 +681,7 @@ export default function Chart({
   const zeroX = zeroGroup ? zeroGroup.plotPrice : null;
 
   const board = data.boards[state.board];
-  const xTitle = zh ? "真實單價 · 美元 / 百萬 token（對數）" : "Real price · USD per million tokens (log scale)";
+  const xTitle = zh ? "真實單價（$/M tokens）" : "Real price ($/M tokens)";
   const cheaper = zh ? "更便宜 →" : "Cheaper →";
   const unmetered = zh ? "不計額度" : "unmetered";
   const markable = useMemo(
@@ -907,7 +907,7 @@ export default function Chart({
         const keyRows = cards.map((g, i) => ({
           n: i + 1,
           color: color(g.rows[0].point),
-          text: `${[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")} · ${price(g.price)} / MTok${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${number(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
+          text: `${[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")} · ${price(g.price)}/M tokens${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${number(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
         }));
         const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const m = marginsFor(base.view, plotH, state.lang, false);
@@ -1077,7 +1077,7 @@ export default function Chart({
             <div className="hover-stats">
               <span>
                 <small>{zh ? "真實單價" : "Real price"}</small>
-                {price(hoverGroup.price)} <i>/ MTok</i>
+                {price(hoverGroup.price)} <i>/M tokens</i>
                 {hoverGroup.price === 0 && <i> · {unmeteredNote(hoverPoint, state.lang)}</i>}
               </span>
               <span>
@@ -1103,7 +1103,7 @@ export default function Chart({
             <tr>
               <th>{zh ? "前沿模型" : "Frontier model"}</th>
               <th>{zh ? "最便宜的方案" : "Cheapest plan"}</th>
-              <th className="numeric">USD / MTok</th>
+              <th className="numeric">$/M tokens</th>
               <th className="numeric">{zh ? "分數" : "Score"}</th>
             </tr>
           </thead>
@@ -1128,8 +1128,12 @@ export default function Chart({
                     </button>
                   </th>
                   <td>
-                    <i className="vendor-dot" style={{ background: dotColors(color(p), dark).fill }} />
-                    {[...new Set(g.rows.map((r) => displayPlan(r.point.plan, state.lang)))].join(" / ")}
+                    {[...new Map(g.rows.map((r) => [r.point.plan, r.point])).values()].map((q) => (
+                      <div key={q.plan}>
+                        <i className="vendor-dot" style={{ background: dotColors(color(q), dark).fill }} />
+                        {displayPlan(q.plan, state.lang)}
+                      </div>
+                    ))}
                   </td>
                   <td className="numeric">
                     {price(g.price)}

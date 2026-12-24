@@ -240,7 +240,7 @@ export default memo(function SelectionCompareBar({
                 <strong>{p.model_display}</strong>
                 <small>
                   {displayPlan(p.plan, lang)} · {price(p.price_usd)}
-                  {zh ? "/月" : "/mo"} · {price(p.real_usd_per_mtok)}/MTok
+                  {zh ? "/月" : "/mo"} · {price(p.real_usd_per_mtok)}/M tokens
                 </small>
               </span>
               <span className="inline-cmp-stat">

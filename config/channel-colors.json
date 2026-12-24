@@ -1,26 +1,26 @@
 {
   "_comment": "Single source of channel colours for the website and every Python chart. Brand colours where possible (CONVENTIONS.md §5); brands without a hue of their own, or too close to another, get a separable tint (scripts/checks/verify_palette.py enforces the minimum CIEDE2000 distance). Keys are access channels; aliases map legacy script keys. The channels array is also the single ordered point/plan id-prefix → channel map shared by every script.",
   "colors": {
-    "OpenAI": "#10A37F",
+    "OpenAI": "#101010",
     "Anthropic": "#D97757",
-    "SpaceXAI": "#101010",
-    "Kimi": "#2FA4FF",
-    "Zhipu": "#A9BCFF",
+    "SpaceXAI": "#6EC1FF",
+    "Kimi": "#8C8117",
+    "Zhipu": "#FFC21A",
     "MiniMax": "#E8286E",
-    "Alibaba": "#9B3DFF",
-    "OpenCode": "#8C7B6B",
-    "Command Code": "#D9A8FA",
-    "Ollama": "#FC8EA7",
-    "DeepSeek": "#4D6BFE",
-    "Google": "#FBBC04",
+    "Alibaba": "#CC42FB",
+    "OpenCode": "#7A563F",
+    "Command Code": "#D3A8F8",
+    "Ollama": "#FCA0B2",
+    "DeepSeek": "#2F4BFF",
+    "Google": "#34A853",
     "Xiaomi": "#FF6900",
-    "Tencent": "#0052D9",
-    "Volcengine": "#00B8D9",
-    "Synthetic": "#C9D65B",
+    "Tencent": "#1180D1",
+    "Volcengine": "#31726B",
+    "Synthetic": "#CBFE56",
     "StepFun": "#00F4E5",
-    "Devin": "#A1A1AA",
-    "Factory": "#FFC39B",
-    "OpenDesign": "#1F7A8C"
+    "Devin": "#8D8D93",
+    "Factory": "#FDC5A0",
+    "OpenDesign": "#8E4C83"
   },
   "aliases": {
     "Claude": "Anthropic",
@@ -28,8 +28,7 @@
     "Gemini": "Google"
   },
   "brandPairs": {
-    "Anthropic|Xiaomi": 11,
-    "DeepSeek|Tencent": 10
+    "Anthropic|Xiaomi": 11
   },
   "channels": [
     ["chatgpt", "OpenAI"],

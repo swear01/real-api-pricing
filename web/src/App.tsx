@@ -808,6 +808,7 @@ function Explorer({
           <a
             className="brand"
             href="#"
+            aria-label="Real API Pricing"
             onClick={(e) => {
               e.preventDefault();
               patch({ view: "pareto" });
@@ -831,13 +832,6 @@ function Explorer({
                 </span>
               </button>
             ))}
-            <button
-              className={state.view === "method" ? "nav-link current" : "nav-link"}
-              aria-current={state.view === "method" ? "page" : undefined}
-              onClick={() => patch({ view: "method" })}
-            >
-              {t("Method", "計算方法")}
-            </button>
           </nav>
           <div className="header-actions">
             <button
@@ -1203,7 +1197,7 @@ function Explorer({
                             <th className="row-number">#</th>
                             {sortHead("model", "Model", "模型")}
                             {sortHead("plan", "Plan · channel", "套餐 · 渠道")}
-                            {sortHead("price", "Real price / MTok", "真實單價 / MTok", true)}
+                            {sortHead("price", "Real price ($/M tokens)", "真實單價（$/M tokens）", true)}
                             {sortHead("fee", "Monthly fee", "訂閱月費", true)}
                             {sortHead("allowance", "Monthly tokens", "月 token", true)}
                             {sortHead("score", "Score", "分數", true)}
@@ -1283,6 +1277,9 @@ function Explorer({
             {t("plan and model combinations", "個方案與模型組合")}
           </span>
           <nav aria-label={t("Footer", "頁尾")}>
+            <a href={`#lang=${state.lang}&view=method`} target="_blank" rel="noreferrer">
+              {t("How prices are calculated", "計算方法")}
+            </a>
             <a href={`${REPO}/blob/main/SOURCES.md`} target="_blank" rel="noreferrer">
               {t("Sources", "資料來源")}
             </a>
@@ -1424,7 +1421,7 @@ function Explorer({
                                         {displayPlan(p.plan, state.lang)}
                                       </span>
                                       <small>
-                                        {price(p.real_usd_per_mtok)} / MTok
+                                        {price(p.real_usd_per_mtok)}/M tokens
                                       </small>
                                     </label>
                                   ))}
@@ -1678,8 +1675,8 @@ function Details({
             <p className={adjustable ? "detail-cache-note is-adjusted" : "detail-cache-note"}>
               {adjustable && scale !== null
                 ? zh
-                  ? `自定義快取命中率 ${Math.round(cacheRate * 100)}%：單價為預設口徑的 ${number(scale, "zh", 2)}×（原 ${priceExact(basePoint.real_usd_per_mtok)}/MTok${basePoint.monthly_yi !== null ? ` · 原月額度 ${allowance(basePoint, "zh")}` : ""}）`
-                  : `Custom ${Math.round(cacheRate * 100)}% cache hit rate: ${number(scale, "en", 2)}× default unit price (adopted ${priceExact(basePoint.real_usd_per_mtok)}/MTok${basePoint.monthly_yi !== null ? ` · adopted ${allowance(basePoint, "en")}` : ""})`
+                  ? `自定義快取命中率 ${Math.round(cacheRate * 100)}%：單價為預設口徑的 ${number(scale, "zh", 2)}×（原 ${priceExact(basePoint.real_usd_per_mtok)}/M tokens${basePoint.monthly_yi !== null ? ` · 原月額度 ${allowance(basePoint, "zh")}` : ""}）`
+                  : `Custom ${Math.round(cacheRate * 100)}% cache hit rate: ${number(scale, "en", 2)}× default unit price (adopted ${priceExact(basePoint.real_usd_per_mtok)}/M tokens${basePoint.monthly_yi !== null ? ` · adopted ${allowance(basePoint, "en")}` : ""})`
                 : zh
                   ? "此項為未折算 raw 口徑、不計額度或缺少三段標價，未隨自定義快取命中率重算。"
                   : "Unchanged by custom cache hit rate (raw measured, unmetered, or missing 3-tier list prices)."}
@@ -1687,7 +1684,7 @@ function Details({
           )}
           <div className="detail-metrics">
             <div>
-              <small>{t("Real price / MTok", "真實單價 / MTok")}</small>
+              <small>{t("Real price ($/M tokens)", "真實單價（$/M tokens）")}</small>
               <strong>{priceExact(p.real_usd_per_mtok)}</strong>
             </div>
             <div>
@@ -1724,7 +1721,7 @@ function Details({
             ) : isUnmetered(p) ? (
               <>
                 {price(p.price_usd)} {t("/ month", "/ 月")} ÷{" "}
-                {t("unbounded usage", "無界可用量")} → ≈$0 / MTok ·{" "}
+                {t("unbounded usage", "無界可用量")} → ≈$0/M tokens ·{" "}
                 {unmeteredNote(p, lang)} ·{" "}
                 {t(
                   "promotional price, not a permanent allowance",
@@ -1736,7 +1733,7 @@ function Details({
                 {price(p.price_usd)} {t("/ month", "/ 月")}
                 {p.currency === "CNY" ? ` (¥${p.original_price})` : ""} ÷{" "}
                 {number(p.monthly_tokens, lang, 0)} tokens × 1,000,000 ≈{" "}
-                {priceExact(p.real_usd_per_mtok)} / MTok
+                {priceExact(p.real_usd_per_mtok)}/M tokens
               </>
             )}
           </div>
@@ -1751,8 +1748,8 @@ function Details({
                   {listPriceLine(p, lang)}
                   {p.list_blended_usd_per_mtok != null &&
                     t(
-                      ` · ${cacheRate !== null && adjustable ? "custom-load" : "standard-load"} blended ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
-                      `；${cacheRate !== null && adjustable ? "自定義負載" : "標準負載"}加權 ≈ ${price(p.list_blended_usd_per_mtok)}/MTok`,
+                      ` · ${cacheRate !== null && adjustable ? "custom-load" : "standard-load"} blended ≈ ${price(p.list_blended_usd_per_mtok)}/M tokens`,
+                      `；${cacheRate !== null && adjustable ? "自定義負載" : "標準負載"}加權 ≈ ${price(p.list_blended_usd_per_mtok)}/M tokens`,
                     )}
                 </p>
               ) : null}

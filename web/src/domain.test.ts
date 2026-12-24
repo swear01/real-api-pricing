@@ -1070,9 +1070,9 @@ test("CSV escapes formula-like text and embedded quotes without changing numeric
 });
 test("colorAlpha renders a channel colour at the requested alpha", () => {
   const p = { ...data.points[0], channel: "SpaceXAI" };
-  assert.equal(color(p), "#101010");
-  assert.equal(colorAlpha(p, 0.3), "rgba(16, 16, 16, 0.3)");
-  assert.equal(colorAlpha(p, 0.45), "rgba(16, 16, 16, 0.45)");
+  assert.equal(color(p), "#6EC1FF");
+  assert.equal(colorAlpha(p, 0.3), "rgba(110, 193, 255, 0.3)");
+  assert.equal(colorAlpha(p, 0.45), "rgba(110, 193, 255, 0.45)");
   // Unknown channels fall back to color()'s default hex without crashing.
   assert.equal(
     colorAlpha({ ...data.points[0], channel: "NoSuchChannel" }, 0.3),

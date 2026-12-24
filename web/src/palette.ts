@@ -35,8 +35,8 @@ export function readableInk(background: string): string {
 
 /**
  * Scatter dot fill + outline. Light mode outlines each dot in a darker shade
- * of its own hue so pale channels (StepFun, Cursor, the pastel tints) stay
- * legible on white; dark mode lifts the outline instead. Zhipu's black turns
+ * of its own hue so pale channels (StepFun, the pastel tints) stay
+ * legible on white; dark mode lifts the outline instead. OpenAI's black turns
  * to ink-white on a dark surface, its natural inverse.
  */
 export function dotColors(color: string, dark: boolean) {

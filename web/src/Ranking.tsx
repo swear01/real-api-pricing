@@ -258,7 +258,7 @@ export default memo(function Ranking({
     isPrice
       ? price(value(r)) + (value(r) === 0 ? " · " + unmeteredNote(r.point, state.lang) : "")
       : allowance(r.point, state.lang);
-  const unit = isPrice ? "USD / MTok" : zh ? "token / 月" : "tokens / month";
+  const unit = isPrice ? "$/M tokens" : zh ? "token / 月" : "tokens / month";
   const heading = isPrice
     ? zh
       ? "真實單價排名"
