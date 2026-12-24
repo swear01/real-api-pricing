@@ -130,7 +130,7 @@ test("table distinguishes Model, Company, Channel and Plan while rankings never 
   assert.ok(output.stdout.includes("Droid Max"));
   assert.ok(output.stdout.includes(point.id));
   assert.ok(output.stdout.includes("$0.0396"));
-  assert.ok(output.stdout.includes("5.052 B"));
+  assert.ok(output.stdout.includes("5.1 B"));
   assert.ok(!output.stdout.includes(String(benchmark.score)));
 });
 
