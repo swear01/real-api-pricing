@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { CaretDown, CaretUp, ChartScatter, FunnelSimple, Scales, X } from "@phosphor-icons/react";
 import type { Lang, Point, Row, View } from "./types";
 import { BrandMarks } from "./ProviderLogo";
@@ -54,14 +54,8 @@ export default memo(function SelectionCompareBar({
   const dark = useTheme() === "dark";
   const [expanded, setExpanded] = useState(true);
   const [zoom, setZoom] = useState(true);
-  const defaultMode: CompareMode =
-    view === "allowance" ? "allowance" : view === "table" ? "matrix" : "price";
-  const [mode, setMode] = useState<CompareMode>(defaultMode);
+  const [mode, setMode] = useState<CompareMode>("matrix");
   const [plotW, setPlotW] = useState(0);
-
-  useEffect(() => {
-    setMode(view === "allowance" ? "allowance" : view === "table" ? "matrix" : "price");
-  }, [view]);
 
   const plotRef = useCallback((el: HTMLDivElement | null) => {
     if (!el) {
@@ -348,47 +342,53 @@ export default memo(function SelectionCompareBar({
     const scores = items.map((x) => x.row.score).filter((v): v is number => v !== null);
     const bestScore = scores.length ? Math.max(...scores) : null;
 
+    const best = (hit: boolean) => (hit ? "is-best" : undefined);
+
     return (
       <div className="dock-body">
-        <div className="inline-cmp-matrix">
-          {items.map(({ p, row, fill }) => (
-            <button
-              type="button"
-              key={p.id}
-              className="inline-cmp-card"
-              onClick={() => onSelect([row])}
-            >
-              <div className="inline-cmp-card-head">
-                <BrandMarks point={p} size={22} />
-                <span>
-                  <strong>{p.model_display}</strong>
-                  <small>
-                    <i className="vendor-dot" style={{ background: fill }} />
-                    {displayPlan(p.plan, lang)}
-                  </small>
-                </span>
-              </div>
-              <dl className="inline-cmp-card-metrics">
-                <div className={bestPrice !== null && p.real_usd_per_mtok === bestPrice ? "is-best" : undefined}>
-                  <dt>{zh ? "真實單價" : "Real price"}</dt>
-                  <dd>{price(p.real_usd_per_mtok)}</dd>
-                </div>
-                <div>
-                  <dt>{zh ? "月費" : "Monthly fee"}</dt>
-                  <dd>{p.billing === "metered" ? (zh ? "按量" : "Metered") : price(p.price_usd)}</dd>
-                </div>
-                <div className={bestAllowance !== null && p.monthly_yi === bestAllowance ? "is-best" : undefined}>
-                  <dt>{zh ? "月額度" : "Allowance"}</dt>
-                  <dd>{allowance(p, lang)}</dd>
-                </div>
-                <div className={bestScore !== null && row.score === bestScore ? "is-best" : undefined}>
-                  <dt>{zh ? "榜單分數" : "Score"}</dt>
-                  <dd>{number(row.score, lang, 2)}</dd>
-                </div>
-              </dl>
-            </button>
-          ))}
-        </div>
+        <table className="cmp-table">
+          <thead>
+            <tr>
+              <th scope="col">{zh ? "模型 · 方案" : "Model · plan"}</th>
+              <th scope="col">{zh ? "真實單價" : "Real price"}</th>
+              <th scope="col" className="cmp-fee">{zh ? "月費" : "Fee"}</th>
+              <th scope="col">{zh ? "月額度" : "Allowance"}</th>
+              <th scope="col">{zh ? "分數" : "Score"}</th>
+              <th scope="col" aria-label={zh ? "移出" : "Remove"} />
+            </tr>
+          </thead>
+          <tbody>
+            {items.map(({ p, row, fill }) => (
+              <tr key={p.id}>
+                <th scope="row">
+                  <button type="button" className="cmp-open" onClick={() => onSelect([row])}>
+                    <strong>{p.model_display}</strong>
+                    <small>
+                      <i className="vendor-dot" style={{ background: fill }} />
+                      {displayPlan(p.plan, lang)}
+                    </small>
+                  </button>
+                </th>
+                <td className={best(p.real_usd_per_mtok === bestPrice)}>{price(p.real_usd_per_mtok)}</td>
+                <td className="cmp-fee">
+                  {p.billing === "metered" ? (zh ? "按量" : "Metered") : price(p.price_usd)}
+                </td>
+                <td className={best(bestAllowance !== null && p.monthly_yi === bestAllowance)}>{allowance(p, lang)}</td>
+                <td className={best(bestScore !== null && row.score === bestScore)}>{number(row.score, lang, 2)}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="cmp-remove"
+                    aria-label={zh ? `移出 ${p.model_display}` : `Remove ${p.model_display}`}
+                    onClick={() => onRemove(p.id)}
+                  >
+                    <X size={12} weight="bold" />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     );
   };
@@ -404,6 +404,7 @@ export default memo(function SelectionCompareBar({
             <Scales size={15} weight="duotone" />
             {zh ? `對比臺 (${items.length})` : `Compare (${items.length})`}
           </span>
+          {!(canCompare && expanded && activeMode === "matrix") && (
           <div className="pick-bar-pills">
             {items.map(({ p, fill }) => (
               <span key={p.id} className="pick-pill">
@@ -421,6 +422,7 @@ export default memo(function SelectionCompareBar({
               </span>
             ))}
           </div>
+          )}
           {!canCompare && (
             <span className="dock-hint">
               {zh ? "再勾選 1 項即可展開並排對比" : "Pick 1 more row to compare side by side"}
@@ -430,6 +432,13 @@ export default memo(function SelectionCompareBar({
         <div className="dock-actions">
           {canCompare && expanded && (
             <div className="segmented dock-mode-switch" role="group" aria-label={zh ? "對比維度" : "Compare metric"}>
+              <button
+                type="button"
+                aria-pressed={activeMode === "matrix"}
+                onClick={() => setMode("matrix")}
+              >
+                {zh ? "總覽" : "Overview"}
+              </button>
               <button
                 type="button"
                 aria-pressed={activeMode === "price"}
@@ -446,13 +455,6 @@ export default memo(function SelectionCompareBar({
                   {zh ? "比月額度" : "Allowance"}
                 </button>
               )}
-              <button
-                type="button"
-                aria-pressed={activeMode === "matrix"}
-                onClick={() => setMode("matrix")}
-              >
-                {zh ? "多維卡片" : "Overview"}
-              </button>
             </div>
           )}
           {view !== "pareto" && (

@@ -1399,22 +1399,17 @@ input[type="search"]::-webkit-search-cancel-button {
   border-color: var(--ink-2);
 }
 
-/* Floating bottom Liquid-Glass Comparison Dock */
+/* Comparison dock: a full-width strip along the bottom edge */
 .compare-dock {
   position: fixed;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
+  inset: auto 0 0;
   z-index: var(--z-dock);
-  width: min(1040px, calc(100vw - 32px));
   max-height: min(60dvh, 450px);
   display: flex;
   flex-direction: column;
-  padding: 11px 16px;
-  border: 1px solid var(--lg-border);
-  border-radius: 2px;
-  background: var(--lg-bg);
-  box-shadow: var(--lg-shadow);
+  padding: 12px max(16px, calc((100vw - 1160px) / 2));
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
   animation: dock-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .page:has(.compare-dock) .ranking-scroll,
@@ -1424,7 +1419,7 @@ input[type="search"]::-webkit-search-cancel-button {
 @keyframes dock-in {
   from {
     opacity: 0;
-    transform: translate(-50%, 14px);
+    transform: translateY(14px);
   }
 }
 .dock-head {
@@ -1555,7 +1550,7 @@ input[type="search"]::-webkit-search-cancel-button {
   min-height: 29px;
   padding: 4px 10px;
   border-color: var(--line-2);
-  background: var(--surface);
+  background: none;
   color: var(--ink-2);
   font-size: 12.5px;
   gap: 5px;
@@ -1720,67 +1715,83 @@ input[type="search"]::-webkit-search-cancel-button {
 .inline-cmp-price-val small {
   font-size: 11.5px;
 }
-.inline-cmp-matrix {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
-}
-.inline-cmp-card {
+.cmp-table {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-s);
-  background: var(--surface);
-  text-align: left;
-  font-weight: 400;
-}
-.inline-cmp-card:hover {
-  background: var(--surface-2);
-  border-color: var(--line-strong);
-}
-.inline-cmp-card-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.inline-cmp-card-head > span {
-  min-width: 0;
-}
-.inline-cmp-card-head strong {
-  display: block;
+  border-collapse: collapse;
   font-size: 13px;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.inline-cmp-card-head small {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-}
-.inline-cmp-card-metrics {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 10px;
   font-variant-numeric: tabular-nums;
 }
-.inline-cmp-card-metrics dt {
-  color: var(--muted);
-  font-size: 11px;
+.cmp-table th,
+.cmp-table td {
+  padding: 8px 0 8px 16px;
+  text-align: right;
+  font-weight: 400;
+  white-space: nowrap;
 }
-.inline-cmp-card-metrics dd {
-  font-size: 13.5px;
+.cmp-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+.cmp-table thead th {
+  padding-block: 4px;
+  color: var(--faint);
+  font-size: 12px;
+}
+.cmp-table tbody tr {
+  border-top: 1px solid var(--line-2);
+}
+.cmp-table .is-best {
+  color: var(--accent);
   font-weight: 600;
 }
-.inline-cmp-card-metrics .is-best dd {
-  color: var(--accent);
+.cmp-table td:last-child,
+.cmp-table thead th:last-child {
+  width: 24px;
+  padding-left: 8px;
+}
+.cmp-open {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cmp-open strong {
+  font-weight: 600;
+}
+.cmp-open small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+.cmp-open:hover strong {
+  text-decoration: underline;
+}
+.cmp-remove {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+}
+.cmp-remove:hover {
+  color: var(--ink);
+}
+@media (max-width: 640px) {
+  .cmp-table th,
+  .cmp-table td {
+    padding-left: 10px;
+  }
+  .cmp-fee {
+    display: none;
+  }
 }
 .rank-number {
   color: var(--faint);
@@ -3026,11 +3037,6 @@ tbody tr.sentinel-row {
 .formula,
 .basis {
   margin-top: 14px;
-}
-.basis {
-  margin-top: 8px;
-  background: var(--surface-2);
-  border: 1px solid var(--line-2);
 }
 .basis small {
   font-weight: 600;
