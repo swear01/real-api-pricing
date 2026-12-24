@@ -28,7 +28,7 @@ export interface Point {
   /** ISO date when a promotional unmetered period ends, if any. */
   promo_until?: string | null;
   list_blended_usd_per_mtok: number | null;
-  /** Quota basis: which workload the capacity assumes — "standard" | "anthropic" | "gemini" | "lowCache" | "measured". */
+  /** Quota basis: which workload the capacity assumes — "standard" | "anthropic" | "gemini" | "geminiHelium" | "lowCache" | "measured". */
   workload?: string;
   /** Plan generation tag for legacy plans, e.g. "v2" on GLM existing-customer tiers. */
   plan_gen?: string;
@@ -40,6 +40,8 @@ export interface Point {
   data_date_from?: string | null;
   /** Official metered API list prices per MTok in the vendor's own currency. */
   list_price?: { cached: number; input: number; output: number; currency: string } | null;
+  /** Newest same-tier successor; such points are hidden unless showSuperseded is on. */
+  superseded_by?: string | null;
   source: string;
   note: string;
   decision_note: string;
@@ -106,6 +108,7 @@ export interface SiteData {
     standardTokenMix: { cache: number; input: number; output: number };
     lowCacheTokenMix: { cache: number; input: number; output: number };
     geminiTokenMix?: { cache: number; input: number; output: number };
+    geminiHeliumTokenMix?: { cache: number; input: number; output: number };
     anthropicTokenMix: { cache: number; cacheWrite: number; output: number };
   };
 }
@@ -150,6 +153,8 @@ export interface State {
   modes: string[];
   configuration: "all" | "summary";
   frontier: boolean;
+  /** Also show models replaced by a newer model of the same tier. */
+  showSuperseded: boolean;
   labels: "frontier" | "all" | "none";
   /** Chart search query: live-marks every matching point. */
   find: string;

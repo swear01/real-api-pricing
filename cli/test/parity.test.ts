@@ -31,7 +31,7 @@ function query(args: string[], cwd = root): Result<QueryRow> {
 
 function website(view: "price" | "allowance" | "table", options: Partial<State> = {}, dataset = data): Row[] {
   const state: State = {
-    ...defaultState(), view, frontier: false, sort: view === "allowance" ? "allowance" : "price",
+    ...defaultState(), showSuperseded: true, view, frontier: false, sort: view === "allowance" ? "allowance" : "price",
     direction: view === "allowance" ? "desc" : "asc", ...options,
   };
   return tableRows(rowsFor(dataset, state), state);
@@ -43,7 +43,7 @@ function pointIds(result: Result<QueryRow>) {
 
 for (const view of ["price", "allowance"] as const) {
   test(`${view} reproduces the requested Anthropic website link in exact ranking order`, () => {
-    const { state, warning } = restore(`#lang=en&view=${view}&vendors=Anthropic`, data);
+    const { state, warning } = restore(`#lang=en&view=${view}&vendors=Anthropic&old=1`, data);
     assert.equal(warning, false);
     // Ranking components set the view's fixed sort before calling tableRows.
     state.sort = view === "price" ? "price" : "allowance";

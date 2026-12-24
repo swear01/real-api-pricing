@@ -69,6 +69,8 @@ import {
   number,
   options,
   pareto,
+  PLAN_SLOT,
+  planKey,
   pointMappingsIndex,
   price,
   priceExact,
@@ -523,7 +525,7 @@ function Explorer({
     return () => clearTimeout(timer);
   }, [toast]);
   const {
-    board, harness, effort, modes, configuration, view, selected,
+    board, harness, effort, modes, configuration, view, selected, showSuperseded,
     models: selectedModels, vendors, channels, plans, billing, confidence, feeBand,
   } = state;
   // Pre-index the 2,469 benchmark mappings once per board/config change so
@@ -536,7 +538,7 @@ function Explorer({
     () => rowsFor(activeData, state, indexedMappings),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeData, indexedMappings, view, selected,
-      selectedModels, vendors, channels, plans, billing, confidence, feeBand],
+      selectedModels, vendors, channels, plans, billing, confidence, feeBand, showSuperseded],
   );
   const shown = useMemo(
     () => tableRows(rows, state),
@@ -554,13 +556,22 @@ function Explorer({
   const pts = useMemo(
     () => visiblePoints(activeData, state),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeData, view, selected, selectedModels, vendors, channels, plans, billing, confidence, feeBand],
+    [activeData, view, selected, selectedModels, vendors, channels, plans, billing, confidence, feeBand, showSuperseded],
   );
   const axis = useMemo(() => barAxis(activeData, view), [activeData, view]);
-  const allowancePoints = useMemo(
-    () => activeData.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null),
-    [activeData],
-  );
+  const allowancePoints = useMemo(() => {
+    const listed = activeData.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null);
+    const current = new Set(listed.filter((p) => !p.superseded_by).map(planKey));
+    return listed.filter(
+      (p) =>
+        showSuperseded ||
+        !p.superseded_by ||
+        state.cards.includes(p.id) ||
+        state.compare.includes(p.id) ||
+        // A shared plan slot stays usable when the plan only has old models.
+        (!current.has(planKey(p)) && state.compare.includes(PLAN_SLOT + planKey(p))),
+    );
+  }, [activeData, showSuperseded, state.cards, state.compare]);
   // Only slots with both a plan and a model count as compared items.
   const completeCompare = state.compare.filter((v) =>
     allowancePoints.some((p) => p.id === v),
@@ -580,7 +591,7 @@ function Explorer({
       counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, view, selected, selectedModels, vendors, plans, billing, confidence, feeBand]);
+  }, [data, view, selected, selectedModels, vendors, plans, billing, confidence, feeBand, showSuperseded]);
   const opts = useMemo(() => options(data), [data]);
   const selectedIds = useMemo(
     () => new Set(state.selected ?? data.points.map((p) => p.id)),
@@ -589,11 +600,18 @@ function Explorer({
   const models = useMemo(() => {
     const map = new Map<string, Point[]>();
     for (const p of activeData.points)
-      map.set(p.model, [...(map.get(p.model) || []), p]);
+      if (showSuperseded || !p.superseded_by || selectedModels.includes(p.model))
+        map.set(p.model, [...(map.get(p.model) || []), p]);
     return [...map].sort((a, b) =>
       a[1][0].model_display.localeCompare(b[1][0].model_display),
     );
-  }, [activeData]);
+  }, [activeData, showSuperseded, selectedModels]);
+  // Tallies cover the points this panel lists, not the hidden old models.
+  const listedCount = models.reduce((n, [, ps]) => n + ps.length, 0);
+  const selectedCount = models.reduce(
+    (n, [, ps]) => n + ps.filter((p) => selectedIds.has(p.id)).length,
+    0,
+  );
   const modelNameBySlug = useMemo(() => {
     const map = new Map<string, string>();
     for (const p of data.points)
@@ -626,15 +644,21 @@ function Explorer({
         selected: [...s.picked],
         models: [],
         plans: [],
+        showSuperseded:
+          s.showSuperseded ||
+          data.points.some((p) => p.superseded_by && s.picked.includes(p.id)),
         view: "pareto",
       };
     });
     setOnlyPicked(false);
-  }, []);
+  }, [data]);
   const changeSelection = (ids: string[], checked: boolean) => {
     const next = new Set(selectedIds);
     for (const id of ids) checked ? next.add(id) : next.delete(id);
-    patch({ selected: next.size === data.points.length ? null : [...next] });
+    // Judge "all" and "none" by the listed points, so hidden old models never linger in the selection.
+    const listed = models.flatMap(([, ps]) => ps.map((p) => p.id));
+    const on = listed.filter((id) => next.has(id)).length;
+    patch({ selected: on === 0 ? [] : on === listed.length ? null : [...next] });
   };
   const subFeeTiers = useMemo(() => {
     const tiers = [
@@ -952,7 +976,8 @@ function Explorer({
                     opts={opts}
                     adjustedCount={adjustedCount}
                     totalCount={totalCount}
-                    selectedCount={selectedIds.size}
+                    selectedCount={selectedCount}
+                    listedCount={listedCount}
                     onPatch={patch}
                     onToggleFilter={toggleFilter}
                     onOpenExactModal={() => setPanel("models")}
@@ -1051,7 +1076,7 @@ function Explorer({
                         style={{ position: "relative" }}
                       >
                         {(() => {
-                          const EFFORT_ORDER = ["unknown", "default", "minimal", "low", "medium", "high", "xhigh", "max"];
+                          const EFFORT_ORDER = ["unknown", "default", "none", "non-reasoning", "minimal", "low", "medium", "high", "xhigh", "max"];
                           const sortedEfforts = [...opts.effort].sort(
                             (a, b) => (EFFORT_ORDER.indexOf(a) === -1 ? 99 : EFFORT_ORDER.indexOf(a)) - (EFFORT_ORDER.indexOf(b) === -1 ? 99 : EFFORT_ORDER.indexOf(b)),
                           );
@@ -1241,7 +1266,7 @@ function Explorer({
                     )}
                     {state.selected !== null && (
                       <button onClick={() => patch({ selected: null })}>
-                        {selectedIds.size} {t("selected points", "已選資料點")}
+                        {selectedCount} {t("selected points", "已選資料點")}
                         <X size={12} />
                       </button>
                     )}
@@ -1556,7 +1581,7 @@ function Explorer({
               </label>
               <div className="selection-actions">
                 <span>
-                  {selectedIds.size} / {activeData.points.length}{" "}
+                  {selectedCount} / {listedCount}{" "}
                   {t("selected", "已選擇")}
                 </span>
                 <button onClick={() => patch({ selected: null })}>
@@ -1739,6 +1764,16 @@ function Explorer({
                 />
               </label>
               <label>
+                <span>
+                  {t("Show superseded models", "顯示已被同級新模型取代的模型")}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={state.showSuperseded}
+                  onChange={(e) => patch({ showSuperseded: e.target.checked })}
+                />
+              </label>
+              <label>
                 <span>{t("Point labels", "資料點標籤")}</span>
                 <select
                   value={state.labels}
@@ -1755,8 +1790,8 @@ function Explorer({
               </label>
               <p className="panel-description">
                 {t(
-                  "These settings apply to the price–capability chart. All data remains visible regardless of label density. Drag to pan; double-click to reset the chart.",
-                  "設定作用於價格 × 能力圖。標籤密度不改變資料集。拖動平移，雙擊恢復圖表。",
+                  "The superseded-model setting applies to every view; the others apply to the price–capability chart. Label density doesn't change the data. Drag to pan; double-click to reset the chart.",
+                  "「已被取代的模型」適用於所有檢視；其餘設定作用於價格 × 能力圖。標籤密度不改變資料集。拖動平移，雙擊恢復圖表。",
                 )}
               </p>
             </div>

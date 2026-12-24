@@ -79,11 +79,13 @@ import {
 } from "./chartScene";
 import { channelColors, dotColors, luminance } from "./palette";
 import { readFileSync as readConfig } from "node:fs";
-import type { Group, Point, Row, SiteData } from "./types";
+import type { Group, Point, Row, SiteData, State } from "./types";
 const data: SiteData = unpackData(JSON.parse(
   readFileSync(new URL("../public/data/site.json", import.meta.url), "utf8"),
 ));
 
+// Completeness tests cover every adopted point, including models hidden by default.
+const allState = (): State => ({ ...defaultState(), showSuperseded: true });
 test("Packed website mappings restore every original field without data loss", () => {
   const raw = JSON.parse(readFileSync(new URL("../../derived/benchmark-points.json", import.meta.url), "utf8"));
   // Website-only display fields (translations, provenance inherited from the
@@ -135,10 +137,67 @@ test("Gemini workload line applies 94% cache mix to active Gemini subscriptions 
   );
   const ultraNeon = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-neon");
   assert.equal(ultraNeon?.workload, "gemini");
+  assert.equal(ultraNeon?.confidence, "high");
   const legacy36 = data.points.find((q) => q.id === "google_ai_pro_us::gemini-3.6-flash");
   if (legacy36) assert.equal(legacy36.workload, "lowCache");
   const neonApi = data.points.find((q) => q.id === "google_ai_neon_api::gemini-4-neon");
   assert.equal(neonApi?.workload, "standard");
+});
+test("Gemini Helium workload line applies independent 90% cache mix", () => {
+  const m = data.conventions.geminiHeliumTokenMix!;
+  assert.ok(m);
+  assert.equal(m.cache + m.input + m.output, 1);
+  assert.equal(m.cache, 0.9);
+  const p = { workload: "geminiHelium" } as Point;
+  assert.equal(
+    workloadLine(p, data.conventions, "zh"),
+    "Gemini Helium 負載：快取讀 90% / 輸入 9.5% / 輸出 0.5%",
+  );
+  assert.equal(
+    workloadLine(p, data.conventions, "en"),
+    "Gemini Helium workload: 90% cache reads / 9.5% input / 0.5% output",
+  );
+  const ultraHelium = data.points.find((q) => q.id === "google_ai_ultra_5x_us::gemini-4-helium");
+  assert.equal(ultraHelium?.workload, "geminiHelium");
+  assert.equal(ultraHelium?.confidence, "medium");
+  const proHelium = data.points.find((q) => q.id === "google_ai_pro_us::gemini-4-helium")!;
+  assert.equal(proHelium.workload, "geminiHelium");
+  assert.deepEqual(proHelium.list_price, {
+    cached: 0.075,
+    input: 1.5,
+    output: 7.5,
+    currency: "USD",
+  });
+  const ultra20Helium = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-helium")!;
+  assert.equal(ultra20Helium.workload, "geminiHelium");
+  // Helium shares the Neon pool: allowance follows the same plan's Neon row by blended price.
+  for (const helium of [proHelium, ultraHelium!, ultra20Helium]) {
+    const neon = data.points.find((q) => q.id === helium.id.replace("helium", "neon"))!;
+    assert.ok(Math.abs(helium.monthly_yi! / neon.monthly_yi! - 0.381 / 0.2475) < 1e-3);
+  }
+  assert.equal(ultra20Helium.confidence, "medium");
+  assert.ok(ultraHelium?.list_price);
+  assert.ok(ultra20Helium.list_price);
+
+  // At 90% cache (baseline), Helium allowance/price stay unchanged while custom blend reflects 90%.
+  assert.equal(cacheScaleFactor(proHelium, data.conventions, 0.9), 1);
+  const at90 = applyCacheRate(data, 0.9);
+  const proAt90 = at90.data.points.find((q) => q.id === proHelium.id)!;
+  assert.equal(proAt90.monthly_yi, proHelium.monthly_yi);
+  assert.equal(proAt90.real_usd_per_mtok, proHelium.real_usd_per_mtok);
+  assert.equal(proAt90.list_blended_usd_per_mtok, 0.2475);
+
+  // At 80% cache (80/19.5/0.5), blended rate rises $0.2475 -> $0.39/MTok.
+  const expectedFactor = 0.39 / 0.2475;
+  const factor80 = cacheScaleFactor(proHelium, data.conventions, 0.8)!;
+  assert.ok(Math.abs(factor80 - expectedFactor) < 1e-12);
+  const at80 = applyCacheRate(data, 0.8);
+  const proAt80 = at80.data.points.find((q) => q.id === proHelium.id)!;
+  assert.ok(Math.abs(proAt80.monthly_yi! - proHelium.monthly_yi! / expectedFactor) < 1e-4);
+  assert.ok(
+    Math.abs(proAt80.real_usd_per_mtok - proHelium.real_usd_per_mtok * expectedFactor) < 1e-6,
+  );
+  assert.equal(proAt80.list_blended_usd_per_mtok, 0.39);
 });
 test("Monthly fee bands have exact non-overlapping boundaries and preserve all eligible allowances", () => {
   for (const [fee, expected] of [
@@ -156,7 +215,7 @@ test("Monthly fee bands have exact non-overlapping boundaries and preserve all e
     );
   }
   assert.equal(matchesFeeBand(null, "0-30"), false);
-  const s = { ...defaultState(), view: "allowance" as const };
+  const s = { ...allState(), view: "allowance" as const };
   const all = visiblePoints(data, s);
   const split = feeBands.flatMap((b) =>
     visiblePoints(data, { ...s, feeBand: b.id }),
@@ -270,7 +329,7 @@ test("Devin Pro SWE-2 is an unmetered $0 point that joins and leads a board fron
       },
     ],
   };
-  const rows = rowsFor(synthetic, { ...defaultState(), board: "terminal_bench_4" });
+  const rows = rowsFor(synthetic, { ...allState(), board: "terminal_bench_4" });
   const gs = groups(rows);
   const zero = gs.find((g) => g.price === 0)!;
   assert.ok(zero, "unmetered group is plotted");
@@ -280,11 +339,11 @@ test("Devin Pro SWE-2 is an unmetered $0 point that joins and leads a board fron
   assert.equal(front[0].key, zero.key);
   assert.ok(front.every((g, i) => i === 0 || g.price > 0));
   // Allowance ranking has no token denominator for it; price ranking keeps it.
-  assert.ok(!rowsFor(data, { ...defaultState(), view: "allowance" }).some((r) => r.point.id === p.id));
-  assert.ok(rowsFor(data, { ...defaultState(), view: "price" }).some((r) => r.point.id === p.id));
+  assert.ok(!rowsFor(data, { ...allState(), view: "allowance" }).some((r) => r.point.id === p.id));
+  assert.ok(rowsFor(data, { ...allState(), view: "price" }).some((r) => r.point.id === p.id));
 });
 test.skip("DeepSWE keeps effort levels and vendor provenance through the adapter", () => {
-  const state = { ...defaultState(), board: "deepswe_1_1", configuration: "all" as const };
+  const state = { ...allState(), board: "deepswe_1_1", configuration: "all" as const };
   const rows = rowsFor(data, state);
   const astra = rows.filter((r) => r.point.id === "chatgpt_plus::gpt-6-astra");
   assert.equal(astra.length, 5);
@@ -319,13 +378,13 @@ test("Command Code GOAT DeepSeek V4.1 Flash uses $80 credits capped by the $70 s
   assert.equal(price(p.real_usd_per_mtok), "$0.00138");
 });
 test("Default selection includes every adopted point, including unscored models", () => {
-  const rows = rowsFor(data, defaultState());
+  const rows = rowsFor(data, allState());
   assert.equal(new Set(rows.map((r) => r.point.id)).size, data.points.length);
   assert.ok(rows.some((r) => r.score === null));
 });
 test("All boards preserve all references; optional summary takes only matching maximum", () => {
   for (const board of Object.keys(data.boards)) {
-    const s = { ...defaultState(), board, configuration: "all" as const };
+    const s = { ...allState(), board, configuration: "all" as const };
     const rows = rowsFor(data, s);
     assert.equal(
       rows.filter((r) => r.mapping).length,
@@ -346,7 +405,7 @@ test("All boards preserve all references; optional summary takes only matching m
 });
 test("Channels and model developers are separate, and filter dimensions intersect", () => {
   const s = {
-    ...defaultState(),
+    ...allState(),
     vendors: ["DeepSeek"],
     channels: ["OpenCode"],
     billing: ["subscription"],
@@ -362,12 +421,12 @@ test("Channels and model developers are separate, and filter dimensions intersec
   );
 });
 test("Empty model selection stays empty; null selection means all; individual selection is exact", () => {
-  assert.equal(rowsFor(data, { ...defaultState(), selected: [] }).length, 0);
+  assert.equal(rowsFor(data, { ...allState(), selected: [] }).length, 0);
   const id = data.points[0].id;
   assert.deepEqual(
     [
       ...new Set(
-        rowsFor(data, { ...defaultState(), selected: [id] }).map(
+        rowsFor(data, { ...allState(), selected: [id] }).map(
           (r) => r.point.id,
         ),
       ),
@@ -376,7 +435,7 @@ test("Empty model selection stays empty; null selection means all; individual se
   );
 });
 test("Monthly allowance excludes APIs, preserves unscored subscriptions and does not duplicate configurations", () => {
-  const rows = rowsFor(data, { ...defaultState(), view: "allowance" });
+  const rows = rowsFor(data, { ...allState(), view: "allowance" });
   assert.equal(
     rows.length,
     data.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null)
@@ -387,7 +446,7 @@ test("Monthly allowance excludes APIs, preserves unscored subscriptions and does
 });
 test("Harness/effort/mode filters constrain scores without silently losing unscored plans", () => {
   const rows = rowsFor(data, {
-    ...defaultState(),
+    ...allState(),
     board: "terminal_bench_4",
     harness: ["Codex"],
     effort: ["xhigh"],
@@ -434,7 +493,7 @@ test("Strict dominance retains both identical plans and drops equal-price lower 
 });
 test("All board frontiers agree with independent pairwise dominance", () => {
   for (const board of Object.keys(data.boards)) {
-    const gs = groups(rowsFor(data, { ...defaultState(), board }));
+    const gs = groups(rowsFor(data, { ...allState(), board }));
     const expected = gs.filter(
       (g) =>
         !gs.some(
@@ -462,7 +521,7 @@ test("Frontier endpoints extend cheapest score right and highest score left on r
 });
 test("Share links round-trip language, board, exact empty selection and all view settings", () => {
   const s = {
-    ...defaultState(),
+    ...allState(),
     lang: "zh" as const,
     view: "allowance" as const,
     selected: [],
@@ -485,7 +544,7 @@ test("Compare slots round-trip through the hash, including a plan-only and an em
   )!;
   const cmp = [p.id, PLAN_SLOT + planKey(p), ""];
   const s = {
-    ...defaultState(),
+    ...allState(),
     view: "allowance" as const,
     layout: "compare" as const,
     compare: cmp,
@@ -548,7 +607,7 @@ test("The full-table view round-trips and keeps the chart's per-configuration ro
   assert.equal(restored.warning, false);
   assert.equal(restored.state.view, "table");
   assert.equal(serialize(restored.state), "#lang=en&view=table");
-  const all = { ...defaultState(), configuration: "all" as const };
+  const all = { ...allState(), configuration: "all" as const };
   assert.deepEqual(
     rowsFor(data, { ...all, view: "table" }).map((r) => r.key),
     rowsFor(data, all).map((r) => r.key),
@@ -564,7 +623,7 @@ test("Unknown enum values in a short link warn and fall back to defaults", () =>
 });
 test("Invalid saved values are ignored with notice; explicit language overrides local preference", () => {
   const s = {
-    ...defaultState(),
+    ...allState(),
     selected: [data.points[0].id, "removed-id"],
     channels: ["removed-channel"],
     board: "__proto__",
@@ -580,7 +639,7 @@ test("Invalid saved values are ignored with notice; explicit language overrides 
 });
 test("Table search, numeric ordering and CSV reflect the entire selected table rather than a page", () => {
   const s = {
-    ...defaultState(),
+    ...allState(),
     query: "Luna",
     sort: "allowance",
     direction: "desc" as const,
@@ -738,7 +797,7 @@ test("Third-party labels reserve room for the maker mini-logo", () => {
 });
 test("Chart search AND-matches plan, channel and model fields and dedupes points", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), board: "arena_code", configuration: "all" }),
+    rowsFor(data, { ...allState(), board: "arena_code", configuration: "all" }),
   );
   // Multi-token AND is order-independent: the plan tier and vendor must both hit.
   const forward = searchMatches(gs, "kimi 199", "en");
@@ -774,7 +833,7 @@ test("Chart search AND-matches plan, channel and model fields and dedupes points
 });
 test("Chart search lock overrides the live match set and reports a missing lock", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), board: "arena_code", configuration: "all" }),
+    rowsFor(data, { ...allState(), board: "arena_code", configuration: "all" }),
   );
   const lockId = "kimi_allegretto_cn::kimi-k3";
   // A point id can map to several configurations, hence several groups.
@@ -806,7 +865,7 @@ test("Chart search model and plan locks cover every matching group uncapped", ()
   const gs = groups(
     // GLM 5.3 left the AA Intelligence Index with v5.1 (2026-12-18); the official
     // Terminal-Bench 4.1 board still scores it, so the fixture uses that board.
-    rowsFor(data, { ...defaultState(), board: "terminal_bench_4", configuration: "all" }),
+    rowsFor(data, { ...allState(), board: "terminal_bench_4", configuration: "all" }),
   );
   const modelIds = new Set(
     gs
@@ -860,7 +919,7 @@ test("Chart search model and plan locks cover every matching group uncapped", ()
 });
 test("Chart search candidates match each kind against its own scope", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), configuration: "all" }),
+    rowsFor(data, { ...allState(), configuration: "all" }),
   );
   // "cursor" is a channel: it must list Cursor plans but never the Grok model,
   // whose model-level lock would mark Grok points on other channels too.
@@ -892,7 +951,7 @@ test("Model lock labels and coverage are generation-independent", () => {
   const gs = groups(
     // GLM 5.3 left the AA Intelligence Index with v5.1 (2026-12-18); the official
     // Terminal-Bench 4.1 board still scores it, so the fixture uses that board.
-    rowsFor(data, { ...defaultState(), board: "terminal_bench_4", configuration: "all" }),
+    rowsFor(data, { ...allState(), board: "terminal_bench_4", configuration: "all" }),
   );
   const candidate = searchCandidates(gs, "glm 5.3", "en").models.find(
     (c) => c.value === "glm-5.3",
@@ -915,7 +974,7 @@ test("Model lock labels and coverage are generation-independent", () => {
 });
 test("Point-level candidates and locks keep the generation tag", () => {
   const gs = groups(
-    rowsFor(data, { ...defaultState(), board: "arena_code", configuration: "all" }),
+    rowsFor(data, { ...allState(), board: "arena_code", configuration: "all" }),
   );
   const pointHits = searchHits(
     gs,
@@ -936,7 +995,7 @@ test("Share links round-trip the chart search query and lock", () => {
     { kind: "plan", value: "command_code_goat" },
   ];
   for (const lock of locks) {
-    const s = { ...defaultState(), find: "kimi 199", lock };
+    const s = { ...allState(), find: "kimi 199", lock };
     const restored = restore(serialize(s), data);
     assert.equal(restored.state.find, "kimi 199");
     assert.deepEqual(restored.state.lock, lock);
@@ -1118,7 +1177,7 @@ test("Real prices keep full precision for ordering; summaries stay short, detail
   assert.equal(priceExact(0.000595501), "$0.000595501");
   assert.equal(priceExact(0), "≈$0");
   // Two prices that look identical when shortened still sort by their true values.
-  const s = { ...defaultState(), view: "price" as const, sort: "price", direction: "asc" as const };
+  const s = { ...allState(), view: "price" as const, sort: "price", direction: "asc" as const };
   const ordered = tableRows(rowsFor(data, s), s).map((r) => r.point.real_usd_per_mtok);
   ordered.forEach((v, i) => i && assert.ok(v >= ordered[i - 1], "ascending by exact price"));
   // Since the $100 Pro tier moved to 10x Plus (2026-10-30), its per-token price
@@ -1135,7 +1194,7 @@ test("Ranking bars sit on a fixed decade-aligned log axis, independent of filter
       hi = Math.log10(axis.high);
     assert.ok(Number.isInteger(Math.round(lo * 1e9) / 1e9) && Number.isInteger(Math.round(hi * 1e9) / 1e9));
     assert.ok(hi > lo);
-    const s = { ...defaultState(), view };
+    const s = { ...allState(), view };
     for (const r of rowsFor(data, s)) {
       const v = view === "allowance" ? r.point.monthly_yi! : r.point.real_usd_per_mtok;
       if (v > 0) assert.ok(v >= axis.low && v <= axis.high, r.point.id);
@@ -1278,7 +1337,7 @@ test("Every mapping exposes score provenance: checked date, archive file, board 
 
 test("Model filter intersects with plan filter and round-trips through the hash", () => {
   const s = {
-    ...defaultState(),
+    ...allState(),
     models: ["claude-opus-5.5", "deepseek-v4.1-flash"],
     plans: ["OpenCode Go", "Devin Max"],
   };
@@ -1299,7 +1358,7 @@ test("Model filter intersects with plan filter and round-trips through the hash"
 test("Picked list items and custom cache hit rate round-trip through the hash and reject invalid inputs", () => {
   const ids = [data.points[0].id, data.points[1].id];
   const s = {
-    ...defaultState(),
+    ...allState(),
     view: "price" as const,
     picked: ids,
     cacheRate: 0.8,
@@ -1372,4 +1431,58 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("80%"));
   assert.ok(workloadLine(anthApi, data.conventions, "zh", 0.8).includes("快取寫"));
   assert.ok(workloadLine(dsOff, data.conventions, "en", 0.8).includes("80%"));
+});
+
+test("superseded models are hidden by default and can be shown again", () => {
+  const old = data.points.filter((p) => p.superseded_by);
+  assert.ok(old.length > 0);
+  const ids = (s: State) => new Set(visiblePoints(data, s).map((p) => p.id));
+  const byDefault = ids(defaultState());
+  assert.ok(old.every((p) => !byDefault.has(p.id)));
+  assert.equal(byDefault.size, data.points.length - old.length);
+  assert.equal(ids({ ...defaultState(), showSuperseded: true }).size, data.points.length);
+  const model = old[0].model;
+  assert.ok([...ids({ ...defaultState(), models: [model] })].length > 0);
+  // Every successor is itself in the data and current.
+  for (const p of old)
+    assert.ok(data.points.some((q) => q.model === p.superseded_by && !q.superseded_by), p.id);
+});
+test("superseded setting survives links, and links from before it keep their points", () => {
+  const old = data.points.find((p) => p.superseded_by)!;
+  const on = { ...defaultState(), showSuperseded: true };
+  assert.equal(restore(serialize(on), data).state.showSuperseded, true);
+  assert.equal(restore(serialize(defaultState()), data).state.showSuperseded, false);
+  const hidden = { ...defaultState(), selected: [old.id] };
+  assert.equal(restore(serialize(hidden), data).state.showSuperseded, false);
+  const picked = { ...defaultState(), picked: [old.id] };
+  assert.equal(restore(serialize(picked), data).state.showSuperseded, false);
+  const locked = { ...defaultState(), lock: { kind: "model" as const, value: old.model } };
+  assert.equal(restore(serialize(locked), data).state.showSuperseded, false);
+  for (const link of [`#sel=${old.id}`, `#pick=${old.id}`, `#lock=point:${old.id}`, `#lock=model:${old.model}`, `#lock=plan:${old.plan_id}`, `#s=${encodeURIComponent(JSON.stringify({ v: 1 }))}`])
+    assert.equal(restore(link, data).state.showSuperseded, true, link);
+  const current = data.points.find((p) => !p.superseded_by)!;
+  for (const link of [`#sel=${current.id}`, "#sel="])
+    assert.equal(restore(link, data).state.showSuperseded, false, link);
+});
+test("Google plans' Carbon consensus uses the standing price", () => {
+  const p = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-carbon")!;
+  assert.ok(p.monthly_yi! > 55 && p.monthly_yi! < 70, String(p.monthly_yi));
+});
+test("links with Helium's former id still resolve", () => {
+  const id = "google_ai_pro_us::gemini-4-helium";
+  const old = "google_ai_pro_us::gemini-helium";
+  for (const link of [`#view=price&sel=${old}`, `#view=price&sel=${encodeURIComponent(old)}`]) {
+    const r = restore(link, data);
+    assert.equal(r.warning, false, link);
+    assert.deepEqual(r.state.selected, [id], link);
+  }
+  assert.deepEqual(restore(`#compare=${old}`, data).state.compare, restore(`#compare=${id}`, data).state.compare);
+});
+test("same-tier successors at an unchanged price keep the Claude subscription allowance", () => {
+  const yi = (id: string) => data.points.find((p) => p.id === id)?.monthly_yi;
+  for (const plan of ["claude_pro", "claude_max_5x", "claude_max_20x"])
+    for (const tier of ["opus", "sonnet"]) {
+      assert.ok(yi(`${plan}::claude-${tier}-5.6`));
+      assert.equal(yi(`${plan}::claude-${tier}-5.6`), yi(`${plan}::claude-${tier}-5.5`));
+    }
 });

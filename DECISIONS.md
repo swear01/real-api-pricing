@@ -3,6 +3,61 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-24 · 合并上游至 7aab95d，刷新额度、渠道目录、Claude 5.6 与全部榜单
+
+- **Gemini 4 Helium 统一为 `gemini-4-helium`**：原 `gemini-helium` 别名作废。Google AI Pro / Ultra 5x / Ultra 20x 不再单独写死，改由综合后的 Neon 行 × 1.5394（$0.3810 ÷ $0.2475）派生：16.79 / 93.06 / 371.84 亿/月。上游固定值 14.20 / 91.69 / 369.38 亿对应未综合的 Neon 基准，不再使用。Cursor 与 GOAT 同步新增 Helium 行。
+- **同级同价则额度不变（新规则，适用于所有订阅）**：同一层级的新模型取代旧模型、API 三段价不变，且官方未公布计量变化时，订阅额度默认沿用旧模型；只有新模型自己的可靠实测或官方倍率变更才改写。窗口外推、按档位或模型缩放的观测不算可靠实测。规则写入 `CONVENTIONS.md` §2.7。
+- **Claude Opus 5.6 / Sonnet 5.6（2026-12-21 发布）**：API 三段价与 5.5 相同（$0.20/$4/$20、$0.10/$2/$10），订阅行按上条规则 1:1 沿用 5.5。ModelDial 12-23 的 5.6 观测是 5 小时窗外推或缩放值，只留档。发布期 2× 额度活动（至 2027-01-03 16:00 PT）按临时促销规则不计。Devin 文档未列 5.6，不加行。
+- **按同一规则补列**：SuperGrok Lite × Grok 4.7、Claude Team × Opus 5.6。已有直接实测的后继模型（SuperGrok × Grok 4.7、ChatGPT × GPT-6.3 Astra）和官方改过计量权重的 Gemini 4 Carbon 不套用。
+- **Droid（`droid-model-multipliers-2026-12-24.json`）**：官方倍率表核对更新，新增 Opus / Sonnet 5.6、GPT-6.3 Astra、GPT-6.2 Sol、Gemini 4 Helium、GLM-5.4 等行；GPT-5.6 Sol 促销结束，1.6×→2×。
+- **额度观测更新（`allowance-observations-2026-12-24.json`）**：Wokey 换成 12-14~12-21 周，新增 Pro $100、Magpie、上游 PR #316、Huryn 与 Google 共享池观测。单位为 $/MTok：
+  - Plus × GPT-6.2 Sol 0.01300→0.01561（Wokey 周值 $137→$82）；Pro $100 0.00921→0.00691；Pro $200 0.00999→0.00889。
+  - Plus × GPT-6.3 Astra 0.03988→0.03810；Pro $200 0.02768→0.02492，来源相差约 2×，维持 `low`。Magpie 日志只标 pro，按量级归入 $200 档。
+  - Google Neon 因合入上游 12-05 换池样本与共享池观测下调：Pro 0.01953→0.01833，Ultra 5x 0.01776→0.01654，Ultra 20x 0.00929→0.00828。
+- **OpenCode Go（`goat-opencode-catalogs-round5-2026-12-24.json`）**：下架 `mimo-v2.5`、`mimo-v2.5-pro`、`muse-spark-1.2/1.3-contributor`；`gemini-4-argon-contributor` 由不用于训练的 `gemini-4-argon` 取代，额度与价格不变；新增 `muse-ember-1.1`（$60）、`kimi-k3.2-flash`（$15）。速度变体不加。
+- **Command Code GOAT**：`qwen3.8-27b` $70→$15，`glm-5.3` $70→$60，`deepseek-v4.1-flash-fast` $60→$45；下架同上四个模型；新增 `kimi-k3.1-pro`（$60）、`claude-sonnet-5.6`（$10）、`gemini-4-helium`（$15）、`muse-ember-1.1`（$20）。
+- **榜单**：AA（12-24）、Terminal-Bench 4.1、FrontierCS 2（12-20）、Code Arena（12-21）、Agent Arena（12-22）整榜刷新。AA 排行页已不列 Claude 5.5，但其模型页仍以同一 v5.1 公布且分数未变，故由 `scores-aa-round11-carry-2026-12-24.json` 沿用。`deepseek-v4.1-flash-1214` 在本仓库是独立模型，不并入 `deepseek-v4.1-flash`。
+- **The X Subscription（`x-subscription-round1-2026-12-24.json`）**：2026-10-12 起取代 SuperGrok 与 Cursor 个人套餐，新增 X Plus $8 / Premium $30 / Super $100 / Ultra $200。官方只公布倍数 1 / 4 / 15 / 50，不公布周池大小。X Premium × Grok 4.7 取 9.959 亿/月，为两来源几何平均：@Leoskie_L 2026-10-16 单账号实测（1.859 亿 token ≈ 周池 60%，折 12.39 亿/月）与 ModelDial（折 8.00 亿/月，未说明测法，档位比例与官方不符）。其余档按官方倍数，Grok 4.6 按同价沿用，Composer 2.5 按标价比派生，全部 `low`。旧 Cursor / SuperGrok 行保留给既有用户。
+- **网站默认隐藏已被同级新模型取代的模型**：映射在 `scripts/compute.py` 的 `SUPERSEDED_BY`；显示设置可打开，在模型筛选中点选旧模型也会显示。某订阅若只有旧模型的数据，则整个订阅默认不显示。
+- **未改**：OpenAI、DeepSeek、Gemini、xAI、GLM 官方 API 价核对一致。
+
+## 2026-12-20 · 采纳 2026-12-05 换池后 Google AI Ultra 5x / Ultra 20x × Gemini 4 Neon & Helium 本机全量实测（`round8`）
+
+- **发现 2026-12-05 额度换池（三账号同步重锚，Ultra 20x : Ultra 5x 回归精确 4.0×）**：审计维护者本机全部 6 个 Antigravity SQLite 数据根（`2026-12-05 13:51:55` → `2026-12-20 00:29:51 PT`，84,928 次 Gemini 调用，按 response ID 全局去重 0 重复，维护者确认纯本地订阅），结合服务端 HTTP 429 精确到秒的周重置倒计时、12-20 00:30 PT 面板截图与相隔 25.0 分钟的两次精确浮点 `usageLimits` 读数（00:04:45–51 → 00:29:45–51 PT）确认：
+  - 三个本地账号在 `2026-12-05 01:06–13:51 PT` 间同步重锚周重置点；换池后 Ultra 5x 周池由 `$536.15` 升至 **`$567.33/周`**（+5.8%），Ultra 20x 由 `$1,751.72` 跃升至 **`$2,285.53/周`**（+30.5%），两档整周比值由旧池 `3.27×` 精确回归 **`4.03×`**（同步 25 分钟零报错精确浮点增量比 **`3.96×`**）。
+  - 两档档内精确浮点增量验证 `Weekly : 5h` 均为精确 **`4.0000×`**（Ultra 5x `4.000000×`，Ultra 20x `3.999987×`）。因 12-05 前后属不同额度口径，新池不与 12-05 前 `#258` / `#263` / `round6` 样本混池，旧值保留作历史对照。
+- **更新 4 条 Google AI Ultra 采用行**（Neon 沿用 94% `geminiTokenMix` `$0.381/MTok`，Helium 沿用 90% `geminiHeliumTokenMix` `$0.2475/MTok`）：
+  - `google_ai_ultra_5x_us × gemini-4-neon`（`high`，跨 2 账号 4 段完成周窗 **352.39pp**，含 3 次 100pp HTTP 429 完整打空 + `round7 Sample C` 52.392972pp，总 worth `$1,999.23`，CV `1.6%` → **`$567.33/周`**）：56.29 → **59.56 亿/月**（`$0.01679/MTok`；并入 W3 进行中 `59.66 亿`、剔除报错调用 `58.73 亿` 留对照）。
+  - `google_ai_ultra_5x_us × gemini-4-helium`（`medium`，随 Ultra 5x 周池联动 + 双轮反事实核验：`round7 W2a` 90% Helium `$138.27/5h` 与 `round8` 25m 69.6% Helium 零报错增量 `$148.25/5h` / `$592.98/周`）：86.65 → **91.69 亿/月**（`$0.01091/MTok`）。
+  - `google_ai_ultra_20x_us × gemini-4-neon`（`medium → high`，连续两整周 100% HTTP 429 打空 **200pp**，54,207 次调用 / `127.3 亿` raw，W1 `$2,244.71` + W2 `$2,326.36` 差 3.6% → **`$2,285.53/周`**）：183.91 → **239.95 亿/月**（`$0.00833/MTok`；并入 W3 进行中 `238.99 亿`、剔除报错 `236.92 亿`、计入 W2 429 尾单 `240.66 亿` 留对照）。
+  - `google_ai_ultra_20x_us × gemini-4-helium`（`low → medium`，随 Ultra 20x 周池联动，并补齐本档直接 Helium 同池增量核验：25m 27.4% Helium 零报错增量扁平 1× 推 `$586.78/5h` / `$2,347.10/周`、完整 5h 24.4% Helium 推 `$2,358.95/周`，证伪 Neon 1:1 `$2,990.35/周` 与 `>200k` 2× `$2,855.99/周`）：283.11 → **369.38 亿/月**（`$0.00541/MTok`）。
+- **分会话长度缓存审计复核 `geminiHeliumTokenMix`（90%）**：全量 2,908 次 Helium 调用（`481.7M` raw）缓存占比 `90.50%`，在 `≥10M` raw（`90.89%` vs Neon `95.57%`）与 `≥80` 次长会话（`91.35%` vs Neon `95.82%`）中仍稳定低于 Neon ~4.5pp，确认 90% 负载档非短会话伪影。
+- **不改与勘误**：`google_ai_pro_us × gemini-4-neon`（9.23 亿，`medium`）与 `gemini-4-helium`（14.20 亿，`low`）因暂缺 12-05 后 Pro 新样本维持不动，仅同步更新 Pro Neon `decision_note` 对 Ultra 换池前后的比值说明；同步在 `local-samples-round7-2026-12-19.json` 补记 `method.accountIsolation` 勘误（`Sample C` 100% 纯净不变，更正此前对 CLI / 辅助 CLI profile 归属的注释）。证据：`data/research/local-samples-round8-2026-12-20.json`、`data/research/local-samples-round7-2026-12-19.json`。
+
+## 2026-12-20 · 全量榜单刷新（AA Intelligence 升级至 v5.1，新增 Gemini 4 Helium / GLM-5.4 / MiniMax M4 / Ergo 1.0 / Inkling 2 Small 等上榜分）
+
+- **AA 全家桶整榜刷新至 2026-12-20（`scores-aa-round10-2026-12-20.json`）**：
+  - `aa_intelligence_index` 由 **v5.0.2 升级至 v5.1**（FrontierPhysics 替代 CritPt v2 Hard Subset 占科学项 10%；AutomationBench-AA v1.0.6→v1.5；GDP.pdf v1.0→v1.1；新旧版本不可直接比较）。原始 `initialModels` 由 296 增至 **309** 条，映射 **67 条 / 24 个入库模型**（新增 `gemini-4-helium`、`glm-5.4`、`minimax-m4`、`ergo-1.0`、`inkling-2-small`；上游 v5.1 载荷暂移除 `glm-5.3`、`gpt-6.2-astra`、`minimax-m3`、`minimax-m3.1-flash`、`deepseek-v4-pro`、`gemini-4-argon`、`mimo-v2.6-flash`、`qwen3.8-27b`、`ling-3.1-flash-1019`、`mistral-medium-3.5`、`nemotron-3-ultra`、`inkling` 及 1.0 版 `muse-ember`，按整榜替换原则留空不混版）。
+  - `aa_terminal_bench_4`（TB 4.1，86 条映射 / 35 模型，含 `DeepSeek V4 Flash Vision (max)` → `deepseek-v4-flash-vision-exp`）；`aa_omniscience`（v1.1，153 条原始 / 82 条映射 / 31 模型；评测页 30 条原始记录同步保留）；`aa_coding_agent_index`（v2.1，68 条公开配置物化 RSC 引用后 0 残留 `$` 引用，映射 46 条 / 24 模型；上游本轮新增 26、移出 26，不再将不在 `origin/main` 采用表的 `step-5-preview` 记为映射行）。
+- **Terminal-Bench 4.1 官方榜刷新（`scores-terminal-bench41-round2-2026-12-20.json`，最新运行 2026-12-18）**：Harbor 数据集仍为 `v4.1.0`（66 题 × 5 trial），公开配置由 68 增至 **74 条**（新增 `GPT-6.3 Astra`、`Gemini Helium` → `gemini-4-helium`、`DeepSeek V4.1 Flash 1214` → `deepseek-v4.1-flash`、`Muse Ember 1.1`、`GLM 5.4` → `glm-5.4`、`Amazon Ergo 1.0` → `ergo-1.0`；无删除）。
+- **FrontierCS 2 刷新（`scores-frontier-cs2-round2-2026-12-20.json`，快照 2026-12-19，`v=1797692070`）**：配置由 25 增至 **30 条**（新增 `Claude Fable 5.2`、`GPT-6.3 Astra`、`DeepSeek V4.1 Flash 1214`、`MiniMax M4`、`Step 5`）；上游重拟合全体 FCI（如 `GPT-6.2 Astra` 61.1→64.2），原 25 条通过率与单任务成本不变。`MiniMax M4` 与 `Step 5` 上游暂缺 `COST`，记 `null`。
+- **Code Arena 与 Agent Arena 刷新（`scores-code-arena-round5-2026-12-20.json`、`scores-agent-arena-round5-2026-12-20.json`，快照 2026-12-18）**：经官方 Hugging Face 数据集 `lmarena-ai/leaderboard-dataset`（commit `89fca2b172af5547b5a42d9bf00dbd719fc05545`）拉取。Code Arena 由 163 增至 **173** 条（映射 82 条 / 73 模型，+6 新模型）；Agent Arena 由 69 增至 **78** 条（映射 61 条 / 55 模型，+6 新模型，仍为 `Agent Arena Index` 口径）。
+- **映射口径与未入库模型**：
+  - `DeepSeek V4.1 Flash 1214` 沿用 `1017` 日期构建版本别名先例（且 AA 亦共用 `release.slug=deepseek-v4-1-flash`）映射至 `deepseek-v4.1-flash`。
+  - `Muse Ember 1.1` 与 `origin/main` 已采用之 `muse-ember`（1.0）保持严格区分，暂不借分映射（Arena 上 1.0 行仍映射 `muse-ember`）。
+  - `GPT-6.3 Astra` 暂不在 `origin/main:data/adopted.csv`（待 PR #316 合入），AA 与 Arena 保留全部原始记录、TB4.1 与 FrontierCS 2 保留规范 ID `gpt-6.3-astra`。
+- **DeepSWE v1.1 核查无变动**：2026-12-20 实抓 `deepswe.datacurve.ai/artifacts/v1.1/leaderboard-live.json` 确认 `generatedAt` 仍为 `2026-09-22T06:27:15.860279+00:00`（70 官方配置，0 处差异），继续沿用 `scores-deepswe-1.1-2026-10-13.json` 与 6 条自报补充行。
+
+## 2026-12-19 · 新增 Gemini Helium 独立 90% 负载档（`geminiHeliumTokenMix`）并采纳 Google AI Pro / Ultra 5x / Ultra 20x × Gemini 4 Helium
+
+- **独立 Gemini Helium 90% 负载档（`conventions.geminiHeliumTokenMix`：缓存读 `90%` / 普通输入 `9.5%` / 输出 `0.5%`，混合价 `$0.2475/MTok`）**：依据脱敏本机 Antigravity 全量遥测（`2026-12-12 19:43:55` → `2026-12-19 17:34:27 PT`），Helium 1,794 次调用 / `2.83 亿` raw 缓存占比 **90.29%**（主测 Ultra 5x 账号 `Sample C` 467 次 `89.67%`、桌面 IDE 595 次 `90.03%`），较同窗 Neon（34,948 次，`94.62%`）低约 4.3pp（主测号相近会话长度 42.5 vs 38.6 次下 0 缓存占比 `8.8%` vs `4.2%`）；输出占比 `0.5%` 跟随标准档、余量归输入（`Sample C` 日常输出占比 Helium `0.61%` 反而低于 Neon `0.84%`，全量 `1.26%` 系 IDE 大前端重构与 CLI XHigh 跑分拉高）。与 Neon 94% 档（`$0.381/MTok`）的实际 token 倍率为 **1.54×**（而非官方标价 2.00×）。
+- **同池 1:2 扁平标价核验（`Sample C`，推为 Ultra 5x）**：干净 5h 窗 `W2a`（90% Helium API 价值，精确 `12.311882%`）按扁平 1× `$1.50/$0.075/$7.50` 折算得 **`$138.27/5h`**，与纯 Neon `W1a`（`$137.65/5h`）及 `round6` Ultra 5x 5h 实测（`$125.38–$142.11/5h`）严丝合缝；全周精确 `52.392972%` 推 **`$580.13/周`**（测试段 `54% → 48%` 推 `$591.98/周`，`Weekly : 5h = 4.20×`）。反事实检验：按 Neon 单价算为 `$262.80/5h`，按 `>200k` 2× 算为 `$209.11/5h`，均显著偏离。
+- **新增 3 条 Gemini 4 Helium 订阅派生行**（沿用对应 Neon 已采用周基准 × 4 周 ÷ `$0.2475/MTok`，同池不可相加）：
+  - `google_ai_pro_us × gemini-4-helium`（`low`）：**14.20 亿/月**（`$0.01408/MTok`，锚 Pro Neon 109pp `$87.89/周`）
+  - `google_ai_ultra_5x_us × gemini-4-helium`（`medium`，含 `Sample C` 同池核验）：**86.65 亿/月**（`$0.01154/MTok`，锚 Ultra 5x Neon 208pp `$536.15/周`；单看 `Sample C` 全周为 `93.76 亿/月` 留作对照不入主值）
+  - `google_ai_ultra_20x_us × gemini-4-helium`（`low`）：**283.11 亿/月**（`$0.00706/MTok`，锚 Ultra 20x Neon 39pp `$1,751.72/周`）
+- **不改**：所有现有 Neon / Carbon / Argon / 3.8 Flash 行（维持 94% `geminiTokenMix`）、待下架 3.6 Flash（维持 85% `lowCacheTokenMix`）、按量 API（维持 97% `standardTokenMix`）。`gemini-4-helium` 暂未上榜故暂不影响帕累托前沿。证据：`data/research/local-samples-round7-2026-12-19.json`。
+
 ## 2026-12-19 · 订阅额度改用多来源综合算法（Wokey / SemiAnalysis / quota-index / ModelDial / 本项目实测）
 
 - **规则变更**：维护者要求各来源「都可以用，用算法综合」。12-18 的「第三方不覆盖本项目 high/medium 实测」规则废止，改为本项目实测只是权重最高的一条观测，由 `scripts/allowance_consensus.py` 统一合成；第三方观测集中在 `data/research/allowance-observations-2026-12-19.json`（23 条，含原始出处、换算与排除理由），`scripts/checks/verify_allowance_consensus.py` 校验算法不变量与写回结果。

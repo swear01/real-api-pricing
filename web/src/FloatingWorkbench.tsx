@@ -255,6 +255,7 @@ export default memo(function FloatingWorkbench({
   adjustedCount,
   totalCount,
   selectedCount,
+  listedCount,
   onPatch,
   onToggleFilter,
   onOpenExactModal,
@@ -268,6 +269,7 @@ export default memo(function FloatingWorkbench({
   adjustedCount: number;
   totalCount: number;
   selectedCount: number;
+  listedCount: number;
   onPatch: (update: Partial<State>) => void;
   onToggleFilter: (k: FilterKey, v: string) => void;
   onOpenExactModal: () => void;
@@ -1211,8 +1213,8 @@ export default memo(function FloatingWorkbench({
           >
             <CheckSquare size={14} />
             {zh
-              ? `逐點精細勾選 (${selectedCount}/${totalCount})`
-              : `Exact points (${selectedCount}/${totalCount})`}
+              ? `逐點精細勾選 (${selectedCount}/${listedCount})`
+              : `Exact points (${selectedCount}/${listedCount})`}
           </button>
           {hasAnyFilter && (
             <button

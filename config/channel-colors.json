@@ -32,6 +32,7 @@
     ["claude", "Anthropic"],
     ["anthropic", "Anthropic"],
     ["supergrok", "SpaceXAI"],
+    ["x_", "SpaceXAI"],
     ["xai", "SpaceXAI"],
     ["cursor", "Cursor"],
     ["kimi", "Kimi"],

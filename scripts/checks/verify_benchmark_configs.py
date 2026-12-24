@@ -112,17 +112,23 @@ assert indexed["opencode_go::deepseek-v4.1-flash"]["terminal_bench_4__score_is_s
 assert indexed["chatgpt_plus::gpt-6-astra"]["aa_intelligence_index__score"] is None
 assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__score"] == 55.1326
 assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__configuration_count"] == 5
+# The 2026-12-24 AA leaderboard page replaced Claude 5.5 with 5.6; the 5.5 rows above come from the carry supplement.
+assert indexed["claude_pro::claude-opus-5.6"]["aa_intelligence_index__score"] == 64.8221
+assert indexed["claude_pro::claude-opus-5.6"]["terminal_bench_4__score"] == 70.3
+assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["frontier_cs_2__score"] == 55.3
 assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_intelligence_index__score"] == 36.4501
 assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_terminal_bench_4__score"] == 44.4444
+assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["aa_intelligence_index__score"] == 54.7611
+assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["terminal_bench_4__score"] == 60.61
 # AA-Omniscience v1.1 (Net Score, -100..100) and FrontierCS 2 (FCI, agent board).
 omni = [c for c in configs if c["board"] == "aa_omniscience"]
-assert len(omni) == 87 and any(c["score"] < 0 for c in omni)
+assert len(omni) == 102 and any(c["score"] < 0 for c in omni)
 assert indexed["claude_pro::claude-opus-5.5"]["aa_omniscience__score"] > 0
 fcs2 = [c for c in configs if c["board"] == "frontier_cs_2"]
-assert len(fcs2) == 29 and all(c["agent_harness"] for c in fcs2)
+assert len(fcs2) == 31 and all(c["agent_harness"] for c in fcs2)
 # FrontierCS 2 publishes no COST entry for MiniMax M4 and Step 5 (added 2026-12-16); every other row carries one.
 assert {c["variant"] for c in fcs2 if c["mean_cost_usd_per_task"] is None} == {"Claude Code - MiniMax M4", "Codex CLI - Step 5"}
-assert indexed["openai_astra62_api::gpt-6.2-astra"]["frontier_cs_2__score"] == 63.5
+assert indexed["openai_astra62_api::gpt-6.2-astra"]["frontier_cs_2__score"] == 64.7
 # Archived reasoningEffort fields win over display labels, and "Max" in a Qwen model
 # name never leaks into reasoning_effort when no effort suffix is declared.
 assert next(c for c in configs if c["board"] == "aa_coding_agent_index" and c["model"] == "kimi-k3.1-pro")["reasoning_effort"] == "max"

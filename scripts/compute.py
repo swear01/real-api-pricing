@@ -74,6 +74,17 @@ SCORE_FILES = (
     "scores-frontier-cs2-round2-2026-12-18.json",
     "scores-code-arena-round5-2026-12-18.json",
     "scores-agent-arena-round5-2026-12-18.json",
+    "scores-aa-round10-2026-12-20.json",
+    "scores-terminal-bench41-round2-2026-12-20.json",
+    "scores-frontier-cs2-round2-2026-12-20.json",
+    "scores-code-arena-round5-2026-12-20.json",
+    "scores-agent-arena-round5-2026-12-20.json",
+    "scores-aa-round11-2026-12-24.json",
+    "scores-aa-round11-carry-2026-12-24.json",
+    "scores-terminal-bench41-round3-2026-12-24.json",
+    "scores-frontier-cs2-round3-2026-12-24.json",
+    "scores-code-arena-round6-2026-12-24.json",
+    "scores-agent-arena-round6-2026-12-24.json",
 )
 LIST_PRICE_FILES = (
     "list-prices-2026-09.json",
@@ -86,6 +97,8 @@ LIST_PRICE_FILES = (
     "list-prices-nov2026-round1-2026-11-21.json",
     "list-prices-dec2026-round1-2026-12-02.json",
     "list-prices-dec2026-round2-2026-12-18.json",
+    "list-prices-dec2026-helium-2026-12-19.json",
+    "list-prices-dec2026-round3-2026-12-24.json",
 )
 
 
@@ -96,7 +109,7 @@ def score_archives():
 DISPLAY = {
     "minimax-m3.1-flash-preview": "MiniMax M3.1 Flash Preview", "minimax-m3.1-flash": "MiniMax M3.1 Flash", "kimi-k3.1-pro": "Kimi K3.1 Pro", "kimi-k3.1-pro-highspeed": "Kimi K3.1 Pro HighSpeed", "kimi-k2.8": "Kimi K2.8 Preview",
     "gpt-5.6-sol": "GPT 5.6 Sol", "gpt-5.6-terra": "GPT 5.6 Terra", "gpt-5.6-luna": "GPT 5.6 Luna", "gpt-5.5": "GPT 5.5", "gpt-6-astra": "GPT-6 Astra", "gpt-6-sol": "GPT-6 Sol", "gpt-6-luna": "GPT-6 Luna", "gpt-6.1-sol": "GPT-6.1 Sol", "gpt-6.2-astra": "GPT-6.2 Astra", "gpt-6.2-sol": "GPT-6.2 Sol", "gpt-6.3-astra": "GPT-6.3 Astra",
-    "claude-opus-5": "Claude Opus 5", "claude-opus-5.5": "Claude Opus 5.5", "claude-fable-5": "Claude Fable 5", "claude-fable-5.1": "Claude Fable 5.1", "claude-fable-5.2": "Claude Fable 5.2", "claude-sonnet-5": "Claude Sonnet 5", "claude-opus-4.8": "Claude Opus 4.8", "claude-sonnet-5.5": "Claude Sonnet 5.5", "claude-haiku-5.5": "Claude Haiku 5.5",
+    "claude-opus-5": "Claude Opus 5", "claude-opus-5.5": "Claude Opus 5.5", "claude-fable-5": "Claude Fable 5", "claude-fable-5.1": "Claude Fable 5.1", "claude-fable-5.2": "Claude Fable 5.2", "claude-sonnet-5": "Claude Sonnet 5", "claude-opus-4.8": "Claude Opus 4.8", "claude-sonnet-5.5": "Claude Sonnet 5.5", "claude-haiku-5.5": "Claude Haiku 5.5", "claude-opus-5.6": "Claude Opus 5.6", "claude-sonnet-5.6": "Claude Sonnet 5.6",
     "grok-4.6": "Grok 4.6", "grok-4.7": "Grok 4.7", "grok-4.5": "Grok 4.5", "kimi-k3": "Kimi K3", "kimi-k2.7-code": "Kimi K2.7 Code", "kimi-k2.6": "Kimi K2.6", "kimi-k2.5": "Kimi K2.5",
     "glm-5.4": "GLM 5.4", "glm-5.3": "GLM 5.3", "glm-5.3-flash": "GLM 5.3 Flash", "glm-5.3-flashx": "GLM 5.3 FlashX", "glm-5.2": "GLM 5.2", "glm-5.1": "GLM 5.1", "glm-5": "GLM 5",
     "minimax-m4": "MiniMax M4", "minimax-m3": "MiniMax M3", "minimax-m2.7": "MiniMax M2.7", "minimax-m2.5": "MiniMax M2.5",
@@ -104,13 +117,13 @@ DISPLAY = {
     "qwen3.7-plus": "Qwen3.7 Plus", "qwen3.7-flash": "Qwen3.7 Flash", "qwen3.6-plus": "Qwen3.6 Plus", "qwen3.6-max-preview": "Qwen3.6 Max Preview",
     "deepseek-v4.1-flash": "DeepSeek V4.1 Flash", "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214", "deepseek-v4.1-flash-fast": "DeepSeek V4.1 Flash Fast", "deepseek-v4.1-flash-ultrafast": "DeepSeek V4.1 Flash Ultrafast", "deepseek-v4.1-flash-eco": "DeepSeek V4.1 Flash Eco", "deepseek-v4-flash": "DeepSeek V4 Flash", "deepseek-v4-flash-fast": "DeepSeek V4 Flash Fast", "deepseek-v4-pro": "DeepSeek V4 Pro",
     "deepseek-v4-flash-vision-exp": "DeepSeek V4 Flash Vision Exp",
-    "gemini-3.1-pro": "Gemini 3.1 Pro", "gemini-3.6-flash": "Gemini 3.6 Flash", "gemini-3.7-flash": "Gemini 3.7 Flash", "gemini-3.8-flash": "Gemini 3.8 Flash", "gemini-4-argon": "Gemini 4 Argon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-neon": "Gemini 4 Neon", "gemini-4-hydrogen": "Gemini 4 Hydrogen", "gemini-helium": "Gemini Helium",
+    "gemini-3.1-pro": "Gemini 3.1 Pro", "gemini-3.6-flash": "Gemini 3.6 Flash", "gemini-3.7-flash": "Gemini 3.7 Flash", "gemini-3.8-flash": "Gemini 3.8 Flash", "gemini-4-argon": "Gemini 4 Argon", "gemini-4-carbon": "Gemini 4 Carbon", "gemini-4-neon": "Gemini 4 Neon", "gemini-4-helium": "Gemini 4 Helium", "gemini-4-hydrogen": "Gemini 4 Hydrogen",
     "gemini-4-argon-contributor": "Gemini 4 Argon Contributor",
     "mimo-v2.5": "MiMo V2.5", "mimo-v2.5-pro": "MiMo V2.5 Pro", "mimo-v2.6-pro": "MiMo V2.6 Pro", "mimo-v2.6-flash": "MiMo V2.6 Flash",
     "mimo-v2.6-pro-ultraspeed": "MiMo V2.6 Pro UltraSpeed", "longcat-2.0": "LongCat 2.0", "longcat-2.5": "LongCat 2.5",
     "muse-spark-1.3": "Muse Spark 1.3", "muse-spark-1.3-contributor": "Muse Spark 1.3 Contributor",
     "muse-spark-1.2": "Muse Spark 1.2", "muse-spark-1.2-contributor": "Muse Spark 1.2 Contributor",
-    "muse-wonder": "Muse Wonder", "muse-ember": "Muse Ember",
+    "muse-wonder": "Muse Wonder", "muse-ember": "Muse Ember", "muse-ember-1.1": "Muse Ember 1.1", "kimi-k3.2-flash": "Kimi K3.2 Flash",
     "glm-5.2-fast": "GLM 5.2 Fast", "inkling": "Inkling", "inkling-small": "Inkling Small", "inkling-2-small": "Inkling 2 Small", "mistral-medium-3.5": "Mistral Medium 3.5", "ergo-1.0": "Ergo 1.0",
     "kimi-k2.7-code-highspeed": "Kimi K2.7 Code HighSpeed", "nemotron-3-ultra": "Nemotron 3 Ultra",
     "qwen3.8-27b": "Qwen3.8 27B", "qwen3.8-max-0902": "Qwen3.8 Max 0902",
@@ -119,12 +132,35 @@ DISPLAY = {
     "ling-3.1-flash": "Ling 3.1 Flash", "ling-3.1-flash-1019": "Ling 3.1 Flash 1019",
     "swe-2": "SWE-2",
 }
+# Same-tier model -> its direct successor. The website hides superseded models by default.
+SUPERSEDED_BY = {
+    "claude-opus-5.5": "claude-opus-5.6", "claude-sonnet-5.5": "claude-sonnet-5.6",
+    "gpt-6-astra": "gpt-6.2-astra", "gpt-6.2-astra": "gpt-6.3-astra",
+    "gpt-5.6-sol": "gpt-6-sol", "gpt-6-sol": "gpt-6.1-sol", "gpt-6.1-sol": "gpt-6.2-sol", "gpt-5.6-luna": "gpt-6-luna",
+    "gemini-4-argon": "gemini-4-carbon", "gemini-4-hydrogen": "gemini-4-helium",
+    "grok-4.6": "grok-4.7", "glm-5.3": "glm-5.4", "kimi-k3": "kimi-k3.1-pro",
+    "minimax-m3": "minimax-m4", "minimax-m3.1-flash-preview": "minimax-m3.1-flash",
+    "qwen3.8-max": "qwen4-max", "qwen3.8-max-0902": "qwen4-max",
+    "deepseek-v4.1-flash": "deepseek-v4.1-flash-1214", "hy4-preview": "hy4", "muse-ember": "muse-ember-1.1",
+    "inkling-small": "inkling-2-small", "ling-3.1-flash": "ling-3.1-flash-1019",
+}
 VENDOR = {
     "gpt": "OpenAI", "claude": "Anthropic", "grok": "SpaceXAI", "kimi": "Kimi", "glm": "Zhipu", "minimax": "MiniMax",
     "qwen": "Alibaba", "deepseek": "DeepSeek", "gemini": "Google", "mimo": "Xiaomi", "hy": "Tencent", "composer": "Cursor",
     "longcat": "Meituan", "muse": "Muse", "omen": "OpenCode", "step": "StepFun", "swe": "Cognition",
     "mistral": "Mistral", "ling": "inclusionAI", "inkling": "Thinking Machines", "ergo": "Amazon",
 }
+
+
+def superseded_by(model: str) -> str | None:
+    """Newest same-tier successor, or None when the model is current."""
+    newest, seen = model, set()
+    while newest in SUPERSEDED_BY:
+        if newest in seen:
+            raise ValueError(f"cycle in SUPERSEDED_BY at {newest}")
+        seen.add(newest)
+        newest = SUPERSEDED_BY[newest]
+    return None if newest == model else newest
 
 
 def vendor_of(model: str) -> str:
@@ -211,6 +247,7 @@ def main() -> None:
                 unmetered=r.get("unmetered") == "true", promo_until=r.get("promo_until") or None,
                 data_date=r.get("data_date") or None, data_date_kind=r.get("data_date_kind") or None,
                 data_date_from=r.get("data_date_from") or None,
+                superseded_by=superseded_by(model),
             )
             for b in BOARDS:
                 options = candidates(r, scores, b)
@@ -223,6 +260,10 @@ def main() -> None:
                 for option in options:
                     configuration_points.append(dict(point_id=p["id"], board=b, **score_fields(option)))
             points.append(p)
+
+    adopted_models = {p["model"] for p in points}
+    missing = {p["superseded_by"] for p in points if p["superseded_by"]} - adopted_models
+    assert not missing, f"superseded_by points to models without rows: {missing}"
 
     OUT.mkdir(exist_ok=True)
     (OUT / "benchmark-configurations.json").write_text(json.dumps(scores, ensure_ascii=False, indent=2), encoding="utf-8")

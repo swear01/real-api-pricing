@@ -52,6 +52,7 @@ export const defaultState = (): State => ({
   modes: [],
   configuration: "summary",
   frontier: true,
+  showSuperseded: false,
   labels: "frontier",
   find: "",
   lock: null,
@@ -90,6 +91,8 @@ export function visiblePoints(data: SiteData, s: State): Point[] {
   return data.points.filter(
     (p) =>
       (!chosen || chosen.has(p.id)) &&
+      // Picking an old model in the model filter is an explicit request to see it.
+      (s.showSuperseded || !p.superseded_by || s.models.includes(p.model)) &&
       matches(s.models, p.model) &&
       matches(s.vendors, p.vendor) &&
       matches(s.channels, p.channel) &&
@@ -556,6 +559,10 @@ export function serialize(s: State): string {
   if (s.sort !== d.sort) p.set("sort", s.sort);
   if (s.direction !== d.direction) p.set("dir", s.direction);
   if (!s.frontier) p.set("frontier", "0");
+  // Written with every selection, pick and lock too: restore() reads those
+  // without this parameter as a link from before old models were hidden.
+  if (s.showSuperseded || s.selected !== null || s.picked.length > 0 || s.lock)
+    p.set("old", s.showSuperseded ? "1" : "0");
   if (s.selected !== null) {
     // An explicit empty selection serializes as a lone "sel=" so it stays
     // distinct from an absent parameter (which means "select everything").
@@ -566,6 +573,8 @@ export function serialize(s: State): string {
   for (const k of filterKeys) for (const v of s[k]) p.append(k, v);
   return "#" + p.toString();
 }
+/** Gemini 4 Helium's id before 2026-12-24, still present in shared links. */
+const OLD_HELIUM_ID = /gemini-helium(?![\w-])/g;
 export function restore(
   hash: string,
   data: SiteData,
@@ -574,7 +583,7 @@ export function restore(
   const state = defaultState();
   if (storedLang === "zh") state.lang = "zh";
   if (!hash || hash === "#") return { state, warning: false };
-  const params = new URLSearchParams(hash.slice(1));
+  const params = new URLSearchParams(hash.slice(1).replace(OLD_HELIUM_ID, "gemini-4-helium"));
   const legacy = params.get("s");
   if (legacy !== null) return restoreLegacy(legacy, state, data);
   let warning = false;
@@ -604,6 +613,23 @@ export function restore(
     if (frontier === "0") state.frontier = false;
     else if (frontier === "1") state.frontier = true;
     else warning = true;
+  }
+  const old = params.get("old");
+  if (old !== null) {
+    if (old === "1") state.showSuperseded = true;
+    else if (old !== "0") warning = true;
+  } else {
+    const shared = new Set([...params.getAll("sel"), ...params.getAll("pick")]);
+    const lock = parseLock(params.get("lock") ?? "");
+    state.showSuperseded =
+      data.points.some(
+        (p) =>
+          p.superseded_by &&
+          (shared.has(p.id) ||
+            (lock?.kind === "point" && lock.value === p.id) ||
+            (lock?.kind === "model" && lock.value === p.model) ||
+            (lock?.kind === "plan" && lock.value === p.plan_id)),
+      );
   }
   const query = params.get("q");
   if (query !== null) state.query = query;
@@ -703,6 +729,8 @@ function restoreLegacy(
     else if (raw.board !== undefined) warning = true;
     if (typeof raw.frontier === "boolean") state.frontier = raw.frontier;
     if (typeof raw.query === "string") state.query = raw.query;
+    // These links predate hiding superseded models, so they always showed them.
+    state.showSuperseded = true;
     if (Array.isArray(raw.selected)) {
       const ids = new Set(data.points.map((p) => p.id));
       const selected: string[] = raw.selected.filter(
@@ -770,6 +798,7 @@ export function isCacheAdjustable(p: Point): boolean {
     p.workload === "standard" ||
     p.workload === "anthropic" ||
     p.workload === "gemini" ||
+    p.workload === "geminiHelium" ||
     p.workload === "lowCache"
   );
 }
@@ -782,6 +811,8 @@ export function baseTokenMix(
   if (p.workload === "standard") return conventions.standardTokenMix;
   if (p.workload === "gemini")
     return conventions.geminiTokenMix ?? conventions.lowCacheTokenMix;
+  if (p.workload === "geminiHelium")
+    return conventions.geminiHeliumTokenMix ?? conventions.geminiTokenMix ?? conventions.lowCacheTokenMix;
   if (p.workload === "lowCache") return conventions.lowCacheTokenMix;
   if (p.workload === "anthropic") {
     const m = conventions.anthropicTokenMix;
@@ -828,6 +859,25 @@ export function cacheScaleFactor(
   return b1 / b0;
 }
 
+function customBlendedUsdPerMtok(
+  p: Point,
+  conventions: SiteData["conventions"],
+  cacheRate: number,
+  outputShare: number,
+): number | null {
+  const lp = p.list_price;
+  if (!lp) return null;
+  const fresh =
+    p.workload === "anthropic" && p.vendor === "Anthropic"
+      ? lp.input * ANTHROPIC_CACHE_WRITE_FACTOR
+      : lp.input;
+  const next = customMixParts(cacheRate, outputShare);
+  const rate = lp.currency === "CNY" ? conventions.usdPerCny : 1;
+  const blended =
+    (next.cache * lp.cached + next.input * fresh + next.output * lp.output) / rate;
+  return blended > 0 ? blended : null;
+}
+
 /**
  * Return a copy of `data` whose workload-normalized points reflect `cacheRate`.
  * Metered APIs scale linearly with the new blended price; dollar/credit-pool
@@ -847,7 +897,20 @@ export function applyCacheRate(
     const factor = cacheScaleFactor(p, data.conventions, cacheRate);
     if (factor === null) return p;
     adjustedCount++;
-    if (Math.abs(factor - 1) < 1e-12) return p;
+    const base = baseTokenMix(p, data.conventions);
+    const customBlend =
+      p.list_blended_usd_per_mtok === null || !base
+        ? null
+        : customBlendedUsdPerMtok(p, data.conventions, cacheRate, base.output);
+    const nextListBlended =
+      p.list_blended_usd_per_mtok === null || customBlend === null
+        ? p.list_blended_usd_per_mtok
+        : Number(customBlend.toPrecision(6));
+    if (Math.abs(factor - 1) < 1e-12) {
+      return nextListBlended === p.list_blended_usd_per_mtok
+        ? p
+        : { ...p, list_blended_usd_per_mtok: nextListBlended };
+    }
     return {
       ...p,
       real_usd_per_mtok: Number((p.real_usd_per_mtok * factor).toPrecision(6)),
@@ -859,10 +922,7 @@ export function applyCacheRate(
         p.monthly_tokens === null
           ? null
           : Math.round(p.monthly_tokens / factor),
-      list_blended_usd_per_mtok:
-        p.list_blended_usd_per_mtok === null
-          ? null
-          : Number((p.list_blended_usd_per_mtok * factor).toPrecision(6)),
+      list_blended_usd_per_mtok: nextListBlended,
     };
   });
   return {
@@ -888,6 +948,12 @@ export function workloadLine(
     return zh
       ? `自定義快取命中率：快取讀 ${pct(m.cache)} / ${isAnth ? "快取寫" : "輸入"} ${pct(m.input)} / 輸出 ${pct(m.output)}`
       : `Custom cache hit rate: ${pct(m.cache)} cache reads / ${pct(m.input)} ${isAnth ? "cache writes" : "input"} / ${pct(m.output)} output`;
+  }
+  if (p.workload === "geminiHelium") {
+    const m = baseTokenMix(p, conventions)!;
+    return zh
+      ? `Gemini Helium 負載：快取讀 ${pct(m.cache)} / 輸入 ${pct(m.input)} / 輸出 ${pct(m.output)}`
+      : `Gemini Helium workload: ${pct(m.cache)} cache reads / ${pct(m.input)} input / ${pct(m.output)} output`;
   }
   if (p.workload === "gemini" && conventions.geminiTokenMix) {
     const m = conventions.geminiTokenMix;
@@ -966,6 +1032,7 @@ const METRIC_ZH: Record<string, string> = {
 };
 const EFFORT: Record<string, [string, string]> = {
   none: ["None", "無推理"],
+  "non-reasoning": ["Non-reasoning", "非推理"],
   minimal: ["Minimal", "極低"],
   low: ["Low", "低"],
   medium: ["Medium", "中"],

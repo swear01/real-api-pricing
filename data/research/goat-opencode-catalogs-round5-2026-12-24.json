@@ -1,0 +1,133 @@
+{
+  "collectedAt": "2026-12-24",
+  "collectionMethod": "Read the live OpenCode Go models API and docs, and the Command Code GOAT plan page (RSC payload), on 2026-12-24.",
+  "sources": [
+    "https://opencode.ai/docs/go/",
+    "https://commandcode.ai/docs/plans/goat"
+  ],
+  "opencodeGo": {
+    "removed": [
+      "mimo-v2.5",
+      "mimo-v2.5-pro",
+      "muse-spark-1.2-contributor",
+      "muse-spark-1.3-contributor",
+      "gemini-4-argon-contributor"
+    ],
+    "added": [
+      {
+        "model": "gemini-4-argon",
+        "monthlyLimitUsd": 15,
+        "price": {
+          "cachedRead": 0.2,
+          "input": 4,
+          "output": 20
+        }
+      },
+      {
+        "model": "muse-ember-1.1",
+        "monthlyLimitUsd": 60,
+        "price": {
+          "cachedRead": 0.002,
+          "input": 0.07,
+          "output": 0.35
+        }
+      },
+      {
+        "model": "kimi-k3.2-flash",
+        "monthlyLimitUsd": 15,
+        "price": {
+          "cachedRead": 0.006,
+          "input": 0.3,
+          "output": 1.2
+        }
+      }
+    ],
+    "notAdopted": [
+      "glm-5.3-fast, kimi-k3.1-pro-fast and deepseek-v4.1-flash-fast ($20): speed variants"
+    ]
+  },
+  "commandCodeGoat": {
+    "removed": [
+      "mimo-v2.5",
+      "mimo-v2.5-pro",
+      "muse-spark-1.2-contributor",
+      "muse-spark-1.3-contributor"
+    ],
+    "added": [
+      {
+        "model": "kimi-k3.1-pro",
+        "creditsUsd": 60,
+        "price": {
+          "cachedRead": 0.2,
+          "input": 2,
+          "output": 10
+        }
+      },
+      {
+        "model": "claude-sonnet-5.6",
+        "creditsUsd": 10,
+        "price": {
+          "cachedRead": 0.1,
+          "input": 2,
+          "output": 10
+        }
+      },
+      {
+        "model": "gemini-4-helium",
+        "creditsUsd": 15,
+        "price": {
+          "cachedRead": 0.075,
+          "input": 1.5,
+          "output": 7.5
+        }
+      },
+      {
+        "model": "muse-ember-1.1",
+        "creditsUsd": 20,
+        "price": {
+          "cachedRead": 0.002,
+          "input": 0.07,
+          "output": 0.35
+        }
+      }
+    ],
+    "changed": [
+      {
+        "model": "qwen3.8-27b",
+        "creditsUsd": {
+          "old": 70,
+          "new": 15
+        }
+      },
+      {
+        "model": "deepseek-v4.1-flash-fast",
+        "creditsUsd": {
+          "old": 60,
+          "new": 45
+        }
+      },
+      {
+        "model": "glm-5.3",
+        "creditsUsd": {
+          "old": 70,
+          "new": 60
+        }
+      },
+      {
+        "model": "deepseek-v4.1-flash-ultrafast",
+        "creditsUsd": {
+          "old": 20,
+          "new": 10
+        },
+        "price": {
+          "cachedRead": 0.024,
+          "input": 1.2,
+          "output": 4.8
+        }
+      }
+    ],
+    "notAdopted": [
+      "Premium models listed with a placeholder amount but not offered on GOAT (for example Claude Opus 5.6, Max and up)"
+    ]
+  }
+}
