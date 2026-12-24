@@ -1549,7 +1549,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .pick-action {
   min-height: 29px;
   padding: 4px 10px;
-  border-color: var(--line-2);
+  border-color: transparent;
   background: none;
   color: var(--ink-2);
   font-size: 12.5px;
