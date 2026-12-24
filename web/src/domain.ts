@@ -575,6 +575,8 @@ export function serialize(s: State): string {
   for (const k of filterKeys) for (const v of s[k]) p.append(k, v);
   return "#" + p.toString();
 }
+/** Gemini 4 Helium's id before 2026-12-24, still present in shared links. */
+const OLD_HELIUM_ID = /gemini-helium(?![\w-])/g;
 export function restore(
   hash: string,
   data: SiteData,
@@ -583,7 +585,7 @@ export function restore(
   const state = defaultState();
   if (storedLang === "zh") state.lang = "zh";
   if (!hash || hash === "#") return { state, warning: false };
-  const params = new URLSearchParams(hash.slice(1));
+  const params = new URLSearchParams(hash.slice(1).replace(OLD_HELIUM_ID, "gemini-4-helium"));
   const legacy = params.get("s");
   if (legacy !== null) return restoreLegacy(legacy, state, data);
   let warning = false;

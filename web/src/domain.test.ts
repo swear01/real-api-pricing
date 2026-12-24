@@ -1488,6 +1488,16 @@ test("Google plans' Carbon consensus uses the standing price", () => {
   const p = data.points.find((q) => q.id === "google_ai_ultra_20x_us::gemini-4-carbon")!;
   assert.ok(p.monthly_yi! > 55 && p.monthly_yi! < 70, String(p.monthly_yi));
 });
+test("links with Helium's former id still resolve", () => {
+  const id = "google_ai_pro_us::gemini-4-helium";
+  const old = "google_ai_pro_us::gemini-helium";
+  for (const link of [`#view=price&sel=${old}`, `#view=price&sel=${encodeURIComponent(old)}`]) {
+    const r = restore(link, data);
+    assert.equal(r.warning, false, link);
+    assert.deepEqual(r.state.selected, [id], link);
+  }
+  assert.deepEqual(restore(`#compare=${old}`, data).state.compare, restore(`#compare=${id}`, data).state.compare);
+});
 test("same-tier successors at an unchanged price keep the Claude subscription allowance", () => {
   const yi = (id: string) => data.points.find((p) => p.id === id)?.monthly_yi;
   for (const plan of ["claude_pro", "claude_max_5x", "claude_max_20x"])
