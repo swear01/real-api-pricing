@@ -1108,6 +1108,8 @@ const TRADITIONAL: Record<string, string> = {
 export function displayPlan(plan: string, lang: string): string {
   if (plan.startsWith("GLM "))
     plan = plan.replaceAll("老客", "v2").replaceAll("新客", "v3");
+  // No longer sold; existing subscribers keep them (docs.grok.com, 2026-12).
+  if (/^(Cursor|SuperGrok)\b/.test(plan)) plan += lang === "zh" ? "（舊制）" : " (legacy)";
   if (lang === "zh")
     return [...plan].map((c) => TRADITIONAL[c] ?? c).join("").replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
   const words: Record<string, string> = {
@@ -1119,6 +1121,10 @@ export function displayPlan(plan: string, lang: string): string {
     "Kimi 会员 49": "Kimi Andante (CN)",
     "Kimi 会员 ": "Kimi CN CNY ",
     阿里云百炼: "Alibaba Cloud CN",
+    騰訊雲: "Tencent Cloud",
+    標準版: "Standard",
+    高級版: "Premium",
+    旗艦版: "Flagship",
     新客: "New",
     老客: "Existing",
     闲时: "Off-peak",

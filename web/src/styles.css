@@ -3216,6 +3216,9 @@ tbody tr.sentinel-row {
     justify-content: space-between;
   }
 }
+.rank-others-short {
+  display: none;
+}
 @media (max-width: 950px) {
   .ranking-columns,
   .ranking-row {
@@ -3471,8 +3474,18 @@ tbody tr.sentinel-row {
     grid-row: 2;
     grid-column: 3;
   }
+  .rank-others-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rank-others-short {
+    display: inline;
+  }
   .rank-others {
-    flex-basis: 80px;
+    flex-basis: 40px;
     padding-left: 6px;
   }
   .rank-value {

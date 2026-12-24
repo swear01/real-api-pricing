@@ -147,7 +147,14 @@ const RankingRowItem = memo(function RankingRowItem({
           aria-expanded={open}
           onClick={() => onToggleOthers(p.model)}
         >
-          {open ? (zh ? "收起" : "Less") : zh ? `另 ${others} 個方案` : `${others} more plans`}
+          {open ? (
+            zh ? "收起" : "Less"
+          ) : (
+            <>
+              <span className="rank-others-long">{zh ? `另 ${others} 個方案` : `${others} more plans`}</span>
+              <span className="rank-others-short" aria-hidden="true">+{others}</span>
+            </>
+          )}
         </button>
       ) : (
         <span className="rank-others" />

@@ -15,6 +15,8 @@
     "Google": "#FBBC04",
     "Xiaomi": "#FF6900",
     "Tencent": "#0052D9",
+    "GitHub": "#1A7F37",
+    "Synthetic": "#C9D65B",
     "StepFun": "#00F4E5",
     "Devin": "#A1A1AA",
     "Factory": "#FFC39B",
@@ -26,7 +28,8 @@
     "Gemini": "Google"
   },
   "brandPairs": {
-    "Anthropic|Xiaomi": 11
+    "Anthropic|Xiaomi": 11,
+    "DeepSeek|Tencent": 10
   },
   "channels": [
     ["chatgpt", "OpenAI"],
@@ -50,7 +53,11 @@
     ["devin", "Devin"],
     ["droid", "Factory"],
     ["google_ai", "Google"],
-    ["opendesign", "OpenDesign"]
+    ["opendesign", "OpenDesign"],
+    ["tencent_", "Tencent"],
+    ["workbuddy_", "Tencent"],
+    ["copilot_", "GitHub"],
+    ["synthetic_", "Synthetic"]
   ],
   "fallback": "#8A94A6",
   "frontier": "#1F2328"

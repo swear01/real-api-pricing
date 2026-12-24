@@ -370,12 +370,20 @@ test("OpenCode Go includes paid Kimi and MiniMax models at standard workload", (
   assert.equal(kimi.real_usd_per_mtok, 0.04899559);
   assert.equal(minimax.real_usd_per_mtok, 0.010649627);
 });
-test("Command Code GOAT DeepSeek V4.1 Flash uses $80 credits capped by the $70 shared pool", () => {
+test("Command Code GOAT DeepSeek V4.1 Flash uses the full $100 monthly pool", () => {
   const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash")!;
-  // min($70 pool, $80 allowance) ÷ off-peak (97/2.5/0.5 × $0.003/$0.15/$0.60 = $0.00966/MTok).
-  assert.equal(p.monthly_yi, 72.464);
-  assert.equal(p.real_usd_per_mtok, 0.0013799956);
-  assert.equal(price(p.real_usd_per_mtok), "$0.00138");
+  // min($100 pool, $100 allowance) ÷ off-peak (97/2.5/0.5 × $0.003/$0.15/$0.60 = $0.00966/MTok).
+  assert.equal(p.monthly_yi, 103.52);
+  assert.equal(price(p.real_usd_per_mtok), "$0.00097");
+});
+test("Credit plans divide their pool by the published rates", () => {
+  const yi = (id: string) => data.points.find((p) => p.id === id)!.monthly_yi;
+  // 1,980 credits ÷ (97% × 0.4 + 2.5% × 20 + 0.5% × 80 = 1.288 credits/MTok).
+  assert.equal(yi("tencent_token_standard_cn::deepseek-v4.1-flash-1214"), 15.373);
+  // Claude input is charged as a cache write: $70 ÷ (.97 × .2 + .025 × 5 + .005 × 20).
+  assert.equal(yi("copilot_pro_plus::claude-opus-5.6"), 1.671);
+  // Pro does not include Opus.
+  assert.ok(!data.points.some((p) => p.id === "copilot_pro::claude-opus-5.6"));
 });
 test("Default selection includes every adopted point, including unscored models", () => {
   const rows = rowsFor(data, allState());

@@ -52,6 +52,9 @@ What matters most is **measured usable value** (meter % ↔ tokens / API-equival
 **C. Measurement tools (for our own samples)**
 - ccusage, CC Switch, [agent-quota-tracker](https://github.com/JeanLescutMuller/agent-quota-tracker) (MIT; meter % ↔ tokens/$ for Claude Code and Codex), AI-usage-tracker, sipcode, codexwatch.
 
+**D. Credit plans (`data/credit-plans.json`)**
+- Tencent Cloud Token Plan, GitHub Copilot and Synthetic publish both the credit pool and the rate per token. WorkBuddy publishes only the pool; its rates come from one paid account measured by [codingplan.fyi](https://codingplan.fyi/platforms/workbuddy/). Pages, dates and what was left out: `data/research/credit-plans-2026-12-25.json`.
+
 ## Lobe Icons / Simple Icons
 
 - [lobehub/lobe-icons](https://github.com/lobehub/lobe-icons), MIT, Copyright (c) 2023 LobeHub. Used for most provider SVG marks in `web/src/assets/provider-logos/`.
