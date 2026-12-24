@@ -1,30 +1,32 @@
 {
-  "_comment": "Single source of channel colours for the website and every Python chart. Hue families follow CONVENTIONS.md §5; exact values were chosen for perceptual separation (scripts/checks/verify_palette.py enforces the minimum CIEDE2000 distance). Keys are access channels; aliases map legacy script keys. The channels array is also the single ordered point/plan id-prefix → channel map shared by every script.",
+  "_comment": "Single source of channel colours for the website and every Python chart. Brand colours where possible (CONVENTIONS.md §5); brands without a hue of their own, or too close to another, get a separable tint (scripts/checks/verify_palette.py enforces the minimum CIEDE2000 distance). Keys are access channels; aliases map legacy script keys. The channels array is also the single ordered point/plan id-prefix → channel map shared by every script.",
   "colors": {
-    "OpenAI": "#16A34A",
-    "Anthropic": "#CC5A2E",
-    "SpaceXAI": "#9333EA",
-    "Cursor": "#FACC15",
-    "Kimi": "#0EA5E9",
-    "Zhipu": "#1E1E1E",
-    "MiniMax": "#E2167E",
-    "Alibaba": "#C0142F",
-    "OpenCode": "#0F766E",
-    "Command Code": "#DBA6FA",
+    "OpenAI": "#10A37F",
+    "Anthropic": "#D97757",
+    "SpaceXAI": "#101010",
+    "Kimi": "#2FA4FF",
+    "Zhipu": "#A9BCFF",
+    "MiniMax": "#E8286E",
+    "Alibaba": "#9B3DFF",
+    "OpenCode": "#8C7B6B",
+    "Command Code": "#D9A8FA",
     "Ollama": "#FC8EA7",
     "DeepSeek": "#4D6BFE",
-    "Google": "#84CC16",
-    "Xiaomi": "#FF8A00",
-    "Tencent": "#7DD3FC",
+    "Google": "#FBBC04",
+    "Xiaomi": "#FF6900",
+    "Tencent": "#0052D9",
     "StepFun": "#00F4E5",
     "Devin": "#A1A1AA",
-    "Factory": "#0A0ABF",
-    "OpenDesign": "#087599"
+    "Factory": "#FFC39B",
+    "OpenDesign": "#1F7A8C"
   },
   "aliases": {
     "Claude": "Anthropic",
     "GLM": "Zhipu",
     "Gemini": "Google"
+  },
+  "brandPairs": {
+    "Anthropic|Xiaomi": 11
   },
   "channels": [
     ["chatgpt", "OpenAI"],
@@ -34,7 +36,7 @@
     ["supergrok", "SpaceXAI"],
     ["x_", "SpaceXAI"],
     ["xai", "SpaceXAI"],
-    ["cursor", "Cursor"],
+    ["cursor", "SpaceXAI"],
     ["kimi", "Kimi"],
     ["glm", "Zhipu"],
     ["minimax", "MiniMax"],

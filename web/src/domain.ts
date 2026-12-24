@@ -34,7 +34,6 @@ export const defaultState = (): State => ({
   feeBand: "all",
   layout: "list",
   compare: [],
-  cards: [],
   picked: [],
   cacheRate: null,
   lang: "en",
@@ -71,9 +70,14 @@ export function colorAlpha(p: Point, alpha: number): string {
 }
 const matches = (items: string[], value: string | null) =>
   !items.length || items.includes(value ?? "unknown");
+/** Efforts and confidence read from strongest to weakest; names stay alphabetical. */
+const LEVELS = ["max", "xhigh", "high", "medium", "low", "minimal", "none", "non-reasoning", "unknown"];
+const levelRank = (v: string) => LEVELS.indexOf(v);
 export function options(data: SiteData): Record<FilterKey, string[]> {
   const unique = (values: (string | null)[]) =>
-    [...new Set(values.map((v) => v ?? "unknown"))].sort();
+    [...new Set(values.map((v) => v ?? "unknown"))].sort(
+      (a, b) => levelRank(a) - levelRank(b) || (a < b ? -1 : a > b ? 1 : 0),
+    );
   return {
     models: unique(data.points.map((p) => p.model)),
     vendors: unique(data.points.map((p) => p.vendor)),
@@ -550,7 +554,6 @@ export function serialize(s: State): string {
   if (s.feeBand !== d.feeBand) p.set("fee", s.feeBand);
   if (s.layout !== d.layout) p.set("layout", s.layout);
   for (const id of s.compare) p.append("cmp", id);
-  for (const id of s.cards) p.append("card", id);
   for (const id of s.picked) p.append("pick", id);
   if (s.cacheRate !== null) p.set("cache", String(Math.round(s.cacheRate * 1000) / 10));
   if (s.query) p.set("q", s.query);
@@ -591,13 +594,13 @@ export function restore(
     config: ["configuration", ["all", "summary"]],
     labels: ["labels", ["frontier", "all", "none"]],
     fee: ["feeBand", ["all", ...feeBands.map((b) => b.id)]],
-    layout: ["layout", ["list", "cards", "compare"]],
+    layout: ["layout", ["list", "compare"]],
     sort: ["sort", ["price", "model", "plan", "score", "allowance", "fee"]],
     dir: ["direction", ["asc", "desc"]],
   };
   for (const [key, [field, values]] of Object.entries(enums)) {
     const value = params.get(key);
-    if (value === null) continue;
+    if (value === null || (key === "layout" && value === "cards")) continue;
     if (values.includes(value)) Object.assign(state, { [field]: value });
     else warning = true;
   }
@@ -660,8 +663,11 @@ export function restore(
   }
   if (params.has("card")) {
     const wanted = params.getAll("card");
-    state.cards = [...new Set(wanted.filter((id) => allowanceIds.has(id)))];
-    if (state.cards.length !== wanted.length) warning = true;
+    // The card layout is gone: its plans open in the comparison instead.
+    const ids = [...new Set(wanted.filter((id) => allowanceIds.has(id)))];
+    if (ids.length !== wanted.length || ids.length > COMPARE_MAX) warning = true;
+    if (!state.compare.length) state.compare = ids.slice(0, COMPARE_MAX);
+    if (params.get("layout") === "cards") state.layout = "compare";
   }
   if (params.has("pick")) {
     const ids = new Set(data.points.map((p) => p.id));
@@ -690,15 +696,16 @@ export function restore(
   const opts = options(data);
   for (const k of filterKeys) {
     if (!params.has(k)) continue;
-    const wanted = params.getAll(k).map(renameEntity);
+    const wanted = [...new Set(params.getAll(k).map((v) => renameEntity(v, opts[k])))];
     state[k] = wanted.filter((v) => opts[k].includes(v));
     if (state[k].length !== wanted.length) warning = true;
   }
   return { state, warning };
 }
-/** Display names that were renamed after links were shared (xAI → SpaceXAI). */
-const RENAMED: Record<string, string> = { xAI: "SpaceXAI" };
-const renameEntity = (v: string) => RENAMED[v] ?? v;
+/** Display names that were renamed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08). */
+const RENAMED: Record<string, string> = { xAI: "SpaceXAI", Cursor: "SpaceXAI" };
+/** Only names that are gone: "Cursor" is still the maker of Composer. */
+const renameEntity = (v: string, known: string[]) => (known.includes(v) ? v : (RENAMED[v] ?? v));
 /** The original "#s=<json>" share format; kept so old links still resolve. */
 function restoreLegacy(
   s: string,
@@ -742,7 +749,7 @@ function restoreLegacy(
       if (Array.isArray(raw[k])) {
         state[k] = raw[k]
           .filter((v: unknown) => typeof v === "string")
-          .map(renameEntity)
+          .map((v: string) => renameEntity(v, opts[k]))
           .filter((v: string) => opts[k].includes(v));
         if (state[k].length !== raw[k].length) warning = true;
       } else if (raw[k] !== undefined) warning = true;
@@ -1094,10 +1101,15 @@ export const accessLine = (p: Point) =>
   isThirdParty(p)
     ? `${p.channel} | ${manufacturer(p.vendor)}`
     : p.channel;
+/** Characters of the archived plan names that differ in Traditional Chinese. */
+const TRADITIONAL: Record<string, string> = {
+  时: "時", 闲: "閒", 间: "間", 会: "會", 员: "員", 云: "雲", 炼: "煉",
+};
 export function displayPlan(plan: string, lang: string): string {
   if (plan.startsWith("GLM "))
     plan = plan.replaceAll("老客", "v2").replaceAll("新客", "v3");
-  if (lang === "zh") return plan;
+  if (lang === "zh")
+    return [...plan].map((c) => TRADITIONAL[c] ?? c).join("").replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
   const words: Record<string, string> = {
     // Same-name CN/global tiers are merged into one point priced at the
     // international USD list; English shows the international tier name.
@@ -1136,7 +1148,7 @@ export function csv(rows: Row[], lang: string): string {
           "幣種",
           "月 token",
           "真實單價 USD/MTok",
-          "額度置信度",
+          "額度可信度",
           "評測配置",
           "分數",
           "AA 估計值",

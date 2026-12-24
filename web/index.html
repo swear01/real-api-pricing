@@ -35,9 +35,7 @@
       try {
         var t = localStorage.getItem("pricing-theme");
         if (t !== "dark" && t !== "light")
-          t = matchMedia("(prefers-color-scheme: dark)").matches
-            ? "dark"
-            : "light";
+          t = "dark";
         document.documentElement.dataset.theme = t;
         if (t === "dark")
           document

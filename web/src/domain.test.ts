@@ -526,7 +526,7 @@ test("Share links round-trip language, board, exact empty selection and all view
     view: "allowance" as const,
     selected: [],
     board: "aa_coding_agent_index",
-    channels: ["Cursor", "OpenAI"],
+    channels: ["SpaceXAI", "OpenAI"],
     labels: "none" as const,
     frontier: false,
     query: "Luna / 中文 mix",
@@ -589,7 +589,7 @@ test("Legacy #s=<json> share links still restore with the same validation", () =
   const restored = restore(legacy, data);
   assert.equal(restored.warning, false);
   assert.equal(restored.state.view, "price");
-  assert.deepEqual(restored.state.channels, ["Cursor"]);
+  assert.deepEqual(restored.state.channels, ["SpaceXAI"]);
 });
 test("Share links using the old xAI name map to SpaceXAI without a warning", () => {
   const restored = restore("#channels=xAI&vendors=xAI", data);
@@ -921,11 +921,11 @@ test("Chart search candidates match each kind against its own scope", () => {
   const gs = groups(
     rowsFor(data, { ...allState(), configuration: "all" }),
   );
-  // "cursor" is a channel: it must list Cursor plans but never the Grok model,
+  // "cursor" is a plan family: it must list Cursor plans but never the Grok model,
   // whose model-level lock would mark Grok points on other channels too.
   const cursor = searchCandidates(gs, "cursor", "en");
   assert.ok(cursor.plans.length);
-  assert.ok(cursor.plans.every((c) => c.row.point.channel === "Cursor"));
+  assert.ok(cursor.plans.every((c) => c.row.point.plan_id.startsWith("cursor")));
   assert.equal(cursor.models.length, 0);
   assert.ok(searchCandidates(gs, "claude", "en").models.length);
   assert.ok(searchCandidates(gs, "anthropic", "en").models.length);
@@ -934,6 +934,17 @@ test("Chart search candidates match each kind against its own scope", () => {
     c.points.map((r) => r.point.id),
     searchMatches(gs, "kimi 199", "en").map((r) => r.point.id),
   );
+});
+test("Links from before Cursor joined SpaceXAI and from the card layout still work", () => {
+  const joined = restore("#channels=Cursor&channels=SpaceXAI&vendors=Cursor", data);
+  assert.equal(joined.warning, false);
+  assert.deepEqual(joined.state.channels, ["SpaceXAI"]);
+  assert.deepEqual(joined.state.vendors, ["Cursor"]);
+  const id = data.points.find((p) => p.monthly_yi !== null && p.billing === "subscription")!.id;
+  const cards = restore(`#view=allowance&layout=cards&card=${id}`, data);
+  assert.equal(cards.warning, false);
+  assert.equal(cards.state.layout, "compare");
+  assert.deepEqual(cards.state.compare, [id]);
 });
 test("Model family labels strip only the plan-generation tag", () => {
   const k3 = data.points.find((p) => p.model_display === "Kimi K3 (v1)")!;
@@ -1054,9 +1065,9 @@ test("CSV escapes formula-like text and embedded quotes without changing numeric
 });
 test("colorAlpha renders a channel colour at the requested alpha", () => {
   const p = { ...data.points[0], channel: "SpaceXAI" };
-  assert.equal(color(p), "#9333EA");
-  assert.equal(colorAlpha(p, 0.3), "rgba(147, 51, 234, 0.3)");
-  assert.equal(colorAlpha(p, 0.45), "rgba(147, 51, 234, 0.45)");
+  assert.equal(color(p), "#101010");
+  assert.equal(colorAlpha(p, 0.3), "rgba(16, 16, 16, 0.3)");
+  assert.equal(colorAlpha(p, 0.45), "rgba(16, 16, 16, 0.45)");
   // Unknown channels fall back to color()'s default hex without crashing.
   assert.equal(
     colorAlpha({ ...data.points[0], channel: "NoSuchChannel" }, 0.3),

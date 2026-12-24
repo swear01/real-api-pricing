@@ -1,46 +1,25 @@
-/* ==========================================================================
-   Liquid-Glass Surfaces & Floating Pickers
-   Single outer backdrop-filter per floating window keeps GPU compositing at
-   120fps while preserving genuine optical translucency, specular rim light,
-   and warm-paper / deep-ink harmony.
-   ========================================================================== */
+/* Filter bar and its pop-up pickers. */
 
 :root {
-  --lg-bg: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.82) 0%,
-    rgba(249, 248, 244, 0.74) 100%
-  );
-  --lg-border: rgba(255, 255, 255, 0.76);
-  --lg-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    inset 0 0 0 0.5px rgba(22, 25, 29, 0.09),
-    0 24px 60px -14px rgba(22, 25, 29, 0.22),
-    0 4px 16px -2px rgba(22, 25, 29, 0.07);
+  --lg-bg: var(--surface-2);
+  --lg-border: var(--line-strong);
+  --lg-shadow: var(--shadow-2);
   --lg-well: rgba(22, 25, 29, 0.042);
   --lg-well-strong: rgba(22, 25, 29, 0.07);
   --lg-hairline: rgba(22, 25, 29, 0.075);
   --lg-row-hover: rgba(22, 25, 29, 0.052);
-  --lg-pill-bg: rgba(255, 255, 255, 0.68);
+  --lg-pill-bg: none;
 }
 
 :root[data-theme="dark"] {
-  --lg-bg: linear-gradient(
-    180deg,
-    rgba(30, 35, 42, 0.82) 0%,
-    rgba(20, 24, 29, 0.75) 100%
-  );
-  --lg-border: rgba(255, 255, 255, 0.13);
-  --lg-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.05),
-    0 28px 68px -14px rgba(0, 0, 0, 0.72),
-    0 6px 20px rgba(0, 0, 0, 0.42);
+  --lg-bg: var(--surface-2);
+  --lg-border: var(--line-strong);
+  --lg-shadow: var(--shadow-2);
   --lg-well: rgba(255, 255, 255, 0.055);
   --lg-well-strong: rgba(255, 255, 255, 0.095);
   --lg-hairline: rgba(255, 255, 255, 0.085);
   --lg-row-hover: rgba(255, 255, 255, 0.065);
-  --lg-pill-bg: rgba(255, 255, 255, 0.06);
+  --lg-pill-bg: none;
 }
 
 .gs {
@@ -148,10 +127,8 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--lg-border);
-  border-radius: 16px;
+  border-radius: 2px;
   background: var(--lg-bg);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
-  backdrop-filter: blur(26px) saturate(185%);
   box-shadow: var(--lg-shadow);
   color: var(--ink);
   overflow: hidden;
@@ -180,7 +157,7 @@
   margin-bottom: 6px;
   padding: 6px 10px;
   border: 1px solid var(--lg-hairline);
-  border-radius: 10px;
+  border-radius: 2px;
   background: var(--lg-well);
   color: var(--faint);
 }
@@ -236,7 +213,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 9px;
+  border-radius: 2px;
   color: var(--ink-2);
   font-size: 13px;
   white-space: nowrap;
@@ -361,7 +338,7 @@
   min-height: 0;
   justify-content: flex-start;
   border: 0;
-  border-radius: 6px;
+  border-radius: 2px;
   text-align: left;
 }
 .gs-group-count {
@@ -388,7 +365,7 @@
   width: 15px;
   height: 15px;
   border: 1.5px solid var(--line-strong);
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--lg-pill-bg);
   color: var(--primary-ink);
   transition: background-color 0.12s var(--ease), border-color 0.12s var(--ease);
@@ -405,7 +382,7 @@
   min-height: 0;
   padding: 2px 7px;
   border: 1px solid var(--lg-hairline);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--lg-pill-bg);
   color: var(--muted);
   font-size: 11px;
@@ -438,7 +415,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 4px 22px;
 }
 
 .lg-pill {
@@ -448,11 +425,10 @@
   gap: 6px;
   min-height: 33px;
   height: 33px;
-  padding: 0 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 84%, var(--bg));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 2px rgba(22, 25, 29, 0.04);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
   color: var(--ink-2);
   font-size: 12.5px;
   font-weight: 500;
@@ -464,30 +440,21 @@
     transform 0.1s var(--ease);
 }
 :root[data-theme="dark"] .lg-pill {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
 }
 .lg-pill:hover {
-  background: var(--surface);
-  border-color: var(--line-strong);
+  background: none;
   color: var(--ink);
 }
 .lg-pill[aria-expanded="true"] {
-  background: var(--surface);
-  border-color: var(--ink-2);
+  background: none;
   color: var(--ink);
-  box-shadow: 0 4px 14px -4px rgba(22, 25, 29, 0.14);
 }
 .lg-pill.is-active {
-  padding-right: 7px;
-  border-color: var(--accent-line);
-  background: color-mix(in srgb, var(--accent-soft) 72%, var(--surface));
-  color: var(--ink);
-}
-.lg-pill.is-active:hover {
-  border-color: var(--accent);
+  color: var(--accent);
 }
 .lg-pill-ic {
-  display: inline-flex;
+  display: none;
   align-items: center;
   color: var(--muted);
 }
@@ -516,7 +483,7 @@
 }
 .lg-pill-plus {
   padding: 1px 5px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent);
   font-size: 11px;
@@ -566,7 +533,7 @@
   height: 34px;
   padding: 0 9px 0 11px;
   border: 1px solid var(--lg-hairline);
-  border-radius: 10px;
+  border-radius: 2px;
   background: var(--lg-well);
   color: var(--muted);
   transition: background-color 0.14s var(--ease), border-color 0.14s var(--ease);
@@ -610,14 +577,14 @@
   display: inline-flex;
   padding: 2px;
   border: 1px solid var(--lg-hairline);
-  border-radius: 9px;
+  border-radius: 2px;
   background: var(--lg-well);
 }
 .lg-seg > button {
   min-height: 26px;
   padding: 2px 9px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 2px;
   background: transparent;
   color: var(--muted);
   font-size: 12px;
@@ -687,7 +654,7 @@
   min-height: 23px;
   padding: 2px 6px 2px 8px;
   border: 1px solid var(--accent-line);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--lg-pill-bg);
   color: var(--ink);
   font-size: 11.5px;
@@ -706,7 +673,7 @@
   min-height: 24px;
   padding: 2px 7px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 2px;
   background: transparent;
   color: var(--accent);
   font-size: 12px;
@@ -738,7 +705,7 @@
   min-height: 31px;
   padding: 5px 8px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 2px;
   background: transparent;
   color: var(--ink-2);
   font-size: 12.5px;
@@ -771,7 +738,7 @@
 }
 .lg-rail-count.has-sel {
   padding: 0 5px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--accent);
   color: #ffffff;
   font-weight: 650;
@@ -824,7 +791,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  border-radius: 9px;
+  border-radius: 2px;
   transition: background-color 0.1s var(--ease);
 }
 .lg-row:hover {
@@ -842,7 +809,7 @@
   min-height: 38px;
   padding: 6px 10px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 2px;
   background: transparent;
   justify-content: flex-start;
   gap: 9px;
@@ -896,7 +863,7 @@
   min-height: 23px;
   padding: 2px 8px;
   border: 1px solid var(--lg-hairline);
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--surface);
   color: var(--ink-2);
   font-size: 11px;
@@ -954,14 +921,13 @@
 .lg-more-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 2px 16px;
 }
 .lg-filter-chip {
   min-height: 26px;
-  padding: 3px 9px;
-  border: 1px solid var(--lg-hairline);
-  border-radius: 999px;
-  background: var(--lg-well);
+  padding: 2px 0;
+  border: 0;
+  background: none;
   color: var(--ink-2);
   font-size: 12px;
   font-weight: 450;
@@ -972,13 +938,10 @@
   color: var(--ink);
 }
 .lg-filter-chip.is-active {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #ffffff;
+  color: var(--accent);
   font-weight: 600;
-}
-:root[data-theme="dark"] .lg-filter-chip.is-active {
-  color: #0b1913;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .lg-more-foot {
   display: flex;
@@ -1014,4 +977,13 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+.lg-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
+  cursor: pointer;
 }

@@ -545,7 +545,7 @@ export default memo(function FloatingWorkbench({
 
   const extraTitles: Record<string, [string, string]> = {
     billing: ["Billing", "計費方式"],
-    confidence: ["Quota confidence", "額度置信度"],
+    confidence: ["Quota confidence", "額度可信度"],
     effort: ["Reasoning effort", "推理強度"],
     harness: ["Agent harness", "Agent 框架"],
     modes: ["Service mode", "服務模式"],
@@ -695,12 +695,12 @@ export default memo(function FloatingWorkbench({
         aria-expanded={openPop === "more"}
         aria-haspopup="dialog"
         onClick={() => togglePop("more")}
-        title={zh ? "計費方式、置信度與評測配置篩選" : "Billing, confidence & benchmark filters"}
+        title={zh ? "計費方式、可信度與評測配置篩選" : "Billing, confidence & benchmark filters"}
       >
         <span className="lg-pill-ic">
           <FunnelSimple size={14} />
         </span>
-        <span className="lg-pill-val">{zh ? "篩選" : "Filters"}</span>
+        <span className="lg-pill-val">{zh ? "篩選與顯示" : "Filter & display"}</span>
         {extraActiveCount > 0 && (
           <span className="lg-pill-plus">{extraActiveCount}</span>
         )}
@@ -871,7 +871,7 @@ export default memo(function FloatingWorkbench({
         open={openPop === "plans"}
         anchor={plansBtnRef.current}
         width={556}
-        maxHeight={440}
+        maxHeight={620}
         alignRight
         ariaLabel={zh ? "選擇訂閱或套餐" : "Select subscriptions or plans"}
         onClose={closePop}
@@ -1162,13 +1162,47 @@ export default memo(function FloatingWorkbench({
         open={openPop === "more"}
         anchor={moreBtnRef.current}
         width={356}
-        maxHeight={440}
+        maxHeight={620}
         alignRight
         className="lg-more-pop"
         ariaLabel={zh ? "更多篩選條件" : "More filters"}
         onClose={closePop}
         triggerGroupRef={barRef}
       >
+        <div className="lg-more-group">
+          <div className="lg-more-head">
+            <span>{zh ? "顯示" : "Display"}</span>
+          </div>
+          <label className="lg-option">
+            <input
+              type="checkbox"
+              checked={state.showSuperseded}
+              onChange={(e) => onPatch({ showSuperseded: e.target.checked })}
+            />
+            {zh ? "已被同級新模型取代的舊模型" : "Models replaced by a newer one of the same tier"}
+          </label>
+          {state.view === "pareto" && (
+            <>
+              <label className="lg-option">
+                <input
+                  type="checkbox"
+                  checked={state.frontier}
+                  onChange={(e) => onPatch({ frontier: e.target.checked })}
+                />
+                {zh ? "前沿線" : "Frontier line"}
+              </label>
+              <label className="lg-option">
+                <input
+                  type="checkbox"
+                  checked={state.labels === "all"}
+                  onChange={(e) => onPatch({ labels: e.target.checked ? "all" : "frontier" })}
+                />
+                {zh ? "標出所有點的模型名稱" : "Label every point"}
+              </label>
+            </>
+          )}
+        </div>
+
         {EXTRA_KEYS.map((k) => (
           <div key={k} className="lg-more-group">
             <div className="lg-more-head">

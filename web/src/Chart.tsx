@@ -6,14 +6,10 @@ import {
   useRef,
   useState,
 } from "react";
-import { createPortal, flushSync } from "react-dom";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
   ArrowCounterClockwise,
-  ArrowsOutCardinal,
-  MagnifyingGlassMinus,
-  MagnifyingGlassPlus,
-  SelectionPlus,
 } from "@phosphor-icons/react";
 import dmSansUrl from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
 import type { Group, Row, State, SiteData } from "./types";
@@ -265,9 +261,9 @@ function ChartScene(p: SceneProps) {
                 cy={y.toFixed(1)}
                 r={isolated ? 4.4 : 3.8}
                 fill={col.fill}
-                fillOpacity={isolated ? 0.9 : (p.dark ? 0.55 : 0.48) * f}
+                fillOpacity={isolated ? 0.9 : 0.85 * f}
                 stroke={col.stroke}
-                strokeOpacity={isolated ? 1 : (p.dark ? 0.6 : 0.55) * f}
+                strokeOpacity={isolated ? 1 : 0.9 * f}
                 strokeWidth={0.9}
               />
             );
@@ -559,7 +555,6 @@ export default function Chart({
   onSelect,
   onSearch,
   handle,
-  toolsSlot = null,
 }: {
   rows: Row[];
   state: State;
@@ -570,7 +565,6 @@ export default function Chart({
   onSearch: (find: string, lock: Lock | null) => void;
   handle: React.RefObject<ChartHandle | null>;
   /** Toolbar element that hosts the navigation controls; inline when absent. */
-  toolsSlot?: HTMLElement | null;
 }) {
   const zh = state.lang === "zh";
   const dark = theme === "dark";
@@ -591,7 +585,6 @@ export default function Chart({
   const [settled, setSettled] = useState<View>(home);
   const [fontEpoch, setFontEpoch] = useState(0);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
-  const [dragMode, setDragMode] = useState<"pan" | "zoom">("pan");
   const [zoomRect, setZoomRect] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const gesture = useRef<Gesture | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -784,7 +777,7 @@ export default function Chart({
     }
     if (!inBox(box, pt.x, pt.y)) return;
     gesture.current =
-      dragMode === "zoom" && e.pointerType === "mouse"
+      e.shiftKey && e.pointerType === "mouse"
         ? { kind: "zoom", id: e.pointerId, x: pt.x, y: pt.y, moved: false }
         : { kind: "pan", id: e.pointerId, x: pt.x, y: pt.y, view, moved: false };
   };
@@ -1003,49 +996,18 @@ export default function Chart({
           };
         })()
       : null;
-  const hitStyle = (g: Group) =>
-    hits.keys.has(g.key)
-      ? ({
-          "--hit": color(g.rows[0].point),
-          "--hit-ring": colorAlpha(g.rows[0].point, dark ? 0.45 : 0.3),
-        } as React.CSSProperties)
-      : undefined;
   const zoomed =
     Math.abs(view.xl - home.xl) + Math.abs(view.xr - home.xr) > 1e-6 ||
     Math.abs(view.yt - home.yt) + Math.abs(view.yb - home.yb) > 1e-6;
 
   const controls = (
     <div className="plot-controls" role="toolbar" aria-label={zh ? "圖表操作" : "Chart navigation"}>
-      <div className="segmented" role="group" aria-label={zh ? "拖拽模式" : "Drag mode"}>
-        <button
-          aria-pressed={dragMode === "pan"}
-          title={zh ? "拖拽平移 · 滾輪縮放 · 雙擊復位" : "Drag to pan · scroll to zoom · double-click to reset"}
-          onClick={() => setDragMode("pan")}
-        >
-          <ArrowsOutCardinal size={15} />
-          <span>{zh ? "平移" : "Pan"}</span>
+      {zoomed && (
+        <button className="text-button" onClick={reset}>
+          <ArrowCounterClockwise size={14} />
+          {zh ? "重置縮放" : "Reset zoom"}
         </button>
-        <button
-          aria-pressed={dragMode === "zoom"}
-          title={zh ? "拖出矩形放大 · 雙擊復位" : "Drag a box to zoom in · double-click to reset"}
-          onClick={() => setDragMode("zoom")}
-        >
-          <SelectionPlus size={15} />
-          <span>{zh ? "框選縮放" : "Box zoom"}</span>
-        </button>
-      </div>
-      <div className="segmented" role="group" aria-label={zh ? "縮放" : "Zoom"}>
-        <button aria-label={zh ? "放大" : "Zoom in"} title={zh ? "放大" : "Zoom in"} onClick={() => zoomBy(0.8)}>
-          <MagnifyingGlassPlus size={15} />
-        </button>
-        <button aria-label={zh ? "縮小" : "Zoom out"} title={zh ? "縮小" : "Zoom out"} onClick={() => zoomBy(1.25)}>
-          <MagnifyingGlassMinus size={15} />
-        </button>
-        <button onClick={reset} disabled={!zoomed} title={zh ? "重置檢視（雙擊圖表）" : "Reset view (double-click the plot)"}>
-          <ArrowCounterClockwise size={15} />
-          <span>{zh ? "重置" : "Reset"}</span>
-        </button>
-      </div>
+      )}
       <div className="chart-search-slot">
         <ChartSearch
           query={state.find}
@@ -1061,11 +1023,11 @@ export default function Chart({
 
   return (
     <>
-      {toolsSlot ? createPortal(controls, toolsSlot) : controls}
       <div className="chart-shell" ref={shell}>
+        {controls}
         <div
           ref={svgWrap}
-          className={`plot${dragMode === "zoom" ? " is-zoom" : ""}${grabbing ? " is-grabbing" : ""}${hoverKey ? " is-over-point" : ""}`}
+          className={`plot${zoomRect ? " is-zoom" : ""}${grabbing ? " is-grabbing" : ""}${hoverKey ? " is-over-point" : ""}`}
           style={{ height }}
           tabIndex={0}
           aria-describedby="chart-help"
@@ -1095,8 +1057,8 @@ export default function Chart({
         </div>
         <p id="chart-help" className="sr-only">
           {zh
-            ? "鍵盤：方向鍵平移，加號/減號縮放，0 復位。"
-            : "Keyboard: arrow keys pan, plus and minus zoom, 0 resets."}
+            ? "滑鼠：滾輪縮放、拖曳平移、按住 Shift 拖曳可框選放大、雙擊復位。鍵盤：方向鍵平移，加號/減號縮放，0 復位。"
+            : "Mouse: scroll to zoom, drag to pan, Shift-drag to zoom into a box, double-click to reset. Keyboard: arrow keys pan, plus and minus zoom, 0 resets."}
         </p>
         {hoverCard && hoverGroup && hoverPoint && (
           <div className="point-hover-card" style={hoverCard} aria-hidden="true">
@@ -1136,44 +1098,52 @@ export default function Chart({
         )}
       </div>
       {cardList.length > 0 && (
-        <div className="point-key" aria-label={zh ? "前沿與標註模型" : "Frontier and marked models"}>
-          <div>
-            {cardList.map((g, i) => (
-              <button
-                key={g.key}
-                className={hits.keys.has(g.key) ? "is-hit" : undefined}
-                style={hitStyle(g)}
-                onClick={() => onSelect(g.rows)}
-                onMouseEnter={() => setHoverKey(g.key)}
-                onMouseLeave={() => setHoverKey(null)}
-                onFocus={() => setHoverKey(g.key)}
-                onBlur={() => setHoverKey(null)}
-              >
-                <b
-                  style={{
-                    background: color(g.rows[0].point),
-                    color: readableInk(color(g.rows[0].point)),
-                  }}
+        <table className="frontier-table" aria-label={zh ? "前沿與標註模型" : "Frontier and marked models"}>
+          <thead>
+            <tr>
+              <th>{zh ? "前沿模型" : "Frontier model"}</th>
+              <th>{zh ? "最便宜的方案" : "Cheapest plan"}</th>
+              <th className="numeric">USD / MTok</th>
+              <th className="numeric">{zh ? "分數" : "Score"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cardList.map((g) => {
+              const p = g.rows[0].point;
+              return (
+                <tr
+                  key={g.key}
+                  className={hits.keys.has(g.key) ? "is-hit" : undefined}
+                  onClick={() => onSelect(g.rows)}
+                  onMouseEnter={() => setHoverKey(g.key)}
+                  onMouseLeave={() => setHoverKey(null)}
                 >
-                  {i + 1}
-                </b>
-                <BrandMarks point={g.rows[0].point} size={22} />
-                <span>
-                  <strong>
-                    {[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")}
-                  </strong>
-                  <small>
-                    {price(g.price)} / MTok
-                    {g.price === 0 ? ` · ${unmeteredNote(g.rows[0].point, state.lang)}` : ""}
-                    {" · "}
+                  <th scope="row">
+                    <button
+                      className="link-button"
+                      onFocus={() => setHoverKey(g.key)}
+                      onBlur={() => setHoverKey(null)}
+                    >
+                      {[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")}
+                    </button>
+                  </th>
+                  <td>
+                    <i className="vendor-dot" style={{ background: dotColors(color(p), dark).fill }} />
+                    {[...new Set(g.rows.map((r) => displayPlan(r.point.plan, state.lang)))].join(" / ")}
+                  </td>
+                  <td className="numeric">
+                    {price(g.price)}
+                    {g.price === 0 ? ` · ${unmeteredNote(p, state.lang)}` : ""}
+                  </td>
+                  <td className="numeric">
                     {number(g.score, state.lang)}
                     {g.rows[0].mapping?.score_is_self_reported ? ` · ${selfReportTag(state.lang)}` : ""}
-                  </small>
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       )}
     </>
   );

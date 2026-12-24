@@ -86,7 +86,7 @@ const LIGHT: ChartColors = {
   zoomStroke: "#4b535d",
 };
 const DARK: ChartColors = {
-  surface: "#15181c",
+  surface: "#0f1113",
   ink: "#eceef1",
   text: "#a0a8b3",
   grid: "#22272d",

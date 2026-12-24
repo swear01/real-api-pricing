@@ -128,10 +128,11 @@ export function BrandMarks({
   size?: number;
 }) {
   const maker = manufacturer(point.vendor);
+  const channel = point.id.startsWith("cursor") ? "Cursor" : point.channel;
   if (!isThirdParty(point)) return <ProviderLogo provider={maker} size={size} />;
   return (
     <span className="brand-pair">
-      <ProviderLogo provider={point.channel} size={size} />
+      <ProviderLogo provider={channel} size={size} />
       <ProviderLogo provider={maker} size={size} />
     </span>
   );

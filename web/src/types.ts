@@ -122,7 +122,7 @@ export type FilterKey =
   | "harness"
   | "effort"
   | "modes";
-export type AllowanceLayout = "list" | "cards" | "compare";
+export type AllowanceLayout = "list" | "compare";
 export interface State {
   feeBand: string;
   /** Presentation of the monthly-allowance view; other views ignore it. */
@@ -132,8 +132,6 @@ export interface State {
    * `plan:<planKey>` while only the plan is chosen, "" while empty.
    */
   compare: string[];
-  /** Point ids shown as allowance cards, grouped by plan; empty shows none. */
-  cards: string[];
   /** Point ids checked directly inside list/table views for inline comparison. */
   picked: string[];
   /** Custom cache hit rate (0..0.99); null uses each point's adopted workload. */

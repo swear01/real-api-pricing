@@ -1,8 +1,8 @@
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check } from "@phosphor-icons/react";
 import type { Lang, Row, State } from "./types";
 import type { ChartHandle } from "./Chart";
-import { BrandMarks } from "./ProviderLogo";
+import ProviderLogo from "./ProviderLogo";
 import ResizeHandle from "./ResizeHandle";
 import { useIncremental } from "./useIncremental";
 import { useTheme } from "./theme";
@@ -13,6 +13,7 @@ import {
   barWidth,
   color,
   displayPlan,
+  manufacturer,
   price,
   tableRows,
   feeBands,
@@ -45,9 +46,16 @@ const RankingRowItem = memo(function RankingRowItem({
   hasPick,
   onTogglePick,
   onOpenDetail,
+  others,
+  open,
+  onToggleOthers,
 }: {
   row: Row;
-  rank: number;
+  /** null for the further plans of the model above. */
+  rank: number | null;
+  others: number;
+  open: boolean;
+  onToggleOthers: (model: string) => void;
   isPrice: boolean;
   lang: Lang;
   dark: boolean;
@@ -67,7 +75,7 @@ const RankingRowItem = memo(function RankingRowItem({
 
   return (
     <div
-      className={`ranking-row-wrap${hasPick ? " has-pick" : ""}${faded ? " is-faded" : ""}${isPicked ? " is-picked" : ""}`}
+      className={`ranking-row-wrap${hasPick ? " has-pick" : ""}${faded ? " is-faded" : ""}${isPicked ? " is-picked" : ""}${rank === null ? " is-other" : ""}`}
     >
       {hasPick && onTogglePick && (
         <button
@@ -99,17 +107,16 @@ const RankingRowItem = memo(function RankingRowItem({
       >
         <span className="rank-number">{rank}</span>
         <span className="rank-identity">
-          <strong className="model-with-logo">
-            <BrandMarks point={p} size={24} />
-            <span className="model-name">
+          {rank !== null && (
+            <strong>
+              <ProviderLogo provider={manufacturer(p.vendor)} size={18} />
               {p.model_display}
-              <span className="rank-plan">{planName}</span>
-            </span>
-          </strong>
-          <small>
-            <i style={{ background: fill }} />
-            {accessLine(p)}
-          </small>
+            </strong>
+          )}
+          <span className="rank-plan">
+            <i className="vendor-dot" style={{ background: fill }} />
+            {planName}
+          </span>
         </span>
         <span
           className="rank-bar"
@@ -120,19 +127,31 @@ const RankingRowItem = memo(function RankingRowItem({
         </span>
         <span className="rank-value">
           <strong>{isPrice ? price(val) : allowance(p, lang)}</strong>
-          <small>
-            {isPrice
-              ? p.billing === "metered"
-                ? zh
-                  ? "按量計費"
-                  : "Pay as you go"
-                : p.monthly_yi === null
-                  ? unmeteredNote(p, lang) + " · " + price(p.price_usd) + (zh ? " / 月" : " / mo")
-                  : allowance(p, lang) + (zh ? " token / 月" : " tokens / mo")
-              : price(p.price_usd) + (zh ? " / 月" : " / mo")}
-          </small>
+        </span>
+        <span className="rank-sub">
+          {isPrice
+            ? p.billing === "metered"
+              ? zh
+                ? "按量計費"
+                : "Pay as you go"
+              : p.monthly_yi === null
+                ? unmeteredNote(p, lang)
+                : allowance(p, lang)
+            : price(p.price_usd)}
         </span>
       </button>
+      {others > 0 ? (
+        <button
+          type="button"
+          className="rank-others"
+          aria-expanded={open}
+          onClick={() => onToggleOthers(p.model)}
+        >
+          {open ? (zh ? "收起" : "Less") : zh ? `另 ${others} 個方案` : `${others} more plans`}
+        </button>
+      ) : (
+        <span className="rank-others" />
+      )}
     </div>
   );
 });
@@ -185,6 +204,35 @@ export default memo(function Ranking({
     [baseSorted, onlyPicked, pickedSet],
   );
 
+  // One line per model, its best plan; the other plans open below it.
+  const [openModels, setOpenModels] = useState<ReadonlySet<string>>(new Set());
+  const toggleOthers = useCallback((model: string) => {
+    setOpenModels((old) => {
+      const next = new Set(old);
+      if (!next.delete(model)) next.add(model);
+      return next;
+    });
+  }, []);
+  const { lines, modelCount } = useMemo(() => {
+    const byModel = new Map<string, Row[]>();
+    for (const r of sorted) {
+      const list = byModel.get(r.point.model);
+      if (list) list.push(r);
+      else byModel.set(r.point.model, [r]);
+    }
+    const lines = [...byModel.values()].flatMap((list, i) => {
+      const open = openModels.has(list[0].point.model);
+      return (open ? list : list.slice(0, 1)).map((row, k) => ({
+        row,
+        rank: k ? null : i + 1,
+        others: k ? 0 : list.length - 1,
+        open,
+      }));
+    });
+    return { lines, modelCount: byModel.size };
+  }, [sorted, openModels]);
+  const allOpen = lines.length === sorted.length;
+
   // Reset scroll position ONLY when switching views (Price <-> Allowance),
   // never when toggling subscriptions/models, adjusting cache hit rate, or picking rows.
   useEffect(() => {
@@ -194,7 +242,7 @@ export default memo(function Ranking({
     el.scrollLeft = 0;
   }, [state.view]);
 
-  const { limit, sentinel } = useIncremental(sorted.length, state.view, scrollRef, 80);
+  const { limit, sentinel } = useIncremental(lines.length, state.view, scrollRef, 80);
   const value = (r: Row) => (isPrice ? r.point.real_usd_per_mtok : r.point.monthly_yi!);
   const bar = (r: Row) => barWidth(value(r), axis);
   const decades = Math.round(Math.log10(axis.high / axis.low));
@@ -287,10 +335,10 @@ export default memo(function Ranking({
         role="region"
         aria-label={regionLabel}
       >
-        <div className={`ranking-columns${hasPick ? " has-pick" : ""}`} aria-hidden={sorted.length === 0}>
+        <div className={`ranking-columns${hasPick ? " has-pick" : ""}`}>
           {hasPick && <span className="rank-check-head">{zh ? "對比" : "Pick"}</span>}
           <span>#</span>
-          <span>{zh ? "模型 · 套餐與渠道" : "Model · plan & channel"}</span>
+          <span>{zh ? "模型 · 方案" : "Model · plan"}</span>
           <span>
             {(isPrice
               ? zh
@@ -303,14 +351,31 @@ export default memo(function Ranking({
               scaleNote}
           </span>
           <span>{unit}</span>
+          <span>{isPrice ? (zh ? "每月 token" : "Tokens / month") : zh ? "月費" : "Monthly fee"}</span>
+          {modelCount < sorted.length ? (
+            <button
+              type="button"
+              className="link-button"
+              onClick={() =>
+                setOpenModels(allOpen ? new Set() : new Set(sorted.map((r) => r.point.model)))
+              }
+            >
+              {allOpen ? (zh ? "全部收起" : "Collapse all") : zh ? "全部展開" : "Expand all"}
+            </button>
+          ) : (
+            <span />
+          )}
         </div>
         {sorted.length ? (
           <>
-            {sorted.slice(0, limit).map((r, i) => (
+            {lines.slice(0, limit).map(({ row: r, rank, others, open }) => (
               <RankingRowItem
                 key={r.key}
                 row={r}
-                rank={i + 1}
+                rank={rank}
+                others={others}
+                open={open}
+                onToggleOthers={toggleOthers}
                 isPrice={isPrice}
                 lang={state.lang}
                 dark={dark}
@@ -323,7 +388,7 @@ export default memo(function Ranking({
                 onOpenDetail={openDetail}
               />
             ))}
-            {limit < sorted.length && (
+            {limit < lines.length && (
               <div className="sentinel-row" aria-hidden="true">
                 <span ref={(el) => void (sentinel.current = el)}>
                   {zh ? "正在載入更多…" : "Loading more…"}
