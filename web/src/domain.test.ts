@@ -1460,6 +1460,9 @@ test("superseded setting survives links, and links from before it keep their poi
   assert.equal(restore(serialize(locked), data).state.showSuperseded, false);
   for (const link of [`#sel=${old.id}`, `#pick=${old.id}`, `#lock=point:${old.id}`, `#lock=model:${old.model}`])
     assert.equal(restore(link, data).state.showSuperseded, true, link);
+  const current = data.points.find((p) => !p.superseded_by)!;
+  for (const link of [`#sel=${current.id}`, "#sel="])
+    assert.equal(restore(link, data).state.showSuperseded, false, link);
 });
 test("same-tier successors at an unchanged price keep the Claude subscription allowance", () => {
   const yi = (id: string) => data.points.find((p) => p.id === id)?.monthly_yi;

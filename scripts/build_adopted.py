@@ -2164,6 +2164,8 @@ def consensus_blend(pid: str, model: str) -> tuple[float, float]:
     if wl == "gemini":
         lst = {"gemini-4-neon": GEMINI_NEON_LIST, "gemini-4-carbon": GEMINI_CARBON_LIST}[model]
         return blended_gemini(*lst), GEMINI_MIX["cache"]
+    if wl == "geminiHelium":
+        return blended_gemini_helium(*GEMINI_HELIUM_LIST), GEMINI_HELIUM_MIX["cache"]
     assert wl == "standard", (pid, model, wl)
     return {"gpt-6.2-sol": _SOL62_BLEND, "gpt-6.2-astra": _ASTRA_BLEND, "gpt-6.3-astra": _ASTRA_BLEND}[model], STANDARD_MIX["cache"]
 

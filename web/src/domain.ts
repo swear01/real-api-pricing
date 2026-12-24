@@ -620,7 +620,6 @@ export function restore(
     const shared = new Set([...params.getAll("sel"), ...params.getAll("pick")]);
     const lock = parseLock(params.get("lock") ?? "");
     state.showSuperseded =
-      params.has("sel") ||
       data.points.some(
         (p) =>
           p.superseded_by &&
