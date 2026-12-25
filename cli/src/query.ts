@@ -2,6 +2,7 @@ import {
   defaultState,
   displayPlan,
   feeBands,
+  formerPlan,
   manufacturer,
   rowsFor,
   tableRows,
@@ -296,10 +297,11 @@ export function executeList(ctx: DatasetContext, resource: Resource, opts: ListO
       };
     });
   const query = opts.search.toLocaleLowerCase().trim();
+  const former = new Map(data.points.map((p) => [p.plan_id, formerPlan(p.plan)]));
   const searched = rows.filter((row) => {
     const text = resource === "models" ? `${row.model} ${row.model_display}` :
       resource === "companies" ? `${row.company} ${row.company_display}` :
-      resource === "channels" ? String(row.channel) : resource === "plans" ? `${row.plan_id} ${row.plan_display}` :
+      resource === "channels" ? String(row.channel) : resource === "plans" ? `${row.plan_id} ${row.plan_display} ${former.get(String(row.plan_id)) ?? ""}` :
       `${row.board} ${row.name}`;
     return !query || text.toLocaleLowerCase().includes(query);
   });

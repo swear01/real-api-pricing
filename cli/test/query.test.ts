@@ -188,6 +188,8 @@ test("list statistics are distinct within the filter scope and resource search f
   assert.deepEqual(companies.rows, [{ company: "Anthropic", company_display: "Anthropic", models: 1, plans: 6, points: 6 }]);
   const plans = executeList(ctx, "plans", { companies: [], channels: [], search: "allegretto" });
   assert.deepEqual(plans.rows, [{ plan_id: "meta", plan_display: "Kimi Allegretto (legacy)", channel: "Muse", companies: ["Muse"], models: 1, points: 1 }]);
+  const former = executeList(ctx, "plans", { companies: [], channels: [], search: "会员 199" });
+  assert.deepEqual(former.rows, plans.rows);
   const channels = executeList(ctx, "channels", { companies: ["Anthropic"], channels: [], search: "" });
   assert.deepEqual(channels.rows, [{ channel: "Factory", models: 1, plans: 6, points: 6 }]);
   const boards = executeList(ctx, "boards", { companies: [], channels: [], search: "", limit: 1 });

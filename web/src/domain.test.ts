@@ -28,6 +28,7 @@ import {
   defaultState,
   accessLine,
   displayPlan,
+  formerPlan,
   effortLabel,
   firstUrl,
   isCacheAdjustable,
@@ -1524,6 +1525,8 @@ test("searching for a plan's former name finds the renamed plan", () => {
   // Data cached before the rename still shows the current name.
   assert.equal(displayPlan("Kimi 会员 199", "en"), "Kimi Allegretto (legacy)");
   assert.equal(displayPlan("Droid Max", "en"), "Factory Max");
+  assert.equal(formerPlan("Droid Max"), "Droid Max");
+  assert.equal(displayPlan("constructor", "en"), "constructor");
 });
 test("plans that are no longer sold are marked in both languages", () => {
   assert.equal(displayPlan("Kimi Allegretto 199", "zh"), "Kimi Allegretto 199（舊制）");
