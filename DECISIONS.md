@@ -3,6 +3,22 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-26 · 套餐显示名对齐官方现名
+
+- **只改显示名，`plan_id`、价格与额度都不变**（依据 `plan-names-round1-2026-12-26.json`）：
+
+  | 旧显示名 | 新显示名 |
+  |---|---|
+  | ChatGPT Pro 10x / 20x | ChatGPT Pro 100 / 200 |
+  | Claude Max 5x / 20x (9/14+) | Claude Max / Claude Ultra |
+  | Droid Pro / Max | Factory Pro / Max |
+  | Kimi 会员 49 / 99 / 199 / 699 | Kimi Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 |
+  | Muse Code Everyday / High / Power / Maximum | 各名称后加 Usage |
+
+- **标为旧制**：Kimi 音乐名档与 MiniMax Token Plan 已停止新购，网站与 CLI 加「（舊制）」/ (legacy)，与 Cursor、SuperGrok 相同。
+- **旧分享链接**：带旧套餐名的链接会自动对应到新名称；用旧名搜索（如 Droid Max、Max 20x）也能找到改名后的套餐。
+- **未加**：Factory Plus（$100）与 MiniMax M Plan Scale 官方在售，但本次只核对名称，未做额度折算。
+
 ## 2026-12-26 · 新增 Meta Muse Code 订阅与 Meta API 标价
 
 - **Muse Code × Muse Spark 1.3（`muse-code-subscriptions-round1-2026-12-26.json`）**：采用 Paweł Huryn 2026-10-01 在 High（$15）上的公开实测，用其原始 CSV 按本项目口径重算。额度单位为亿/月：

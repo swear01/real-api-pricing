@@ -76,7 +76,7 @@ for (const view of ["price", "allowance"] as const) {
   });
 
   test(`${view} uses the website's complete substring search and its implicit best configuration`, () => {
-    for (const search of ["  CLAUDE  ", "Droid Max", "[AA estimate]", "sonnet factory"]) {
+    for (const search of ["  CLAUDE  ", "Factory Max", "Droid Max", "[AA estimate]", "sonnet factory"]) {
       const expected = website(view, { query: search });
       const result = query([view, "--search", search]);
       assert.deepEqual(pointIds(result), expected.map((r) => r.point.id), search);

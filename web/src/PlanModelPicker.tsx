@@ -3,7 +3,7 @@ import ProviderLogo from "./ProviderLogo";
 import { GlassSelect, type GlassGroup, type GlassOption } from "./GlassSelect";
 import { useTheme } from "./theme";
 import { dotColors } from "./palette";
-import { color, displayPlan, manufacturer, planKey, price } from "./domain";
+import { color, displayPlan, formerPlan, manufacturer, planKey, price } from "./domain";
 
 export { planKey };
 /** Model-select value that stands for every model of the chosen plan. */
@@ -63,6 +63,7 @@ export default function PlanModelPicker({
         return {
           value: key,
           label: displayPlan(p.plan, lang),
+          searchText: formerPlan(p.plan),
           hint: `${price(p.price_usd)}${zh ? "/月" : "/mo"}`,
         };
       }),

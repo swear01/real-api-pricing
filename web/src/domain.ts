@@ -14,6 +14,34 @@ export function matchesFeeBand(fee: number | null, id: string): boolean {
 }
 /** Most items the allowance comparison lays over one another. */
 export const COMPARE_MAX = 3;
+/** Plan names replaced in 2026-12; old links, searches and cached CLI data still use them. */
+const RENAMED_PLANS = new Map([
+  ["ChatGPT Pro 10x", "ChatGPT Pro 100"],
+  ["ChatGPT Pro 20x", "ChatGPT Pro 200"],
+  ["Claude Max 5x (9/14+)", "Claude Max"],
+  ["Claude Max 20x (9/14+)", "Claude Ultra"],
+  ["Droid Pro", "Factory Pro"],
+  ["Droid Max", "Factory Max"],
+  ["Kimi 会员 49", "Kimi Andante 49"],
+  ["Kimi 会员 99", "Kimi Moderato 99"],
+  ["Kimi 会员 199", "Kimi Allegretto 199"],
+  ["Kimi 会员 699", "Kimi Allegro 699"],
+  ["Muse Code Everyday", "Muse Code Everyday Usage"],
+  ["Muse Code High", "Muse Code High Usage"],
+  ["Muse Code Power", "Muse Code Power Usage"],
+  ["Muse Code Maximum", "Muse Code Maximum Usage"],
+  ["Muse Code Everyday (Contributor)", "Muse Code Everyday Usage (Contributor)"],
+  ["Muse Code High (Contributor)", "Muse Code High Usage (Contributor)"],
+  ["Muse Code Power (Contributor)", "Muse Code Power Usage (Contributor)"],
+  ["Muse Code Maximum (Contributor)", "Muse Code Maximum Usage (Contributor)"],
+]);
+const FORMER_PLANS = new Map([...RENAMED_PLANS].map(([old, now]) => [now, old]));
+/** The name a plan had before 2026-12, so that searching for it still works ("" if it never changed). */
+export function formerPlan(plan: string): string {
+  const old = RENAMED_PLANS.has(plan) ? plan : (FORMER_PLANS.get(plan) ?? "");
+  const zh = toTraditional(old);
+  return zh === old ? old : `${old} ${zh}`;
+}
 /** Prefix of a comparison slot that has a plan but no model yet. */
 export const PLAN_SLOT = "plan:";
 /** Shared by the pickers: plans with one name per plan_id stay apart. */
@@ -210,7 +238,7 @@ export function tableRows(rows: Row[], s: State): Row[] {
     .filter(
       (r) =>
         !q ||
-        `${r.point.label} ${r.point.model} ${displayPlan(r.point.plan, s.lang)} ${r.point.channel} ${r.mapping?.variant ?? ""}`
+        `${r.point.label} ${r.point.model} ${displayPlan(r.point.plan, s.lang)} ${r.point.channel} ${r.mapping?.variant ?? ""} ${formerPlan(r.point.plan)}`
           .toLocaleLowerCase()
           .includes(q),
     )
@@ -325,6 +353,7 @@ export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
     r.point.label,
     displayPlan(r.point.plan, lang),
     r.point.plan,
+    formerPlan(r.point.plan),
     r.point.plan_en ?? "",
     r.point.channel,
     manufacturer(r.point.vendor),
@@ -457,6 +486,7 @@ export function searchCandidates(
   const planHay = (r: Row) =>
     [
       r.point.plan,
+      formerPlan(r.point.plan),
       displayPlan(r.point.plan, lang),
       r.point.plan_en ?? "",
       r.point.channel,
@@ -660,10 +690,14 @@ export function restore(
     data.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null).map((p) => p.id),
   );
   if (params.has("cmp")) {
-    const wanted = params.getAll("cmp");
     const planKeys = new Set(
       data.points.filter((p) => allowanceIds.has(p.id)).map((p) => PLAN_SLOT + planKey(p)),
     );
+    // A plan slot is "plan:<plan_id>|<plan name>", so a former name needs the same mapping.
+    const wanted = params.getAll("cmp").map((v) => {
+      const at = v.startsWith(PLAN_SLOT) && !planKeys.has(v) ? v.indexOf("|") + 1 : 0;
+      return at ? v.slice(0, at) + (RENAMED_PLANS.get(v.slice(at)) ?? v.slice(at)) : v;
+    });
     const slots = wanted.filter((v) => v === "" || allowanceIds.has(v) || planKeys.has(v));
     if (slots.length !== wanted.length || slots.length > COMPARE_MAX) warning = true;
     state.compare = slots.slice(0, COMPARE_MAX);
@@ -709,9 +743,9 @@ export function restore(
   return { state, warning };
 }
 /** Display names that were renamed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08). */
-const RENAMED: Record<string, string> = { xAI: "SpaceXAI", Cursor: "SpaceXAI" };
+const RENAMED = new Map([...RENAMED_PLANS, ["xAI", "SpaceXAI"], ["Cursor", "SpaceXAI"]]);
 /** Only names that are gone: "Cursor" is still the maker of Composer. */
-const renameEntity = (v: string, known: string[]) => (known.includes(v) ? v : (RENAMED[v] ?? v));
+const renameEntity = (v: string, known: string[]) => (known.includes(v) ? v : (RENAMED.get(v) ?? v));
 /** The original "#s=<json>" share format; kept so old links still resolve. */
 function restoreLegacy(
   s: string,
@@ -1095,21 +1129,22 @@ export const accessLine = (p: Point) =>
 const TRADITIONAL: Record<string, string> = {
   时: "時", 闲: "閒", 间: "間", 会: "會", 员: "員", 云: "雲", 炼: "煉",
 };
+const toTraditional = (s: string) => [...s].map((c) => TRADITIONAL[c] ?? c).join("");
 export function displayPlan(plan: string, lang: string): string {
+  plan = RENAMED_PLANS.get(plan) ?? plan;
   if (plan.startsWith("GLM "))
     plan = plan.replaceAll("老客", "v2").replaceAll("新客", "v3");
-  // No longer sold; existing subscribers keep them (docs.grok.com, 2026-12).
-  if (/^(Cursor|SuperGrok)\b/.test(plan)) plan += lang === "zh" ? "（舊制）" : " (legacy)";
+  // Kimi's CN and global tiers are one point: Chinese keeps the CNY fee that tells
+  // the old and new tiers apart, English shows the international tier name.
+  if (lang !== "zh")
+    plan = plan.replace(/^(Kimi Andante) \d+$/, "$1 (CN)").replace(/^(Kimi [A-Z][a-z]+) \d+$/, "$1");
+  // No longer sold; existing subscribers keep them (docs.grok.com, kimi.com and
+  // platform.minimax.cn, 2026-12).
+  if (/^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/.test(plan))
+    plan += lang === "zh" ? "（舊制）" : " (legacy)";
   if (lang === "zh")
-    return [...plan].map((c) => TRADITIONAL[c] ?? c).join("").replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
+    return toTraditional(plan).replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
   const words: Record<string, string> = {
-    // Same-name CN/global tiers are merged into one point priced at the
-    // international USD list; English shows the international tier name.
-    "Kimi 会员 199": "Kimi Allegretto",
-    "Kimi 会员 99": "Kimi Moderato",
-    "Kimi 会员 699": "Kimi Allegro",
-    "Kimi 会员 49": "Kimi Andante (CN)",
-    "Kimi 会员 ": "Kimi CN CNY ",
     阿里云百炼: "Alibaba Cloud CN",
     火山方舟: "Volcengine Ark",
     標準版: "Standard",

@@ -95,8 +95,7 @@ def plan_name(plan, language):
         plan = plan.replace("老客", "v2").replace("新客", "v3")
     plan = plan.replace("Claude ", "").replace("ChatGPT ", "").replace("GLM Coding ", "GLM ")
     if language == "en":
-        return (plan.replace(" (9/14+)", " · from Sep 14")
-                .replace(" (促销至 10/31)", " · promo until Oct 31")
+        return (plan.replace(" (促销至 10/31)", " · promo until Oct 31")
                 .replace(" (导入价至 11/30)", " · intro until Nov 30")
                 .replace(" (老客 ¥149)", " · existing ¥149")
                 .replace(" (老客 ¥49)", " · existing ¥49")
@@ -110,11 +109,11 @@ def plan_name(plan, language):
                 .replace("標準版", "Standard")
                 .replace("高級版", "Premium")
                 .replace("旗艦版", "Flagship")
-                .replace("Kimi 会员", "Kimi Membership")
+                .replace("Kimi Andante 49", "Kimi Andante (CN)")
                 .replace("闲时", "off-peak")
                 .replace("中间值", "midpoint")
                 .replace("忙时", "peak"))
-    return plan.replace(" (9/14+)", " · 9/14+").replace(" (老客 ¥149)", " · 老客 ¥149").replace(" (促销至 10/31)", " · 促销至 10/31").replace(" (导入价至 11/30)", " · 导入价至 11/30")
+    return plan.replace(" (老客 ¥149)", " · 老客 ¥149").replace(" (促销至 10/31)", " · 促销至 10/31").replace(" (导入价至 11/30)", " · 导入价至 11/30")
 
 
 def plan_label(q, language):
@@ -133,8 +132,8 @@ def label_lines(p, language, board=None):
         plan = plan_label(q, language)
         if plan not in plans:
             plans.append(plan)
-    if len(plans) == 2 and all(x.startswith("Max ") for x in plans):
-        plans = ["Max 5x / 20x · " + ("from Sep 14" if language == "en" else "9/14+")]
+    if set(plans) == {"Max", "Ultra"}:
+        plans = ["Max / Ultra"]
     models = list(dict.fromkeys(q["model_display"] for q in p["members"]))
     name = " / ".join(models)
     if board and any(q.get(board + "__score_is_estimated") for q in p["members"]):
@@ -765,13 +764,13 @@ def draw(board, meta, points, tier, language="zh"):
         if board == "open_design_arena" else
         "Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements."
         if board in ("aa_coding_agent_index", "terminal_bench_4", "aa_terminal_bench_4", "deepswe_1_1") else
-        "Claude Max: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model."
+        "Claude Max / Ultra: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model."
     ) if language == "en" else (
         "OpenDesign Harness 配置参考；产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
         if board == "open_design_arena" else
         "最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
         if board in ("aa_coding_agent_index", "terminal_bench_4", "aa_terminal_bench_4", "deepswe_1_1") else
-        "Claude Max：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。"
+        "Claude Max / Ultra：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。"
     ))
     promo = ("≈$0 = SWE-2: unmetered in Devin Desktop/CLI on Pro/Max/Teams (docs still say Nov 30)" +
              ("; TB4 score self-reported by Cognition" if board == "terminal_bench_4" else "") + "." if language == "en" else

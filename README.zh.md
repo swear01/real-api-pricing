@@ -161,7 +161,7 @@ UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026
 | Terminal-Bench 4.1（AA） | <!-- stat:scored_aa_terminal_bench_4 -->368<!-- /stat --> |
 | FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->333<!-- /stat --> |
 
-点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->47<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->54<!-- /stat --> 个、Droid Max <!-- stat:plans_droid_max -->37<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->12<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->10<!-- /stat --> 个。
+点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->47<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->54<!-- /stat --> 个、Factory Max <!-- stat:plans_droid_max -->37<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->12<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->10<!-- /stat --> 个。
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/)
 
