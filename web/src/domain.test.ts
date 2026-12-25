@@ -1509,6 +1509,9 @@ test("links with a plan's former name still resolve", () => {
     assert.equal(r.warning, false, old);
     assert.deepEqual(r.state.plans, [now], old);
   }
+  const slot = restore("#" + new URLSearchParams({ view: "allowance", cmp: "plan:droid_max|Droid Max" }), data);
+  assert.equal(slot.warning, false);
+  assert.deepEqual(slot.state.compare, ["plan:droid_max|Factory Max"]);
 });
 test("plans that are no longer sold are marked in both languages", () => {
   assert.equal(displayPlan("Kimi Allegretto 199", "zh"), "Kimi Allegretto 199（舊制）");

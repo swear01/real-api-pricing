@@ -109,6 +109,7 @@ def plan_name(plan, language):
                 .replace("標準版", "Standard")
                 .replace("高級版", "Premium")
                 .replace("旗艦版", "Flagship")
+                .replace("Kimi Andante 49", "Kimi Andante (CN)")
                 .replace("闲时", "off-peak")
                 .replace("中间值", "midpoint")
                 .replace("忙时", "peak"))

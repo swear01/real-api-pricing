@@ -12,7 +12,7 @@
   | ChatGPT Pro 10x / 20x | ChatGPT Pro 100 / 200 |
   | Claude Max 5x / 20x (9/14+) | Claude Max / Claude Ultra |
   | Droid Pro / Max | Factory Pro / Max |
-  | Kimi 会员 99 / 199 / 699 | Kimi Moderato 99 / Allegretto 199 / Allegro 699 |
+  | Kimi 会员 49 / 99 / 199 / 699 | Kimi Andante 49 / Moderato 99 / Allegretto 199 / Allegro 699 |
   | Muse Code Everyday / High / Power / Maximum | 各名称后加 Usage |
 
 - **标为旧制**：Kimi 音乐名档与 MiniMax Token Plan 已停止新购，网站与 CLI 加「（舊制）」/ (legacy)，与 Cursor、SuperGrok 相同。

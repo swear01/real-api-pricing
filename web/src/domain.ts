@@ -660,10 +660,14 @@ export function restore(
     data.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null).map((p) => p.id),
   );
   if (params.has("cmp")) {
-    const wanted = params.getAll("cmp");
     const planKeys = new Set(
       data.points.filter((p) => allowanceIds.has(p.id)).map((p) => PLAN_SLOT + planKey(p)),
     );
+    // A plan slot is "plan:<plan_id>|<plan name>", so a former name needs the same mapping.
+    const wanted = params.getAll("cmp").map((v) => {
+      const at = v.startsWith(PLAN_SLOT) && !planKeys.has(v) ? v.indexOf("|") + 1 : 0;
+      return at ? v.slice(0, at) + (RENAMED[v.slice(at)] ?? v.slice(at)) : v;
+    });
     const slots = wanted.filter((v) => v === "" || allowanceIds.has(v) || planKeys.has(v));
     if (slots.length !== wanted.length || slots.length > COMPARE_MAX) warning = true;
     state.compare = slots.slice(0, COMPARE_MAX);
@@ -718,6 +722,7 @@ const RENAMED: Record<string, string> = {
   "Claude Max 20x (9/14+)": "Claude Ultra",
   "Droid Pro": "Factory Pro",
   "Droid Max": "Factory Max",
+  "Kimi 会员 49": "Kimi Andante 49",
   "Kimi 会员 99": "Kimi Moderato 99",
   "Kimi 会员 199": "Kimi Allegretto 199",
   "Kimi 会员 699": "Kimi Allegro 699",

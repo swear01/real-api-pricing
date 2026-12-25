@@ -39,6 +39,12 @@
       "source": "https://factory.com/pricing"
     },
     {
+      "plan_id": "kimi_andante_cn",
+      "old": "Kimi 会员 49",
+      "new": "Kimi Andante 49",
+      "source": "https://www.kimi.com/code/docs/kimi-code/membership.html"
+    },
+    {
       "plan_id": "kimi_moderato_cn",
       "old": "Kimi 会员 99",
       "new": "Kimi Moderato 99",
