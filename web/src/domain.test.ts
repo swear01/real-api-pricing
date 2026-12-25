@@ -1515,7 +1515,7 @@ test("links with a plan's former name still resolve", () => {
   assert.deepEqual(slot.state.compare, ["plan:droid_max|Factory Max"]);
 });
 test("searching for a plan's former name finds the renamed plan", () => {
-  for (const [old, id] of [["Droid Max", "droid_max"], ["Max 20x", "claude_max_20x"], ["Pro 20x", "chatgpt_pro_20x"]]) {
+  for (const [old, id] of [["Droid Max", "droid_max"], ["Max 20x", "claude_max_20x"], ["Pro 20x", "chatgpt_pro_20x"], ["會員 199", "kimi_allegretto_cn"]]) {
     const s = { ...allState(), view: "table" as const, query: old };
     const found = tableRows(rowsFor(data, s), s);
     assert.ok(found.length, old);

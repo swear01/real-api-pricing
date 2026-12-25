@@ -37,8 +37,11 @@ const RENAMED_PLANS = new Map([
 ]);
 const FORMER_PLANS = new Map([...RENAMED_PLANS].map(([old, now]) => [now, old]));
 /** The name a plan had before 2026-12, so that searching for it still works ("" if it never changed). */
-export const formerPlan = (plan: string): string =>
-  RENAMED_PLANS.has(plan) ? plan : (FORMER_PLANS.get(plan) ?? "");
+export function formerPlan(plan: string): string {
+  const old = RENAMED_PLANS.has(plan) ? plan : (FORMER_PLANS.get(plan) ?? "");
+  const zh = toTraditional(old);
+  return zh === old ? old : `${old} ${zh}`;
+}
 /** Prefix of a comparison slot that has a plan but no model yet. */
 export const PLAN_SLOT = "plan:";
 /** Shared by the pickers: plans with one name per plan_id stay apart. */
@@ -1126,6 +1129,7 @@ export const accessLine = (p: Point) =>
 const TRADITIONAL: Record<string, string> = {
   时: "時", 闲: "閒", 间: "間", 会: "會", 员: "員", 云: "雲", 炼: "煉",
 };
+const toTraditional = (s: string) => [...s].map((c) => TRADITIONAL[c] ?? c).join("");
 export function displayPlan(plan: string, lang: string): string {
   plan = RENAMED_PLANS.get(plan) ?? plan;
   if (plan.startsWith("GLM "))
@@ -1139,7 +1143,7 @@ export function displayPlan(plan: string, lang: string): string {
   if (/^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/.test(plan))
     plan += lang === "zh" ? "（舊制）" : " (legacy)";
   if (lang === "zh")
-    return [...plan].map((c) => TRADITIONAL[c] ?? c).join("").replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
+    return toTraditional(plan).replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
   const words: Record<string, string> = {
     阿里云百炼: "Alibaba Cloud CN",
     火山方舟: "Volcengine Ark",
