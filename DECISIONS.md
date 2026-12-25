@@ -16,7 +16,7 @@
 
   只有 High 是实测，其余三档按官方用量倍率 1 / 5 / 20 / 80 推算；官方未说明倍率是否适用于周额度。
 - **Contributor 单列为方案变体**：它是同一模型的默认设置（用户内容可用于训练），额度约为 Standard 的 12 倍。Contributor 标价已于 2026-12-16 下架，因此两种模式都按 Muse Spark 1.3 标价折算；改用原始 token 约 44.3 亿、旧 Contributor 标价约 148 亿，差距大，标 `low`。
-- **Meta API 标价**：新增 Muse Spark 1.3（$0.15/$1.25/$4.25）、Muse Wonder（$0.20/$4/$20）、Muse Ember 1.1（$0.002/$0.07/$0.35）。
+- **Meta API 标价（`list-prices-dec2026-round4-2026-12-26.json`）**：新增 Muse Spark 1.3（$0.15/$1.25/$4.25）、Muse Wonder（$0.20/$4/$20）、Muse Ember 1.1（$0.002/$0.07/$0.35）。
 - **Devin Pro × Muse Wonder**：有标价后按带分项样本的规则折算，2.05→2.00 亿/月，`workload` 由 `measured` 改为 `standard`。
 - **未采**：Muse Code × Muse Wonder / Wonder Full。Kingy AI 只公布用量百分点，没有 token 数。
 

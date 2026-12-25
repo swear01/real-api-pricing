@@ -116,7 +116,7 @@
         }
       }
     },
-    "fiveHourWindow": "In the standard run the 5-hour meter rose about 22 points while the weekly meter rose 6 (author's README), so one week is about 3.7 full 5-hour windows."
+    "fiveHourWindow": "In the standard run the 5-hour meter rose about 22 points while the weekly meter rose 6 (author's README, all readings including partial steps; weeklyPctFrom/To cover only the 5 full steps used for the USD values), so one week is about 3.7 full 5-hour windows."
   },
   "adoption": {
     "formula": "mid USD per weekly point x 100 x 4 weeks / standard-mix price of muse-spark-1.3 (0.198 USD/MTok)",
