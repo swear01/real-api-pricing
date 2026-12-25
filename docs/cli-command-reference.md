@@ -4,7 +4,7 @@
 
 下列数值与 `Source: bundled` 示例来自 **2026-10-01** 的历史验证；show/compare 的英文证据节选使用 **2026-10-02** 快照已有的译文。表格按字段整理，较长的详情只列节选；帮助采用当前英文输出。
 
-同步主仓库 main 的 `9be0bb9` 后，当前内置快照为 **2026-10-03**，与本次验证的线上文件一致。该快照重新完成 Chromium 61 个场景、累计 5,176 行，以及英文详情、compare、CSV 和移动端检查，均通过。Droid 月额度已按上游调整，历史示例不代表当前价格或额度；实际日期与来源以每次查询的元信息为准。验证范围与 CSV 对账规则见 [CLI 设计规范](cli-design.md)，安装见 [CLI README](../cli/README.md)。
+同步主仓库 main 的 `9be0bb9` 后，当前内置快照为 **2026-10-03**，与本次验证的线上文件一致。该快照重新完成 Chromium 61 个场景、累计 5,176 行，以及英文详情、compare、CSV 和移动端检查，均通过。Droid 月额度已按上游调整，历史示例不代表当前价格或额度；实际日期与来源以每次查询的元信息为准。示例中的套餐显示名也是当时的旧名（如 Droid Max 现为 Factory Max、Claude Max 20x 现为 Claude Ultra），`plan_id` 不变。验证范围与 CSV 对账规则见 [CLI 设计规范](cli-design.md)，安装见 [CLI README](../cli/README.md)。
 
 命令名为 `rap`。默认表格、默认返回全部匹配记录；表头、套餐显示、帮助及错误信息固定使用英文。`Model`、`Company`、`Channel`、`Plan` 在每张价格记录表中独立成列，即使筛选后值相同也保留。`Company` 是模型开发公司，对应网站 `vendors`；`Channel` 是提供套餐的访问渠道。例如 Claude 由 Anthropic 开发，Droid Max 的渠道是 Factory。
 

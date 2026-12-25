@@ -1,0 +1,122 @@
+{
+  "collectedAt": "2026-12-26",
+  "topic": "Official subscription plan names compared with the names on this site",
+  "renamed": [
+    {
+      "plan_id": "chatgpt_pro_10x",
+      "old": "ChatGPT Pro 10x",
+      "new": "ChatGPT Pro 100",
+      "source": "https://help.openai.com/en/articles/9793128"
+    },
+    {
+      "plan_id": "chatgpt_pro_20x",
+      "old": "ChatGPT Pro 20x",
+      "new": "ChatGPT Pro 200",
+      "source": "https://help.openai.com/en/articles/9793128"
+    },
+    {
+      "plan_id": "claude_max_5x",
+      "old": "Claude Max 5x (9/14+)",
+      "new": "Claude Max",
+      "source": "https://claude.com/pricing"
+    },
+    {
+      "plan_id": "claude_max_20x",
+      "old": "Claude Max 20x (9/14+)",
+      "new": "Claude Ultra",
+      "source": "https://claude.com/pricing"
+    },
+    {
+      "plan_id": "droid_pro",
+      "old": "Droid Pro",
+      "new": "Factory Pro",
+      "source": "https://factory.com/pricing"
+    },
+    {
+      "plan_id": "droid_max",
+      "old": "Droid Max",
+      "new": "Factory Max",
+      "source": "https://factory.com/pricing"
+    },
+    {
+      "plan_id": "kimi_moderato_cn",
+      "old": "Kimi 会员 99",
+      "new": "Kimi Moderato 99",
+      "source": "https://www.kimi.com/code/docs/kimi-code/membership.html"
+    },
+    {
+      "plan_id": "kimi_allegretto_cn",
+      "old": "Kimi 会员 199",
+      "new": "Kimi Allegretto 199",
+      "source": "https://www.kimi.com/code/docs/kimi-code/membership.html"
+    },
+    {
+      "plan_id": "kimi_allegro_cn",
+      "old": "Kimi 会员 699",
+      "new": "Kimi Allegro 699",
+      "source": "https://www.kimi.com/code/docs/kimi-code/membership.html"
+    },
+    {
+      "plan_id": "muse_code_everyday",
+      "old": "Muse Code Everyday",
+      "new": "Muse Code Everyday Usage",
+      "source": "https://dev.meta.ai/products/muse-code/"
+    },
+    {
+      "plan_id": "muse_code_high",
+      "old": "Muse Code High",
+      "new": "Muse Code High Usage",
+      "source": "https://dev.meta.ai/products/muse-code/"
+    },
+    {
+      "plan_id": "muse_code_power",
+      "old": "Muse Code Power",
+      "new": "Muse Code Power Usage",
+      "source": "https://dev.meta.ai/products/muse-code/"
+    },
+    {
+      "plan_id": "muse_code_max",
+      "old": "Muse Code Maximum",
+      "new": "Muse Code Maximum Usage",
+      "source": "https://dev.meta.ai/products/muse-code/"
+    }
+  ],
+  "noLongerSold": [
+    {
+      "plans": "Kimi Andante / Moderato / Allegretto / Allegro",
+      "status": "Existing members can still renew; new members choose Go / Plus / Pro / Max / Ultra",
+      "source": "https://www.kimi.com/code/docs/kimi-code/membership.html"
+    },
+    {
+      "plans": "MiniMax Token Plan Plus / Max / Ultra",
+      "status": "Withdrawn from sale when M Plan launched; existing subscriptions with auto-renewal continue",
+      "source": "https://platform.minimax.cn/docs/m-plan/token-plan-notice"
+    }
+  ],
+  "unchanged": [
+    {
+      "plans": "Step Plan Plus / Pro / Max",
+      "source": "https://platform.stepfun.com/docs/zh/step-plan/pricing"
+    },
+    {
+      "plans": "阿里云百炼 Token Plan Lite / Essential / Standard / Pro",
+      "source": "https://help.aliyun.com/zh/model-studio/token-plan-personal-overview"
+    },
+    {
+      "plans": "The X Subscription Plus / Premium / Super / Ultra; Cursor (now Grok Build) and SuperGrok plans stay legacy",
+      "source": "https://docs.grok.com/x-subscription/pricing"
+    }
+  ],
+  "notOnSite": [
+    {
+      "plan": "Factory Plus",
+      "usdPerMonth": 100,
+      "source": "https://factory.com/pricing"
+    },
+    {
+      "plan": "MiniMax M Plan Scale",
+      "usageVsGo": 11.5,
+      "source": "https://platform.minimax.io/docs/token-plan/intro"
+    }
+  ]
+}

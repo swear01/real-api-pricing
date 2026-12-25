@@ -114,7 +114,7 @@ TEXT = {
         "prices_order": "单价从低到高",
         "mixed_note": "03及以后保持对数轴；仅重画01、02，其像素长度分别为03的{ratio1:.1f}×和{ratio2:.1f}×。01超出左栏后沿左栏右缘折下，不再穿越右栏。",
         "footer": "颜色 = 套餐/API 提供方；置信度 [H] 高 / [M] 中 / [L] 低；编号为排序序号，同值依次列出，不代表模型能力排名。",
-        "shared": "同套餐各模型额度不可相加。Claude Max (9/14+)：2026-09-14起永久额度估算，非当前活动期上限。数据：adopted.csv。",
+        "shared": "同套餐各模型额度不可相加。Claude Max / Ultra：2026-09-14起永久额度估算，非当前活动期上限。数据：adopted.csv。",
         "headers": ["序号", "套餐", "价格/月", "服务模型", "月额度(亿)", "$/MTok", "置信度"],
         "metered": "按量计费",
     },
@@ -129,7 +129,7 @@ TEXT = {
         "prices_order": "Lowest price first",
         "mixed_note": "Rows 03 onward stay on the log scale. Only rows 01–02 are redrawn at {ratio1:.1f}× and {ratio2:.1f}× row 03's pixel length; row 01 folds down at the right edge of the left column and never crosses the right column.",
         "footer": "Color = plan/API provider; confidence [H] high / [M] medium / [L] low; numbers indicate row order, not model capability. Ties listed sequentially.",
-        "shared": "Allowances within a plan are not additive. Claude Max (9/14+): estimated permanent allowances from 2026-09-14, not current boosted limits. Source: adopted.csv.",
+        "shared": "Allowances within a plan are not additive. Claude Max / Ultra: estimated permanent allowances from 2026-09-14, not current boosted limits. Source: adopted.csv.",
         "headers": ["No.", "Plan", "Monthly fee", "Served model", "Monthly tokens (B)", "USD/MTok", "Confidence"],
         "metered": "Pay-as-you-go",
     },
@@ -150,8 +150,7 @@ def plan_name(row: dict, language: str) -> str:
         name += " †"
     if language == "en":
         for original, translated in {
-            "Kimi 会员 49": "Kimi Andante (CN)",
-            "Kimi 会员 ": "Kimi CN ",
+            "Kimi Andante 49": "Kimi Andante (CN)",
             "新客": "New",
             "老客": "Existing",
             "阿里云百炼": "Alibaba Cloud CN",
@@ -164,8 +163,6 @@ def plan_name(row: dict, language: str) -> str:
             "忙时": "Peak",
         }.items():
             name = name.replace(original, translated)
-        if row["plan_id"].startswith("kimi_"):
-            name = name.replace("Kimi CN ", "Kimi CN CNY ")
         name = re.sub(r"\(促销至 (\d+/\d+)\)", r"(promo until \1)", name)
         name = re.sub(r"\(导入价至 (\d+/\d+)\)", r"(intro until \1)", name)
     return name

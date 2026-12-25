@@ -708,8 +708,28 @@ export function restore(
   }
   return { state, warning };
 }
-/** Display names that were renamed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08). */
-const RENAMED: Record<string, string> = { xAI: "SpaceXAI", Cursor: "SpaceXAI" };
+/** Names that changed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08; plans in 2026-12). */
+const RENAMED: Record<string, string> = {
+  xAI: "SpaceXAI",
+  Cursor: "SpaceXAI",
+  "ChatGPT Pro 10x": "ChatGPT Pro 100",
+  "ChatGPT Pro 20x": "ChatGPT Pro 200",
+  "Claude Max 5x (9/14+)": "Claude Max",
+  "Claude Max 20x (9/14+)": "Claude Ultra",
+  "Droid Pro": "Factory Pro",
+  "Droid Max": "Factory Max",
+  "Kimi 会员 99": "Kimi Moderato 99",
+  "Kimi 会员 199": "Kimi Allegretto 199",
+  "Kimi 会员 699": "Kimi Allegro 699",
+  "Muse Code Everyday": "Muse Code Everyday Usage",
+  "Muse Code High": "Muse Code High Usage",
+  "Muse Code Power": "Muse Code Power Usage",
+  "Muse Code Maximum": "Muse Code Maximum Usage",
+  "Muse Code Everyday (Contributor)": "Muse Code Everyday Usage (Contributor)",
+  "Muse Code High (Contributor)": "Muse Code High Usage (Contributor)",
+  "Muse Code Power (Contributor)": "Muse Code Power Usage (Contributor)",
+  "Muse Code Maximum (Contributor)": "Muse Code Maximum Usage (Contributor)",
+};
 /** Only names that are gone: "Cursor" is still the maker of Composer. */
 const renameEntity = (v: string, known: string[]) => (known.includes(v) ? v : (RENAMED[v] ?? v));
 /** The original "#s=<json>" share format; kept so old links still resolve. */
@@ -1098,18 +1118,17 @@ const TRADITIONAL: Record<string, string> = {
 export function displayPlan(plan: string, lang: string): string {
   if (plan.startsWith("GLM "))
     plan = plan.replaceAll("老客", "v2").replaceAll("新客", "v3");
-  // No longer sold; existing subscribers keep them (docs.grok.com, 2026-12).
-  if (/^(Cursor|SuperGrok)\b/.test(plan)) plan += lang === "zh" ? "（舊制）" : " (legacy)";
+  // Kimi's CN and global tiers are one point: Chinese keeps the CNY fee that tells
+  // the old and new tiers apart, English shows the international tier name.
+  if (lang !== "zh")
+    plan = plan.replace(/^(Kimi Andante) \d+$/, "$1 (CN)").replace(/^(Kimi [A-Z][a-z]+) \d+$/, "$1");
+  // No longer sold; existing subscribers keep them (docs.grok.com, kimi.com and
+  // platform.minimax.cn, 2026-12).
+  if (/^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/.test(plan))
+    plan += lang === "zh" ? "（舊制）" : " (legacy)";
   if (lang === "zh")
     return [...plan].map((c) => TRADITIONAL[c] ?? c).join("").replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
   const words: Record<string, string> = {
-    // Same-name CN/global tiers are merged into one point priced at the
-    // international USD list; English shows the international tier name.
-    "Kimi 会员 199": "Kimi Allegretto",
-    "Kimi 会员 99": "Kimi Moderato",
-    "Kimi 会员 699": "Kimi Allegro",
-    "Kimi 会员 49": "Kimi Andante (CN)",
-    "Kimi 会员 ": "Kimi CN CNY ",
     阿里云百炼: "Alibaba Cloud CN",
     火山方舟: "Volcengine Ark",
     標準版: "Standard",

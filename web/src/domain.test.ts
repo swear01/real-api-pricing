@@ -1499,6 +1499,25 @@ test("derived rows keep the low confidence of the plan they copy", () => {
   for (const pid of ["opendesign_go_pro", "opendesign_go_max"])
     assert.equal(data.points.find((p) => p.id === `${pid}::deepseek-v4.1-flash-1214`)!.confidence, "low");
 });
+test("links with a plan's former name still resolve", () => {
+  for (const [old, now] of [
+    ["ChatGPT Pro 20x", "ChatGPT Pro 200"], ["Claude Max 5x (9/14+)", "Claude Max"],
+    ["Claude Max 20x (9/14+)", "Claude Ultra"], ["Droid Max", "Factory Max"],
+    ["Kimi 会员 199", "Kimi Allegretto 199"], ["Muse Code High", "Muse Code High Usage"],
+  ]) {
+    const r = restore("#" + new URLSearchParams({ view: "price", plans: old }), data);
+    assert.equal(r.warning, false, old);
+    assert.deepEqual(r.state.plans, [now], old);
+  }
+});
+test("plans that are no longer sold are marked in both languages", () => {
+  assert.equal(displayPlan("Kimi Allegretto 199", "zh"), "Kimi Allegretto 199（舊制）");
+  assert.equal(displayPlan("Kimi Allegretto 199", "en"), "Kimi Allegretto (legacy)");
+  assert.equal(displayPlan("Kimi Pro 199", "zh"), "Kimi Pro 199");
+  assert.equal(displayPlan("Kimi Pro 199", "en"), "Kimi Pro");
+  assert.equal(displayPlan("MiniMax Token Plan Max", "zh"), "MiniMax Token Plan Max（舊制）");
+  assert.equal(displayPlan("MiniMax M Plan Go (CN)", "en"), "MiniMax M Plan Go (CN)");
+});
 test("links with Helium's former id still resolve", () => {
   const id = "google_ai_pro_us::gemini-4-helium";
   const old = "google_ai_pro_us::gemini-helium";

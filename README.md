@@ -169,7 +169,7 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 | Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->368<!-- /stat --> |
 | FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->333<!-- /stat --> |
 
-The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->47<!-- /stat --> points), OpenCode Go (<!-- stat:plans_opencode_go -->54<!-- /stat -->), Droid Max (<!-- stat:plans_droid_max -->37<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->12<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->10<!-- /stat -->).
+The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->47<!-- /stat --> points), OpenCode Go (<!-- stat:plans_opencode_go -->54<!-- /stat -->), Factory Max (<!-- stat:plans_droid_max -->37<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->12<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->10<!-- /stat -->).
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/)
 

@@ -24,7 +24,7 @@
    - **缺分项的样本**（只有合计、只有部分分项、多源加权）和**官方绝对 token 表**：保留 raw total，`workload` 标 `measured`，网页和 README 注明「未折算」。有了分项再补算。
    - 负载比例的修订依据全库带分项的样本审计（见 `standard-token-mix-round*.json`）。修订后要统一重算所有受影响的点，不单独调整某一家。
 5. **缓存写入**不单列：标准档里它算作普通输入；Anthropic 档里普通输入份额即按缓存写入价计。
-6. **官方倍率各家含义不同，不能直接相乘**：Claude 是 5h 窗口倍率，Max 20x 的周池只有 5x 的约 2 倍；Google 是 token worth；Cursor 是 Agent limits。
+6. **官方倍率各家含义不同，不能直接相乘**：Claude 是 5h 窗口倍率，Max 20x（现名 Claude Ultra）的周池只有 5x（现名 Claude Max）的约 2 倍；Google 是 token worth；Cursor 是 Agent limits。
 7. **同套餐推其他模型**：按官方 credits 比（OpenAI）或标价混合价比（Cursor、Anthropic Sonnet/Opus）推算，置信度标 medium/low。Anthropic Fable 例外：订阅内权重是 Opus 的 4–6.5 倍，而且受周额度 50% 上限约束。
    - **同级同价则额度不变**（2026-12-24 裁定）：同一层级的新模型取代旧模型、API 三段价不变，且官方未公布计量变化时，所有订阅的额度默认 1:1 沿用旧模型。只有新模型自己的可靠实测或官方倍率变更才改写；窗口外推、按档位或模型缩放的观测不算。
 8. **分词器差异、利用率 < 100% 这类二阶修正不做**，脚注一句即可。

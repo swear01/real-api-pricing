@@ -41,7 +41,7 @@ function fixture(): DatasetContext {
     point("large", { price_usd: 300, monthly_yi: 4, monthly_tokens: 400_000_000, real_usd_per_mtok: 0.2 }),
     point("api", { price_usd: null, monthly_yi: null, monthly_tokens: null, billing: "metered", real_usd_per_mtok: 0.3 }),
     point("unknown", { monthly_yi: null, monthly_tokens: null, price_usd: 301, real_usd_per_mtok: 0.4 }),
-    point("meta", { vendor: "Muse", channel: "Muse", model: "model-b", model_display: "Model B", id: "meta::model-b", plan: "Kimi 会员 199", real_usd_per_mtok: 0.5, price_usd: 301 }),
+    point("meta", { vendor: "Muse", channel: "Muse", model: "model-b", model_display: "Model B", id: "meta::model-b", plan: "Kimi Allegretto 199", real_usd_per_mtok: 0.5, price_usd: 301 }),
   ];
   const mappings = [
     // First input mapping wins the tie even though z sorts after a.
@@ -108,8 +108,8 @@ test("company and channel filter independently, and public fields retain raw IDs
   const row = executeQuery(ctx, options({ companies: ["Muse"] })).rows[0]!;
   assert.equal(row.point.company, "Muse");
   assert.equal(row.point.company_display, "Meta");
-  assert.equal(row.point.plan_display, "Kimi Allegretto");
-  assert.equal(row.point.plan, "Kimi 会员 199");
+  assert.equal(row.point.plan_display, "Kimi Allegretto (legacy)");
+  assert.equal(row.point.plan, "Kimi Allegretto 199");
   assert.throws(() => executeQuery(ctx, options({ companies: ["Meta"] })), /Unknown company ID/);
   assert.throws(() => executeQuery(ctx, options({ companies: ["Factory"] })), /Factory is a Channel/);
 });
@@ -187,7 +187,7 @@ test("list statistics are distinct within the filter scope and resource search f
   const companies = executeList(ctx, "companies", { companies: [], channels: ["Factory"], search: "" });
   assert.deepEqual(companies.rows, [{ company: "Anthropic", company_display: "Anthropic", models: 1, plans: 6, points: 6 }]);
   const plans = executeList(ctx, "plans", { companies: [], channels: [], search: "allegretto" });
-  assert.deepEqual(plans.rows, [{ plan_id: "meta", plan_display: "Kimi Allegretto", channel: "Muse", companies: ["Muse"], models: 1, points: 1 }]);
+  assert.deepEqual(plans.rows, [{ plan_id: "meta", plan_display: "Kimi Allegretto (legacy)", channel: "Muse", companies: ["Muse"], models: 1, points: 1 }]);
   const channels = executeList(ctx, "channels", { companies: ["Anthropic"], channels: [], search: "" });
   assert.deepEqual(channels.rows, [{ channel: "Factory", models: 1, plans: 6, points: 6 }]);
   const boards = executeList(ctx, "boards", { companies: [], channels: [], search: "", limit: 1 });
