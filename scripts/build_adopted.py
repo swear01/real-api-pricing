@@ -149,11 +149,12 @@ assert sum(DEVIN_PRO_HAIKU55_SEGMENT.values()) == DEVIN_PRO_HAIKU55_USED_TOKENS
 # Devin Pro $20 × Muse Wonder (High) —— 同一账号 2026-10-31 第三个 /usage 双检查点，紧接 Haiku 5.5 段：
 #   开始 Daily 17% / Weekly 55%，结束 Daily 47% / Weekly 70%（周 +15pp、日 +30pp）；/session-stats
 #   in 141,745 / out 44,428 / cache_read 7,501,572 = 7,687,745 tok（Tokens by model：Muse Wonder High
-#   7.7M 100%、Unknown 0）。Muse Wonder 尚无已采用 API 标价 → 无法按标价折 worth，本行记 raw total
-#   （workload=measured）；本段实测负载 97.6%/1.8%/0.58% 与标准档 97%/2.5%/0.5% 极接近，两口径差 <2%。
+#   7.7M 100%、Unknown 0）。2026-12-26 起按 Muse Wonder API 标价折 worth（标准档）；
+#   本段实测负载 97.6%/1.8%/0.58% 与标准档 97%/2.5%/0.5% 极接近，与旧 raw total 口径差 <3%。
 DEVIN_PRO_MUSE_SEGMENT = {"cache_read": 7_501_572, "input": 141_745, "output": 44_428}
 DEVIN_PRO_MUSE_USED_TOKENS = 7_687_745
 DEVIN_PRO_MUSE_WEEKLY_FRACTION = 0.15
+MUSE_WONDER_LIST = (0.20, 4.0, 20.0)  # cached / input / output，dev.meta.ai/docs/pricing-rate-limits 2026-12-26
 assert sum(DEVIN_PRO_MUSE_SEGMENT.values()) == DEVIN_PRO_MUSE_USED_TOKENS
 # Devin Pro $20 × Claude Fable 5.1 (High) —— 同一账号 2026-10-31 第四个 /usage 双检查点，紧接 Muse Wonder 段：
 #   开始 Daily 47% / Weekly 70%，结束 Daily 72% / Weekly 83%（周 +13pp、日 +25pp）；/session-stats
@@ -681,10 +682,23 @@ def devin_pro_haiku55_monthly_yi() -> float:
 
 
 def devin_pro_muse_raw_monthly_yi() -> float:
-    # Muse Wonder 无已采用标价，未折算：raw token ÷ 周占比 ×4周（workload=measured）
+    # 原始 total 口径，仅留作对照
     return round(
         DEVIN_PRO_MUSE_USED_TOKENS / DEVIN_PRO_MUSE_WEEKLY_FRACTION
         * MONTH_WEEKS / YI,
+        2,
+    )
+
+
+def devin_pro_muse_segment_worth_usd() -> float:
+    s, (cached, inp, out) = DEVIN_PRO_MUSE_SEGMENT, MUSE_WONDER_LIST
+    return (s["cache_read"] * cached + s["input"] * inp + s["output"] * out) / 1e6
+
+
+def devin_pro_muse_monthly_yi() -> float:
+    return round(
+        devin_pro_muse_segment_worth_usd() / DEVIN_PRO_MUSE_WEEKLY_FRACTION
+        * MONTH_WEEKS / blended(*MUSE_WONDER_LIST) / 100,
         2,
     )
 
@@ -1803,7 +1817,53 @@ def credit_plan_rows() -> list[tuple]:
 
 
 # ---- 订阅：(plan_id, plan_name, price, currency, served_model, monthly_yi, confidence, source, decision_note)
+# Meta Muse Code × Muse Spark 1.3 —— Paweł Huryn 2026-10-01 在 High（$15）上逐次记录周用量百分比与全部调用；
+#   两种模式各一次运行，均按 Muse Spark 1.3 标价计每 1% 周用量的美元（整段下限/上限）。
+#   其余三档按官方用量倍率相对 High 推算；官方未说明倍率是否适用于周额度，故一律 low。
+#   证据与重算：data/research/muse-code-subscriptions-round1-2026-12-26.json
+MUSE_SPARK13_LIST = (0.15, 1.25, 4.25)  # cached / input / output
+MUSE_CODE_USD_PER_POINT = {"standard": (0.3058, 0.3322), "contributor": (3.5126, 4.3467)}
+MUSE_CODE_PLANS = [  # (plan_id, 名称, 月费, 相对 Everyday 的官方用量倍率)
+    ("muse_code_everyday", "Muse Code Everyday", 5, 1),
+    ("muse_code_high", "Muse Code High", 15, 5),
+    ("muse_code_power", "Muse Code Power", 50, 20),
+    ("muse_code_max", "Muse Code Maximum", 200, 80),
+]
+MUSE_CODE_MEASURED_MULTIPLE = 5
+MUSE_CODE_SOURCE = (
+    "https://github.com/phuryn/experiments/tree/main/subscription-multipliers/04-muse-code；"
+    "https://dev.meta.ai/docs/muse-code/subscriptions；https://dev.meta.ai/docs/pricing-rate-limits；"
+    "muse-code-subscriptions-round1-2026-12-26.json"
+)
+
+
+def muse_code_rows() -> list[tuple]:
+    price = blended(*MUSE_SPARK13_LIST)
+    rows = []
+    for mode, (floor, ceiling) in MUSE_CODE_USD_PER_POINT.items():
+        measured_usd = (floor + ceiling) / 2 * 100 * MONTH_WEEKS
+        contributor = mode == "contributor"
+        label = "Contributor 模式（默认，内容可用于训练）" if contributor else "Standard 模式（内容不用于训练）"
+        for pid, name, fee, multiple in MUSE_CODE_PLANS:
+            measured = multiple == MUSE_CODE_MEASURED_MULTIPLE
+            usd = measured_usd * multiple / MUSE_CODE_MEASURED_MULTIPLE
+            if measured:
+                note = (f"{label}：2026-10-01 单账号实测，每 1% 周用量按标价值 ${floor:g}~${ceiling:g}，取中值×100×{MONTH_WEEKS:g}周"
+                        f"＝月${usd:.1f} ÷ 标准档混合价${price:g}/MTok")
+                if contributor:
+                    note += "；三种负载混跑、各段读数不一致（±29%），改按原始 token 约 44.3 亿、按已下架的 Contributor 标价约 148 亿 → low"
+                else:
+                    note += "；各段读数一致（±4%），仅一次运行 → medium"
+            else:
+                note = (f"{label}：未实测，由 Muse Code High 实测按官方用量倍率 {multiple}×/{MUSE_CODE_MEASURED_MULTIPLE}× 推算，"
+                        f"月${usd:.1f} ÷ 标准档混合价${price:g}/MTok；官方未说明倍率是否适用于周额度 → low")
+            rows.append((pid + ("_contributor" if contributor else ""), name + (" (Contributor)" if contributor else ""), fee, "USD",
+                         "muse-spark-1.3", usd / price / 100, "medium" if measured and not contributor else "low", MUSE_CODE_SOURCE, note))
+    return rows
+
+
 SUBS = [
+    *muse_code_rows(),
     # OpenAI —— Sol 为 Terra/5.5 基准；Luna 改用 Plus 维护者面板实测，Pro 档按官方 10x/20x 推算（$100 档 2026-10-30 起由 5x 提为 10x）
     ("chatgpt_plus", "ChatGPT Plus", 20, "USD", "gpt-5.6-sol", 6.16, "medium", "awesome-coding-plan 2026-07-30 实测", "未折算：样本无 token 分项（2026-07-30 实测只给 total），保留 raw"),
     ("chatgpt_pro_10x", "ChatGPT Pro 10x", 100, "USD", "gpt-5.6-sol", 61.6, "medium", "Plus × 官方 10x；chatgpt-pro-10x-round1-2026-10-30.json", "30.8→61.6亿：官方 $100 档倍率 5x→10x（2026-10-30 复核），Plus Sol 6.16×10；$200 档 20x 与 Pro 20x 各行不变；旧链 flat.json 写 38.9 与官方 5x 不符改 30.8，现随档位翻倍"),
@@ -1857,9 +1917,9 @@ SUBS = [
      "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31，紧接 Sonnet 5.5 段）：开始 Daily 13%/Weekly 53%，结束 Daily 17%/Weekly 55%；同一会话 in 1,076,726/out 531,852/cache_read 22,846,818 = 24,455,396 tok（Tokens by model：Haiku 5.5 Max 24M 98%、Compactor (Luna) 57k、Unknown 544k 2%）；devin-haiku55-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月",
      f"新增{devin_pro_haiku55_monthly_yi():g}亿（2026-10-31，Anthropic 档；Haiku 5.5 首个 token+% 同框样本）：段 worth ${devin_pro_haiku55_segment_worth_usd():.4f}（cache读22.847M×$0.01＋非缓存输入1.077M×$0.125＋输出0.532M×$0.5；≤100K 档价，>100K 统一 5×、对 worth 与混合价同比相消）÷2%×{MONTH_WEEKS:g}周＝月${devin_pro_haiku55_segment_worth_usd()/0.02*4:.2f} list-worth ÷ Anthropic 档混合价${blended_anthropic(*HAIKU55_LE100K):.6f}/MTok；周窗 53%→55%（2pp）反推周池约{devin_pro_haiku55_raw_monthly_yi()/MONTH_WEEKS:g}亿 raw、月约{devin_pro_haiku55_raw_monthly_yi():g}亿 raw（原始total口径留作对照）；2pp为整数读数，±0.5pp对应约{devin_pro_haiku55_monthly_yi()*2/2.5:.2f}~{devin_pro_haiku55_monthly_yi()*2/1.5:.2f}亿；Daily 13%→17%（4pp）反推日 worth 约$15.72、×7=周$110 远大于周池→日上限更宽松、周池绑定（与 Sonnet 段同结构）；同周窗池 worth 互证：本段约 $31.45/周 vs Sonnet 段 $33.73/周（差6.8%），按 Sonnet 锚比例派生约{devin_pro_sonnet55_monthly_yi()*blended_anthropic(SONNET55_LIST[0], ANTHROPIC_CACHE_WRITE_5M['claude-sonnet-5.5'], SONNET55_LIST[2])/blended_anthropic(*HAIKU55_LE100K):.2f}亿，与实测同量级；段内另有 Compactor (Luna) 57k 与 Unknown 544k（2%），若其计费且价高则 Haiku 实占 pp 更少、周池更大，本值偏保守；n=1单会话、2pp 分辨率粗 → low"),
     # Devin Pro ($20) × Muse Wonder —— 同账号同日第三个 /usage 双检查点，紧接 Haiku 5.5 段、同一周窗
-    ("devin_pro", "Devin Pro", 20, "USD", "muse-wonder", devin_pro_muse_raw_monthly_yi(), "medium",
-     "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31，紧接 Haiku 5.5 段）：开始 Daily 17%/Weekly 55%，结束 Daily 47%/Weekly 70%；同一会话 in 141,745/out 44,428/cache_read 7,501,572 = 7,687,745 tok（Tokens by model：Muse Wonder High 7.7M 100%、Unknown 0）；devin-muse-wonder-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月",
-     f"新增{devin_pro_muse_raw_monthly_yi():g}亿（2026-10-31，未折算/raw total；Muse Wonder 尚无已采用 API 标价）：7,687,745÷15%×{MONTH_WEEKS:g}周＝{devin_pro_muse_raw_monthly_yi():g}亿 raw、真实单价 $20/{devin_pro_muse_raw_monthly_yi()*100:.0f}M＝${20/(devin_pro_muse_raw_monthly_yi()*1e8)*1e6:.5f}/MTok；周窗 55%→70%（15pp）为三段中最大信号，±0.5pp对应约{devin_pro_muse_raw_monthly_yi()*15/15.5:.2f}~{devin_pro_muse_raw_monthly_yi()*15/14.5:.2f}亿；Daily 17%→47%（30pp）反推日池×7=周池×3.5，与前两段（3.23/3.50）同结构→周池绑定；本段实测负载 cache 97.6%/input 1.8%/output 0.58% 与标准档 97%/2.5%/0.5% 极接近，未折算与折算口径差 <2%；池 worth 互证：按前两段池约$32.6/周反推 Muse 混合价≈$0.64/MTok（仅旁证，不采用）；n=1单会话但15pp信号强 → medium"),
+    ("devin_pro", "Devin Pro", 20, "USD", "muse-wonder", devin_pro_muse_monthly_yi(), "medium",
+     "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31，紧接 Haiku 5.5 段）：开始 Daily 17%/Weekly 55%，结束 Daily 47%/Weekly 70%；同一会话 in 141,745/out 44,428/cache_read 7,501,572 = 7,687,745 tok（Tokens by model：Muse Wonder High 7.7M 100%、Unknown 0）；devin-muse-wonder-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://dev.meta.ai/docs/pricing-rate-limits",
+     f"旧{devin_pro_muse_raw_monthly_yi():g}亿（raw，当时无标价）→{devin_pro_muse_monthly_yi():g}亿（2026-12-26 按 Muse Wonder API 标价 $0.2/$4/$20 折算）：段 worth ${devin_pro_muse_segment_worth_usd():.4f}÷15%×{MONTH_WEEKS:g}周＝月${devin_pro_muse_segment_worth_usd()/DEVIN_PRO_MUSE_WEEKLY_FRACTION*MONTH_WEEKS:.2f} ÷ 标准档混合价${blended(*MUSE_WONDER_LIST):g}/MTok；周窗 55%→70%（15pp），±0.5pp对应约{devin_pro_muse_monthly_yi()*15/15.5:.2f}~{devin_pro_muse_monthly_yi()*15/14.5:.2f}亿；n=1单会话但15pp信号强 → medium"),
     # Devin Pro ($20) × Fable 5.1 —— 同账号同日第四个 /usage 双检查点，紧接 Muse Wonder 段、同一周窗
     ("devin_pro", "Devin Pro", 20, "USD", "claude-fable-5.1", devin_pro_fable51_monthly_yi(), "medium",
      "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31，紧接 Muse Wonder 段）：开始 Daily 47%/Weekly 70%，结束 Daily 72%/Weekly 83%；同一会话 in 154,966/out 16,322/cache_read 4,295,480 = 4,466,768 tok（Tokens by model：Fable 5.1 High 4.5M 98%、Unknown 103k 2%）；devin-fable51-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://platform.claude.com/docs/en/about-claude/pricing",
@@ -1987,7 +2047,7 @@ SUBS = [
     ("aliyun_coding_pro_global", "Alibaba Cloud Coding Plan Pro", 50, "USD", "qwen3.7-plus", 1.98, "low", "同 CN 档额度", "未折算：CN 档同源（《财经》¥101/亿），无分项"),
     # OpenCode Go —— 官网全量模型；美元额度 × 项目统一标准负载，旧请求估算仅作旁证。
     *opencode_go_rows(),
-    # Command Code GOAT —— 官网每模型 allowance + 三段价；effective=min($100, allowance)；不含 Muse Code（仅5h请求窗）。
+    # Command Code GOAT —— 官网每模型 allowance + 三段价；effective=min($100, allowance)；不含 Muse Code（另见 muse_code_rows）。
     *command_code_goat_rows(),
     # Ollama Cloud Pro/Max —— 官方 credits × 官方价表；DeepSeek 用 off-peak。
     *ollama_rows("ollama_pro", "Ollama Pro", 20, OLLAMA_PRO_CREDITS_USD),
@@ -2369,6 +2429,9 @@ METERED_NOTES["anthropic_haiku55_api"] = (
 # 分段价模型按裁定的档位混合价覆盖单档混合价
 METERED_MIX_OVERRIDE = {"anthropic_haiku55_api": HAIKU55_BLEND}
 METERED = [
+    ("meta_muse_spark13_api", "Muse Spark 1.3 API", "muse-spark-1.3", *MUSE_SPARK13_LIST, "https://dev.meta.ai/docs/pricing-rate-limits"),
+    ("meta_muse_wonder_api", "Muse Wonder API", "muse-wonder", *MUSE_WONDER_LIST, "https://dev.meta.ai/docs/pricing-rate-limits"),
+    ("meta_muse_ember11_api", "Muse Ember 1.1 API", "muse-ember-1.1", 0.002, 0.07, 0.35, "https://dev.meta.ai/docs/pricing-rate-limits"),
     ("deepseek_v41_flash_offpeak", "DeepSeek V4.1 Flash API 闲时", "deepseek-v4.1-flash", 0.003, 0.15, 0.60, "https://api-docs.deepseek.com/quick_start/pricing/；list-prices-deepseek-v41-round2-2026-09-10.json"),
     ("deepseek_v41_flash_peak", "DeepSeek V4.1 Flash API 忙时", "deepseek-v4.1-flash", 0.006, 0.30, 1.20, "https://api-docs.deepseek.com/quick_start/pricing/；list-prices-deepseek-v41-round2-2026-09-10.json"),
     ("deepseek_v41_flash_1214_offpeak", "DeepSeek V4.1 Flash 1214 API 闲时", "deepseek-v4.1-flash-1214", 0.003, 0.15, 0.60, "https://api-docs.deepseek.com/quick_start/pricing/；2026-12-14 发布沿用 V4.1 Flash 标价"),
@@ -2411,7 +2474,7 @@ METERED_PROMO_UNTIL = {}
 MAIN_PLANS = {"chatgpt_plus", "chatgpt_pro_20x", "claude_pro", "claude_max_20x", "claude_team", "cursor_ultra", "cursor_ultra_fast", "cursor_pro",
               "google_ai_pro_us",
               "supergrok_heavy", "supergrok", "kimi_allegretto_cn", "kimi_pro_cn", "glm_coding_pro_cn_new_peak", "glm_coding_pro_cn_new_mid", "glm_coding_pro_cn_new_offpeak", "glm_coding_pro_cn_old_peak", "glm_coding_pro_cn_old_mid", "glm_coding_pro_cn_old_offpeak",
-              "minimax_token_plus_cn", "minimax_token_plus_global", "aliyun_coding_pro_cn", "aliyun_token_lite_cn", "aliyun_token_pro_cn", "devin_max", "devin_pro", "droid_max"}
+              "minimax_token_plus_cn", "minimax_token_plus_global", "aliyun_coding_pro_cn", "aliyun_token_lite_cn", "aliyun_token_pro_cn", "devin_max", "devin_pro", "droid_max", "muse_code_high"}
 MAIN_EXTRA = {
     ("opencode_go", "deepseek-v4.1-flash"),
     ("opencode_go", "glm-5.3-flash"),
@@ -2571,6 +2634,11 @@ DATA_DATES = {
 # SUBS 里按官方倍率/档间比例派生的行：沿用锚点日期
 # ModelDial 采用行的数据日期（样本/推导所依据的观测日期）
 DATA_DATES.update({
+    ("muse_code_high", "muse-spark-1.3"): ("2026-10-01", "sample"),
+    ("muse_code_high_contributor", "muse-spark-1.3"): ("2026-10-01", "sample"),
+    ("meta_muse_spark13_api", "muse-spark-1.3"): ("2026-12-26", "official"),
+    ("meta_muse_wonder_api", "muse-wonder"): ("2026-12-26", "official"),
+    ("meta_muse_ember11_api", "muse-ember-1.1"): ("2026-12-26", "official"),
     ("chatgpt_plus", "gpt-6.3-astra"): ("2026-12-12", "sample"),
     ("chatgpt_pro_10x", "gpt-6.3-astra"): ("2026-12-18", "sample"),
     ("chatgpt_pro_20x", "gpt-6.3-astra"): ("2026-12-18", "sample"),
@@ -2585,6 +2653,8 @@ DATA_DATES.update({
 })
 
 DATA_DATE_INHERIT = {
+    **{(f"muse_code_{tier}{mode}", "muse-spark-1.3"): (f"muse_code_high{mode}", "muse-spark-1.3")
+       for tier in ("everyday", "power", "max") for mode in ("", "_contributor")},
     **{(pid, "grok-4.7"): ("x_premium", "grok-4.7") for pid in ("x_plus", "x_super", "x_ultra")},
     ("minimax_m_plan_go_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
     ("minimax_m_plan_explore_cn", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
@@ -2720,6 +2790,8 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
     if pid == "kimi_allegretto_cn" and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k2.8"):
         return "standard"
     if pid in CREDIT_PLAN_IDS:
+        return "standard"
+    if pid.startswith("muse_code_") or (pid, model) == ("devin_pro", "muse-wonder"):
         return "standard"
     if pid.startswith(("opencode_", "command_code_", "ollama_", "glm_coding_", "aliyun_token_", "opendesign_")):
         return "standard"

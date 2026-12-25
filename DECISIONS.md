@@ -3,6 +3,23 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-26 · 新增 Meta Muse Code 订阅与 Meta API 标价
+
+- **Muse Code × Muse Spark 1.3（`muse-code-subscriptions-round1-2026-12-26.json`）**：采用 Paweł Huryn 2026-10-01 在 High（$15）上的公开实测，用其原始 CSV 按本项目口径重算。额度单位为亿/月：
+
+  | 方案 | 月费 | Standard | Contributor |
+  |---|---|---|---|
+  | Everyday | $5 | 1.289（low） | 15.877（low） |
+  | High | $15 | 6.444（medium） | 79.387（low） |
+  | Power | $50 | 25.778（low） | 317.547（low） |
+  | Maximum | $200 | 103.111（low） | 1270.190（low） |
+
+  只有 High 是实测，其余三档按官方用量倍率 1 / 5 / 20 / 80 推算；官方未说明倍率是否适用于周额度。
+- **Contributor 单列为方案变体**：它是同一模型的默认设置（用户内容可用于训练），额度约为 Standard 的 12 倍。Contributor 标价已于 2026-12-16 下架，因此两种模式都按 Muse Spark 1.3 标价折算；改用原始 token 约 44.3 亿、旧 Contributor 标价约 148 亿，差距大，标 `low`。
+- **Meta API 标价（`list-prices-dec2026-round4-2026-12-26.json`）**：新增 Muse Spark 1.3（$0.15/$1.25/$4.25）、Muse Wonder（$0.20/$4/$20）、Muse Ember 1.1（$0.002/$0.07/$0.35）。
+- **Devin Pro × Muse Wonder**：有标价后按带分项样本的规则折算，2.05→2.00 亿/月，`workload` 由 `measured` 改为 `standard`。
+- **未采**：Muse Code × Muse Wonder / Wonder Full。Kingy AI 只公布用量百分点，没有 token 数。
+
 ## 2026-12-24 · 合并上游至 7aab95d，刷新额度、渠道目录、Claude 5.6 与全部榜单
 
 - **Gemini 4 Helium 统一为 `gemini-4-helium`**：原 `gemini-helium` 别名作废。Google AI Pro / Ultra 5x / Ultra 20x 不再单独写死，改由综合后的 Neon 行 × 1.5394（$0.3810 ÷ $0.2475）派生：16.79 / 93.06 / 371.84 亿/月。上游固定值 14.20 / 91.69 / 369.38 亿对应未综合的 Neon 基准，不再使用。Cursor 与 GOAT 同步新增 Helium 行。

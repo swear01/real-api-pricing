@@ -20,7 +20,8 @@
     "StepFun": "#00F4E5",
     "Devin": "#8D8D93",
     "Factory": "#FDC5A0",
-    "OpenDesign": "#8E4C83"
+    "OpenDesign": "#8E4C83",
+    "Meta": "#8484FC"
   },
   "aliases": {
     "Claude": "Anthropic",
@@ -55,7 +56,9 @@
     ["opendesign", "OpenDesign"],
     ["workbuddy_", "Tencent"],
     ["volcengine_", "Volcengine"],
-    ["synthetic_", "Synthetic"]
+    ["synthetic_", "Synthetic"],
+    ["muse_code", "Meta"],
+    ["meta_", "Meta"]
   ],
   "fallback": "#8A94A6",
   "frontier": "#1F2328"

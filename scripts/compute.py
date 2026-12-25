@@ -103,6 +103,7 @@ LIST_PRICE_FILES = (
     "list-prices-dec2026-round2-2026-12-18.json",
     "list-prices-dec2026-helium-2026-12-19.json",
     "list-prices-dec2026-round3-2026-12-24.json",
+    "list-prices-dec2026-round4-2026-12-26.json",
 )
 
 
