@@ -28,7 +28,7 @@ A scheduled cloud agent runs this once a week. It opens at most one pull request
 3. Look for changes since the newest `collectedAt` in `data/research/`, for the sources listed in `SOURCES.md`:
    - subscription prices, and plans added or withdrawn (Anthropic, OpenAI, Google, SpaceXAI and Cursor,
      Factory Droid, Devin, OpenCode Go, OpenDesign Go, Command Code GOAT, Ollama, Synthetic, Kimi, GLM, MiniMax,
-     StepFun, MiMo, Alibaba Cloud, Volcengine Ark, WorkBuddy);
+     StepFun, MiMo, Alibaba Cloud, Volcengine Ark, WorkBuddy, Muse Code);
    - usage multipliers, and published or measured token allowances;
    - API list prices, promotions that ended, and same-tier successors that were released.
 4. For each real change, add a **new** archive in `data/research/` (source URL, date read, quoted figures; never

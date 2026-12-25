@@ -3,6 +3,38 @@
   "keepCJK": [],
   "entries": [
     {
+      "zh": "Standard 模式（内容不用于训练）：未实测，由 Muse Code High 实测按官方用量倍率 1×/5× 推算，月$25.5 ÷ 标准档混合价$0.198/MTok；官方未说明倍率是否适用于周额度 → low",
+      "en": "Standard mode (content not used for training): not measured; scaled from the Muse Code High measurement by the official usage multiples 1×/5×, $25.5/month ÷ standard-mix price $0.198/MTok; Meta does not say whether the multiples apply to the weekly allowance → low"
+    },
+    {
+      "zh": "Standard 模式（内容不用于训练）：2026-10-01 单账号实测，每 1% 周用量按标价值 $0.3058~$0.3322，取中值×100×4周＝月$127.6 ÷ 标准档混合价$0.198/MTok；各段读数一致（±4%），仅一次运行 → medium",
+      "en": "Standard mode (content not used for training): measured on one account on 2026-10-01; each 1% of the weekly allowance was worth $0.3058–$0.3322 at list price, midpoint × 100 × 4 weeks = $127.6/month ÷ standard-mix price $0.198/MTok; the steps agree (±4%), but it is a single run → medium"
+    },
+    {
+      "zh": "Standard 模式（内容不用于训练）：未实测，由 Muse Code High 实测按官方用量倍率 20×/5× 推算，月$510.4 ÷ 标准档混合价$0.198/MTok；官方未说明倍率是否适用于周额度 → low",
+      "en": "Standard mode (content not used for training): not measured; scaled from the Muse Code High measurement by the official usage multiples 20×/5×, $510.4/month ÷ standard-mix price $0.198/MTok; Meta does not say whether the multiples apply to the weekly allowance → low"
+    },
+    {
+      "zh": "Standard 模式（内容不用于训练）：未实测，由 Muse Code High 实测按官方用量倍率 80×/5× 推算，月$2041.6 ÷ 标准档混合价$0.198/MTok；官方未说明倍率是否适用于周额度 → low",
+      "en": "Standard mode (content not used for training): not measured; scaled from the Muse Code High measurement by the official usage multiples 80×/5×, $2041.6/month ÷ standard-mix price $0.198/MTok; Meta does not say whether the multiples apply to the weekly allowance → low"
+    },
+    {
+      "zh": "Contributor 模式（默认，内容可用于训练）：未实测，由 Muse Code High 实测按官方用量倍率 1×/5× 推算，月$314.4 ÷ 标准档混合价$0.198/MTok；官方未说明倍率是否适用于周额度 → low",
+      "en": "Contributor mode (default; content may be used for training): not measured; scaled from the Muse Code High measurement by the official usage multiples 1×/5×, $314.4/month ÷ standard-mix price $0.198/MTok; Meta does not say whether the multiples apply to the weekly allowance → low"
+    },
+    {
+      "zh": "Contributor 模式（默认，内容可用于训练）：2026-10-01 单账号实测，每 1% 周用量按标价值 $3.5126~$4.3467，取中值×100×4周＝月$1571.9 ÷ 标准档混合价$0.198/MTok；三种负载混跑、各段读数不一致（±29%），改按原始 token 约 44.3 亿、按已下架的 Contributor 标价约 148 亿 → low",
+      "en": "Contributor mode (default; content may be used for training): measured on one account on 2026-10-01; each 1% of the weekly allowance was worth $3.5126–$4.3467 at list price, midpoint × 100 × 4 weeks = $1571.9/month ÷ standard-mix price $0.198/MTok; three workloads were mixed and the steps disagree (±29%); raw tokens would give about 4.43B and the withdrawn Contributor list price about 14.8B → low"
+    },
+    {
+      "zh": "Contributor 模式（默认，内容可用于训练）：未实测，由 Muse Code High 实测按官方用量倍率 20×/5× 推算，月$6287.4 ÷ 标准档混合价$0.198/MTok；官方未说明倍率是否适用于周额度 → low",
+      "en": "Contributor mode (default; content may be used for training): not measured; scaled from the Muse Code High measurement by the official usage multiples 20×/5×, $6287.4/month ÷ standard-mix price $0.198/MTok; Meta does not say whether the multiples apply to the weekly allowance → low"
+    },
+    {
+      "zh": "Contributor 模式（默认，内容可用于训练）：未实测，由 Muse Code High 实测按官方用量倍率 80×/5× 推算，月$25149.8 ÷ 标准档混合价$0.198/MTok；官方未说明倍率是否适用于周额度 → low",
+      "en": "Contributor mode (default; content may be used for training): not measured; scaled from the Muse Code High measurement by the official usage multiples 80×/5×, $25149.8/month ÷ standard-mix price $0.198/MTok; Meta does not say whether the multiples apply to the weekly allowance → low"
+    },
+    {
       "zh": "awesome-coding-plan 2026-07-30 实测",
       "en": "awesome-coding-plan, measured 2026-07-30"
     },
@@ -179,12 +211,12 @@
       "en": "Added 8209M (2026-10-31, Anthropic tier; first Haiku 5.5 token+% same-frame sample): segment worth $0.6290 (cache read 22.847M×$0.01 + non-cached input 1.077M×$0.125 + output 0.532M×$0.5; <=100K tier prices, the >100K tier is a uniform 5× and cancels between segment worth and blended price) ÷2%×4 weeks = $125.80/month list-worth ÷ Anthropic-tier blended price $0.015325/MTok; the weekly window moved 53%→55% (2pp), giving a weekly pool of about 1222.75M raw and about 4891M/month raw (raw-total basis kept for comparison); 2pp is an integer reading, ±0.5pp maps to about 6567M~10945M; the Daily 13%→17% (4pp) reading implies a daily worth of about $15.72, ×7=$110/week, far above the weekly pool — so the daily cap is looser and the weekly pool binds (same structure as the Sonnet segment); same-window pool-worth cross-check: this segment about $31.45/week vs the Sonnet segment $33.73/week (6.8% apart), and the ratio derivation from the Sonnet anchor gives about 8804M, the same order of magnitude; the segment also contains Compactor (Luna) 57k and Unknown 544k (2%), so if those are billed at a high price Haiku's true pp share is smaller and the weekly pool larger — this value is a conservative lower bound; n=1 single session, coarse 2pp resolution → low"
     },
     {
-      "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31，紧接 Haiku 5.5 段）：开始 Daily 17%/Weekly 55%，结束 Daily 47%/Weekly 70%；同一会话 in 141,745/out 44,428/cache_read 7,501,572 = 7,687,745 tok（Tokens by model：Muse Wonder High 7.7M 100%、Unknown 0）；devin-muse-wonder-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月",
-      "en": "Maintainer's Devin CLI /usage + /session-stats double checkpoint (2026-10-31, immediately after the Haiku 5.5 segment): start Daily 17% / Weekly 55%, end Daily 47% / Weekly 70%; same session in 141,745 / out 44,428 / cache_read 7,501,572 = 7,687,745 tok (Tokens by model: Muse Wonder High 7.7M 100%, Unknown 0); devin-muse-wonder-round1-2026-10-31.json; https://docs.devin.ai/admin/billing/self-serve Pro $20/month"
+      "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-10-31，紧接 Haiku 5.5 段）：开始 Daily 17%/Weekly 55%，结束 Daily 47%/Weekly 70%；同一会话 in 141,745/out 44,428/cache_read 7,501,572 = 7,687,745 tok（Tokens by model：Muse Wonder High 7.7M 100%、Unknown 0）；devin-muse-wonder-round1-2026-10-31.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://dev.meta.ai/docs/pricing-rate-limits",
+      "en": "Maintainer's Devin CLI /usage + /session-stats double checkpoint (2026-10-31, immediately after the Haiku 5.5 segment): start Daily 17% / Weekly 55%, end Daily 47% / Weekly 70%; same session in 141,745 / out 44,428 / cache_read 7,501,572 = 7,687,745 tok (Tokens by model: Muse Wonder High 7.7M 100%, Unknown 0); devin-muse-wonder-round1-2026-10-31.json; https://docs.devin.ai/admin/billing/self-serve Pro $20/month; https://dev.meta.ai/docs/pricing-rate-limits"
     },
     {
-      "zh": "新增2.05亿（2026-10-31，未折算/raw total；Muse Wonder 尚无已采用 API 标价）：7,687,745÷15%×4周＝2.05亿 raw、真实单价 $20/205M＝$0.09756/MTok；周窗 55%→70%（15pp）为三段中最大信号，±0.5pp对应约1.98~2.12亿；Daily 17%→47%（30pp）反推日池×7=周池×3.5，与前两段（3.23/3.50）同结构→周池绑定；本段实测负载 cache 97.6%/input 1.8%/output 0.58% 与标准档 97%/2.5%/0.5% 极接近，未折算与折算口径差 <2%；池 worth 互证：按前两段池约$32.6/周反推 Muse 混合价≈$0.64/MTok（仅旁证，不采用）；n=1单会话但15pp信号强 → medium",
-      "en": "Added 205M (2026-10-31, unconverted / raw total; Muse Wonder has no adopted API list price yet): 7,687,745 ÷15% ×4 weeks = 205M raw, real unit price $20/205M = $0.09756/MTok; the weekly window 55%→70% (15pp) is the largest signal of the three segments, ±0.5pp maps to about 198M~212M; Daily 17%→47% (30pp) implies daily pool ×7 = weekly pool ×3.5, the same structure as the first two segments (3.23/3.50) → the weekly pool binds; this segment's measured mix cache 97.6% / input 1.8% / output 0.58% is very close to the standard tier 97% / 2.5% / 0.5%, so the unconverted and converted bases differ by <2%; pool-worth cross-check: using the first two segments' pool of about $32.6/week implies a Muse blended price of about $0.64/MTok (cross-check only, not adopted); n=1 single session but the 15pp signal is strong → medium"
+      "zh": "旧2.05亿（raw，当时无标价）→2亿（2026-12-26 按 Muse Wonder API 标价 $0.2/$4/$20 折算）：段 worth $2.9559÷15%×4周＝月$78.82 ÷ 标准档混合价$0.394/MTok；周窗 55%→70%（15pp），±0.5pp对应约1.94~2.07亿；n=1单会话但15pp信号强 → medium",
+      "en": "Was 205M (raw, no list price at the time) → 200M (2026-12-26, converted at the Muse Wonder API list price $0.2/$4/$20): segment worth $2.9559 ÷ 15% × 4 weeks = $78.82/month ÷ standard-mix price $0.394/MTok; weekly window 55%→70% (15pp), ±0.5pp gives about 194M–207M; n=1 single session but a strong 15pp signal → medium"
     },
     {
       "zh": "维护者 Devin CLI /usage + /session-stats 双检查点（2026-11-01，新周窗）：开始 Daily 0%/Weekly 0%（限流已重置），结束 Daily 56%/Weekly 28%；同一会话 in 849,951/out 82,888/cache_read 13,374,805 = 14,307,644 tok（Tokens by model：Opus 5.5 High 15M 100%）；devin-pro-opus55-round1-2026-11-01.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://platform.claude.com/docs/en/about-claude/pricing",
@@ -1979,6 +2011,18 @@
       "en": "Added Fast (product default) estimate: cache/input/output=0.5/3/15; billing is 2.8995× Standard; reuses the same-plan Grok standard baseline 2.0632B×0.88976378 — not a measurement; Grok Fast uses the maintainer's current-account independent back-derivation 3.074B, not applied to Composer; round8 moved with the standard baseline — the old Composer Fast allowance was 1.945B, promotion/cross-tier mixing not stripped; see cursor-adoption-round8-2026-09-06.json"
     },
     {
+      "zh": "标价 cached 0.15/in 1.25/out 4.25 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.15 / in 1.25 / out 4.25 × project standard workload 97.0%/2.50%/0.50%"
+    },
+    {
+      "zh": "标价 cached 0.2/in 4.0/out 20.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached $0.20 / input $4.00 / output $20.00 x project standard workload 97.0%/2.50%/0.50%."
+    },
+    {
+      "zh": "标价 cached 0.002/in 0.07/out 0.35 × 项目统一标准负载 97.0%/2.50%/0.50%",
+      "en": "List price cached 0.002 / in 0.07 / out 0.35 × project standard workload 97.0%/2.50%/0.50%"
+    },
+    {
       "zh": "旧0.00811（¥0.02/¥1/¥4÷6.7787）→0.00825；改用官方美元标价 cached/input/output=$0.003/$0.15/$0.60，套项目统一标准负载。不再用人民币÷项目汇率。api-docs.deepseek.com 2026-09-10；确认；list-prices-deepseek-v41-round2-2026-09-10.json。旧V4点按裁定不改。",
       "en": "Old 0.00811 (¥0.02/¥1/¥4÷6.7787) → 0.00825; switched to the official USD list price cached/input/output=$0.003/$0.15/$0.60 under the project standard workload. CNY÷project-rate no longer used. api-docs.deepseek.com 2026-09-10; confirmed; list-prices-deepseek-v41-round2-2026-09-10.json. The old V4 point is unchanged per the ruling."
     },
@@ -2095,10 +2139,6 @@
       "en": "https://ai.google.dev/gemini-api/docs/pricing; introductory pricing ($0.10/$2/$10) expired 2026-11-30, standing rates $0.20/$4/$20 effective 2026-12-01; list-prices-dec2026-round1-2026-12-02.json"
     },
     {
-      "zh": "标价 cached 0.2/in 4.0/out 20.0 × 项目统一标准负载 97.0%/2.50%/0.50%",
-      "en": "List price cached $0.20 / input $4.00 / output $20.00 x project standard workload 97.0%/2.50%/0.50%."
-    },
-    {
       "zh": "https://ai.google.dev/gemini-api/docs/pricing；2026-11-18 发布常设标价 $0.15/$3/$15；list-prices-nov2026-round1-2026-11-21.json",
       "en": "https://ai.google.dev/gemini-api/docs/pricing; standing list price $0.15/$3/$15 published 2026-11-18; list-prices-nov2026-round1-2026-11-21.json"
     },
@@ -2139,16 +2179,16 @@
       "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100. Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     },
     {
-      "zh": "沿用同一评测版本的较早快照：榜单页已不再列出该模型。",
-      "en": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
-    },
-    {
       "zh": "Terminal-Bench 4.1 官方榜记录；分数属于对应的 harness × 模型 × 推理强度配置。",
       "en": "Official Terminal-Bench 4.1 leaderboard row; score belongs to this harness × model × effort configuration."
     },
     {
       "zh": "FrontierCS 2 官方榜配置；分数为主榜核心指标 FCI。该记录对应具体的模型 × Agent 框架配置。",
       "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site's stated main leaderboard number. The row is specific to this model × agent harness configuration."
+    },
+    {
+      "zh": "沿用同一评测版本的较早快照：榜单页已不再列出该模型。",
+      "en": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
     }
   ]
 }

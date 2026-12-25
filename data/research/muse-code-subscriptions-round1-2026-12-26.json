@@ -1,0 +1,143 @@
+{
+  "collectedAt": "2026-12-26",
+  "topic": "Meta Muse Code subscriptions: official plans, Meta API list prices and the only public measurement of the weekly allowance",
+  "official": {
+    "sources": [
+      "https://dev.meta.ai/products/muse-code/",
+      "https://dev.meta.ai/docs/muse-code/subscriptions",
+      "https://dev.meta.ai/docs/pricing-rate-limits"
+    ],
+    "plans": [
+      {
+        "name": "Everyday Usage",
+        "usdPerMonth": 5,
+        "usageVsEveryday": 1
+      },
+      {
+        "name": "High Usage",
+        "usdPerMonth": 15,
+        "usageVsEveryday": 5
+      },
+      {
+        "name": "Power Usage",
+        "usdPerMonth": 50,
+        "usageVsEveryday": 20
+      },
+      {
+        "name": "Maximum Usage",
+        "usdPerMonth": 200,
+        "usageVsEveryday": 80
+      }
+    ],
+    "everydayAllowance": "10-50 prompts every 5 hours",
+    "weeklyAllowance": "exists on every plan; size not published",
+    "contributorMode": "On by default in subscriptions: more usage in exchange for training on user content; can be turned off. No official ratio. Contributor models were removed from the pay-as-you-go API on 2026-12-16.",
+    "apiListUsdPerMTok": {
+      "muse-spark-1.3": {
+        "cached": 0.15,
+        "input": 1.25,
+        "output": 4.25
+      },
+      "muse-wonder-1.0": {
+        "cached": 0.2,
+        "input": 4.0,
+        "output": 20.0
+      },
+      "muse-ember-1.1": {
+        "cached": 0.002,
+        "input": 0.07,
+        "output": 0.35
+      }
+    }
+  },
+  "measurement": {
+    "author": "Pawel Huryn",
+    "url": "https://github.com/phuryn/experiments/tree/main/subscription-multipliers/04-muse-code",
+    "commit": "97f61d10384982c6037c16fef1d464778433a2fa",
+    "date": "2026-10-01",
+    "plan": "High Usage ($15)",
+    "model": "muse-spark-1.3",
+    "client": "Muse Code 1.4.1-1.4.2",
+    "accounts": 1,
+    "method": "Weekly meter percentage read after each turn; every model call logged with token counts. Recomputed here from the published calls.csv and readings.csv with the author's analyze.py.",
+    "runs": {
+      "standard": {
+        "calls": 133,
+        "meterReadings": 38,
+        "tokens": {
+          "cacheRead": 4100676,
+          "uncachedInput": 875337,
+          "output": 100750,
+          "total": 5076763
+        },
+        "cacheShare": 0.8077,
+        "weeklyPctFrom": 14.0,
+        "weeklyPctTo": 19.0,
+        "pricedAt": "muse-spark-1.3 list price",
+        "usdPerWeeklyPoint": {
+          "floor": 0.3058,
+          "ceiling": 0.3322,
+          "mid": 0.319,
+          "plusMinus": 0.0132
+        },
+        "stepsConsistent": true,
+        "rawTokensPerWeeklyPoint": {
+          "floor": 738384,
+          "ceiling": 798375
+        }
+      },
+      "contributor": {
+        "calls": 1178,
+        "meterReadings": 175,
+        "tokens": {
+          "cacheRead": 73337359,
+          "uncachedInput": 12048391,
+          "output": 1102405,
+          "total": 86488155
+        },
+        "cacheShare": 0.8479,
+        "weeklyPctFrom": 6.0,
+        "weeklyPctTo": 13.0,
+        "pricedAt": "muse-spark-1.3 list price",
+        "usdPerWeeklyPoint": {
+          "floor": 3.5126,
+          "ceiling": 4.3467,
+          "mid": 3.9296,
+          "plusMinus": 1.1346
+        },
+        "stepsConsistent": false,
+        "rawTokensPerWeeklyPoint": {
+          "floor": 9892216,
+          "ceiling": 12266760
+        },
+        "usdPerWeeklyPointAtContributorPrice": {
+          "floor": 0.1808,
+          "ceiling": 0.222
+        }
+      }
+    },
+    "fiveHourWindow": "In the standard run the 5-hour meter rose about 22 points while the weekly meter rose 6 (author's README), so one week is about 3.7 full 5-hour windows."
+  },
+  "adoption": {
+    "formula": "mid USD per weekly point x 100 x 4 weeks / standard-mix price of muse-spark-1.3 (0.198 USD/MTok)",
+    "otherTiers": "High x (official usage multiple / 5). Assumes the official multiples also apply to the weekly allowance, which Meta does not state.",
+    "contributorBasis": "Valued at the standard list price, because the contributor price no longer exists. Raw tokens would give about 4.43e9 per month and the former contributor price about 1.48e10, against about 7.94e9 adopted."
+  },
+  "caveats": [
+    "One account, one run per mode, on 2026-10-01.",
+    "Meta fixed a metering fault on 2026-10-12; its announcement names only Muse Wonder and Wonder Full. No later Spark measurement was found."
+  ],
+  "notAdopted": [
+    {
+      "item": "Muse Code x Muse Wonder / Wonder Full",
+      "reason": "Kingy AI published meter points per job on Power but no token counts",
+      "url": "https://kingy.ai/blog/muse-wonder-full-pricing-benchmarks-comparison/"
+    },
+    {
+      "item": "Hacker News claim of about $1,500 of usage on the $15 plan",
+      "reason": "Quotes the same measurement; not independent",
+      "url": "https://news.ycombinator.com/item?id=50063019"
+    }
+  ],
+  "supersedes": "muse_code section of code-subscriptions-round1-2026-09-06.json (three plans, 3x and 10x multiples)"
+}
