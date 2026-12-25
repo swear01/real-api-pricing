@@ -258,6 +258,7 @@ export function GlassSelect({
               options: g.options.filter(
                 (o) =>
                   o.label.toLowerCase().includes(q) ||
+                  o.searchText?.toLowerCase().includes(q) ||
                   (o.hint ?? "").toLowerCase().includes(q) ||
                   g.label.toLowerCase().includes(q),
               ),
