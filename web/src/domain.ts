@@ -14,6 +14,30 @@ export function matchesFeeBand(fee: number | null, id: string): boolean {
 }
 /** Most items the allowance comparison lays over one another. */
 export const COMPARE_MAX = 3;
+/** Plan names replaced in 2026-12; old links, searches and cached CLI data still use them. */
+const RENAMED_PLANS: Record<string, string> = {
+  "ChatGPT Pro 10x": "ChatGPT Pro 100",
+  "ChatGPT Pro 20x": "ChatGPT Pro 200",
+  "Claude Max 5x (9/14+)": "Claude Max",
+  "Claude Max 20x (9/14+)": "Claude Ultra",
+  "Droid Pro": "Factory Pro",
+  "Droid Max": "Factory Max",
+  "Kimi 会员 49": "Kimi Andante 49",
+  "Kimi 会员 99": "Kimi Moderato 99",
+  "Kimi 会员 199": "Kimi Allegretto 199",
+  "Kimi 会员 699": "Kimi Allegro 699",
+  "Muse Code Everyday": "Muse Code Everyday Usage",
+  "Muse Code High": "Muse Code High Usage",
+  "Muse Code Power": "Muse Code Power Usage",
+  "Muse Code Maximum": "Muse Code Maximum Usage",
+  "Muse Code Everyday (Contributor)": "Muse Code Everyday Usage (Contributor)",
+  "Muse Code High (Contributor)": "Muse Code High Usage (Contributor)",
+  "Muse Code Power (Contributor)": "Muse Code Power Usage (Contributor)",
+  "Muse Code Maximum (Contributor)": "Muse Code Maximum Usage (Contributor)",
+};
+/** The name a plan had before 2026-12, so that searching for it still works. */
+export const formerPlan = (plan: string): string =>
+  Object.keys(RENAMED_PLANS).find((old) => RENAMED_PLANS[old] === plan) ?? "";
 /** Prefix of a comparison slot that has a plan but no model yet. */
 export const PLAN_SLOT = "plan:";
 /** Shared by the pickers: plans with one name per plan_id stay apart. */
@@ -210,7 +234,7 @@ export function tableRows(rows: Row[], s: State): Row[] {
     .filter(
       (r) =>
         !q ||
-        `${r.point.label} ${r.point.model} ${displayPlan(r.point.plan, s.lang)} ${r.point.channel} ${r.mapping?.variant ?? ""}`
+        `${r.point.label} ${r.point.model} ${displayPlan(r.point.plan, s.lang)} ${r.point.channel} ${r.mapping?.variant ?? ""} ${formerPlan(r.point.plan)}`
           .toLocaleLowerCase()
           .includes(q),
     )
@@ -325,6 +349,7 @@ export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
     r.point.label,
     displayPlan(r.point.plan, lang),
     r.point.plan,
+    formerPlan(r.point.plan),
     r.point.plan_en ?? "",
     r.point.channel,
     manufacturer(r.point.vendor),
@@ -457,6 +482,7 @@ export function searchCandidates(
   const planHay = (r: Row) =>
     [
       r.point.plan,
+      formerPlan(r.point.plan),
       displayPlan(r.point.plan, lang),
       r.point.plan_en ?? "",
       r.point.channel,
@@ -666,7 +692,7 @@ export function restore(
     // A plan slot is "plan:<plan_id>|<plan name>", so a former name needs the same mapping.
     const wanted = params.getAll("cmp").map((v) => {
       const at = v.startsWith(PLAN_SLOT) && !planKeys.has(v) ? v.indexOf("|") + 1 : 0;
-      return at ? v.slice(0, at) + (RENAMED[v.slice(at)] ?? v.slice(at)) : v;
+      return at ? v.slice(0, at) + (RENAMED_PLANS[v.slice(at)] ?? v.slice(at)) : v;
     });
     const slots = wanted.filter((v) => v === "" || allowanceIds.has(v) || planKeys.has(v));
     if (slots.length !== wanted.length || slots.length > COMPARE_MAX) warning = true;
@@ -712,29 +738,8 @@ export function restore(
   }
   return { state, warning };
 }
-/** Names that changed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08; plans in 2026-12). */
-const RENAMED: Record<string, string> = {
-  xAI: "SpaceXAI",
-  Cursor: "SpaceXAI",
-  "ChatGPT Pro 10x": "ChatGPT Pro 100",
-  "ChatGPT Pro 20x": "ChatGPT Pro 200",
-  "Claude Max 5x (9/14+)": "Claude Max",
-  "Claude Max 20x (9/14+)": "Claude Ultra",
-  "Droid Pro": "Factory Pro",
-  "Droid Max": "Factory Max",
-  "Kimi 会员 49": "Kimi Andante 49",
-  "Kimi 会员 99": "Kimi Moderato 99",
-  "Kimi 会员 199": "Kimi Allegretto 199",
-  "Kimi 会员 699": "Kimi Allegro 699",
-  "Muse Code Everyday": "Muse Code Everyday Usage",
-  "Muse Code High": "Muse Code High Usage",
-  "Muse Code Power": "Muse Code Power Usage",
-  "Muse Code Maximum": "Muse Code Maximum Usage",
-  "Muse Code Everyday (Contributor)": "Muse Code Everyday Usage (Contributor)",
-  "Muse Code High (Contributor)": "Muse Code High Usage (Contributor)",
-  "Muse Code Power (Contributor)": "Muse Code Power Usage (Contributor)",
-  "Muse Code Maximum (Contributor)": "Muse Code Maximum Usage (Contributor)",
-};
+/** Display names that were renamed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08). */
+const RENAMED: Record<string, string> = { ...RENAMED_PLANS, xAI: "SpaceXAI", Cursor: "SpaceXAI" };
 /** Only names that are gone: "Cursor" is still the maker of Composer. */
 const renameEntity = (v: string, known: string[]) => (known.includes(v) ? v : (RENAMED[v] ?? v));
 /** The original "#s=<json>" share format; kept so old links still resolve. */
@@ -1121,6 +1126,7 @@ const TRADITIONAL: Record<string, string> = {
   时: "時", 闲: "閒", 间: "間", 会: "會", 员: "員", 云: "雲", 炼: "煉",
 };
 export function displayPlan(plan: string, lang: string): string {
+  plan = RENAMED_PLANS[plan] ?? plan;
   if (plan.startsWith("GLM "))
     plan = plan.replaceAll("老客", "v2").replaceAll("新客", "v3");
   // Kimi's CN and global tiers are one point: Chinese keeps the CNY fee that tells

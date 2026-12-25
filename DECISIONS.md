@@ -16,7 +16,7 @@
   | Muse Code Everyday / High / Power / Maximum | 各名称后加 Usage |
 
 - **标为旧制**：Kimi 音乐名档与 MiniMax Token Plan 已停止新购，网站与 CLI 加「（舊制）」/ (legacy)，与 Cursor、SuperGrok 相同。
-- **旧分享链接**：带旧套餐名的链接会自动对应到新名称。
+- **旧分享链接**：带旧套餐名的链接会自动对应到新名称；用旧名搜索（如 Droid Max、Max 20x）也能找到改名后的套餐。
 - **未加**：Factory Plus（$100）与 MiniMax M Plan Scale 官方在售，但本次只核对名称，未做额度折算。
 
 ## 2026-12-26 · 新增 Meta Muse Code 订阅与 Meta API 标价

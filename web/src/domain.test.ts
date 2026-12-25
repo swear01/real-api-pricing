@@ -1513,6 +1513,18 @@ test("links with a plan's former name still resolve", () => {
   assert.equal(slot.warning, false);
   assert.deepEqual(slot.state.compare, ["plan:droid_max|Factory Max"]);
 });
+test("searching for a plan's former name finds the renamed plan", () => {
+  for (const [old, id] of [["Droid Max", "droid_max"], ["Max 20x", "claude_max_20x"], ["Pro 20x", "chatgpt_pro_20x"]]) {
+    const s = { ...allState(), view: "table" as const, query: old };
+    const found = tableRows(rowsFor(data, s), s);
+    assert.ok(found.length, old);
+    assert.ok(found.every((r) => r.point.plan_id === id), old);
+    assert.ok(searchCandidates(groups(rowsFor(data, allState())), old, "en").plans.some((c) => c.value === id), old);
+  }
+  // Data cached before the rename still shows the current name.
+  assert.equal(displayPlan("Kimi 会员 199", "en"), "Kimi Allegretto (legacy)");
+  assert.equal(displayPlan("Droid Max", "en"), "Factory Max");
+});
 test("plans that are no longer sold are marked in both languages", () => {
   assert.equal(displayPlan("Kimi Allegretto 199", "zh"), "Kimi Allegretto 199（舊制）");
   assert.equal(displayPlan("Kimi Allegretto 199", "en"), "Kimi Allegretto (legacy)");
