@@ -436,13 +436,7 @@ function Explorer({
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
 }) {
-  const initial = useMemo(() => {
-    const r = restore(location.hash, data, localLanguage());
-    if (!location.hash) {
-      r.state.effort = ["medium", "high", "xhigh"];
-    }
-    return r;
-  }, [data]);
+  const initial = useMemo(() => restore(location.hash, data, localLanguage()), [data]);
   const [state, setState] = useState<State>(initial.state);
   const [warning, setWarning] = useState(initial.warning);
   const [panel, setPanel] = useState<
@@ -956,7 +950,7 @@ function Explorer({
                     <span className="results-count">
                       {state.view === "pareto" ? (
                         <>
-                          <b>{state.configuration === "all" ? rows.filter((r) => r.mapping).length : pts.length}</b> {t("pts", "點")}
+                          <b>{rows.filter((r) => r.mapping).length}</b> {t("pts", "點")}
                         </>
                       ) : state.view === "allowance" && state.layout === "compare" ? (
                         <>

@@ -83,7 +83,7 @@ export const defaultState = (): State => ({
   harness: [],
   effort: [],
   modes: [],
-  configuration: "summary",
+  configuration: "all",
   frontier: true,
   showSuperseded: false,
   labels: "frontier",

@@ -90,7 +90,17 @@ const data: SiteData = unpackData(JSON.parse(
 ));
 
 // Completeness tests cover every adopted point, including models hidden by default.
-const allState = (): State => ({ ...defaultState(), showSuperseded: true });
+const allState = (): State => ({ ...defaultState(), configuration: "summary", showSuperseded: true });
+
+test("Every reasoning effort shows by default; a link keeps the choice of best scores only", () => {
+  const scored = (s: State) => rowsFor(data, s).filter((r) => r.mapping).length;
+  const { state } = restore("#lang=en", data);
+  assert.equal(state.configuration, "all");
+  const best = { ...state, configuration: "summary" as const };
+  assert.ok(scored(state) > scored(best));
+  assert.equal(restore(serialize(best), data).state.configuration, "summary");
+  assert.equal(restore(serialize(state), data).state.configuration, "all");
+});
 test("Packed website mappings restore every original field without data loss", () => {
   const raw = JSON.parse(readFileSync(new URL("../../derived/benchmark-points.json", import.meta.url), "utf8"));
   // Website-only display fields (translations, provenance inherited from the
