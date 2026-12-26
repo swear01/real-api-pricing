@@ -436,13 +436,7 @@ function Explorer({
   theme: Theme;
   onThemeChange: (theme: Theme) => void;
 }) {
-  const initial = useMemo(() => {
-    const r = restore(location.hash, data, localLanguage());
-    if (!location.hash) {
-      r.state.effort = ["medium", "high", "xhigh"];
-    }
-    return r;
-  }, [data]);
+  const initial = useMemo(() => restore(location.hash, data, localLanguage()), [data]);
   const [state, setState] = useState<State>(initial.state);
   const [warning, setWarning] = useState(initial.warning);
   const [panel, setPanel] = useState<
