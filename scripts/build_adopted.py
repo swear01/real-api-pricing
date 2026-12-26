@@ -1932,9 +1932,12 @@ SUBS = [
     ("devin_pro", "Devin Pro", 20, "USD", "gemini-4-neon", devin_pro_neon_monthly_yi(), "medium",
      "维护者 Devin CLI /usage + /session-stats 两段连续双检查点（2026-11-26，同一周窗）：①Daily 0%→12%、Weekly 42%→48%（6pp），in 233,424/out 13,529/cache_read 1,913,565 = 2,160,518 tok；②紧接 Daily 12%→76%、Weekly 48%→81%（33pp），in 792,467/out 126,708/cache_read 13,566,967 = 14,486,142 tok（Neon XHigh 99%、Compactor (Luna) 95k 1%）；devin-pro-neon-round1-2026-11-26.json、devin-pro-neon-round2-2026-11-26.json；gemini-token-mix-round2-2026-11-27.json；https://docs.devin.ai/admin/billing/self-serve Pro $20/月；https://ai.google.dev/gemini-api/docs/pricing",
      f"1.55→{devin_pro_neon_monthly_yi():g}亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，medium；原 90% 档 1.55亿与低缓存 85% 档 1.21亿留作对照）：两段同周窗样本按百分点合并，list-worth 合计 ${devin_pro_neon_segment_worth_usd():.6f}（①读1.914M×$0.15＋入0.233M×$3＋出0.014M×$15＝$1.190242/6pp；②读13.567M×$0.15＋入0.792M×$3＋出0.127M×$15＝$6.313066/33pp）÷39pp×{MONTH_WEEKS:g}周＝月${devin_pro_neon_segment_worth_usd()/DEVIN_PRO_NEON_WEEKLY_FRACTION*MONTH_WEEKS:.2f} ÷ Gemini 94% 档混合价${blended_gemini(*GEMINI_NEON_LIST):.3f}/MTok；每 pp 两段 $0.19837 与 $0.19131（差3.6%），合并池 worth ${devin_pro_neon_segment_worth_usd()/DEVIN_PRO_NEON_WEEKLY_FRACTION:.2f}/周、两段可复现；周窗 42%→48%→81%（39pp），未舍入原值 ±1pp 对应约{_devin_pro_neon_monthly_yi_raw()*39/40:.2f}~{_devin_pro_neon_monthly_yi_raw()*39/38:.2f}亿；Daily 0%→12%→76%（76pp）反推日池×7=周池×3.59，与既有四段（3.23/3.50/3.50/3.64）同结构→周池绑定；两段合并缓存读取 93.0%（88.6% 与 93.7%），归入 Gemini 94% 负载档；第二段 Compactor (Luna) 95k（0.66%）按 Neon 价计入，对结果影响<0.7%；池 worth 仍低于同账号 Anthropic 四段 $29.44~33.73/周（约0.6~0.65×），指向 Devin 对 Gemini 折扣扣减或另有模型权重，按标价折算是保守下限，待官方费率确认；raw total 口径 {devin_pro_neon_raw_monthly_yi():g}亿留作对照；两段连续、约 99.4% Neon（含 95k Luna 压缩）、非零起点 39pp 且存在池 worth 差异 → medium"),
-    # Factory Droid —— 维护者Max账号 /limits 周窗 1%→9% 两段增量直测；月＝2×周（30 天窗绑定）；Pro 另挂社区口述点（low），Plus 不派生
+    # Factory Droid —— 维护者Max账号 /limits 周窗 1%→9% 两段增量直测；月＝2×周（30 天窗绑定）；Pro 另挂社区口述点（low）；Plus 按官方约5×/10× Pro 取 Max 的一半（2026-12-26，low）
     ("droid_max", "Factory Max", 200, "USD", "claude-opus-5.5", droid_max_opus55_monthly_yi(), "medium", "维护者Factory Droid本机实测：周额度（7-day rolling）已用1%→5%段（xhigh）+35,598,616 tok、5%@08:13→9%@12:40段（high，新会话47f9711d）+36,567,946 tok，合计+72,166,562 tok全为claude-opus-5-5（auto 0增量；glm-5.3-flash +50,317 属Droid Core免费池不计）；合计分拆 in 793,017/out 375,172/cache_create 3,640,056/cache_read 67,311,924/thinking 46,393；droid-opus55-max-round1-2026-09-29.json；https://factory.ai/pricing Max $200/月", f"首个Factory Droid点，按devin_max×opus-5.5同口径折算：1→9合计负载 cache读93.27%/cache写5.04%/输入1.10%/输出0.52%/thinking0.06%（hit 93.82%）偏离标准档；按Opus 5.5标价 cached$0.2/写5m $5/in$4/out$20（thinking 46,393不计费，裁定；与factoryCredits 16,935,482≈worth÷$4×1.6对账一致）折段 worth ${droid_max_opus55_segment_worth_usd():.2f} ÷8%×{DROID_MONTH_WEEKS:g}（Factory 30天窗＝2×7天窗，2026-10-03裁定；原按×4周为50.52亿）＝月${droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS:.2f} list-worth ÷ Anthropic档混合价${blended_anthropic(0.2,5.0,20.0):.3f}/MTok＝{droid_max_opus55_monthly_yi():g}亿；1%/9%为取整读数，Δpp∈[7,9]对应约22.46~28.87亿；cache写按1h $8敏感性26.96亿不采；原始total口径72,166,562÷8%×{DROID_MONTH_WEEKS:g}＝{droid_max_opus55_raw_monthly_yi():g}亿（周池902,082,025 raw）留作对照；factoryCredits 16,935,482≈2.12亿credits/周；两段4pp各8.90M/9.14M tok每pp（差2.7%），effort仅影响速率；Factory另有5h与30天滚动窗，月额度以30天窗（＝2×周池）为绑定约束；Pro $20/Plus $100官方仅写约1/10、1/5 Max用量，不派生"),
     ("droid_pro", "Factory Pro", 20, "USD", "claude-opus-5.5", droid_pro_opus55_monthly_yi(), "low", "X @SnowyWar36965 社区口述（2026-09-28，维护者转交截图）：Droid Pro $20 跑 Claude Opus 5.5 小动画用掉 5h 窗约70%，帖主按等价 API 消耗折算 5h≈$15.4、周≈$45、月≈$160（Max 10x≈$154/$450/$1,600，约合 1.76/5.1/18 亿 token）；droid-pro-opus55-community-round1-2026-09-29.json；https://factory.ai/pricing Pro $20/月", f"帖主周 list-worth ${DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['week']:g}×{DROID_MONTH_WEEKS:g}（Factory 30天窗＝2×7天窗，2026-10-03裁定）＝${DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['week']*DROID_MONTH_WEEKS:g} ÷ Anthropic档混合价${blended_anthropic(0.2,5.0,20.0):.3f}/MTok＝{droid_pro_opus55_monthly_yi():g}亿（同 droid_max×opus-5.5 口径；帖主自带 token 列 18亿/$1,600≈$0.89/MTok 为其自身负载，不采）；帖主月值 ${DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['month']:g}（{DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['month']/blended_anthropic(0.2,5.0,20.0)/100:.2f}亿，原采用值）约为其周值3.56×，与30天窗＝2×周不符，不采；弱点：口述估算、无面板截图与 token 分拆、n=1、5h/周/月换算过程未公开 → low；对照：本机实测 Droid Max 月 worth ${droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS:,.2f} ÷ 官方约10× ＝ Pro 约${droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS/10:.2f}（{droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS/10/blended_anthropic(0.2,5.0,20.0)/100:.2f}亿），帖主值约为其 {DROID_PRO_OPUS55_COMMUNITY_WORTH_USD['week']*DROID_MONTH_WEEKS/(droid_max_opus55_segment_worth_usd()/0.08*DROID_MONTH_WEEKS/10):.2f}×"),
+    ("droid_plus", "Factory Plus", 100, "USD", "claude-opus-5.5", round(droid_max_opus55_monthly_yi() / 2, 2), "low",
+     "官方约5×/10× Pro；https://factory.com/pricing Plus $100/月；new-tiers-round1-2026-12-26.json",
+     f"未实测：官网标 Plus 约为 Pro 的5倍、Max 约为10倍，故取同模型 Factory Max 实测 {droid_max_opus55_monthly_yi():g} 亿的 1/2；倍率为官方约数，且假设适用于30天窗 → low"),
     # Google —— Antigravity 合池按 API worth 计权（官方机制）；round7 维护者本地实测补上首个周帽同框；
     #   2026-11-24 裁定在用 Gemini 订阅迁入独立 90% 负载档（geminiTokenMix），2026-11-27/12-05 进一步上调至 94% 档；待下架的 3.6 Flash 留低缓存 85% 档。
     ("google_ai_pro_us", "Google AI Pro", 19.99, "USD", "gemini-3.8-flash", google_ai_pro_monthly_yi(), "high", "issue #54（NTRYourWaifu）：agy /quota 每 5 分钟轮询周额度 %，三个周窗、只计 3.8 Flash ≥95% 区段，853.43M raw = +165.77pp；community-issues-round1-2026-09-29.json；维护者本地实测：B整段55.343M raw(cache45.69M/in9.26M/out0.40M)=周条+9.88%；gemini-weekly-round7-2026-09-21.json；workload-conversion-round1-2026-09-30.json；gemini-token-mix-round2-2026-11-27.json", f"31.34→{google_ai_pro_monthly_yi():g}亿（2026-11-27/12-05 上调至 Gemini 94% 负载档，混合价 ${blended_gemini(*GEMINI_FLASH_LIST):.4f}/MTok；原 90% 档 31.34亿与低缓存 85% 档 25.81亿留作对照）：两样本 worth 按百分点合并（本机B段 cache 45.69M/入9.26M/出0.40M＝${worth_usd(GOOGLE_PRO_B_SEGMENT, GEMINI_FLASH_LIST):.4f}＋#54 cache 695.70M/入146.25M/出11.48M＝${worth_usd(GOOGLE_PRO_ISSUE54_SEGMENT, GEMINI_FLASH_LIST):.3f}）÷175.65pp＝$1.23415/pp → 周$123.42×4周 ÷ Gemini 94% 负载档混合价${blended_gemini(*GEMINI_FLASH_LIST):.4f}/MTok；标准档口径 44.78亿不采；raw 口径 {google_ai_pro_raw_monthly_yi():g} 留作对照。以下为 2026-09-29 原采用决策（raw 口径）——22.41→20.70亿，2026-09-29 裁定：issue #54（agy /quota 每 5 分钟周额度 %，三个周窗，只计 3.8 Flash 占 95% 以上区段）853.43M raw = 周 +165.77 个百分点（单看 20.59），与维护者本机样本 55.343M = +9.88% 按百分点合并：(55.343+853.43)÷(9.88+165.77)＝5.1738M/pp ×100×4周＝20.70亿 raw。两样本 cache 命中均约 82.6%。worth 每 1% 约 $1.19~1.25，与 effort 无关。证据：community-issues-round1-2026-09-29.json；gemini-token-mix-round2-2026-11-27.json；原样本见 gemini-weekly-round 证据。"),
@@ -2164,15 +2167,17 @@ MODELDIAL_SUBS = [
     _md_usd("claude_max_5x", "claude-fable-5.2", 1564.77,
             blended_anthropic(FABLE52_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.2"], FABLE52_LIST[2]), "low",
             "Ultra 样本按 SemiAnalysis 历史档比缩放，另有 Max 账单 5 小时窗 91% 对应 $33.84 佐证；替代旧由 Fable 5.1 推导口径按标价比派生"),
-    # MiniMax M4（M Plan 国内档，周池）：ModelDial 以 TokenPlanUltra 账号 12-03 M4 上线当日实测（388M token、98.2% 缓存）推 345 元基础周额度，Go/Explore 用官方 3×/12× 倍率；
+    # MiniMax M4（M Plan 国内档，周池）：ModelDial 以 TokenPlanUltra 账号 12-03 M4 上线当日实测（388M token、98.2% 缓存）推 345 元基础周额度，Go/Explore 用官方 3×/12× 倍率；Scale 按官方 33×（2026-12-26）；
     # 负载为该账号真实 ~98% 缓存，按 raw token × 月长换算，记 measured 口径
     *[(pid, "minimax-m4", round(md_yi * MODELDIAL_MONTH, 4), "low",
        f"ModelDial 平均月 {md_yi} 亿 × {MONTH_WEEKS:g}/(52/12) = {md_yi * MODELDIAL_MONTH:.4g} 亿/月（raw token，未折算：账号真实负载约 98% 缓存）；"
        "锚点为 TokenPlanUltra（¥469，与 Build 同价）账号 2026-12-03 M4 上线当日额度重置后实测：¥158.2 API 等值对应周额度 150% 中的 30%，当日 388M M4 token、缓存 98.2%；"
-       "Go/Explore 按官方 3×/12× 倍率；单账号单日")
+       "Go/Explore 按官方 3×/12× 倍率；单账号单日"
+       + ("；Scale 不在 ModelDial 数据内，由本站按官方 33× 从 Go 推算；new-tiers-round1-2026-12-26.json" if "scale" in pid else ""))
       for md_yi, pids in ((1.64, ("minimax_m_plan_go_cn", "minimax_m_plan_go_cn_annual")),
                           (4.92, ("minimax_m_plan_explore_cn", "minimax_m_plan_explore_cn_annual")),
-                          (19.67, ("minimax_m_plan_build_cn", "minimax_m_plan_build_cn_annual")))
+                          (19.67, ("minimax_m_plan_build_cn", "minimax_m_plan_build_cn_annual")),
+                          (1.64 * 33, ("minimax_m_plan_scale_cn", "minimax_m_plan_scale_cn_annual")))
       for pid in pids],
 ]
 # ChatGPT Pro 500（$500/月，2026-09-29 DevDay 推出，额度最高的 Pro 档）为新增套餐
@@ -2410,6 +2415,8 @@ DERIVED = [
     ("supergrok", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设5.16亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
     # Factory Droid：按官方模型倍率由 Opus 5.5 实测折算（2026-09-29 裁定，全部 medium）
     *[("droid_max", "claude-opus-5.5", model, DROID_OPUS55_MULTIPLIER / m, "medium", droid_derived_note(model), False)
+      for model, m in DROID_MULTIPLIERS.items()],
+    *[("droid_plus", "claude-opus-5.5", model, DROID_OPUS55_MULTIPLIER / m, "low", droid_derived_note(model), False)
       for model, m in DROID_MULTIPLIERS.items()],
     # MiniMax：M2.7 与 M3 同价，同一额度
     ("minimax_token_plus_cn", "minimax-m3", "minimax-m2.7", 1.0, "medium", "与 M3 同价；未折算：官方绝对 token 表，不套负载", False),
@@ -2649,7 +2656,8 @@ DATA_DATES.update({
     ("claude_max_5x", "claude-fable-5.2"): ("2026-11-10", "sample"),
     **{(pid, "minimax-m4"): ("2026-12-03", "sample")
        for pid in ("minimax_m_plan_go_cn", "minimax_m_plan_go_cn_annual", "minimax_m_plan_explore_cn",
-                   "minimax_m_plan_explore_cn_annual", "minimax_m_plan_build_cn", "minimax_m_plan_build_cn_annual")},
+                   "minimax_m_plan_explore_cn_annual", "minimax_m_plan_build_cn", "minimax_m_plan_build_cn_annual",
+                   "minimax_m_plan_scale_cn", "minimax_m_plan_scale_cn_annual")},
 })
 
 DATA_DATE_INHERIT = {
@@ -2661,6 +2669,9 @@ DATA_DATE_INHERIT = {
     ("minimax_m_plan_explore_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
     ("minimax_m_plan_build_cn", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
     ("minimax_m_plan_build_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
+    ("minimax_m_plan_scale_cn", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
+    ("minimax_m_plan_scale_cn_annual", "minimax-m3.1-flash-preview"): ("minimax_m_plan_go_cn", "minimax-m3.1-flash-preview"),
+    ("droid_plus", "claude-opus-5.5"): ("droid_max", "claude-opus-5.5"),
     ("chatgpt_pro_20x", "gpt-5.6-luna"): ("chatgpt_plus", "gpt-5.6-luna"),
     ("chatgpt_pro_10x", "gpt-6-sol"): ("chatgpt_plus", "gpt-6-sol"),
     ("chatgpt_pro_10x", "gpt-6-luna"): ("chatgpt_plus", "gpt-6-luna"),
