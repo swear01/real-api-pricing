@@ -10,6 +10,8 @@ import {
   displayPlan,
   scoreText,
   price,
+  rowPrice,
+  unitSuffix,
 } from "./domain";
 import { BrandMarks } from "./ProviderLogo";
 
@@ -154,7 +156,7 @@ export default function ChartSearch({
             {r.point.model_display}
             <small>
               {displayPlan(r.point.plan, lang)} · {accessLine(r.point)} ·{" "}
-              {price(r.point.real_usd_per_mtok)} · {scoreText(r.score, lang)}
+              {rowPrice(r, lang)} · {scoreText(r.score, lang)}
             </small>
           </span>
         </>
@@ -164,8 +166,8 @@ export default function ChartSearch({
     const small =
       e.kind === "model"
         ? zh
-          ? `${c.points} 個方案 · 最低 ${price(c.cheapest)}/M tokens · 分數 ${scoreText(c.score, lang)}`
-          : `${c.points} plans · from ${price(c.cheapest)}/M tokens · score ${scoreText(c.score, lang)}`
+          ? `${c.points} 個方案 · 最低 ${price(c.cheapest)}${unitSuffix(c.row.unit, lang)} · 分數 ${scoreText(c.score, lang)}`
+          : `${c.points} plans · from ${price(c.cheapest)}${unitSuffix(c.row.unit, lang)} · score ${scoreText(c.score, lang)}`
         : (() => {
             const fee =
               c.row.point.billing === "metered"

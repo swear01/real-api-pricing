@@ -80,6 +80,9 @@ export interface Configuration {
   mean_cost_usd_per_task?: number | null;
   median_cost_per_task_usd?: number | null;
   median_cost_usd_per_task?: number | null;
+  /** The board's API cost per task, at today's list price where the run used an ended promotion. */
+  api_cost_usd_per_task?: number | null;
+  api_cost_basis?: "reported" | "current_list_price" | null;
 }
 export interface Mapping extends Omit<Configuration, "model"> {
   point_id: string;
@@ -87,6 +90,8 @@ export interface Mapping extends Omit<Configuration, "model"> {
   mapping_confidence: string;
   mapping_note: string;
   quota_effort_matched: boolean | null;
+  /** What this test task costs on the point's plan; null without a list price to compare with. */
+  plan_cost_usd_per_task?: number | null;
 }
 export interface SiteData {
   version: number;
@@ -96,7 +101,14 @@ export interface SiteData {
   mappings: Mapping[];
   boards: Record<
     string,
-    { name: string; metric: string; url: string; snapshot: string }
+    {
+      name: string;
+      metric: string;
+      url: string;
+      snapshot: string;
+      /** Statistic behind the board's cost per task; null when it publishes none. */
+      cost_per_task?: "mean" | "median" | null;
+    }
   >;
   conventions: {
     usdPerCny: number;
@@ -170,10 +182,15 @@ export interface Row {
   point: Point;
   mapping: Mapping | null;
   score: number | null;
+  /** Price this row is ranked and plotted by, in `unit`; null when the board has costs but this row has none. */
+  price: number | null;
+  unit: PriceUnit;
 }
+/** USD per task on boards that publish costs, otherwise USD per million tokens. */
+export type PriceUnit = "task" | "mtok";
 export interface Group {
   key: string;
-  /** Real price used for dominance and display; 0 for unmetered points. */
+  /** Price in the rows' unit, used for dominance and display; 0 for unmetered points. */
   price: number;
   /** Position on the log axis; unmetered groups sit on a dedicated "$0" slot. */
   plotPrice: number;

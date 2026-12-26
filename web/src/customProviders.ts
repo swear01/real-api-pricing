@@ -185,6 +185,9 @@ export function mergeCustomProviders(
   const configModel = new Map(
     data.configurations.map((c) => [c.configuration_id, c.model]),
   );
+  const configCost = new Map(
+    data.configurations.map((c) => [c.configuration_id, c.api_cost_usd_per_task]),
+  );
   const points: Point[] = [];
   const mappings: Mapping[] = [];
   for (const provider of providers) {
@@ -250,7 +253,15 @@ export function mergeCustomProviders(
           const key = `${m.board}|${m.configuration_id}`;
           if (seen.has(key)) continue;
           seen.add(key);
-          mappings.push({ ...m, point_id: id });
+          // The copied cost belongs to another plan; restate it at this provider's price.
+          const list = ref.list_price && realPriceUsd({ ...mod, ...ref.list_price } as CustomModelPrice, data.conventions);
+          const cost = configCost.get(m.configuration_id);
+          mappings.push({
+            ...m,
+            point_id: id,
+            plan_cost_usd_per_task:
+              list && cost ? Number(((cost * realPriceUsd(mod, data.conventions)) / list).toPrecision(6)) : null,
+          });
         }
       }
     }

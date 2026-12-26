@@ -24,6 +24,9 @@ import {
   color,
   colorAlpha,
   price,
+  priceName,
+  priceUnit,
+  unitSuffix,
   scoreText,
   unmeteredNote,
   selfReportTag,
@@ -708,7 +711,11 @@ export default function Chart({
   const zeroX = zeroGroup ? zeroGroup.plotPrice : null;
 
   const board = data.boards[state.board];
-  const xTitle = zh ? "真實單價（$/M tokens）" : "Real price ($/M tokens)";
+  const unit = priceUnit(data, state);
+  const unpriced = new Set(rows.filter((r) => r.score !== null && r.price === null).map((r) => r.point.id)).size;
+  const suffix = unitSuffix(unit, state.lang);
+  const name = priceName(unit, state.lang);
+  const xTitle = zh ? `${name}（$${suffix}）` : `${name} ($${suffix})`;
   const cheaper = zh ? "更便宜 →" : "Cheaper →";
   const unmetered = zh ? "不計額度" : "unmetered";
   const shownBadges = useMemo(() => clearBadges(badges, view, box), [badges, view, box]);
@@ -935,7 +942,7 @@ export default function Chart({
         const keyRows = cards.map((g, i) => ({
           n: i + 1,
           color: color(g.rows[0].point),
-          text: `${[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")} · ${price(g.price)}/M tokens${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
+          text: `${[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
         }));
         const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const m = marginsFor(base.view, plotH, state.lang, false);
@@ -968,7 +975,7 @@ export default function Chart({
               mobile={false}
               clipId="export-clip"
               header={{
-                title: `${b.name} × ${zh ? "真實單價" : "real price"}`,
+                title: `${b.name} × ${zh ? name : name.toLowerCase()}`,
                 subtitle: `${metricLabel(b.metric, state.lang)} · ${zh ? "快照" : "Snapshot"} ${b.snapshot} · Real API Pricing · realapipricing.com`,
               }}
               keyRows={keyRows}
@@ -1104,8 +1111,8 @@ export default function Chart({
             )}
             <div className="hover-stats">
               <span>
-                <small>{zh ? "真實單價" : "Real price"}</small>
-                {price(hoverGroup.price)} <i>/M tokens</i>
+                <small>{name}</small>
+                {price(hoverGroup.price)} <i>{suffix}</i>
                 {hoverGroup.price === 0 && <i> · {unmeteredNote(hoverPoint, state.lang)}</i>}
               </span>
               <span>
@@ -1125,13 +1132,20 @@ export default function Chart({
           </div>
         )}
       </div>
+      {unpriced > 0 && (
+        <p className="chart-note">
+          {zh
+            ? `另有 ${unpriced} 個方案缺少成本或 API 標價，算不出每題花費，沒有畫在圖上。`
+            : `${unpriced} more plans are not plotted: their cost per task is unknown.`}
+        </p>
+      )}
       {cardList.length > 0 && (
         <table className="frontier-table" aria-label={zh ? "前沿與標註模型" : "Frontier and marked models"}>
           <thead>
             <tr>
               <th>{zh ? "前沿模型" : "Frontier model"}</th>
               <th>{zh ? "最便宜的方案" : "Cheapest plan"}</th>
-              <th className="numeric">$/M tokens</th>
+              <th className="numeric">${suffix}</th>
               <th className="numeric">{zh ? "分數" : "Score"}</th>
             </tr>
           </thead>

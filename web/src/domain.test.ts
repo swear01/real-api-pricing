@@ -58,6 +58,7 @@ import {
   tableRows,
   visiblePoints,
   workloadLine,
+  rowPrice,
 } from "./domain";
 import {
   FRONTIER_RADIUS,
@@ -479,6 +480,8 @@ const row = (id: string, price: number, score: number | null): Row => ({
   point: point(id, price),
   score,
   mapping: null,
+  price,
+  unit: "mtok",
 });
 test("Strict dominance retains both identical plans and drops equal-price lower scores/equal-score dearer plans", () => {
   const rows = [
@@ -1314,6 +1317,8 @@ test("English CSV export has no Chinese in the Plan or source columns", () => {
     point: p,
     mapping: data.mappings.find((m) => m.point_id === p.id) ?? null,
     score: null,
+    price: p.real_usd_per_mtok,
+    unit: "mtok",
   }));
   const out = parse(csv(rs, "en"), { bom: true, columns: true }) as Record<
     string,
@@ -1574,4 +1579,33 @@ test("same-tier successors at an unchanged price keep the Claude subscription al
       assert.ok(yi(`${plan}::claude-${tier}-5.6`));
       assert.equal(yi(`${plan}::claude-${tier}-5.6`), yi(`${plan}::claude-${tier}-5.5`));
     }
+});
+
+test("Boards with costs price the chart and table per task; other boards and views stay per token", () => {
+  const unitOf = (view: State["view"], board: string) =>
+    new Set(rowsFor(data, { ...allState(), view, board }).map((r) => r.unit));
+  assert.deepEqual([...unitOf("pareto", "terminal_bench_4")], ["task"]);
+  assert.deepEqual([...unitOf("table", "terminal_bench_4")], ["task"]);
+  assert.deepEqual([...unitOf("price", "terminal_bench_4")], ["mtok"]);
+  assert.deepEqual([...unitOf("pareto", "arena_code")], ["mtok"]);
+
+  const rows = rowsFor(data, { ...allState(), view: "table", board: "terminal_bench_4" });
+  // An official API pays exactly the board's API cost.
+  const api = rows.find((r) => r.point.id === "anthropic_opus56_api::claude-opus-5.6")!;
+  assert.ok(Math.abs(api.price! / api.mapping!.api_cost_usd_per_task! - 1) < 0.005);
+  // A plan pays that cost times its discount: same model, same ratio as the prices per token.
+  const plan = rows.find((r) => r.point.id === "claude_max_20x::claude-opus-5.6")!;
+  const ratio = plan.point.real_usd_per_mtok / api.point.real_usd_per_mtok;
+  assert.ok(Math.abs(plan.price! / api.price! / ratio - 1) < 0.005);
+  // Rows without a cost are not plotted, sort last and show their price per token.
+  const none = rows.find((r) => r.price === null)!;
+  assert.ok(!groups(rows).some((g) => g.rows.includes(none)));
+  assert.equal(tableRows(rows, { ...allState(), view: "table" }).at(-1)!.price, null);
+  assert.match(rowPrice(none, "zh"), /\/M tokens$/);
+  assert.match(rowPrice(plan, "zh"), /\/題$/);
+});
+test("The cache-rate setting does not change a cost per task", () => {
+  const state = { ...allState(), view: "table" as const, board: "terminal_bench_4" };
+  const at = (d: SiteData) => new Map(rowsFor(d, state).map((r) => [r.key, r.price]));
+  assert.deepEqual(at(applyCacheRate(data, 0.5).data), at(data));
 });

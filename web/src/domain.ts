@@ -1,4 +1,4 @@
-import type { State, SiteData, Row, Point, Group, FilterKey, Lang, Mapping } from "./types";
+import type { State, SiteData, Row, Point, PriceUnit, Group, FilterKey, Lang, Mapping } from "./types";
 import feeBandDefinitions from "../../config/allowance-fee-bands.json";
 import { channelColors, FALLBACK_COLOR } from "./palette";
 export const feeBands = feeBandDefinitions;
@@ -201,12 +201,32 @@ export function pointMappingsIndex(
   return byPoint;
 }
 
+/** Boards that publish costs price the chart and the table per task instead of per token. */
+export const priceUnit = (data: SiteData, s: Pick<State, "board" | "view">): PriceUnit =>
+  (s.view === "pareto" || s.view === "table") && data.boards[s.board]?.cost_per_task ? "task" : "mtok";
+export function rowFor(point: Point, mapping: Mapping | null, unit: PriceUnit, key = point.id): Row {
+  const price =
+    unit === "mtok" ? point.real_usd_per_mtok : isUnmetered(point) ? 0 : (mapping?.plan_cost_usd_per_task ?? null);
+  return { key, point, mapping, score: mapping?.score ?? null, price, unit };
+}
+/** "/task" or "/M tokens", as written after a price. */
+export const unitSuffix = (unit: PriceUnit, lang: string) =>
+  unit === "mtok" ? "/M tokens" : lang === "zh" ? "/題" : "/task";
+export const priceName = (unit: PriceUnit, lang: string) =>
+  unit === "mtok" ? (lang === "zh" ? "真實單價" : "Real price") : lang === "zh" ? "每題花費" : "Real cost per task";
+/** Price of a row with its unit; rows without a cost per task fall back to the price per token. */
+export const rowPrice = (r: Row, lang: string) =>
+  r.price === null
+    ? price(r.point.real_usd_per_mtok) + unitSuffix("mtok", lang)
+    : price(r.price) + unitSuffix(r.unit, lang);
+
 export function rowsFor(
   data: SiteData,
   s: State,
   indexedMappings?: Map<string, Mapping[]>,
 ): Row[] {
   const byPoint = indexedMappings ?? pointMappingsIndex(data, s);
+  const unit = priceUnit(data, s);
   return visiblePoints(data, s).flatMap((p) => {
     const mappings = byPoint.get(p.id) || [];
     // The full table shares the chart's per-configuration score rows.
@@ -214,16 +234,11 @@ export function rowsFor(
       const m = mappings.length
         ? mappings.reduce((a, b) => (a.score >= b.score ? a : b))
         : null;
-      return [{ key: p.id, point: p, mapping: m, score: m?.score ?? null }];
+      return [rowFor(p, m, unit)];
     }
     return mappings.length
-      ? mappings.map((m) => ({
-          key: `${p.id}|${m.configuration_id}`,
-          point: p,
-          mapping: m,
-          score: m.score,
-        }))
-      : [{ key: p.id, point: p, mapping: null, score: null }];
+      ? mappings.map((m) => rowFor(p, m, unit, `${p.id}|${m.configuration_id}`))
+      : [rowFor(p, null, unit)];
   });
 }
 export function tableRows(rows: Row[], s: State): Row[] {
@@ -239,7 +254,7 @@ export function tableRows(rows: Row[], s: State): Row[] {
             ? r.point.monthly_yi
             : s.sort === "fee"
               ? r.point.price_usd
-              : r.point.real_usd_per_mtok;
+              : r.price;
   return rows
     .filter(
       (r) =>
@@ -276,16 +291,17 @@ export function groups(rows: Row[]): Group[] {
     if (
       r.score !== null &&
       Number.isFinite(r.score) &&
-      (r.point.real_usd_per_mtok > 0 || isUnmetered(r.point))
+      r.price !== null &&
+      (r.price > 0 || isUnmetered(r.point))
     ) {
-      const key = `${r.point.real_usd_per_mtok}|${r.score}`;
+      const key = `${r.price}|${r.score}`;
       const g = map.get(key);
       if (g) g.rows.push(r);
       else
         map.set(key, {
           key,
-          price: r.point.real_usd_per_mtok,
-          plotPrice: r.point.real_usd_per_mtok,
+          price: r.price,
+          plotPrice: r.price,
           score: r.score,
           rows: [r],
         });
@@ -389,7 +405,7 @@ export function searchMatches(
     (a, b) =>
       Number(b.point.model_display.toLocaleLowerCase().startsWith(first)) -
         Number(a.point.model_display.toLocaleLowerCase().startsWith(first)) ||
-      a.point.real_usd_per_mtok - b.point.real_usd_per_mtok ||
+      a.price! - b.price! || // plotted rows always have a price
       a.point.model_display.localeCompare(b.point.model_display),
   );
 }
@@ -463,7 +479,7 @@ export interface SearchGroupCandidate {
   label: string;
   /** Distinct points this lock would mark. */
   points: number;
-  /** Lowest real price among them. */
+  /** Lowest price among them, in the rows' unit. */
   cheapest: number;
   /** Representative row (the cheapest one) for logos and score. */
   row: Row;
@@ -514,7 +530,7 @@ export function searchCandidates(
     }
   const cheapestRow = (rows: Row[]) =>
     rows.reduce((a, b) =>
-      a.point.real_usd_per_mtok <= b.point.real_usd_per_mtok ? a : b,
+      a.price! <= b.price! ? a : b,
     );
   const first = tokens[0] ?? "";
   const prefixed = (label: string) =>
@@ -534,7 +550,7 @@ export function searchCandidates(
       value,
       label,
       points: new Set(rows.map((r) => r.point.id)).size,
-      cheapest: row.point.real_usd_per_mtok,
+      cheapest: row.price!,
       row,
       score: scores.length ? Math.max(...scores) : null,
     };
@@ -1194,6 +1210,7 @@ export function csv(rows: Row[], lang: string): string {
           "幣種",
           "月 token",
           "真實單價 USD/MTok",
+          "每題花費 USD",
           "額度可信度",
           "評測配置",
           "分數",
@@ -1215,6 +1232,7 @@ export function csv(rows: Row[], lang: string): string {
           "Currency",
           "Monthly tokens",
           "Real price USD/MTok",
+          "Real cost per task USD",
           "Quota confidence",
           "Benchmark configuration",
           "Score",
@@ -1245,6 +1263,7 @@ export function csv(rows: Row[], lang: string): string {
         r.point.currency,
         r.point.monthly_tokens,
         r.point.real_usd_per_mtok,
+        r.unit === "task" ? r.price : null,
         r.point.confidence,
         r.mapping?.variant,
         r.score,

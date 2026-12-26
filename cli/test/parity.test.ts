@@ -195,3 +195,14 @@ test("fee, price and token numeric filters include exact boundaries before apply
   assert.ok(result.rows.every((r) => r.point.price_usd === point.price_usd &&
     r.point.real_usd_per_mtok === point.real_usd_per_mtok && r.point.monthly_tokens === point.monthly_tokens));
 });
+
+test("a board with costs prices, sorts and picks the frontier per task; without --board prices stay per token", () => {
+  const expected = website("table", { board: "terminal_bench_4" });
+  const result = query(["query", "--board", "terminal_bench_4"]);
+  assert.deepEqual(pointIds(result), expected.map((r) => r.point.id));
+  const frontier = query(["query", "--board", "terminal_bench_4", "--frontier"]).rows;
+  const costs = frontier.map((r) => r.benchmark!.plan_cost_usd_per_task!);
+  assert.ok(costs.length > 1 && costs.every((c, i) => c > 0 && (i === 0 || c >= costs[i - 1]!)));
+  const tokens = query(["query"]).rows.map((r) => r.point.real_usd_per_mtok);
+  assert.deepEqual(tokens, [...tokens].sort((a, b) => a - b));
+});

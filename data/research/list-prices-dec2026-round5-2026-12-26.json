@@ -1,0 +1,114 @@
+{
+  "collectedAt": "2026-12-26",
+  "scope": "USD list prices for models that had benchmark costs but no list price, needed to turn a board's API cost per task into a plan's cost per task.",
+  "models": [
+    {
+      "model": "glm-5.4",
+      "vendor": "Zhipu",
+      "input": 1.4,
+      "cachedInput": 0.26,
+      "output": 4.4,
+      "currency": "USD",
+      "source": "https://docs.z.ai/guides/overview/pricing",
+      "checkedAt": "2026-12-26",
+      "note": "Same as the OpenCode Go and Command Code GOAT list prices."
+    },
+    {
+      "model": "kimi-k3.1-pro",
+      "vendor": "Kimi",
+      "input": 2,
+      "cachedInput": 0.2,
+      "output": 10,
+      "currency": "USD",
+      "source": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "checkedAt": "2026-12-26",
+      "note": "The table on platform.kimi.ai did not render. OpenRouter shows Moonshot at $2 input and $10 output; cached input $0.20 is from OpenCode Go and Command Code GOAT, which list the same $2 and $10. Flat pricing without context tiers."
+    },
+    {
+      "model": "minimax-m4",
+      "vendor": "MiniMax",
+      "input": 0.8,
+      "cachedInput": 0.05,
+      "output": 3.1,
+      "currency": "USD",
+      "source": "https://platform.minimax.io/docs/guides/pricing-paygo",
+      "checkedAt": "2026-12-26",
+      "note": "Standard speed; Highspeed costs twice as much."
+    },
+    {
+      "model": "minimax-m3.1-flash",
+      "vendor": "MiniMax",
+      "input": 0.15,
+      "cachedInput": 0.015,
+      "output": 0.6,
+      "currency": "USD",
+      "source": "https://platform.minimax.io/docs/guides/pricing-paygo",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "model": "gpt-6-luna",
+      "vendor": "OpenAI",
+      "input": 0.1,
+      "cachedInput": 0.01,
+      "output": 0.5,
+      "currency": "USD",
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "checkedAt": "2026-12-26",
+      "note": "Standard tier up to 272K input tokens; $0.20/$0.02/$0.75 above."
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "vendor": "Google",
+      "input": 1.5,
+      "cachedInput": 0.15,
+      "output": 7.5,
+      "currency": "USD",
+      "source": "https://aistudio.google.com/docs/pricing",
+      "checkedAt": "2026-12-26",
+      "note": "Regular price from 2027-01-01. Until 2026-12-31 a promotion halves all three rates; promotions are not adopted."
+    },
+    {
+      "model": "mistral-large-4",
+      "vendor": "Mistral",
+      "input": 0.7,
+      "cachedInput": 0.07,
+      "output": 2.1,
+      "currency": "USD",
+      "source": "https://docs.mistral.ai/inference/pricing",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "model": "ergo-1.0",
+      "vendor": "Amazon",
+      "input": 1,
+      "cachedInput": 0.03,
+      "output": 3,
+      "currency": "USD",
+      "source": "https://aws.amazon.com/products/ergo/pricing/",
+      "checkedAt": "2026-12-26",
+      "note": "Global region; US region is 10% higher. Cache write $1.25 is not included."
+    },
+    {
+      "model": "inkling-2-small",
+      "vendor": "Thinking Machines",
+      "input": 0.3,
+      "cachedInput": 0.03,
+      "output": 1,
+      "currency": "USD",
+      "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/",
+      "checkedAt": "2026-12-26",
+      "note": "Tinker prefill, cached and sampling prices; same as Command Code GOAT."
+    },
+    {
+      "model": "qwen3.8-27b",
+      "vendor": "Alibaba",
+      "input": 0.5,
+      "cachedInput": 0.05,
+      "output": 3,
+      "currency": "USD",
+      "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "checkedAt": "2026-12-26",
+      "note": "International (Singapore); cache hits bill at 10% of input."
+    }
+  ]
+}

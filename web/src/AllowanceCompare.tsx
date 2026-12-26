@@ -15,6 +15,7 @@ import {
   number,
   price,
   tableRows,
+  rowFor,
 } from "./domain";
 
 const LETTERS = ["A", "B", "C"];
@@ -168,8 +169,8 @@ export default function AllowanceCompare({
       1,
     )}%`;
   };
-  const rowFor = (p: Point): Row =>
-    rows.find((r) => r.point.id === p.id) ?? { key: p.id, point: p, mapping: null, score: null };
+  const rowOf = (p: Point): Row =>
+    rows.find((r) => r.point.id === p.id) ?? rowFor(p, null, "mtok");
 
   const key = (slot: number) => (
     <span className="compare-key">
@@ -295,7 +296,7 @@ export default function AllowanceCompare({
                   borderRadius: axis.start > 0 ? "0 8px 8px 0" : "8px",
                 }}
                 title={`${LETTERS[slot]} · ${p.model_display} · ${displayPlan(p.plan, state.lang)} · ${yi(value)}`}
-                onClick={() => onSelect([rowFor(p)])}
+                onClick={() => onSelect([rowOf(p)])}
               />
             ))}
             {items.map(({ p, slot, value }, i) => {
@@ -337,7 +338,7 @@ export default function AllowanceCompare({
         <ul className="compare-rows">
           {items.map(({ p, slot, value }, i) => (
             <li key={p.id}>
-              <button className="plan-card-row compare-row" onClick={() => onSelect([rowFor(p)])}>
+              <button className="plan-card-row compare-row" onClick={() => onSelect([rowOf(p)])}>
                 {key(slot)}
                 <ProviderLogo provider={manufacturer(p.vendor)} size={22} />
                 <span className="compare-identity">
