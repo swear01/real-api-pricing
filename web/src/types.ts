@@ -83,6 +83,16 @@ export interface Configuration {
   /** The board's API cost per task, at today's list price where the run used an ended promotion. */
   api_cost_usd_per_task?: number | null;
   api_cost_basis?: "reported" | "current_list_price" | null;
+  /** The runs that a row of a merged board averages. */
+  sources?: {
+    name: string;
+    variant: string;
+    score: number;
+    api_cost_usd_per_task: number | null;
+    url: string;
+    archive: string;
+    archive_url?: string;
+  }[];
 }
 export interface Mapping extends Omit<Configuration, "model"> {
   point_id: string;

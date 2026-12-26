@@ -1,5 +1,5 @@
 import type { Group } from "./types";
-import { isThirdParty, manufacturer } from "./domain";
+import { isThirdParty, manufacturer, modelNames } from "./domain";
 
 export type LabelMode = "frontier" | "all";
 
@@ -82,10 +82,8 @@ export function textLabelGroups(
   return densify(gs, front);
 }
 
-export function modelLabel(g: Group, lang = "en"): string {
-  const name = [...new Set(g.rows.map((r) => r.point.model_display))].join(
-    " / ",
-  );
+export function modelLabel(g: Group, lang = "en", withEffort = false): string {
+  const name = modelNames(g.rows, lang, withEffort);
   const tag = g.rows.some((r) => r.mapping?.score_is_self_reported)
     ? lang === "zh"
       ? " [廠商自報]"
@@ -322,6 +320,7 @@ export function placeTextLabels(
   mobile: boolean,
   lang = "en",
   forced?: Set<string>,
+  withEffort = false,
 ): ArenaPlacement[] {
   if (!groups.length) return [];
   const placed: { box: Box; lead: Segment | null }[] = [];
@@ -330,7 +329,7 @@ export function placeTextLabels(
   for (const g of groups) {
     const anchor = anchors.get(g.key);
     if (!anchor) continue;
-    const label = modelLabel(g, lang);
+    const label = modelLabel(g, lang, withEffort);
     const maker = isThirdParty(g.rows[0].point)
       ? manufacturer(g.rows[0].point.vendor)
       : null;

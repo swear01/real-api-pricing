@@ -61,7 +61,6 @@ import {
   isCacheAdjustable,
   manufacturer,
   modelFamilyLabel,
-  options,
   pareto,
   PLAN_SLOT,
   planKey,
@@ -82,6 +81,9 @@ import {
   listPriceLine,
   metricLabel,
   effortLabel,
+  harnessLabel,
+  boardSetups,
+  switchBoard,
   firstUrl,
   mappingNoteLabel,
   number,
@@ -99,8 +101,6 @@ const boardLabels: Record<string, string> = {
   aa_omniscience: "AA-Omniscience v1.1",
   aa_coding_agent_index: "AA Coding Agent",
   terminal_bench_4: "Terminal-Bench 4.1",
-  aa_terminal_bench_4: "Terminal-Bench 4.1 (AA)",
-  frontier_cs_2: "FrontierCS 2",
   vibe_code_bench: "Vibe Code Bench",
 };
 const boardZh: Record<string, string> = {
@@ -445,7 +445,7 @@ function Explorer({
   const [state, setState] = useState<State>(initial.state);
   const [warning, setWarning] = useState(initial.warning);
   const [panel, setPanel] = useState<
-    "models" | "filters" | "display" | "download" | "share" | "providers" | null
+    "models" | "download" | "share" | null
   >(null);
   const [detail, setDetail] = useState<Row[] | null>(null);
   const [modelSearch, setModelSearch] = useState("");
@@ -577,7 +577,7 @@ function Explorer({
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, view, selected, selectedModels, vendors, plans, billing, confidence, feeBand, showSuperseded]);
-  const opts = useMemo(() => options(data), [data]);
+  const setups = useMemo(() => boardSetups(data, state.board), [data, state.board]);
   const selectedIds = useMemo(
     () => new Set(state.selected ?? data.points.map((p) => p.id)),
     [state.selected, data],
@@ -645,36 +645,6 @@ function Explorer({
     const on = listed.filter((id) => next.has(id)).length;
     patch({ selected: on === 0 ? [] : on === listed.length ? null : [...next] });
   };
-  const subFeeTiers = useMemo(() => {
-    const tiers = [
-      { id: "0-20", label: "$0–20", match: (usd: number) => usd >= 0 && usd <= 20 },
-      { id: "20-60", label: ">$20–$60", match: (usd: number) => usd > 20 && usd <= 60 },
-      { id: "60-100", label: ">$60–$100", match: (usd: number) => usd > 60 && usd <= 100 },
-      { id: "100-200", label: ">$100–$200", match: (usd: number) => usd > 100 && usd <= 200 },
-      { id: "200+", label: ">$200", match: (usd: number) => usd > 200 },
-    ];
-    return tiers
-      .map((tier) => ({
-        ...tier,
-        plans: [
-          ...new Set(
-            activeData.points
-              .filter((p) => p.billing !== "metered" && p.price_usd !== null && tier.match(p.price_usd))
-              .map((p) => p.plan),
-          ),
-        ],
-      }))
-      .filter((tier) => tier.plans.length > 0);
-  }, [activeData.points]);
-  const togglePlanFeeTier = useCallback((tierPlans: string[]) => {
-    setState((s) => {
-      const allSelected = tierPlans.every((pl) => s.plans.includes(pl));
-      const next = allSelected
-        ? s.plans.filter((pl) => !tierPlans.includes(pl))
-        : [...new Set([...s.plans, ...tierPlans])];
-      return { ...s, plans: next };
-    });
-  }, []);
   const toggleFilter = useCallback((k: FilterKey, v: string) => {
     setState((s) => ({
       ...s,
@@ -699,8 +669,10 @@ function Explorer({
       ? (modelNameBySlug.get(v) ?? v)
       : key === "effort" && v !== "unknown"
         ? (effortLabel(v, state.lang) ?? v)
+        : key === "harness" && v !== "unknown"
+          ? (harnessLabel(v, state.lang) ?? v)
         : v === "unknown"
-          ? t("Unknown / unreported", "未知 / 未回報")
+          ? t("Not stated", "未標示")
           : v === "subscription"
             ? t("Subscription", "訂閱")
             : v === "metered"
@@ -921,7 +893,7 @@ function Explorer({
                           key={id}
                           className={state.board === id ? "board-tab selected" : "board-tab"}
                           aria-pressed={state.board === id}
-                          onClick={() => patch({ board: id })}
+                          onClick={() => patch(switchBoard(data, state, id))}
                         >
                           {(zh ? boardZh : boardLabels)[id] || activeData.boards[id].name}
                         </button>
@@ -949,7 +921,7 @@ function Explorer({
                     pointRows={pointRows}
                     state={state}
                     theme={theme}
-                    opts={opts}
+                    setups={setups}
                     selectedCount={selectedCount}
                     listedCount={listedCount}
                     onPatch={patch}
@@ -983,7 +955,7 @@ function Explorer({
                     <span className="results-count">
                       {state.view === "pareto" ? (
                         <>
-                          <b>{pts.length}</b> {t("pts", "點")}
+                          <b>{state.configuration === "all" ? rows.filter((r) => r.mapping).length : pts.length}</b> {t("pts", "點")}
                         </>
                       ) : state.view === "allowance" && state.layout === "compare" ? (
                         <>
@@ -1325,14 +1297,12 @@ function Explorer({
           title={
             panel === "models"
               ? t("Choose models & plans", "選擇模型與方案")
-              : panel === "filters"
-                ? t("Filter data", "篩選資料")
-                : panel === "share"
-                  ? t("Share view", "分享畫面")
-                  : t("Download chart & data", "下載圖表與資料")
+              : panel === "share"
+                ? t("Share view", "分享畫面")
+                : t("Download chart & data", "下載圖表與資料")
           }
           onClose={() => setPanel(null)}
-          wide={panel === "models" || panel === "filters"}
+          wide={panel === "models"}
           closeLabel={t("Close", "關閉")}
         >
           {panel === "models" && (
@@ -1459,71 +1429,6 @@ function Explorer({
                 <button className="primary" onClick={() => setPanel(null)}>
                   {t("Show selection", "顯示所選項目")}
                   <ArrowUpRight size={16} />
-                </button>
-              </div>
-            </>
-          )}
-          {panel === "filters" && (
-            <>
-              <p className="panel-description">
-                {t(
-                  "Within a group, any match counts (OR); across groups, all must match (AND). Test setup filters only affect scores—unscored plans stay in the table.",
-                  "同組條件取聯集（OR），跨組取交集（AND）。測試設定只影響分數，無符合分數的方案仍保留在表格中。",
-                )}
-              </p>
-              <div className="filter-grid">
-                {filterKeys.map((k) => (
-                  <fieldset key={k}>
-                    <legend>
-                      {filterLabels[k][zh ? 1 : 0]}{" "}
-                      {state[k].length > 0 && (
-                        <button onClick={() => patch({ [k]: [] })}>
-                          {t("Clear", "清除")}
-                        </button>
-                      )}
-                    </legend>
-                    {k === "plans" && subFeeTiers.length > 0 && (
-                      <div className="segmented plan-fee-tiers" role="group" aria-label={t("By monthly fee", "依月費")}>
-                        {subFeeTiers.map((tier) => {
-                          const allSelected = tier.plans.every((pl) => state.plans.includes(pl));
-                          return (
-                            <button
-                              key={tier.id}
-                              type="button"
-                              aria-pressed={allSelected}
-                              onClick={() => togglePlanFeeTier(tier.plans)}
-                            >
-                              {tier.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    )}
-                    <div className="filter-options">
-                      {opts[k].map((v) => (
-                        <label key={v}>
-                          <input
-                            type="checkbox"
-                            checked={state[k].includes(v)}
-                            onChange={() => toggleFilter(k, v)}
-                          />
-                          {filterValue(v, k)}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                ))}
-              </div>
-              <div className="panel-bottom">
-                <button
-                  onClick={() =>
-                    patch(Object.fromEntries(filterKeys.map((k) => [k, []])))
-                  }
-                >
-                  {t("Clear all filters", "清除全部篩選")}
-                </button>
-                <button className="primary" onClick={() => setPanel(null)}>
-                  {t("Show results", "顯示結果")} · {pts.length}
                 </button>
               </div>
             </>
@@ -1808,7 +1713,7 @@ function Details({
                       <>
                         <dt>{t("Test setup", "測試設定")}</dt>
                         <dd>
-                          {[m.agent_harness, effortLabel(m.reasoning_effort, lang), m.service_mode]
+                          {[harnessLabel(m.agent_harness, lang), effortLabel(m.reasoning_effort, lang), m.service_mode]
                             .filter(Boolean)
                             .join(" · ")}
                         </dd>
@@ -1848,6 +1753,31 @@ function Details({
                       </>
                     )}
                   </dl>
+                  {m.sources && m.sources.length > 1 && (
+                    <table className="score-sources">
+                      <thead>
+                        <tr>
+                          <th>{t("Averaged from", "平均自")}</th>
+                          <th className="numeric">{t("Score", "分數")}</th>
+                          <th className="numeric">{t("API $/task", "API $/題")}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {m.sources.map((s) => (
+                          <tr key={s.name + s.variant}>
+                            <th scope="row">
+                              <a href={safeUrl(s.url)} target="_blank" rel="noreferrer">{s.name}</a>
+                              <small>{s.variant}</small>
+                            </th>
+                            <td className="numeric">{scoreText(s.score, lang)}</td>
+                            <td className="numeric">
+                              {s.api_cost_usd_per_task === null ? "—" : price(s.api_cost_usd_per_task)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
                   <p className="original-text">{mappingNoteLabel(m.mapping_note, lang)}</p>
                   <a href={safeUrl(firstUrl(m.source) ?? m.source)} target="_blank" rel="noreferrer">
                     {data.boards[m.board]?.name ?? m.board}
@@ -1860,24 +1790,26 @@ function Details({
                     <dl>
                       <dt>{t("Source page", "來源頁面")}</dt>
                       <dd>
-                        {srcUrl ? (
-                          <a href={safeUrl(srcUrl)} target="_blank" rel="noreferrer">
-                            {srcUrl}
+                        {(m.sources?.map((s) => s.url) ?? (srcUrl ? [srcUrl] : [])).map((url) => (
+                          <a key={url} href={safeUrl(url)} target="_blank" rel="noreferrer">
+                            {url}
                             <ArrowUpRight size={12} />
                           </a>
-                        ) : null}
+                        ))}
                         {srcAnnotation ? ` ${srcAnnotation}` : null}
                       </dd>
                       <dt>{t("Checked", "核對日期")}</dt>
                       <dd>{m.checked_at}</dd>
                       <dt>{t("Leaderboard label", "榜單原名")}</dt>
-                      <dd>{m.board_label}</dd>
+                      <dd>{m.sources?.map((s) => s.variant).join(" · ") ?? m.board_label}</dd>
                       <dt>{t("Archived snapshot", "存檔快照")}</dt>
                       <dd>
-                        <a href={m.archive_url} target="_blank" rel="noreferrer">
-                          {m.archive}
-                          <ArrowUpRight size={12} />
-                        </a>
+                        {(m.sources ?? [{ archive: m.archive, archive_url: m.archive_url }]).map((s) => (
+                          <a key={s.archive} href={safeUrl(s.archive_url ?? "")} target="_blank" rel="noreferrer">
+                            {s.archive}
+                            <ArrowUpRight size={12} />
+                          </a>
+                        ))}
                       </dd>
                       {recordNote ? (
                         <>

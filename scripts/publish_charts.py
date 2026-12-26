@@ -14,8 +14,6 @@ BOARDS = {
     'CodeArena榜': ('code-arena', 'Code Arena'),
     'AgentArena榜': ('agent-arena', 'Agent Arena'),
     'TB4终端榜': ('terminal-bench-4', 'Terminal-Bench 4.1'),
-    'TB4·AA榜': ('aa-terminal-bench-4', 'Terminal-Bench 4.1 (AA)'),
-    'FrontierCS2榜': ('frontier-cs-2', 'FrontierCS 2'),
     'VibeCode榜': ('vibe-code-bench', 'Vibe Code Bench'),
 }
 OVERVIEWS = [

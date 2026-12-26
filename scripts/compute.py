@@ -11,24 +11,24 @@ import json
 from pathlib import Path
 from benchmark_configs import configuration, candidates, routed_board, score_fields
 from cost_per_task import api_cost, plan_price_ratio, sig
+from merge_boards import MERGED, merge_boards
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, RESEARCH, OUT = ROOT / "data", ROOT / "data" / "research", ROOT / "derived"
 CONVENTIONS = json.loads((DATA / "conventions.json").read_text(encoding="utf-8"))
 STANDARD_MIX = CONVENTIONS["standardTokenMix"]
-# terminal_bench_4 只收 tbench.ai 官方 harness 行（含厂商自报附录行）；
-# AA 自家 harness 的 TB4 运行拆到 aa_terminal_bench_4（benchmark_configs.configuration 路由）。
+# 网站展示的榜。terminal_bench_4 由三个来源合并（见 merge_boards.py）；其余榜各自独立。
 BOARDS = (
     "arena_code",
     "terminal_bench_4",
     "arena_agent_mode",
     "aa_intelligence_index",
     "aa_omniscience",
-    "aa_terminal_bench_4",
     "aa_coding_agent_index",
-    "frontier_cs_2",
     "vibe_code_bench",
 )
+# Boards whose archives are read, including those that only feed a merged board.
+ARCHIVE_BOARDS = tuple(dict.fromkeys(BOARDS + tuple(s for sources in MERGED.values() for s in sources)))
 SCORE_FILES = (
     "scores-2026-09.json",
     "scores-code-arena-round1-2026-09-06.json",
@@ -92,6 +92,9 @@ SCORE_FILES = (
     "scores-code-arena-weekly-2026-12-25.json",
     "scores-agent-arena-weekly-2026-12-25.json",
     "scores-vibe-code-bench-round1-2026-12-26.json",
+    "scores-aa-weekly-2026-12-26.json",
+    "scores-vals-terminal-bench41-weekly-2026-12-26.json",
+    "scores-vibe-code-bench-weekly-2026-12-26.json",
 )
 LIST_PRICE_FILES = (
     "list-prices-2026-09.json",
@@ -194,11 +197,11 @@ def current_score_records(archives):
     for index, (name, archive) in enumerate(archives):
         if not archive.get("supplement"):
             for b in archive["boards"]:
-                if b["boardId"] in BOARDS:
+                if b["boardId"] in ARCHIVE_BOARDS:
                     latest[b["boardId"]], position[b["boardId"]] = name, index
 
     def current(index, name, archive, record):
-        if routed_board(record) not in BOARDS:
+        if routed_board(record) not in ARCHIVE_BOARDS:
             return False
         if not archive.get("supplement"):
             return latest.get(record["boardId"]) == name
@@ -224,9 +227,10 @@ def load_list_prices() -> dict[str, dict]:
 
 
 def main() -> None:
-    scores, list_prices = [s for s in load_scores() if s["board"] in BOARDS], load_list_prices()
+    scores, list_prices = load_scores(), load_list_prices()
     for s in scores:
         s["api_cost_usd_per_task"], s["api_cost_basis"] = api_cost(s, list_prices, CONVENTIONS["usdPerCny"])
+    scores = merge_boards(scores)
     # Which statistic a board publishes; boards without costs keep the price per token.
     cost_kind = {b: next((kind for kind in ("mean", "median")
                           if any(s["board"] == b and s[f"{kind}_cost_usd_per_task"] is not None for s in scores)), None)
@@ -237,6 +241,8 @@ def main() -> None:
         if archive.get("supplement"):
             for b in archive["boards"]:
                 boards_meta.setdefault(b["boardId"], b)
+    for target, sources in MERGED.items():
+        boards_meta[target] = {**boards_meta[target], "snapshotDate": max(boards_meta[b]["snapshotDate"] for b in sources)}
 
     # Credit plans debit tokens at their own rates, which differ from the API list prices.
     debit_rates = {
@@ -301,7 +307,7 @@ def main() -> None:
     (OUT / "benchmark-points.json").write_text(json.dumps(configuration_points, ensure_ascii=False, indent=2), encoding="utf-8")
     for name, records in (("benchmark-configurations", scores), ("benchmark-points", configuration_points)):
         with (OUT / (name + ".csv")).open("w", encoding="utf-8-sig", newline="") as f:
-            fields = [k for k in records[0] if k != "raw_record"]
+            fields = [k for k in records[0] if k not in ("raw_record", "sources")]
             writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
             writer.writeheader()
             writer.writerows(records)

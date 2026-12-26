@@ -7,7 +7,10 @@ import re
 # AA 自家 harness（agentHarness=Artificial Analysis）跑的 TB4 与 tbench.ai 官方榜分开计分：
 # 同一套题、不同 agent 配置，两边分数不可互换（实测对拍中位差 ~2.6 分，Grok 4.7 差 11.8）。
 AA_TB4_BOARD = "aa_terminal_bench_4"
-AGENT_BOARDS = {"arena_code", "arena_agent_mode", "aa_coding_agent_index", "terminal_bench_4", AA_TB4_BOARD, "frontier_cs_2", "vibe_code_bench", "deepswe_1_1"}
+AGENT_BOARDS = {"arena_code", "arena_agent_mode", "aa_coding_agent_index", "terminal_bench_4", AA_TB4_BOARD, "vals_terminal_bench_4", "vibe_code_bench", "deepswe_1_1"}
+# One product under one name, so that the harness filter lists it once.
+HARNESS_NAMES = {"mini-swe-agent": "mini-SWE-agent", "Mini-SWE-agent": "mini-SWE-agent", "Codex CLI": "Codex",
+                 "Antigravity CLI": "Antigravity", "Kimi Code CLI": "Kimi Code", "Opencode": "OpenCode"}
 OPEN_DESIGN_MODELS = {
     "GPT-6 Astra": "gpt-6-astra",
     "DeepSeek V4.1 Flash": "deepseek-v4.1-flash",
@@ -77,7 +80,7 @@ def configuration(record, archive):
         configuration_id=cid, board=board, model=model,
         variant=label + (" [AA estimate]" if estimated else "") + (" [vendor self-report]" if self_reported else ""),
         score_is_estimated=estimated, score_is_self_reported=self_reported,
-        agent_harness=harness, reasoning_effort=str(declared).lower() if declared else None,
+        agent_harness=HARNESS_NAMES.get(harness, harness), reasoning_effort=str(declared).lower() if declared else None,
         service_mode={"cursor cli - composer 2.5 fast": "fast", "cursor cli - composer 2.5": "standard"}.get(label.lower())
                      if record["model"] == "composer-2.5" else None,
         score=record["score"], score_low=record["score"] - minus if minus is not None else None,

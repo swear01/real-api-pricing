@@ -26,6 +26,8 @@ import {
   displayPlan,
   planSearchText,
   effortLabel,
+  harnessLabel,
+  SETUP_KEYS,
   manufacturer,
   modelFamilyLabel,
   price,
@@ -246,7 +248,8 @@ const ListOptionRow = memo(function ListOptionRow({
   );
 });
 
-const EXTRA_KEYS: FilterKey[] = ["billing", "confidence", "effort", "harness", "modes"];
+const EXTRA_KEYS = ["billing", "effort", "confidence", "harness", "modes"] as const;
+type ExtraKey = (typeof EXTRA_KEYS)[number];
 
 /** All of a model's plans share its board cost, so its rows are either all priced or all unpriced. */
 const cheapness = (r: Row) => r.price ?? r.point.real_usd_per_mtok;
@@ -257,7 +260,7 @@ export default memo(function FloatingWorkbench({
   pointRows,
   state,
   theme,
-  opts,
+  setups,
   selectedCount,
   listedCount,
   onPatch,
@@ -271,7 +274,8 @@ export default memo(function FloatingWorkbench({
   pointRows: Map<string, Row>;
   state: State;
   theme: "light" | "dark";
-  opts: Record<FilterKey, string[]>;
+  /** Effort, harness and mode values of the current board. */
+  setups: Record<(typeof SETUP_KEYS)[number], string[]>;
   selectedCount: number;
   listedCount: number;
   onPatch: (update: Partial<State>) => void;
@@ -504,6 +508,7 @@ export default memo(function FloatingWorkbench({
     (state.selected !== null ? 1 : 0) +
     (state.cacheRate !== null ? 1 : 0) +
     (state.showSuperseded ? 1 : 0) +
+    (state.configuration === "all" ? 1 : 0) +
     (state.view === "pareto" ? (state.frontier ? 0 : 1) + (state.labels === "all" ? 1 : 0) : 0);
 
   const hasAnyFilter =
@@ -533,10 +538,20 @@ export default memo(function FloatingWorkbench({
     }
   };
 
-  const formatExtraValue = (k: FilterKey, v: string, lang: Lang) => {
+  // Setup filters only act on scores. A group with one value filters nothing, so it is left out.
+  const scored = state.view === "pareto" || state.view === "table";
+  const extraOptions = (k: ExtraKey): string[] => {
+    if (k === "billing") return ["subscription", "metered"];
+    if (k === "confidence") return ["high", "medium", "low"];
+    const values = scored && setups[k].length > 1 ? setups[k] : [];
+    return [...values, ...state[k].filter((v) => !values.includes(v))];
+  };
+
+  const formatExtraValue = (k: ExtraKey, v: string, lang: Lang) => {
     const isZh = lang === "zh";
-    if (k === "effort" && v !== "unknown") return effortLabel(v, lang) ?? v;
-    if (v === "unknown") return isZh ? "未知" : "Unknown";
+    if (v === "unknown") return isZh ? "未標示" : "Not stated";
+    if (k === "effort") return effortLabel(v, lang) ?? v;
+    if (k === "harness") return harnessLabel(v, lang) ?? v;
     if (v === "subscription") return isZh ? "訂閱" : "Subscription";
     if (v === "metered") return isZh ? "計量 API" : "Metered API";
     if (v === "high") return isZh ? "高" : "High";
@@ -545,9 +560,9 @@ export default memo(function FloatingWorkbench({
     return v;
   };
 
-  const extraTitles: Record<string, [string, string]> = {
+  const extraTitles: Record<ExtraKey, [string, string]> = {
     billing: ["Billing", "計費方式"],
-    confidence: ["Quota confidence", "額度可信度"],
+    confidence: ["Allowance confidence", "額度可信度"],
     effort: ["Reasoning effort", "推理強度"],
     harness: ["Agent harness", "Agent 框架"],
     modes: ["Service mode", "服務模式"],
@@ -1105,7 +1120,7 @@ export default memo(function FloatingWorkbench({
       <FloatingGlassWindow
         open={openPop === "more"}
         anchor={moreBtnRef.current}
-        width={356}
+        width={392}
         maxHeight={620}
         alignRight
         className="lg-more-pop"
@@ -1113,85 +1128,99 @@ export default memo(function FloatingWorkbench({
         onClose={closePop}
         triggerGroupRef={barRef}
       >
-        <div className="lg-more-group">
-          <div className="lg-more-head">
-            <span>{zh ? "顯示" : "Display"}</span>
+        {scored && (
+          <div className="lg-more-group">
+            <span className="lg-more-title">{zh ? "每個模型" : "Per model"}</span>
+            <div className="lg-seg" role="group" aria-label={zh ? "每個模型顯示的設定" : "Setups shown per model"}>
+              {(
+                [
+                  ["summary", zh ? "只看最高分" : "Best score"],
+                  ["all", zh ? "所有推理強度" : "Every effort level"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={state.configuration === value ? "is-active" : undefined}
+                  aria-pressed={state.configuration === value}
+                  onClick={() => onPatch({ configuration: value })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-          <label className="lg-option">
-            <input
-              type="checkbox"
-              checked={state.showSuperseded}
-              onChange={(e) => onPatch({ showSuperseded: e.target.checked })}
-            />
-            {zh ? "被同級新模型取代的模型" : "Models replaced by a newer one of the same tier"}
-          </label>
-          {state.view === "pareto" && (
-            <>
-              <label className="lg-option">
-                <input
-                  type="checkbox"
-                  checked={state.frontier}
-                  onChange={(e) => onPatch({ frontier: e.target.checked })}
-                />
-                {zh ? "前沿線" : "Frontier line"}
-              </label>
-              <label className="lg-option">
-                <input
-                  type="checkbox"
-                  checked={state.labels === "all"}
-                  onChange={(e) => onPatch({ labels: e.target.checked ? "all" : "frontier" })}
-                />
-                {zh ? "標示所有點" : "Label every point"}
-              </label>
-            </>
-          )}
+        )}
+        <div className="lg-more-group">
+          <span className="lg-more-title">{zh ? "顯示" : "Show"}</span>
+          <div className="lg-more-options">
+            {state.view === "pareto" && (
+              <>
+                <label className="lg-option">
+                  <input
+                    type="checkbox"
+                    checked={state.frontier}
+                    onChange={(e) => onPatch({ frontier: e.target.checked })}
+                  />
+                  {zh ? "前沿線" : "Frontier line"}
+                </label>
+                <label className="lg-option">
+                  <input
+                    type="checkbox"
+                    checked={state.labels === "all"}
+                    onChange={(e) => onPatch({ labels: e.target.checked ? "all" : "frontier" })}
+                  />
+                  {zh ? "更多名稱" : "More names"}
+                </label>
+              </>
+            )}
+            <label className="lg-option" title={zh ? "已被同級新模型取代的模型" : "Models replaced by a newer one of the same tier"}>
+              <input
+                type="checkbox"
+                checked={state.showSuperseded}
+                onChange={(e) => onPatch({ showSuperseded: e.target.checked })}
+              />
+              {zh ? "舊模型" : "Old models"}
+            </label>
+          </div>
         </div>
 
-        <CacheRateSlider
-          cacheRate={state.cacheRate}
-          onChange={(cacheRate) => onPatch({ cacheRate })}
-          conventions={activeData.conventions}
-          lang={state.lang}
-          perTask={priceUnit(baseData, state) === "task"}
-        />
-
-        {EXTRA_KEYS.map((k) => (
-          <div key={k} className="lg-more-group">
-            <div className="lg-more-head">
-              <span>{extraTitles[k][zh ? 1 : 0]}</span>
-              {state[k].length > 0 && (
-                <button
-                  type="button"
-                  className="lg-text-btn"
-                  onClick={() => onPatch({ [k]: [] })}
-                >
-                  {zh ? "清除" : "Clear"}
-                </button>
-              )}
-            </div>
-            <div className="lg-more-pills">
-              {opts[k].map((v) => {
-                const active = state[k].includes(v);
-                return (
+        {EXTRA_KEYS.map((k) => {
+          const values = extraOptions(k);
+          return values.length === 0 ? null : (
+            <div key={k} className="lg-more-group">
+              <span className="lg-more-title">{extraTitles[k][zh ? 1 : 0]}</span>
+              <div className="lg-more-pills" role="group" aria-label={extraTitles[k][zh ? 1 : 0]}>
+                {values.map((v) => (
                   <button
                     key={v}
                     type="button"
-                    className={active ? "lg-filter-chip is-active" : "lg-filter-chip"}
-                    aria-pressed={active}
+                    className={state[k].includes(v) ? "lg-filter-chip is-active" : "lg-filter-chip"}
+                    aria-pressed={state[k].includes(v)}
                     onClick={() => onToggleFilter(k, v)}
                   >
                     {formatExtraValue(k, v, state.lang)}
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
+
+        {/* A cost per task comes from the board's own token counts, so the cache rate would change nothing there. */}
+        {priceUnit(baseData, state) === "mtok" && (
+          <CacheRateSlider
+            cacheRate={state.cacheRate}
+            onChange={(cacheRate) => onPatch({ cacheRate })}
+            conventions={activeData.conventions}
+            lang={state.lang}
+          />
+        )}
 
         <div className="lg-more-foot">
           <button
             type="button"
-            className="lg-filter-chip"
+            className="lg-text-btn"
             onClick={() => {
               setOpenPop(null);
               onOpenExactModal();
@@ -1215,39 +1244,6 @@ export default memo(function FloatingWorkbench({
             </button>
           )}
         </div>
-
-        {planBillingScope !== "metered" && (
-          <div className="lg-fee-strip">
-            <span className="lg-fee-label">{zh ? "月費" : "Monthly fee"}</span>
-            <div className="lg-seg lg-fee-seg" role="group" aria-label={zh ? "依月費篩選" : "Filter by monthly fee"}>
-              {feeTiers.map((tier) => {
-                const isAll = tier.id === "all";
-                const active = isAll ? planFeeTiers.length === 0 : planFeeTiers.includes(tier.id);
-                return (
-                  <button
-                    key={tier.id}
-                    type="button"
-                    className={active ? "is-active" : undefined}
-                    aria-pressed={active}
-                    onClick={() => {
-                      if (isAll) {
-                        setPlanFeeTiers([]);
-                        return;
-                      }
-                      const next = planFeeTiers.includes(tier.id)
-                        ? planFeeTiers.filter((x) => x !== tier.id)
-                        : [...planFeeTiers, tier.id];
-                      setPlanFeeTiers(next);
-                      if (next.length > 0 && planBillingScope === "all") setPlanBillingScope("subscription");
-                    }}
-                  >
-                    {tier.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
       </FloatingGlassWindow>
     </div>
   );

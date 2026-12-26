@@ -14,8 +14,6 @@ BOARDS = {
     "aa_omniscience": ("AA-Omniscience v1.1", "Net Score", "AA全知榜"),
     "aa_coding_agent_index": ("Artificial Analysis Coding Agent Index", "Coding Agent Index", "AA编程Agent榜"),
     "terminal_bench_4": ("Terminal-Bench 4.1", "Resolution Rate %", "TB4终端榜"),
-    "aa_terminal_bench_4": ("Terminal-Bench 4.1 (AA)", "Resolution Rate %", "TB4·AA榜"),
-    "frontier_cs_2": ("FrontierCS 2", "FCI", "FrontierCS2榜"),
     "vibe_code_bench": ("Vibe Code Bench", "Accuracy %", "VibeCode榜"),
 }
 
@@ -92,7 +90,7 @@ assert all(item["source"].startswith("https://www.tbench.ai/") for item in tb4["
 assert all("agentHarness" in item["secondary"] and "reasoningEffort" in item["secondary"] for item in tb4["scores"])
 
 report = [
-    "# 六榜帕累托数据核对",
+    f"# {len(BOARDS)} 榜帕累托数据核对",
     "",
     f"核对日期：2026-09-10。结果：**通过**。{len(BOARDS)}榜独立计分，主图与全量图均与 `derived/points.json` 一致。",
     "",

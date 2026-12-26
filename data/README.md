@@ -10,14 +10,12 @@ These files are the public redacted edition. Original local evidence is backed u
 
 | Board / 榜单 | Scored rows / 有分行 | Unscored rows / 缺分行 |
 |---|---:|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->357<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->280<!-- /stat --> |
-| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->395<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_aa_omniscience -->242<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->375<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->262<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->572<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_aa_omniscience -->65<!-- /stat --> |
 | AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->373<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_aa_coding_agent_index -->264<!-- /stat --> |
 | Code Arena | <!-- stat:scored_arena_code -->568<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_arena_code -->69<!-- /stat --> |
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->565<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->72<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->529<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->108<!-- /stat --> |
-| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->395<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->242<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->366<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_frontier_cs_2 -->271<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->599<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->38<!-- /stat --> |
 | Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->505<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_vibe_code_bench -->132<!-- /stat --> |
 
 具体缺分模型以 [`points.csv`](../derived/points.csv) / [`points.json`](../derived/points.json) 的空分数字段为准；不为缺失模型补造分数。

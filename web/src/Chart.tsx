@@ -35,6 +35,7 @@ import {
   searchCandidates,
   searchHits,
   metricLabel,
+  modelNames,
 } from "./domain";
 import {
   type AnchorPoint,
@@ -544,6 +545,7 @@ function placeAll(
   hitCount: number,
   mobile: boolean,
   lang: string,
+  withEffort: boolean,
 ) {
   if (!labelGroups.length) return [];
   const anchors = new Map<string, AnchorPoint>();
@@ -569,6 +571,7 @@ function placeAll(
     mobile,
     lang,
     hitCount <= LABEL_FORCE_CAP ? hitSet : undefined,
+    withEffort,
   );
 }
 
@@ -695,13 +698,14 @@ export default function Chart({
     () => orderLabelGroups(textLabelGroups(gs, front, state.labels), hitList),
     [gs, front, state.labels, hitList],
   );
+  const everyEffort = state.configuration === "all";
   const placements = useMemo(
     () =>
       width
-        ? placeAll(labelGroups, gs, settled, box, frontKeys, hits.keys, hitList.length, mobile, state.lang)
+        ? placeAll(labelGroups, gs, settled, box, frontKeys, hits.keys, hitList.length, mobile, state.lang, everyEffort)
         : [],
     // fontEpoch: widths measured before the web font arrived are stale.
-    [labelGroups, gs, settled, box, frontKeys, hits, hitList.length, mobile, state.lang, width, fontEpoch], // eslint-disable-line react-hooks/exhaustive-deps
+    [labelGroups, gs, settled, box, frontKeys, hits, hitList.length, mobile, state.lang, everyEffort, width, fontEpoch], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const cardList = useMemo(
     () => cardGroups(gs, front, state.labels, hitList),
@@ -942,7 +946,7 @@ export default function Chart({
         const keyRows = cards.map((g, i) => ({
           n: i + 1,
           color: color(g.rows[0].point),
-          text: `${[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
+          text: `${modelNames(g.rows, state.lang, everyEffort)} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
         }));
         const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const m = marginsFor(base.view, plotH, state.lang, false);
@@ -958,6 +962,7 @@ export default function Chart({
           hl.length,
           false,
           state.lang,
+          everyEffort,
         );
         const fontCss = await exportFontCss();
         const host = document.createElement("div");
@@ -1099,7 +1104,7 @@ export default function Chart({
           <div className="point-hover-card" style={hoverCard} aria-hidden="true">
             <div className="hover-title">
               <BrandMarks point={hoverPoint} size={20} />
-              <b>{[...new Set(hoverGroup.rows.map((r) => r.point.model_display))].join(" / ")}</b>
+              <b>{modelNames(hoverGroup.rows, state.lang, everyEffort)}</b>
             </div>
             <div className="hover-plan">
               {displayPlan(hoverPoint.plan, state.lang)} · {accessLine(hoverPoint)}
@@ -1167,7 +1172,7 @@ export default function Chart({
                       onFocus={() => setHoverKey(g.key)}
                       onBlur={() => setHoverKey(null)}
                     >
-                      {[...new Set(g.rows.map((r) => r.point.model_display))].join(" / ")}
+                      {modelNames(g.rows, state.lang, everyEffort)}
                     </button>
                   </th>
                   <td>

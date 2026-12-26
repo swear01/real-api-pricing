@@ -54,6 +54,12 @@
     "zai/glm-5.3-flash": "glm-5.3-flash",
     "thinkingmachines/inkling": "inkling",
     "thinkingmachines/inkling-small": "inkling-small",
-    "mistralai/mistral-large-4-oss": "mistral-large-4"
+    "mistralai/mistral-large-4-oss": "mistral-large-4",
+    "stepfun/step-5-preview": "step-5-preview",
+    "openai/gpt-6.1-terra": "gpt-6.1-terra",
+    "fireworks/ember-1": "ember-1",
+    "reflection/Beam-1.0": "beam-1.0",
+    "deepseek/deepseek-v4-pro": "deepseek-v4-pro",
+    "xiaomi/mimo-v2.5-pro": "mimo-v2.5-pro"
   }
 }

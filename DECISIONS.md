@@ -3,6 +3,20 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-26 · 三个 Terminal-Bench 合并为一榜，下架 FrontierCS 2，补齐推理强度
+
+- **合并 Terminal-Bench 4.1**：tbench.ai 官方榜、Artificial Analysis 与新收的 Vals AI 跑的是同一套 66 题，网站改为一个榜（`scripts/merge_boards.py`）。此前「两边分数不可互换」的做法作废。
+  - 一条 = 同一模型 × 同一推理强度。分数与每题 API 成本都取平均，每个来源只计一次。不取最高分，否则测得越多的模型越占便宜。
+  - 来源间差异：同强度的官方榜与 AA 平均差 0.7 分（21 对，标准差 5.2）；按各来源最高分比，官方榜与 Vals 平均差 0.6 分（33 个模型）。没有明显的系统偏差，因此不做校正；单一来源的分数误差仍有约 5 分。
+  - 没标强度的记录（含官方榜的 `none`）：其他来源只有一种强度时并入该强度，否则单独成条；同一来源另有标明强度的记录时，`none` 视为关闭推理。
+  - 各来源成本先各自按「现行标价」规则处理，再取平均。原始记录仍分开存档，网站明细逐一列出。
+- **下架 `frontier_cs_2`**：九榜中覆盖模型最少（27 个），也不标推理强度。历史快照留在 `data/research/`。
+- **保留 `aa_omniscience`**：虽非编程题，但有实际用途，且补齐后覆盖 52 个模型。
+- **AA 改读评测页背后的完整清单（`/api/evaluations/<slug>/models`）**：排行页只列部分模型，也没有单项成本。改读后，Omniscience 由 102 条增至 156 条，AA 的 Terminal-Bench 由 107 条增至 212 条，含旧模型的各档强度；两者都有每题成本，因此 Omniscience 也改按每题花费显示。成本 = 评测总成本 ÷ 题数（66 / 3000，与该页图表一致）。
+- **Vals 改读页面引用的数据文件**：其中的 `compute_effort` 是 Claude 与 MiniMax 的推理强度，此前漏收，Vibe Code Bench 已补上。
+- **仍没有各档强度**：Code Arena、Agent Arena 与 Vals 多数模型只公布一种设置；AA Coding Agent 与 tbench.ai 已全数收录。没有公布的不推算。
+- **Agent 框架名称统一**：Codex CLI → Codex、Antigravity CLI → Antigravity、Kimi Code CLI → Kimi Code、mini-swe-agent → mini-SWE-agent、Opencode → OpenCode。
+
 ## 2026-12-26 · 新增 Vals AI 的 Vibe Code Bench
 
 - **新增 `vibe_code_bench`（`scores-vibe-code-bench-round1-2026-12-26.json`，v1.1.1，榜单更新于 2026-12-22）**：从零搭建网页应用的正确率，全部用 OpenHands 框架，公开 64 个模型，对应到本项目 49 条。榜上附每题成本与 token 总量，因此按每题花费显示。

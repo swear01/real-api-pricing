@@ -62,7 +62,7 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       <p>
         {t(
           `Boards with costs: ${costBoards}. Costs from different boards cannot be compared, because the tasks differ. Failed tasks count too, and most models ran at their highest reasoning effort, so everyday tasks usually cost less.`,
-          `有成本的榜單：${costBoards}。各榜題目不同，花費不能跨榜比較。沒解出的題目也計入，而且模型大多開最高思考強度，日常使用通常更便宜。`,
+          `有成本的榜單：${costBoards}。各榜題目不同，花費不能跨榜比較。沒解出的題目也計入，而且模型大多開最高推理強度，日常使用通常更便宜。`,
         )}{" "}
         {t(
           "Where a board publishes token counts and an introductory price has since ended, the cost is restated at today's list price.",
@@ -138,7 +138,11 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       <p>
         {t(
           "Benchmark versions are never mixed within a board. Unless you filter by reasoning effort, a model shows its best configuration.",
-          "同一張榜不混用不同評測版本。沒有篩選思考強度時，取該模型分數最高的設定。",
+          "同一張榜不混用不同評測版本。沒有篩選推理強度時，取該模型分數最高的設定。",
+        )}{" "}
+        {t(
+          "Terminal-Bench 4.1 averages the runs of tbench.ai, Artificial Analysis and Vals AI, model by model and at the same reasoning effort. Each source counts once.",
+          "Terminal-Bench 4.1 是 tbench.ai、Artificial Analysis 與 Vals AI 三家的平均，只平均同一模型、同一推理強度的成績，每家算一次。",
         )}
       </p>
       <table>

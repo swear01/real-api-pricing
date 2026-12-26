@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from compute import SCORE_FILES, BOARDS, current_score_records
+from merge_boards import MERGED, merge_boards
 from benchmark_configs import candidates, configuration
 
 def read(name):
@@ -28,7 +29,11 @@ assert current_score_records([("old", old), ("new", new)]) == [
     ("old", old["scores"][1]), *(('new', r) for r in new["scores"])]
 assert current_score_records([("old", old), ("empty", {"boards": new["boards"], "scores": []})]) == [
     ("old", old["scores"][1])]
-assert len(configs) == len(expected)
+sources = {source for boards in MERGED.values() for source in boards}
+merged = [c for c in configs if c["board"] in MERGED]
+plain = [c for c in configs if c["board"] not in MERGED]
+separate = [(name, record) for name, record in expected if configuration(record, name)["board"] not in sources]
+assert len(plain) == len(separate)
 supplement = {"boards": new["boards"], "supplement": True, "baseSnapshot": "old",
               "scores": [{"boardId": "aa_intelligence_index", "model": "new", "score": 90}]}
 assert ("extra", supplement["scores"][0]) in current_score_records([("old", old), ("extra", supplement)])
@@ -48,7 +53,44 @@ routed = {"boards": [], "supplement": True, "scores": [aa_row, tb_row]}
 assert current_score_records([("sup", routed), ("tb", {"boards": [{"boardId": "terminal_bench_4"}], "scores": []})]) == [("sup", aa_row)]
 assert current_score_records([("sup", routed), ("aa", {"boards": [{"boardId": "aa_terminal_bench_4"}], "scores": []})]) == [("sup", tb_row)]
 assert len({c["configuration_id"] for c in configs}) == len(configs)
-for c, (file, record) in zip(configs, expected):
+# Every source row lands in exactly one merged row, and each source counts once in the averages.
+feeding = {}
+for name, record in expected:
+    c = configuration(record, name)
+    if c["board"] in sources:
+        feeding[c["configuration_id"]] = c
+assert sorted(feeding) == sorted(s["configuration_id"] for c in merged for s in c["sources"])
+for c in merged:
+    by_source = {}
+    for s in c["sources"]:
+        assert feeding[s["configuration_id"]]["model"] == c["model"] and feeding[s["configuration_id"]]["score"] == s["score"]
+        by_source.setdefault(s["name"], []).append(s)
+    for field, value in (("score", c["score"]), ("api_cost_usd_per_task", c["api_cost_usd_per_task"])):
+        means = [sum(v) / len(v) for v in ([s[field] for s in rows if s[field] is not None] for rows in by_source.values()) if v]
+        assert (value is None) == (not means)
+        assert not means or abs(value - sum(means) / len(means)) <= max(0.0051 if field == "score" else 0, abs(value) * 1e-4), c["variant"]
+assert len({(c["board"], c["model"], c["reasoning_effort"]) for c in merged}) == len(merged)
+
+
+def runs(*rows):
+    return merge_boards([{**configuration(dict(boardId=board, model="m", variantLabel=f"{board} {effort}", score=score, checkedAt="2026-01-01",
+                                               secondary=dict(reasoningEffort=effort, agentHarness=board)), "test"),
+                          "api_cost_usd_per_task": cost, "api_cost_basis": "reported"} for board, effort, score, cost in rows])
+
+
+T, A, V = MERGED["terminal_bench_4"]
+# A run without a level joins the single level that the other sources state...
+one, = runs((T, "max", 60, 2), (A, None, 50, 4), (V, "none", 40, 6))
+assert (one["reasoning_effort"], one["score"], one["api_cost_usd_per_task"], len(one["sources"])) == ("max", 50, 4, 3)
+# ...but not when they state several, or when its own source also ran the model with a level.
+assert {c["reasoning_effort"]: c["score"] for c in runs((T, "none", 10, 1), (A, "max", 50, 4), (A, "high", 40, 3))} == {
+    None: 10, "max": 50, "high": 40}
+assert {c["reasoning_effort"]: c["score"] for c in runs((T, "none", 10, 1), (T, "max", 30, 1), (A, "max", 50, 4))} == {
+    "non-reasoning": 10, "max": 40}
+# Two runs in one source count as one source, and a missing cost is left out instead of counted as zero.
+two, = runs((T, "max", 60, 2), (T, "max", 40, 4), (A, "max", 30, None))
+assert (two["score"], two["api_cost_usd_per_task"]) == (40, 3)
+for c, (file, record) in zip(plain, separate):
     assert c["archive"] == file and c["raw_record"] == record
     sec = record.get("secondary", {})
     assert c["score_is_estimated"] == sec.get("intelligenceIndexIsEstimated", record.get("scoreIsEstimated"))
@@ -115,24 +157,20 @@ assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__configurat
 # The 2026-12-24 AA leaderboard page replaced Claude 5.5 with 5.6; the 5.5 rows above come from the carry supplement.
 assert indexed["claude_pro::claude-opus-5.6"]["aa_intelligence_index__score"] is not None
 assert indexed["claude_pro::claude-opus-5.6"]["terminal_bench_4__score"] is not None
-assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["frontier_cs_2__score"] is not None
 assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_intelligence_index__score"] is not None
-assert indexed["stepfun_plus_cn_offpeak::step-5"]["aa_terminal_bench_4__score"] is not None
+assert indexed["stepfun_plus_cn_offpeak::step-5"]["terminal_bench_4__score"] is not None
 assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["aa_intelligence_index__score"] is not None
 assert indexed["google_ai_ultra_5x_us::gemini-4-helium"]["terminal_bench_4__score"] is not None
-# AA-Omniscience v1.1 (Net Score, -100..100) and FrontierCS 2 (FCI, agent board).
+# AA-Omniscience v1.1 (Net Score, -100..100).
 omni = [c for c in configs if c["board"] == "aa_omniscience"]
 assert omni and any(c["score"] < 0 for c in omni)
 assert indexed["claude_pro::claude-opus-5.5"]["aa_omniscience__score"] > 0
-fcs2 = [c for c in configs if c["board"] == "frontier_cs_2"]
-assert fcs2 and all(c["agent_harness"] for c in fcs2)
-assert indexed["openai_astra62_api::gpt-6.2-astra"]["frontier_cs_2__score"] is not None
+assert not any(c["board"] == "frontier_cs_2" for c in configs)  # retired 2026-12-26
 # Archived reasoningEffort fields win over display labels, and "Max" in a Qwen model
 # name never leaks into reasoning_effort when no effort suffix is declared.
 assert next(c for c in configs if c["board"] == "aa_coding_agent_index" and c["model"] == "kimi-k3.1-pro")["reasoning_effort"] == "max"
 assert next(c for c in configs if c["board"] == "aa_intelligence_index" and c["model"] == "qwen4-max")["reasoning_effort"] is None
 assert next(c for c in configs if c["board"] == "aa_coding_agent_index" and c["model"] == "qwen3.8-max")["reasoning_effort"] is None
-assert next(c for c in configs if c["board"] == "frontier_cs_2" and c["model"] == "qwen4-max")["reasoning_effort"] is None
 # Cost per task: an official API pays the board's API cost, and a point's row repeats its best configuration.
 boards = read("derived/points.json")["boards"]
 for board, meta in boards.items():
@@ -141,7 +179,8 @@ for board, meta in boards.items():
     for c in (c for c in configs if c["board"] == board and c["api_cost_usd_per_task"] is not None):
         shown = c[f"{kind}_cost_usd_per_task"]
         assert shown is not None, f"{board} mixes mean and median costs: {c['variant']}"
-        assert c["api_cost_usd_per_task"] > shown * 1.04 if c["api_cost_basis"] == "current_list_price" else abs(c["api_cost_usd_per_task"] / shown - 1) < 1e-4
+        restated = 1 if board in MERGED else 1.04  # an average may restate only one of its sources
+        assert c["api_cost_usd_per_task"] > shown * restated if c["api_cost_basis"] == "current_list_price" else abs(c["api_cost_usd_per_task"] / shown - 1) < 1e-4
 links_by_key = {(x["point_id"], x["configuration_id"]): x for x in links}
 for p in points:
     official = p["billing"] == "metered" and not p["id"].startswith(("deepseek_v41_flash_offpeak", "deepseek_v41_flash_1214_offpeak"))

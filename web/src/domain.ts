@@ -105,7 +105,7 @@ export function colorAlpha(p: Point, alpha: number): string {
 const matches = (items: string[], value: string | null) =>
   !items.length || items.includes(value ?? "unknown");
 /** Efforts and confidence read from strongest to weakest; names stay alphabetical. */
-const LEVELS = ["max", "xhigh", "high", "medium", "low", "minimal", "none", "non-reasoning", "unknown"];
+const LEVELS = ["persistent", "max", "xhigh", "high", "medium", "low", "minimal", "none", "non-reasoning", "unknown"];
 const levelRank = (v: string) => (LEVELS.includes(v) ? LEVELS.indexOf(v) : LEVELS.length);
 export function options(data: SiteData): Record<FilterKey, string[]> {
   const unique = (values: (string | null)[]) =>
@@ -123,6 +123,30 @@ export function options(data: SiteData): Record<FilterKey, string[]> {
     modes: unique(data.mappings.map((m) => m.service_mode)),
   };
 }
+/** Test-setup filters whose values depend on the board. */
+export const SETUP_KEYS = ["effort", "harness", "modes"] as const;
+/** Setup values that the scores of one board actually have. */
+export function boardSetups(data: SiteData, board: string): Pick<Record<FilterKey, string[]>, (typeof SETUP_KEYS)[number]> {
+  const mappings = data.mappings.filter((m) => m.board === board);
+  const { effort, harness, modes } = options({ ...data, points: [], mappings });
+  // Most rows of a merged board average several harnesses, so filtering by one says little.
+  return { effort, harness: harness.includes("Several") ? [] : harness, modes };
+}
+/** Switch boards; setup filters that the new board does not have would hide every score, so they go. */
+export function switchBoard(data: SiteData, s: State, board: string): Partial<State> {
+  const known = boardSetups(data, board);
+  return { board, ...Object.fromEntries(SETUP_KEYS.map((k) => [k, s[k].filter((v) => known[k].includes(v))])) };
+}
+/** Model names of a plotted group; with every effort shown, each name says which one it is. */
+export const modelNames = (rows: Row[], lang: string, withEffort: boolean) =>
+  [
+    ...new Set(
+      rows.map((r) => {
+        const effort = withEffort ? effortLabel(r.mapping?.reasoning_effort ?? null, lang) : null;
+        return r.point.model_display + (effort ? ` (${effort})` : "");
+      }),
+    ),
+  ].join(" / ");
 export function visiblePoints(data: SiteData, s: State): Point[] {
   const chosen = s.selected === null ? null : new Set(s.selected);
   return data.points.filter(
@@ -661,7 +685,7 @@ export function restore(
     if (values.includes(value)) Object.assign(state, { [field]: value });
     else warning = true;
   }
-  const board = params.get("board");
+  const board = renamedBoard(params.get("board"));
   if (board !== null) {
     if (Object.hasOwn(data.boards, board)) state.board = board;
     else warning = true;
@@ -762,6 +786,8 @@ export function restore(
   }
   return { state, warning };
 }
+/** The Artificial Analysis run of Terminal-Bench was a board of its own until 2026-12-26. */
+const renamedBoard = (board: string | null) => (board === "aa_terminal_bench_4" ? "terminal_bench_4" : board);
 /** Display names that were renamed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08). */
 const RENAMED = new Map([...RENAMED_PLANS, ["xAI", "SpaceXAI"], ["Cursor", "SpaceXAI"]]);
 /** Only names that are gone: "Cursor" is still the maker of Composer. */
@@ -790,8 +816,8 @@ function restoreLegacy(
       if (values.includes(raw[key])) Object.assign(state, { [key]: raw[key] });
       else if (raw[key] !== undefined) warning = true;
     }
-    if (typeof raw.board === "string" && Object.hasOwn(data.boards, raw.board))
-      state.board = raw.board;
+    const board = typeof raw.board === "string" ? renamedBoard(raw.board)! : null;
+    if (board !== null && Object.hasOwn(data.boards, board)) state.board = board;
     else if (raw.board !== undefined) warning = true;
     if (typeof raw.frontier === "boolean") state.frontier = raw.frontier;
     if (typeof raw.query === "string") state.query = raw.query;
@@ -1070,7 +1096,6 @@ const METRIC_ZH: Record<string, string> = {
   "Intelligence Index": "智力指數",
   "Net Score": "淨分",
   "Resolution Rate %": "解決率 %",
-  "FCI": "FCI 能力指數",
   "Arena Score": "Arena 分數",
   "Agent Arena Index": "Agent Arena 指數",
   "Net Improvement %": "淨提升 %",
@@ -1089,10 +1114,14 @@ const EFFORT: Record<string, [string, string]> = {
   xhigh: ["xhigh", "超高"],
   max: ["Max", "最高"],
   thinking: ["Thinking", "思考"],
+  persistent: ["Persistent", "持續模式"],
 };
 /** Reasoning-effort level in the reader's language; unknown levels stay as published. */
 export const effortLabel = (effort: string | null, lang: string) =>
   effort === null ? null : (EFFORT[effort]?.[lang === "zh" ? 1 : 0] ?? effort);
+/** Merged rows come from several agent harnesses; real names stay as published. */
+export const harnessLabel = (harness: string | null, lang: string) =>
+  harness === "Several" ? (lang === "zh" ? "多種框架" : "Several harnesses") : harness;
 /** Leaderboard metric in the reader's language; unknown metrics stay as published. */
 export const metricLabel = (metric: string, lang: string) =>
   lang === "zh" ? (METRIC_ZH[metric] ?? metric) : metric;
@@ -1138,6 +1167,7 @@ export function selfReportTag(lang: string): string {
 export function variantLabel(variant: string, lang: string): string {
   if (lang !== "zh") return variant;
   return variant
+    .replace(/^Average of /, "平均：")
     .replaceAll("[vendor self-report]", "[廠商自報]")
     .replaceAll("[AA estimate]", "[AA 估計值]");
 }
