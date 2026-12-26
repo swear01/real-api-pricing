@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 from benchmark_configs import configuration, candidates, routed_board, score_fields
 from cost_per_task import api_cost, plan_price_ratio, sig
+from estimate_efforts import estimate_efforts
 from merge_boards import MERGED, merge_boards
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -244,6 +245,8 @@ def main() -> None:
     for target, sources in MERGED.items():
         boards_meta[target] = {**boards_meta[target], "snapshotDate": max(boards_meta[b]["snapshotDate"] for b in sources)}
 
+    scores += estimate_efforts(scores, boards_meta)
+
     # Credit plans debit tokens at their own rates, which differ from the API list prices.
     debit_rates = {
         f"{plan[0]}::{model}": dict(zip(("cached", "input", "output"), rates))
@@ -287,7 +290,7 @@ def main() -> None:
             for b in BOARDS:
                 options = candidates(r, scores, b)
                 # Explicit optional summary projection; full configuration rows are also published.
-                selected = max(options, key=lambda s: s["score"], default=None)
+                selected = max(options, key=lambda s: (not s["estimated_from"], s["score"]), default=None)
                 p[f"{b}__selection"] = "highest_archived_reference" if selected else None
                 p[f"{b}__configuration_count"] = len(options)
                 for field, value in score_fields(selected).items():

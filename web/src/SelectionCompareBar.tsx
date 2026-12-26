@@ -7,10 +7,13 @@ import { dotColors, mix } from "./palette";
 import { compareAxis } from "./AllowanceCompare";
 import {
   allowance,
+  bestMapping,
   color,
   displayPlan,
+  isEstimate,
   isUnmetered,
   number,
+  scoreTag,
   scoreText,
   price,
   priceName,
@@ -81,7 +84,7 @@ export default memo(function SelectionCompareBar({
     const map = new Map<string, Row>();
     for (const r of rows) {
       const prev = map.get(r.point.id);
-      if (!prev || (r.score ?? -Infinity) > (prev.score ?? -Infinity)) {
+      if (!prev?.mapping || (r.mapping && bestMapping([prev.mapping, r.mapping]) === r.mapping)) {
         map.set(r.point.id, r);
       }
     }
@@ -349,7 +352,7 @@ export default memo(function SelectionCompareBar({
     const bestPrice = priced.length ? Math.min(...priced) : null;
     const allowances = items.map((x) => x.p.monthly_yi).filter((v): v is number => v !== null);
     const bestAllowance = allowances.length ? Math.max(...allowances) : null;
-    const scores = items.map((x) => x.row.score).filter((v): v is number => v !== null);
+    const scores = items.filter((x) => !isEstimate(x.row.mapping)).map((x) => x.row.score).filter((v): v is number => v !== null);
     const bestScore = scores.length ? Math.max(...scores) : null;
 
     const best = (hit: boolean) => (hit ? "is-best" : undefined);
@@ -384,7 +387,7 @@ export default memo(function SelectionCompareBar({
                   {p.billing === "metered" ? (zh ? "計量" : "Metered") : price(p.price_usd)}
                 </td>
                 <td className={best(bestAllowance !== null && p.monthly_yi === bestAllowance)}>{allowance(p, lang)}</td>
-                <td className={best(bestScore !== null && row.score === bestScore)}>{scoreText(row.score, lang)}</td>
+                <td className={best(bestScore !== null && row.score === bestScore && !isEstimate(row.mapping))}>{scoreText(row.score, lang)}{scoreTag(row.mapping, lang) && <small> {scoreTag(row.mapping, lang)}</small>}</td>
                 <td>
                   <button
                     type="button"

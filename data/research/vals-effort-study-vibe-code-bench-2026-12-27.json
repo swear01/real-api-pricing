@@ -1,0 +1,545 @@
+{
+ "collectedAt": "2026-12-27",
+ "boardId": "vibe_code_bench",
+ "boardVersion": "1.1.1",
+ "collectionMethod": "Read on 2026-12-27: the records in EffortScatter.*.js of the reasoning-effort study, and the data files (benchmark_view_*.json) of the v1.1 and v1.1.1 leaderboards.",
+ "study": {
+  "url": "https://www.vals.ai/research/reasoning-effort",
+  "benchmarkVersion": "1.1",
+  "note": "Vals AI ran each model at several reasoning efforts on part of the Vibe Code Bench v1.1 tasks. score is accuracy %, standardError its standard error.",
+  "records": [
+   {
+    "entryId": "anthropic/claude-fable-5-2",
+    "reasoningEffort": "low",
+    "score": 93.9,
+    "standardError": 1.61,
+    "meanCostUsdPerTask": 6.8574
+   },
+   {
+    "entryId": "anthropic/claude-fable-5-2",
+    "reasoningEffort": "high",
+    "score": 94.9,
+    "standardError": 1.44,
+    "meanCostUsdPerTask": 21.3374
+   },
+   {
+    "entryId": "anthropic/claude-opus-5-5",
+    "reasoningEffort": "low",
+    "score": 85.6,
+    "standardError": 5.03,
+    "meanCostUsdPerTask": 2.3601
+   },
+   {
+    "entryId": "anthropic/claude-opus-5-5",
+    "reasoningEffort": "high",
+    "score": 92.3,
+    "standardError": 2.01,
+    "meanCostUsdPerTask": 9.1402
+   },
+   {
+    "entryId": "anthropic/claude-opus-5-5",
+    "reasoningEffort": "max",
+    "score": 91.2,
+    "standardError": 2.13,
+    "meanCostUsdPerTask": 36.4185
+   },
+   {
+    "entryId": "deepseek/deepseek-v4.1-flash",
+    "reasoningEffort": "low",
+    "score": 78,
+    "standardError": 5.61,
+    "meanCostUsdPerTask": 0.2862
+   },
+   {
+    "entryId": "deepseek/deepseek-v4.1-flash",
+    "reasoningEffort": "high",
+    "score": 83.8,
+    "standardError": 4.32,
+    "meanCostUsdPerTask": 0.3992
+   },
+   {
+    "entryId": "deepseek/deepseek-v4.1-flash",
+    "reasoningEffort": "max",
+    "score": 88.6,
+    "standardError": 3.3,
+    "meanCostUsdPerTask": 0.4649
+   },
+   {
+    "entryId": "google/gemini-4-argon",
+    "reasoningEffort": "low",
+    "score": 83.8,
+    "standardError": 4.35,
+    "meanCostUsdPerTask": 4.493
+   },
+   {
+    "entryId": "google/gemini-4-argon",
+    "reasoningEffort": "medium",
+    "score": 90.9,
+    "standardError": 2.34,
+    "meanCostUsdPerTask": 4.8286
+   },
+   {
+    "entryId": "google/gemini-4-argon",
+    "reasoningEffort": "high",
+    "score": 85.1,
+    "standardError": 5.4,
+    "meanCostUsdPerTask": 6.1052
+   },
+   {
+    "entryId": "grok/grok-4.7",
+    "reasoningEffort": "low",
+    "score": 68.2,
+    "standardError": 7.4,
+    "meanCostUsdPerTask": 1.5774
+   },
+   {
+    "entryId": "grok/grok-4.7",
+    "reasoningEffort": "high",
+    "score": 59.5,
+    "standardError": 7.85,
+    "meanCostUsdPerTask": 7.9055
+   },
+   {
+    "entryId": "grok/grok-4.7",
+    "reasoningEffort": "xhigh",
+    "score": 88.2,
+    "standardError": 2.51,
+    "meanCostUsdPerTask": 15.4712
+   },
+   {
+    "entryId": "kimi/kimi-k3",
+    "reasoningEffort": "low",
+    "score": 64.5,
+    "standardError": 7.23,
+    "meanCostUsdPerTask": 2.2804
+   },
+   {
+    "entryId": "kimi/kimi-k3",
+    "reasoningEffort": "high",
+    "score": 69.5,
+    "standardError": 7.48,
+    "meanCostUsdPerTask": 6.8362
+   },
+   {
+    "entryId": "kimi/kimi-k3",
+    "reasoningEffort": "max",
+    "score": 85,
+    "standardError": 3.9,
+    "meanCostUsdPerTask": 10.6548
+   },
+   {
+    "entryId": "meta/muse_spark_1_3",
+    "reasoningEffort": "minimal",
+    "score": 70.5,
+    "standardError": 4.7,
+    "meanCostUsdPerTask": 0.2824
+   },
+   {
+    "entryId": "meta/muse_spark_1_3",
+    "reasoningEffort": "high",
+    "score": 80.5,
+    "standardError": 4.59,
+    "meanCostUsdPerTask": 1.0997
+   },
+   {
+    "entryId": "meta/muse_spark_1_3",
+    "reasoningEffort": "xhigh",
+    "score": 87.1,
+    "standardError": 2.88,
+    "meanCostUsdPerTask": 2.0436
+   },
+   {
+    "entryId": "openai/gpt-6-astra",
+    "reasoningEffort": "low",
+    "score": 83.5,
+    "standardError": 4.04,
+    "meanCostUsdPerTask": 8.5469
+   },
+   {
+    "entryId": "openai/gpt-6-astra",
+    "reasoningEffort": "high",
+    "score": 85.5,
+    "standardError": 4.45,
+    "meanCostUsdPerTask": 16.7734
+   },
+   {
+    "entryId": "openai/gpt-6-astra",
+    "reasoningEffort": "max",
+    "score": 91.1,
+    "standardError": 1.97,
+    "meanCostUsdPerTask": 33.986
+   },
+   {
+    "entryId": "openai/gpt-6.2-astra",
+    "reasoningEffort": "low",
+    "score": 79.6,
+    "standardError": 4.28,
+    "meanCostUsdPerTask": 1.2979
+   },
+   {
+    "entryId": "openai/gpt-6.2-astra",
+    "reasoningEffort": "medium",
+    "score": 81.7,
+    "standardError": 3.39,
+    "meanCostUsdPerTask": 3.2162
+   },
+   {
+    "entryId": "openai/gpt-6.2-astra",
+    "reasoningEffort": "high",
+    "score": 91.4,
+    "standardError": 2.45,
+    "meanCostUsdPerTask": 4.898
+   },
+   {
+    "entryId": "openai/gpt-6.2-astra",
+    "reasoningEffort": "xhigh",
+    "score": 93.8,
+    "standardError": 1.38,
+    "meanCostUsdPerTask": 5.8324
+   },
+   {
+    "entryId": "openai/gpt-6.2-astra",
+    "reasoningEffort": "max",
+    "score": 93.6,
+    "standardError": 2.08,
+    "meanCostUsdPerTask": 7.7254
+   },
+   {
+    "entryId": "zai/glm-5.3",
+    "reasoningEffort": "low",
+    "score": 61.3,
+    "standardError": 7.67,
+    "meanCostUsdPerTask": 2.9867
+   },
+   {
+    "entryId": "zai/glm-5.3",
+    "reasoningEffort": "high",
+    "score": 88.8,
+    "standardError": 3.56,
+    "meanCostUsdPerTask": 5.3996
+   },
+   {
+    "entryId": "zai/glm-5.3",
+    "reasoningEffort": "max",
+    "score": 81,
+    "standardError": 6.35,
+    "meanCostUsdPerTask": 11.7923
+   }
+  ]
+ },
+ "versionPairs": {
+  "urls": [
+   "https://www.vals.ai/benchmarks/vibe-code-v1-1",
+   "https://www.vals.ai/benchmarks/vibe-code-bench"
+  ],
+  "note": "Models listed on both leaderboards. Their cost per task is identical in both versions, so v1.1.1 looks like a new grading of the same runs (our inference).",
+  "rows": [
+   {
+    "entryId": "anthropic/claude-fable-5-2",
+    "v1_1": 93.771,
+    "v1_1_1": 83.519,
+    "meanCostUsdPerTask": 22.13226
+   },
+   {
+    "entryId": "anthropic/claude-sonnet-5-5",
+    "v1_1": 92.392,
+    "v1_1_1": 80.88,
+    "meanCostUsdPerTask": 19.729112
+   },
+   {
+    "entryId": "google/gemini-4-neon",
+    "v1_1": 93.698,
+    "v1_1_1": 80.228,
+    "meanCostUsdPerTask": 6.755234
+   },
+   {
+    "entryId": "openai/gpt-6.2-sol",
+    "v1_1": 87.616,
+    "v1_1_1": 79.483,
+    "meanCostUsdPerTask": 3.228244
+   },
+   {
+    "entryId": "anthropic/claude-fable-5-1",
+    "v1_1": 90.263,
+    "v1_1_1": 78.729,
+    "meanCostUsdPerTask": 33.367507
+   },
+   {
+    "entryId": "openai/gpt-6.2-astra",
+    "v1_1": 89.898,
+    "v1_1_1": 78.567,
+    "meanCostUsdPerTask": 7.924977
+   },
+   {
+    "entryId": "anthropic/claude-opus-5-5",
+    "v1_1": 90.294,
+    "v1_1_1": 78.49,
+    "meanCostUsdPerTask": 35.774773
+   },
+   {
+    "entryId": "openai/gpt-6-astra",
+    "v1_1": 89.594,
+    "v1_1_1": 77.535,
+    "meanCostUsdPerTask": 38.512323
+   },
+   {
+    "entryId": "anthropic/claude-haiku-5-5",
+    "v1_1": 90.444,
+    "v1_1_1": 76.586,
+    "meanCostUsdPerTask": 6.071856
+   },
+   {
+    "entryId": "google/gemini-4-hydrogen",
+    "v1_1": 87.777,
+    "v1_1_1": 76.155,
+    "meanCostUsdPerTask": 4.553735
+   },
+   {
+    "entryId": "google/gemini-4-carbon",
+    "v1_1": 89.06,
+    "v1_1_1": 75.772,
+    "meanCostUsdPerTask": 8.254926
+   },
+   {
+    "entryId": "openai/gpt-6.1-terra",
+    "v1_1": 83.997,
+    "v1_1_1": 75.52,
+    "meanCostUsdPerTask": 5.996953
+   },
+   {
+    "entryId": "google/gemini-4-argon",
+    "v1_1": 91.906,
+    "v1_1_1": 75.365,
+    "meanCostUsdPerTask": 8.10797
+   },
+   {
+    "entryId": "anthropic/claude-fable-5",
+    "v1_1": 90.352,
+    "v1_1_1": 75.304,
+    "meanCostUsdPerTask": 41.714694
+   },
+   {
+    "entryId": "openai/gpt-6.1-sol",
+    "v1_1": 88.931,
+    "v1_1_1": 75.101,
+    "meanCostUsdPerTask": 6.234794
+   },
+   {
+    "entryId": "deepseek/deepseek-v4.1-flash-1017",
+    "v1_1": 87.73,
+    "v1_1_1": 74.643,
+    "meanCostUsdPerTask": 0.579984
+   },
+   {
+    "entryId": "alibaba/qwen4-max",
+    "v1_1": 86.658,
+    "v1_1_1": 74.049,
+    "meanCostUsdPerTask": 41.398551
+   },
+   {
+    "entryId": "openai/gpt-6-sol",
+    "v1_1": 87.824,
+    "v1_1_1": 71.599,
+    "meanCostUsdPerTask": 26.356012
+   },
+   {
+    "entryId": "kimi/kimi-k3.1-pro",
+    "v1_1": 84.894,
+    "v1_1_1": 71.457,
+    "meanCostUsdPerTask": 7.485151
+   },
+   {
+    "entryId": "anthropic/claude-opus-5",
+    "v1_1": 88.404,
+    "v1_1_1": 70.412,
+    "meanCostUsdPerTask": 33.876235
+   },
+   {
+    "entryId": "grok/grok-4.7",
+    "v1_1": 86.175,
+    "v1_1_1": 69.074,
+    "meanCostUsdPerTask": 15.82706
+   },
+   {
+    "entryId": "tencent/hy4",
+    "v1_1": 81.008,
+    "v1_1_1": 68.883,
+    "meanCostUsdPerTask": 2.394585
+   },
+   {
+    "entryId": "meta/muse-wonder-full",
+    "v1_1": 85.996,
+    "v1_1_1": 68.636,
+    "meanCostUsdPerTask": 2.293448
+   },
+   {
+    "entryId": "fireworks/ember-1",
+    "v1_1": 83.869,
+    "v1_1_1": 68.571,
+    "meanCostUsdPerTask": 8.559507
+   },
+   {
+    "entryId": "kimi/kimi-k3",
+    "v1_1": 84.968,
+    "v1_1_1": 68.496,
+    "meanCostUsdPerTask": 10.007576
+   },
+   {
+    "entryId": "deepseek/deepseek-v4.1-flash",
+    "v1_1": 84.739,
+    "v1_1_1": 67.421,
+    "meanCostUsdPerTask": 0.407445
+   },
+   {
+    "entryId": "meta/muse-wonder",
+    "v1_1": 83.089,
+    "v1_1_1": 67.091,
+    "meanCostUsdPerTask": 1.802723
+   },
+   {
+    "entryId": "thinkingmachines/inkling-2-small",
+    "v1_1": 81.546,
+    "v1_1_1": 66.828,
+    "meanCostUsdPerTask": 1.901278
+   },
+   {
+    "entryId": "zai/glm-5.3",
+    "v1_1": 78.125,
+    "v1_1_1": 66.265,
+    "meanCostUsdPerTask": 12.450185
+   },
+   {
+    "entryId": "openai/gpt-6-luna",
+    "v1_1": 81.649,
+    "v1_1_1": 65.315,
+    "meanCostUsdPerTask": 1.345703
+   },
+   {
+    "entryId": "meta/muse_spark_1_3_max",
+    "v1_1": 85.856,
+    "v1_1_1": 64.985,
+    "meanCostUsdPerTask": 2.543084
+   },
+   {
+    "entryId": "xiaomi/mimo-v2.6-pro",
+    "v1_1": 85.223,
+    "v1_1_1": 64.784,
+    "meanCostUsdPerTask": 1.043846
+   },
+   {
+    "entryId": "deepseek/deepseek-v4-pro-0813",
+    "v1_1": 82.297,
+    "v1_1_1": 64.555,
+    "meanCostUsdPerTask": 0.356023
+   },
+   {
+    "entryId": "alibaba/qwen3.8-max-0902",
+    "v1_1": 77.141,
+    "v1_1_1": 64.229,
+    "meanCostUsdPerTask": 11.668329
+   },
+   {
+    "entryId": "meta/muse-ember",
+    "v1_1": 83.703,
+    "v1_1_1": 63.962,
+    "meanCostUsdPerTask": 0.054457
+   },
+   {
+    "entryId": "mistralai/mistral-large-4-oss",
+    "v1_1": 81.555,
+    "v1_1_1": 63.74,
+    "meanCostUsdPerTask": 11.723179
+   },
+   {
+    "entryId": "tencent/hy4-preview",
+    "v1_1": 77.478,
+    "v1_1_1": 61.709,
+    "meanCostUsdPerTask": 2.181516
+   },
+   {
+    "entryId": "tencent/hy4-flash",
+    "v1_1": 74.837,
+    "v1_1_1": 61.581,
+    "meanCostUsdPerTask": 0.119773
+   },
+   {
+    "entryId": "meta/muse_spark_1_3",
+    "v1_1": 82.859,
+    "v1_1_1": 61.197,
+    "meanCostUsdPerTask": 2.101762
+   },
+   {
+    "entryId": "google/gemini-3.8-flash",
+    "v1_1": 78.651,
+    "v1_1_1": 58.885,
+    "meanCostUsdPerTask": 6.865141
+   },
+   {
+    "entryId": "thinkingmachines/inkling-2-mini",
+    "v1_1": 77.917,
+    "v1_1_1": 58.002,
+    "meanCostUsdPerTask": 1.971329
+   },
+   {
+    "entryId": "minimax/MiniMax-M3.1-flash",
+    "v1_1": 73.944,
+    "v1_1_1": 57.272,
+    "meanCostUsdPerTask": 1.146649
+   },
+   {
+    "entryId": "xiaomi/mimo-v2.6-flash",
+    "v1_1": 78.96,
+    "v1_1_1": 56.569,
+    "meanCostUsdPerTask": 0.563041
+   },
+   {
+    "entryId": "stepfun/step-5-preview",
+    "v1_1": 70.399,
+    "v1_1_1": 56.437,
+    "meanCostUsdPerTask": 5.856257
+   },
+   {
+    "entryId": "reflection/Beam-1.0",
+    "v1_1": 66.436,
+    "v1_1_1": 51.461,
+    "meanCostUsdPerTask": null
+   },
+   {
+    "entryId": "meta/muse-spark-open",
+    "v1_1": 76.187,
+    "v1_1_1": 50.462,
+    "meanCostUsdPerTask": 1.655609
+   },
+   {
+    "entryId": "inception/mercury-3",
+    "v1_1": 60.927,
+    "v1_1_1": 42.281,
+    "meanCostUsdPerTask": 0.627191
+   },
+   {
+    "entryId": "zai/glm-5.3-flash",
+    "v1_1": 30.759,
+    "v1_1_1": 19.421,
+    "meanCostUsdPerTask": 4.69761
+   },
+   {
+    "entryId": "thinkingmachines/inkling",
+    "v1_1": 19.214,
+    "v1_1_1": 12.354,
+    "meanCostUsdPerTask": 1.605949
+   },
+   {
+    "entryId": "thinkingmachines/inkling-small",
+    "v1_1": 19.052,
+    "v1_1_1": 11.117,
+    "meanCostUsdPerTask": 0.432264
+   },
+   {
+    "entryId": "baseten/nemotron-3.5-super-vl-120b-a12b",
+    "v1_1": 3.71,
+    "v1_1_1": 2.976,
+    "meanCostUsdPerTask": 0.539233
+   }
+  ]
+ }
+}

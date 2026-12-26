@@ -31,4 +31,4 @@ These files are the public redacted edition. Original local evidence is backed u
 - [raw/](raw/), subscription-quotas*.json, subscriptions.json and claim summaries: historical inputs retained for traceability. 历史原料保留用于溯源，不是当前主表。
 - [SOURCES.md](../SOURCES.md): attribution and third-party license boundaries. 来源署名与许可边界。
 
-Some measurements are estimates, user reports or cross-plan extrapolations. Preserve confidence and decision notes when reusing the data. 缺失分数不补造；推算值不能表述为直接实测。
+Some measurements are estimates, user reports or cross-plan extrapolations. Preserve confidence and decision notes when reusing the data. 缺失分数不补造，唯一例外是 Vibe Code Bench 的其他推理强度（`scripts/estimate_efforts.py`，字段 `estimated_from` 非空）；推算值不能表述为直接实测。

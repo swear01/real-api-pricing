@@ -60,6 +60,8 @@ export interface Configuration {
   variant: string;
   score: number;
   score_is_estimated?: boolean | null;
+  /** The published configuration that this site's own estimate was scaled from; null for published scores. */
+  estimated_from?: string | null;
   score_is_self_reported?: boolean | null;
   agent_harness: string | null;
   reasoning_effort: string | null;

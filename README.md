@@ -111,7 +111,7 @@ The 66 Terminal-Bench 4.1 tasks, as run by three sources: the official [tbench.a
 
 ![Vibe Code Bench](charts/en/pareto/pareto-vibe-code-bench.svg)
 
-[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->). All <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> archived configurations run on the OpenHands harness.
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->). All <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> archived configurations run on the OpenHands harness. The website also shows estimated scores for other reasoning efforts of ten models, as hollow points; this chart shows published scores only.
 
 ## Real price and monthly allowance, all plans
 
@@ -164,7 +164,7 @@ The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_go
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->735<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->7126<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->735<!-- /stat --> published records with their original labels, harness, effort, score intervals and task costs, plus the estimated efforts of Vibe Code Bench (`estimated_from` is set). The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->7126<!-- /stat --> explicit references to published records. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
 
 ## Known limitations
 

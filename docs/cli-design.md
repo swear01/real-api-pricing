@@ -102,10 +102,10 @@ fee-band 与额外 min/max-fee 条件同时给出时取交集。all 不解除额
 
 以下仅用于 query --view table：
 
-- `--config best|all`：best 选择最高匹配配置，按网站原始映射顺序处理并列，并附加 best_tie_count；all 展开全部配置。显式指定 config 需要 --board。
+- `--config best|all`：best 选择最高匹配配置（已公布的分数优先，只剩估算值时才选估算值），按网站原始映射顺序处理并列，并附加 best_tie_count；all 展开全部配置。显式指定 config 需要 --board。
 - `--min-score <number>`：包含边界，排除无分点，需要 --board。
 - `--scored-only`：排除无分点，需要 --board。
-- `--frontier`：筛选集中真实单价更低、分数更高的非支配点，需要 --board；至少一项严格更好才算支配，同价同分保留；在 limit 之前计算。榜单有公布每题成本时，价格改用该榜的每题花费（USD/task），没有成本的行不参与前沿。
+- `--frontier`：筛选集中真实单价更低、分数更高的非支配点，需要 --board；至少一项严格更好才算支配，同价同分保留；在 limit 之前计算。榜单有公布每题成本时，价格改用该榜的每题花费（USD/task），没有成本的行不参与前沿；估算分数（`estimated_from` 非空）也不参与。
 - `--sort price|fee|allowance|score|model|plan[:asc|desc]`：默认 price:asc；不写方向时默认为 asc；score 排序需要 --board。null 始终最后，同值按 point ID、configuration ID 排序。
 
 --config all 时行标识为 point_id + configuration_id；无匹配配置时仍保留一条 benchmark=null 的价格行。只有 min-score/scored-only/frontier 才排除这类行。

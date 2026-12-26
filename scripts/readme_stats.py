@@ -18,6 +18,8 @@ def compute_stats() -> dict[str, str]:
     points = json.loads((DERIVED / "points.json").read_text(encoding="utf-8"))
     configurations = json.loads((DERIVED / "benchmark-configurations.json").read_text(encoding="utf-8"))
     references = json.loads((DERIVED / "benchmark-points.json").read_text(encoding="utf-8"))
+    # The README describes published scores; estimated efforts are not counted.
+    configurations, references = ([r for r in rows if not r["estimated_from"]] for rows in (configurations, references))
 
     stats: dict[str, int | str] = {
         "snapshot": points["generatedAt"],

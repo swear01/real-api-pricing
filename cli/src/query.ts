@@ -1,7 +1,9 @@
 import {
+  bestMapping as pickBest,
   defaultState,
   displayPlan,
   feeBands,
+  isEstimate,
   manufacturer,
   planSearchText,
   rowsFor,
@@ -148,14 +150,13 @@ function mappingMatches(mapping: Mapping, opts: QueryOptions): boolean {
 
 function bestMapping(mappings: Mapping[]): Benchmark | null {
   if (!mappings.length) return null;
-  // Exactly the website's stable first-on-tie reduction.
-  const best = mappings.reduce((a, b) => a.score >= b.score ? a : b);
-  return { ...best, best_tie_count: mappings.filter((m) => m.score === best.score).length };
+  const best = pickBest(mappings);
+  return { ...best, best_tie_count: mappings.filter((m) => m.score === best.score && isEstimate(m) === isEstimate(best)).length };
 }
 
-/** Strict dominance preserves every configuration/point tied at the same price and score. */
+/** Published scores only. Strict dominance preserves every configuration/point tied at the same price and score. */
 function frontierRows(rows: Row[]): Row[] {
-  const scored = rows.filter((row) => row.score !== null && row.price !== null);
+  const scored = rows.filter((row) => row.score !== null && row.price !== null && !isEstimate(row.mapping));
   return scored.filter((row) => !scored.some((other) =>
     other.price! <= row.price! &&
     other.score! >= row.score! &&

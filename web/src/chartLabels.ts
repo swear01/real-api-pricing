@@ -1,5 +1,5 @@
 import type { Group } from "./types";
-import { isThirdParty, manufacturer, modelNames } from "./domain";
+import { isEstimateGroup, isThirdParty, manufacturer, modelNames } from "./domain";
 
 export type LabelMode = "frontier" | "all";
 
@@ -84,7 +84,11 @@ export function textLabelGroups(
 
 export function modelLabel(g: Group, lang = "en", withEffort = false): string {
   const name = modelNames(g.rows, lang, withEffort);
-  const tag = g.rows.some((r) => r.mapping?.score_is_self_reported)
+  const tag = isEstimateGroup(g)
+    ? lang === "zh"
+      ? " [估計]"
+      : " [estimated]"
+    : g.rows.some((r) => r.mapping?.score_is_self_reported)
     ? lang === "zh"
       ? " [廠商自報]"
       : " [self-reported]"

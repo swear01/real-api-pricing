@@ -62,6 +62,9 @@ import {
   visiblePoints,
   workloadLine,
   rowPrice,
+  isEstimate,
+  isEstimateGroup,
+  scoreTag,
 } from "./domain";
 import {
   FRONTIER_RADIUS,
@@ -415,7 +418,7 @@ test("All boards preserve all references; optional summary takes only matching m
     assert.equal(summary.length, data.points.length);
     for (const r of summary) {
       const originals = rows.filter(
-        (rr) => rr.point.id === r.point.id && rr.score !== null,
+        (rr) => rr.point.id === r.point.id && rr.score !== null && !isEstimate(rr.mapping),
       );
       assert.equal(
         r.score,
@@ -1671,4 +1674,25 @@ test("Showing every effort level plots each one and names it", () => {
   assert.deepEqual(new Set(opus.map((r) => r.mapping!.reasoning_effort)), new Set(["max", "xhigh", "high", "medium", "low"]));
   assert.ok(modelNames([opus.find((r) => r.mapping!.reasoning_effort === "low")!], "en", true).endsWith("(Low)"));
   assert.equal(modelNames(opus, "en", false), "Claude Opus 5.6");
+});
+
+test("Estimated efforts are plotted but never count as best, frontier or a model's score", () => {
+  const state = { ...allState(), board: "vibe_code_bench", configuration: "all" as const };
+  const published = data.mappings.filter((m) => !m.estimated_from);
+  const base = published.find((m) => m.board === state.board && (m.plan_cost_usd_per_task ?? 0) > 0)!;
+  // An estimate that beats every published score at the same price.
+  const estimate = {
+    ...base, configuration_id: "estimate", estimated_from: base.configuration_id, score_is_estimated: true, score: 99,
+  };
+  const without = { ...data, mappings: published };
+  const withIt = { ...data, mappings: [estimate, ...published] };
+  const gs = groups(rowsFor(withIt, state));
+  assert.equal(gs.filter(isEstimateGroup).length, 1);
+  assert.deepEqual(pareto(gs).map((g) => g.key), pareto(groups(rowsFor(without, state))).map((g) => g.key));
+  assert.ok(!rowsFor(withIt, { ...state, configuration: "summary" }).some((r) => isEstimate(r.mapping)));
+  const model = data.points.find((p) => p.id === base.point_id)!.model;
+  const found = searchCandidates(gs, model, "en").models.find((m) => m.value === model)!;
+  assert.ok(found.score !== null && found.score < 99);
+  assert.equal(scoreTag(estimate, "zh"), "估計");
+  assert.equal(scoreTag(base, "zh"), null);
 });

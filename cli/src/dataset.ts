@@ -67,6 +67,7 @@ const configurationSchema = z.object({
   variant: nonempty,
   score: finite,
   score_is_estimated: z.boolean().nullable().optional(),
+  estimated_from: z.string().nullable().optional(),
   score_is_self_reported: z.boolean().nullable().optional(),
   agent_harness: z.string().nullable(),
   reasoning_effort: z.string().nullable(),

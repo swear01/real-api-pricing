@@ -61,6 +61,8 @@ import {
   isCacheAdjustable,
   manufacturer,
   modelFamilyLabel,
+  bestMapping,
+  isEstimate,
   pareto,
   PLAN_SLOT,
   planKey,
@@ -292,7 +294,9 @@ const TableRowItem = memo(function TableRowItem({
       <td className="numeric">
         {scoreText(row.score, lang)}
         {row.mapping?.score_is_estimated && (
-          <small>{zh ? "AA 估計值" : "AA estimate"}</small>
+          <small>
+            {isEstimate(row.mapping) ? (zh ? "估計" : "estimated") : zh ? "AA 估計值" : "AA estimate"}
+          </small>
         )}
         {row.mapping?.score_is_self_reported && (
           <small>{zh ? "廠商自報" : "vendor self-report"}</small>
@@ -515,7 +519,7 @@ function Explorer({
       new Map(
         activeData.points.map((p) => {
           const ms = indexedMappings.get(p.id) ?? [];
-          const best = ms.length ? ms.reduce((a, b) => (a.score >= b.score ? a : b)) : null;
+          const best = ms.length ? bestMapping(ms) : null;
           return [p.id, rowFor(p, best, unit)];
         }),
       ),
@@ -1697,7 +1701,7 @@ function Details({
                   <strong>{variantLabel(m.variant, lang)}</strong>
                   <dl>
                     <dt>{t("Score", "分數")}</dt>
-                    <dd>{scoreText(m.score, lang)}{m.score_is_estimated ? t(" · AA estimate; independent evaluation pending", " · AA 估計值，獨立評測待完成") : ""}{m.score_is_self_reported ? t(" · vendor self-report, not an official leaderboard run", " · 廠商自報成績，非官方榜單結果") : ""}</dd>
+                    <dd>{scoreText(m.score, lang)}{isEstimate(m) ? t(" · estimated, not a leaderboard result", " · 估計值，非榜單成績") : m.score_is_estimated ? t(" · AA estimate; independent evaluation pending", " · AA 估計值，獨立評測待完成") : ""}{m.score_is_self_reported ? t(" · vendor self-report, not an official leaderboard run", " · 廠商自報成績，非官方榜單結果") : ""}</dd>
                     {(m.score_low != null || m.score_high != null) && (
                       <>
                         <dt>{t("Score interval", "分數區間")}</dt>
@@ -1723,7 +1727,7 @@ function Details({
                     </dd>
                     {m.api_cost_usd_per_task != null && (
                       <>
-                        <dt>{t("API cost per task", "每題 API 成本")}</dt>
+                        <dt>{isEstimate(m) ? t("API cost per task (estimated)", "每題 API 成本（估計）") : t("API cost per task", "每題 API 成本")}</dt>
                         <dd>
                           {price(m.api_cost_usd_per_task)}
                           {data.boards[m.board]?.cost_per_task === "median" && t(" · median", " · 中位數")}
