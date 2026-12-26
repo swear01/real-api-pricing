@@ -9,11 +9,15 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from compute import SCORE_FILES, BOARDS, current_score_records
 from merge_boards import MERGED, merge_boards
 from benchmark_configs import candidates, configuration
+from estimate_efforts import STUDY, estimate_efforts, expit, fit, logit
+from refresh_leaderboards import VALS_BOARDS
 
 def read(name):
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
 
-configs = read("derived/benchmark-configurations.json")
+every = read("derived/benchmark-configurations.json")
+estimates = [c for c in every if c["estimated_from"]]
+configs = [c for c in every if not c["estimated_from"]]
 links = read("derived/benchmark-points.json")
 points = read("derived/points.json")["points"]
 expected = current_score_records([(file, read("data/research/" + file)) for file in SCORE_FILES])
@@ -52,7 +56,7 @@ tb_row = {"boardId": "terminal_bench_4", "model": "m", "score": 2, "secondary": 
 routed = {"boards": [], "supplement": True, "scores": [aa_row, tb_row]}
 assert current_score_records([("sup", routed), ("tb", {"boards": [{"boardId": "terminal_bench_4"}], "scores": []})]) == [("sup", aa_row)]
 assert current_score_records([("sup", routed), ("aa", {"boards": [{"boardId": "aa_terminal_bench_4"}], "scores": []})]) == [("sup", tb_row)]
-assert len({c["configuration_id"] for c in configs}) == len(configs)
+assert len({c["configuration_id"] for c in every}) == len(every)
 # Every source row lands in exactly one merged row, and each source counts once in the averages.
 feeding = {}
 for name, record in expected:
@@ -102,17 +106,19 @@ for c, (file, record) in zip(plain, separate):
 
 adopted = list(csv.DictReader((ROOT / "data/adopted.csv").open(encoding="utf-8-sig")))
 indexed = {p["id"]: p for p in points}
-by_id = {c["configuration_id"]: c for c in configs}
+by_id = {c["configuration_id"]: c for c in every}
 expected_links = set()
 for row in adopted:
     pid = row["plan_id"] + "::" + row["served_model"]
     p = indexed[pid]
     assert p["real_usd_per_mtok"] == float(row["real_usd_per_mtok"])
     for board in BOARDS:
-        matches = candidates(row, configs, board)
+        matches = candidates(row, every, board)
         expected_links.update((pid, board, c["configuration_id"]) for c in matches)
         assert p[board + "__configuration_count"] == len(matches)
-        assert p[board + "__score"] == max((c["score"] for c in matches), default=None)
+        measured = [c for c in matches if not c["estimated_from"]]
+        assert bool(measured) == bool(matches)  # an estimate always stands next to a published score
+        assert p[board + "__score"] == max((c["score"] for c in measured), default=None)
         if matches:
             selected = by_id[p[board + "__configuration_id"]]
             assert selected in matches
@@ -120,6 +126,26 @@ for row in adopted:
 assert expected_links == {(p["point_id"], p["board"], p["configuration_id"]) for p in links}
 assert len(expected_links) == len(links)
 assert all(p["mapping_note"] and p["mapping_confidence"] and p["quota_effort_matched"] is None for p in links)
+
+# Estimated efforts: scaled from the published row of the same model, never in place of a published effort.
+study = json.loads(STUDY.read_text(encoding="utf-8"))
+assert VALS_BOARDS[study["boardId"]]["version"] == study["boardVersion"], "refit or drop the estimates for the new version"
+assert estimates and estimates == estimate_efforts(configs)
+measured_efforts = {(c["board"], c["model"], c["reasoning_effort"]) for c in configs}
+for c in estimates:
+    anchor = by_id[c["estimated_from"]]
+    assert not anchor["estimated_from"] and (anchor["board"], anchor["model"]) == (c["board"], c["model"])
+    assert (c["board"], c["model"], c["reasoning_effort"]) not in measured_efforts
+    assert c["score_is_estimated"] and c["variant"].endswith("[estimated]")
+    assert 0 < c["score_low"] < c["score"] < c["score_high"] < 100 and c["api_cost_usd_per_task"] > 0
+# The fit predicts each model's v1.1.1 score from its v1.1 score and the other models to about 3.4 points (RMS).
+pairs, squares = study["versionPairs"]["rows"], []
+for i, pair in enumerate(pairs):
+    rest = pairs[:i] + pairs[i + 1:]
+    slope, _ = fit(rest)
+    mean = {k: sum(logit(p[k]) for p in rest) / len(rest) for k in ("v1_1", "v1_1_1")}
+    squares.append((expit(mean["v1_1_1"] + slope * (logit(pair["v1_1"]) - mean["v1_1"])) - pair["v1_1_1"]) ** 2)
+assert (sum(squares) / len(squares)) ** 0.5 < 4
 
 # Removing a mode must leave that mode unscored, never borrow the other mode.
 # Synthetic fixtures: AA Coding Agent Index v1.5 dropped Cursor CLI, so no live
@@ -195,4 +221,4 @@ for p in points:
             assert cost > 0
             if official:
                 assert abs(cost / api - 1) < 0.005, (p["id"], board, cost, api)
-print(f"PASS: {len(configs)} configurations preserved, {len(links)} explicit mappings, exact modes, source CIs/costs and price inputs verified")
+print(f"PASS: {len(configs)} configurations preserved, {len(estimates)} efforts estimated, {len(links)} explicit mappings, exact modes, source CIs/costs and price inputs verified")

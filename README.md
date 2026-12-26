@@ -111,7 +111,7 @@ The 66 Terminal-Bench 4.1 tasks, as run by three sources: the official [tbench.a
 
 ![Vibe Code Bench](charts/en/pareto/pareto-vibe-code-bench.svg)
 
-[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->). All <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> archived configurations run on the OpenHands harness.
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->). All <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> archived configurations run on the OpenHands harness. The website also shows estimated scores for other reasoning efforts of ten models, as hollow points; this chart shows published scores only.
 
 ## Real price and monthly allowance, all plans
 

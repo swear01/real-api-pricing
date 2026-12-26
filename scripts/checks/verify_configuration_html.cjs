@@ -23,7 +23,7 @@ const context = vm.createContext({
 });
 vm.runInContext(script, context);
 const summary = JSON.parse(fs.readFileSync(path.join(root,'derived/points.json')));
-const links = JSON.parse(fs.readFileSync(path.join(root,'derived/benchmark-points.json')));
+const links = JSON.parse(fs.readFileSync(path.join(root,'derived/benchmark-points.json'))).filter(c=>!c.estimated_from);
 for (const board of Object.keys(summary.boards)) {
   element('board').value = board;
   for (const view of ['all','summary']) {

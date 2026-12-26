@@ -198,6 +198,14 @@ export function barWidth(
     (Math.log10(axis.high) - Math.log10(axis.low));
   return 100 * Math.min(1, Math.max(0, f));
 }
+/** Estimated by this site (scripts/estimate_efforts.py), unlike an estimate that a board publishes itself. */
+export const isEstimate = (m: Pick<Mapping, "estimated_from"> | null | undefined) => !!m?.estimated_from;
+/** The highest published score; an estimate counts only where nothing else is left. Ties keep the first. */
+export function bestMapping(list: Mapping[]): Mapping {
+  return list.reduce((a, b) =>
+    isEstimate(a) !== isEstimate(b) ? (isEstimate(a) ? b : a) : a.score >= b.score ? a : b,
+  );
+}
 export function pointMappingsIndex(
   data: SiteData,
   s: Pick<State, "board" | "harness" | "effort" | "modes" | "configuration">,
@@ -218,7 +226,7 @@ export function pointMappingsIndex(
   if (s.configuration === "summary") {
     for (const [id, list] of byPoint) {
       if (list.length > 1) {
-        byPoint.set(id, [list.reduce((a, b) => (a.score >= b.score ? a : b))]);
+        byPoint.set(id, [bestMapping(list)]);
       }
     }
   }
@@ -255,9 +263,7 @@ export function rowsFor(
     const mappings = byPoint.get(p.id) || [];
     // The full table shares the chart's per-configuration score rows.
     if (s.view !== "pareto" && s.view !== "table") {
-      const m = mappings.length
-        ? mappings.reduce((a, b) => (a.score >= b.score ? a : b))
-        : null;
+      const m = mappings.length ? bestMapping(mappings) : null;
       return [rowFor(p, m, unit)];
     }
     return mappings.length
@@ -335,10 +341,13 @@ export function groups(rows: Row[]): Group[] {
   for (const g of out) if (g.price === 0) g.plotPrice = slot;
   return out;
 }
+/** A group that holds nothing but estimates. */
+export const isEstimateGroup = (g: Group) => g.rows.every((r) => isEstimate(r.mapping));
+/** The frontier rests on published scores only. */
 export function pareto(gs: Group[]): Group[] {
   let best = -Infinity;
   const result: Group[] = [];
-  for (const g of [...gs].sort(
+  for (const g of gs.filter((g) => !isEstimateGroup(g)).sort(
     (a, b) => a.price - b.price || b.score - a.score,
   ))
     if (g.score > best) {
@@ -1149,6 +1158,8 @@ const MAPPING_NOTE_ZH: Record<string, string> = {
     "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 管道的評測結果。",
   "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. Vendor self-reported score, not an official leaderboard run.":
     "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 管道的評測結果。廠商自報成績，非官方榜單資料。",
+  "Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. Estimated score, not a leaderboard run.":
+    "僅精確對應所服務的模型；產品框架和額度實測的推理強度未經驗證。並非該訂閱或 API 管道的評測結果。分數為估計值，非榜單成績。",
 };
 export const mappingNoteLabel = (note: string, lang: string) =>
   lang === "zh" ? (MAPPING_NOTE_ZH[note] ?? note) : note;
@@ -1179,13 +1190,19 @@ export function unmeteredNote(p: Point, lang: string): string {
 export function selfReportTag(lang: string): string {
   return lang === "zh" ? "廠商自報" : "vendor-reported";
 }
+/** What a reader must know about a score that is not a leaderboard run. */
+export function scoreTag(m: Mapping | null | undefined, lang: string): string | null {
+  if (isEstimate(m)) return lang === "zh" ? "估計" : "estimated";
+  return m?.score_is_self_reported ? selfReportTag(lang) : null;
+}
 /** Localize the bracketed provenance tags baked into variant names. */
 export function variantLabel(variant: string, lang: string): string {
   if (lang !== "zh") return variant;
   return variant
     .replace(/^Average of /, "平均：")
     .replaceAll("[vendor self-report]", "[廠商自報]")
-    .replaceAll("[AA estimate]", "[AA 估計值]");
+    .replaceAll("[AA estimate]", "[AA 估計值]")
+    .replaceAll("[estimated]", "[估計]");
 }
 export const isThirdParty = (p: Point) => p.channel !== manufacturer(p.vendor);
 export const accessLine = (p: Point) =>
@@ -1261,7 +1278,7 @@ export function csv(rows: Row[], lang: string): string {
           "額度可信度",
           "評測配置",
           "分數",
-          "AA 估計值",
+          "估計值",
           "廠商自報",
           "Harness",
           "Effort",
@@ -1283,7 +1300,7 @@ export function csv(rows: Row[], lang: string): string {
           "Quota confidence",
           "Benchmark configuration",
           "Score",
-          "AA estimated score",
+          "Estimated score",
           "Vendor self-reported",
           "Harness",
           "Effort",

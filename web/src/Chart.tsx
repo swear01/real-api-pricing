@@ -29,7 +29,8 @@ import {
   unitSuffix,
   scoreText,
   unmeteredNote,
-  selfReportTag,
+  scoreTag,
+  isEstimateGroup,
   variantLabel,
   type Lock,
   searchCandidates,
@@ -281,17 +282,18 @@ function ChartScene(p: SceneProps) {
             // Non-frontier dots are context: soft fill, a same-hue outline so
             // pale channels stay legible. An isolated channel returns to full strength.
             const isolated = p.highlight !== null && f === 1;
+            const hollow = isEstimateGroup(g);
             return (
               <circle
                 key={g.rows[0].key}
                 cx={x.toFixed(1)}
                 cy={y.toFixed(1)}
                 r={isolated ? 4.4 : 3.8}
-                fill={col.fill}
+                fill={hollow ? c.surface : col.fill}
                 fillOpacity={isolated ? 0.9 : 0.85 * f}
-                stroke={col.stroke}
+                stroke={hollow ? col.fill : col.stroke}
                 strokeOpacity={isolated ? 1 : 0.9 * f}
-                strokeWidth={0.9}
+                strokeWidth={hollow ? 1.6 : 0.9}
               />
             );
           })}
@@ -699,6 +701,10 @@ export default function Chart({
     [gs, front, state.labels, hitList],
   );
   const everyEffort = state.configuration === "all";
+  const tagged = (g: Group) => {
+    const tag = scoreTag(g.rows[0].mapping, state.lang);
+    return tag ? ` · ${tag}` : "";
+  };
   const placements = useMemo(
     () =>
       width
@@ -946,7 +952,7 @@ export default function Chart({
         const keyRows = cards.map((g, i) => ({
           n: i + 1,
           color: color(g.rows[0].point),
-          text: `${modelNames(g.rows, state.lang, everyEffort)} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${g.rows[0].mapping?.score_is_self_reported ? " · " + selfReportTag(state.lang) : ""}`,
+          text: `${modelNames(g.rows, state.lang, everyEffort)} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${tagged(g)}`,
         }));
         const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const m = marginsFor(base.view, plotH, state.lang, false);
@@ -981,7 +987,7 @@ export default function Chart({
               clipId="export-clip"
               header={{
                 title: `${b.name} × ${zh ? name : name.toLowerCase()}`,
-                subtitle: `${metricLabel(b.metric, state.lang)} · ${zh ? "快照" : "Snapshot"} ${b.snapshot} · Real API Pricing · realapipricing.com`,
+                subtitle: `${metricLabel(b.metric, state.lang)} · ${zh ? "快照" : "Snapshot"} ${b.snapshot} ${all.some(isEstimateGroup) ? (zh ? " · 空心點為估計值" : " · Hollow points are estimates") : ""} · Real API Pricing · realapipricing.com`,
               }}
               keyRows={keyRows}
               fontCss={fontCss}
@@ -1123,9 +1129,7 @@ export default function Chart({
               <span>
                 <small>{zh ? "分數" : "Score"}</small>
                 {scoreText(hoverGroup.score, state.lang)}
-                {hoverGroup.rows[0]?.mapping?.score_is_self_reported && (
-                  <i> · {selfReportTag(state.lang)}</i>
-                )}
+                <i>{tagged(hoverGroup)}</i>
               </span>
             </div>
             <div className="hover-foot">
@@ -1137,6 +1141,13 @@ export default function Chart({
           </div>
         )}
       </div>
+      {gs.some(isEstimateGroup) && (
+        <p className="chart-note">
+          {zh
+            ? "空心點是估計值：依 Vals AI 的推理強度研究換算，不計入前沿與「只看最高分」。"
+            : "Hollow points are estimates scaled from Vals AI's reasoning-effort study. They count neither for the frontier nor for “Best only”."}
+        </p>
+      )}
       {unpriced > 0 && (
         <p className="chart-note">
           {zh
@@ -1189,7 +1200,7 @@ export default function Chart({
                   </td>
                   <td className="numeric">
                     {scoreText(g.score, state.lang)}
-                    {g.rows[0].mapping?.score_is_self_reported ? ` · ${selfReportTag(state.lang)}` : ""}
+                    {tagged(g)}
                   </td>
                 </tr>
               );

@@ -103,7 +103,7 @@ Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!
 
 ![Vibe Code Bench](charts/zh/pareto/帕累托_VibeCode榜.svg)
 
-[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench) 的从零搭建网页应用评测（v1.1.1，快照 <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->），收录的 <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> 个配置全部使用 OpenHands 框架。
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench) 的从零搭建网页应用评测（v1.1.1，快照 <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->），收录的 <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> 个配置全部使用 OpenHands 框架。网站另以空心点显示 10 个模型其他推理强度的估算分数；本图只含已公布的分数。
 
 ## 全部套餐的单价与月额度
 

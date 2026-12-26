@@ -2261,6 +2261,10 @@
     {
       "zh": "同一模型、同一推理强度为一条。多个来源都测过时，分数与成本取平均，每个来源只计一次；各来源使用的 Agent 框架不同。",
       "en": "One model at one reasoning effort. When several sources ran it, score and cost are averages in which each source counts once; the sources use different agent harnesses."
+    },
+    {
+      "zh": "估算值，不是榜单成绩。Vals AI 只公布了该模型的一种推理强度，其余按它的推理强度研究换算；该研究采用旧版 v1.1 评分，且只跑了部分题目。区间为正负一个标准误。",
+      "en": "Estimate, not a leaderboard result. Vals AI publishes one effort for this model; the others are scaled from its reasoning-effort study, which used the older v1.1 grading and part of the tasks. The interval is one standard error either side."
     }
   ]
 }

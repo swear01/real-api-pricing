@@ -62,6 +62,9 @@ import {
   visiblePoints,
   workloadLine,
   rowPrice,
+  isEstimate,
+  isEstimateGroup,
+  scoreTag,
 } from "./domain";
 import {
   FRONTIER_RADIUS,
@@ -415,7 +418,7 @@ test("All boards preserve all references; optional summary takes only matching m
     assert.equal(summary.length, data.points.length);
     for (const r of summary) {
       const originals = rows.filter(
-        (rr) => rr.point.id === r.point.id && rr.score !== null,
+        (rr) => rr.point.id === r.point.id && rr.score !== null && !isEstimate(rr.mapping),
       );
       assert.equal(
         r.score,
@@ -1671,4 +1674,24 @@ test("Showing every effort level plots each one and names it", () => {
   assert.deepEqual(new Set(opus.map((r) => r.mapping!.reasoning_effort)), new Set(["max", "xhigh", "high", "medium", "low"]));
   assert.ok(modelNames([opus.find((r) => r.mapping!.reasoning_effort === "low")!], "en", true).endsWith("(Low)"));
   assert.equal(modelNames(opus, "en", false), "Claude Opus 5.6");
+});
+
+test("Estimated efforts are plotted but never count as best or frontier", () => {
+  const state = { ...allState(), board: "vibe_code_bench", showSuperseded: true, configuration: "all" as const };
+  const rows = rowsFor(data, state);
+  const estimates = rows.filter((r) => isEstimate(r.mapping));
+  assert.ok(estimates.length);
+  assert.ok(estimates.every((r) => r.mapping!.score_is_estimated && scoreTag(r.mapping, "zh") === "估計"));
+  const gs = groups(rows);
+  assert.ok(gs.some(isEstimateGroup));
+  assert.ok(!pareto(gs).some(isEstimateGroup));
+  // The frontier is the one that the published scores give by themselves.
+  const published = pareto(groups(rows.filter((r) => !isEstimate(r.mapping))));
+  assert.deepEqual(pareto(gs).map((g) => g.key), published.map((g) => g.key));
+  const best = rowsFor(data, { ...state, configuration: "summary" });
+  assert.ok(!best.some((r) => isEstimate(r.mapping)));
+  // GLM-5.3 at high is estimated above its published score at max, which stays the best.
+  const glm = best.find((r) => r.point.model === "glm-5.3" && r.mapping)!;
+  assert.equal(glm.mapping!.reasoning_effort, "max");
+  assert.ok(estimates.some((r) => r.point.id === glm.point.id && r.score! > glm.score!));
 });

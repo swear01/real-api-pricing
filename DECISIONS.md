@@ -3,6 +3,16 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-27 · Vibe Code Bench 补上估算的推理强度
+
+- **补 20 条估算值（`scripts/estimate_efforts.py`）**：Vals 榜单每个模型只公布一种强度；它的[推理强度研究](https://www.vals.ai/research/reasoning-effort)另测了 10 个模型的 2–5 种强度，但采用旧版 v1.1 评分，且只跑了部分题目，不能直接放进 v1.1.1 榜。此前「没有公布的不推算」对本榜作废，其他榜仍不推算。
+- **分数**：logit(估算) = logit(榜单分数) + 0.857 × [logit(研究中该强度) − logit(研究中榜单所用强度)]。斜率来自两版榜单都有的 51 个模型；这些模型两版的每题成本完全相同，应是同一批运行重新评分。
+- **检验**：逐一剔除法预测 v1.1.1 分数，均方根误差 3.4 分。Muse Spark 1.3 是唯一两版都有两种强度的模型：由 max 推 xhigh 得 60.4，实际 61.2。
+- **成本**：榜单每题成本 × 研究中两种强度的成本比。
+- **区间**：正负一个标准误，合并研究的抽样误差与拟合离散度，多为 4–11 分。研究每档题目少，强度顺序可能颠倒（如 Grok 4.7 的 high 低于 low），照实保留。
+- **不与实测混淆**：图上画空心点并标「估计」；不计入前沿、「只看最高分」、CLI 的 best 与 README 静态图。已有实测的强度不估算（DeepSeek V4.1 Flash 的 max）。Vals 公布实测后，对应估算自动消失；榜单换版本时检查脚本会报错，须重新拟合或移除。
+- **数据**：`data/research/vals-effort-study-vibe-code-bench-2026-12-27.json`。
+
 ## 2026-12-26 · 三个 Terminal-Bench 合并为一榜，下架 FrontierCS 2，补齐推理强度
 
 - **合并 Terminal-Bench 4.1**：tbench.ai 官方榜、Artificial Analysis 与新收的 Vals AI 跑的是同一套 66 题，网站改为一个榜（`scripts/merge_boards.py`）。此前「两边分数不可互换」的做法作废。

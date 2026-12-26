@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 from benchmark_configs import configuration, candidates, routed_board, score_fields
 from cost_per_task import api_cost, plan_price_ratio, sig
+from estimate_efforts import estimate_efforts
 from merge_boards import MERGED, merge_boards
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -231,6 +232,7 @@ def main() -> None:
     for s in scores:
         s["api_cost_usd_per_task"], s["api_cost_basis"] = api_cost(s, list_prices, CONVENTIONS["usdPerCny"])
     scores = merge_boards(scores)
+    scores += estimate_efforts(scores)
     # Which statistic a board publishes; boards without costs keep the price per token.
     cost_kind = {b: next((kind for kind in ("mean", "median")
                           if any(s["board"] == b and s[f"{kind}_cost_usd_per_task"] is not None for s in scores)), None)
@@ -287,7 +289,7 @@ def main() -> None:
             for b in BOARDS:
                 options = candidates(r, scores, b)
                 # Explicit optional summary projection; full configuration rows are also published.
-                selected = max(options, key=lambda s: s["score"], default=None)
+                selected = max(options, key=lambda s: (not s["estimated_from"], s["score"]), default=None)
                 p[f"{b}__selection"] = "highest_archived_reference" if selected else None
                 p[f"{b}__configuration_count"] = len(options)
                 for field, value in score_fields(selected).items():
