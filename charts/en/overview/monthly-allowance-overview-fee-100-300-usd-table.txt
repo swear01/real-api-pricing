@@ -27,7 +27,7 @@ No.  Plan                                    Monthly fee      Served model      
 17   Claude Ultra                            USD 200          Claude Sonnet 5.5           46.7874             0.00427   low
 18   Claude Ultra                            USD 200          Claude Sonnet 5.6           46.7874             0.00427   low
 19   Step Plan Max (Existing ¥699) Off-peak  CNY 699          Step 5                      41.9287             0.00246   medium
-20   Google AI Ultra 20x                     USD 199.99       Gemini 4 Helium             37.1844             0.00538   medium
+20   Google AI Ultra 20x                     USD 199.99       Gemini Helium               37.1844             0.00538   medium
 21   OpenDesign Go Max                       USD 200          Kimi K3.2 Flash             36.2319             0.00552   low
 22   OpenDesign Go Max                       USD 200          MiMo V2.6 Flash             36.1082             0.00554   low
 23   Factory Max                             USD 200          DeepSeek V4.1 Flash         33.68               0.00594   medium
@@ -35,7 +35,7 @@ No.  Plan                                    Monthly fee      Served model      
 25   X Ultra (Standard)                      USD 200          Composer 2.5                32.117              0.00623   low
 26   ChatGPT Pro 200                         USD 200          GPT-6.1 Sol                 30.32               0.0066    low
 27   OpenDesign Go Max                       USD 200          GLM 5.3 Flash               28.2885             0.00707   low
-28   Google AI Ultra 20x                     USD 199.99       Gemini 4 Neon               24.1552             0.00828   high
+28   Google AI Ultra 20x                     USD 199.99       Gemini Neon                 24.1552             0.00828   high
 29   OpenDesign Go Max                       USD 200          MiniMax M3.1 Flash          23.4742             0.00852   low
 30   Claude Ultra                            USD 200          Claude Opus 5.5             23.3937             0.00855   medium
 31   Claude Ultra                            USD 200          Claude Opus 5.6             23.3937             0.00855   low
@@ -45,7 +45,7 @@ No.  Plan                                    Monthly fee      Served model      
 35   Cursor Ultra (Standard)                 USD 200          Composer 2.5                19.9608             0.01002   medium
 36   OpenDesign Go Max                       USD 200          Claude Haiku 5.5            18.7075             0.01069   low
 37   OpenDesign Go Max                       USD 200          GPT-6 Luna                  18.7075             0.01069   low
-38   Google AI Ultra 20x                     USD 199.99       Gemini 4 Argon              18.1164             0.01104   low
+38   Google AI Ultra 20x                     USD 199.99       Gemini Argon                18.1164             0.01104   low
 39   GLM Coding Max (v3 ¥1078) Off-peak      CNY 1078         GLM 5.3 Flash               17.481              0.0091    high
 40   Factory Max                             USD 200          Nemotron 3 Ultra            16.84               0.01188   medium
 41   OpenDesign Go Max                       USD 200          MiMo V2.6 Pro               14.6925             0.01361   low
@@ -75,10 +75,10 @@ No.  Plan                                    Monthly fee      Served model      
 65   Cursor Ultra (Composer Fast)            USD 200          Composer 2.5                6.8841              0.02905   medium
 66   OpenDesign Go Max                       USD 200          Hy4 Preview                 6.7481              0.02964   low
 67   Factory Max                             USD 200          Mistral Medium 3.5          6.736               0.02969   medium
-68   Factory Max                             USD 200          Gemini 4 Helium             6.736               0.02969   medium
-69   Factory Max                             USD 200          Gemini 4 Hydrogen           6.736               0.02969   medium
+68   Factory Max                             USD 200          Gemini Helium               6.736               0.02969   medium
+69   Factory Max                             USD 200          Gemini Hydrogen             6.736               0.02969   medium
 70   GLM Coding Max (v3 ¥1078) Midpoint      CNY 1078         GLM 5.4                     6.5782              0.02417   low
-71   Google AI Ultra 20x                     USD 199.99       Gemini 4 Carbon             6.2149              0.03218   medium
+71   Google AI Ultra 20x                     USD 199.99       Gemini Carbon               6.2149              0.03218   medium
 72   OpenDesign Go Max                       USD 200          MiniMax M4                  5.9524              0.0336    low
 73   GLM Coding Max (v3 ¥1078) Off-peak      CNY 1078         GLM 5.3                     5.769               0.02757   high
 74   SuperGrok Heavy                         USD 300          Grok 4.7                    5.72                0.05245   medium
@@ -100,7 +100,7 @@ No.  Plan                                    Monthly fee      Served model      
 90   ChatGPT Pro 200                         USD 200          GPT-6.2 Astra               4.3346              0.04614   medium
 91   GLM Coding Max (v3 ¥1078) Midpoint      CNY 1078         GLM 5.3                     4.327               0.03675   high
 92   WorkBuddy Flagship                      CNY 700          MiniMax M3.1 Flash          4.2644              0.02422   low
-93   Devin Max                               USD 200          Gemini 4 Hydrogen           4.2                 0.04762   low
+93   Devin Max                               USD 200          Gemini Hydrogen             4.2                 0.04762   low
 94   Devin Max                               USD 200          GPT-6.1 Sol                 4.061               0.04925   low
 95   Devin Max                               USD 200          GPT-6.2 Sol                 4.061               0.04925   low
 96   Devin Max                               USD 200          Claude Sonnet 5.5           3.819               0.05237   low
@@ -109,20 +109,20 @@ No.  Plan                                    Monthly fee      Served model      
 99   Claude Ultra                            USD 200          Claude Fable 5.2            3.7129              0.05387   medium
 100  WorkBuddy Flagship                      CNY 700          GLM 5.3 Flash               3.3727              0.03062   low
 101  Factory Max                             USD 200          Kimi K3                     3.368               0.05938   medium
-102  Factory Max                             USD 200          Gemini 4 Neon               3.368               0.05938   medium
-103  Devin Max                               USD 200          Gemini 4 Carbon             3.15                0.06349   medium
+102  Factory Max                             USD 200          Gemini Neon                 3.368               0.05938   medium
+103  Devin Max                               USD 200          Gemini Carbon               3.15                0.06349   medium
 104  Synthetic Bigger                        USD 300          GLM 5.3                     3.1496              0.09525   medium
 105  Cursor Ultra (Fast)                     USD 200          Grok 4.6                    3.074               0.06506   high
 106  Cursor Ultra (Fast)                     USD 200          Grok 4.7                    3.074               0.06506   low
 107  GLM Coding Max (v3 ¥1078) Peak          CNY 1078         GLM 5.3                     2.884               0.05514   high
-108  Cursor Ultra (Other Models)             USD 200          Gemini 4 Hydrogen           2.5409              0.07871   low
-109  Cursor Ultra (Other Models)             USD 200          Gemini 4 Helium             2.5409              0.07871   low
+108  Cursor Ultra (Other Models)             USD 200          Gemini Hydrogen             2.5409              0.07871   low
+109  Cursor Ultra (Other Models)             USD 200          Gemini Helium               2.5409              0.07871   low
 110  Factory Max                             USD 200          Claude Opus 5.5             2.526               0.07918   medium
 111  Factory Max                             USD 200          Claude Opus 5.6             2.526               0.07918   medium
-112  Factory Max                             USD 200          Gemini 4 Carbon             2.526               0.07918   medium
-113  Factory Max                             USD 200          Gemini 4 Argon              2.526               0.07918   medium
+112  Factory Max                             USD 200          Gemini Carbon               2.526               0.07918   medium
+113  Factory Max                             USD 200          Gemini Argon                2.526               0.07918   medium
 114  Synthetic Bigger                        USD 300          Kimi K3.1 Pro               2.4003              0.12498   medium
-115  Devin Max                               USD 200          Gemini 4 Neon               2.1                 0.09524   low
+115  Devin Max                               USD 200          Gemini Neon                 2.1                 0.09524   low
 116  Factory Max                             USD 200          GPT 5.6 Sol                 2.0208              0.09897   medium
 117  Devin Max                               USD 200          Claude Opus 5.5             1.909               0.10477   low
 118  Cursor Ultra (Other Models)             USD 200          GPT-6.1 Sol                 1.9057              0.10495   low
@@ -130,13 +130,13 @@ No.  Plan                                    Monthly fee      Served model      
 120  Cursor Ultra (Other Models)             USD 200          Claude Sonnet 5.5           1.792               0.11161   low
 121  Cursor Ultra (Other Models)             USD 200          Claude Sonnet 5.6           1.792               0.11161   low
 122  WorkBuddy Flagship                      CNY 700          Hy4                         1.5937              0.0648    low
-123  Cursor Ultra (Other Models)             USD 200          Gemini 4 Neon               1.2705              0.15742   low
+123  Cursor Ultra (Other Models)             USD 200          Gemini Neon                 1.2705              0.15742   low
 124  Factory Max                             USD 200          Claude Fable 5.2            1.263               0.15835   medium
 125  Factory Max                             USD 200          GPT-6.3 Astra               1.263               0.15835   medium
 126  Factory Max                             USD 200          GPT-6.2 Astra               1.263               0.15835   medium
 127  Devin Max                               USD 200          Claude Fable 5.2            1.242               0.16103   low
 128  Factory Max                             USD 200          GPT-6 Astra                 1.0104              0.19794   medium
-129  Cursor Ultra (Other Models)             USD 200          Gemini 4 Carbon             0.9529              0.20989   low
+129  Cursor Ultra (Other Models)             USD 200          Gemini Carbon               0.9529              0.20989   low
 130  Cursor Ultra (Other Models)             USD 200          Claude Opus 5.5             0.896               0.22321   medium
 131  Cursor Ultra (Other Models)             USD 200          Claude Opus 5.6             0.896               0.22321   low
 132  Devin Max                               USD 200          GPT-6.2 Astra               0.68                0.29412   low
