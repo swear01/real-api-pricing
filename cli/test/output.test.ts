@@ -423,3 +423,17 @@ test("Unicode comparison headers and detail benchmark cells retain every charact
     assert.ok(out.split("\n").every((line) => stringWidth(line) <= 180));
   }
 });
+
+test("the board decides the price unit, whatever rows a page returns", () => {
+  const context = { data: { boards: { costly: { cost_per_task: "mean" } } } } as unknown as DatasetContext;
+  const page = (row: object, board = "costly") => renderResult({
+    schemaVersion: 1,
+    meta: { command: "query", resource: null, snapshot: "2026-12-26", source: "file", sourcePath: null, view: "table",
+      board, boardSnapshot: null, total: 1, returned: 1, truncated: false, warnings: [] },
+    rows: [row],
+  } as Result, "table", context).stdout;
+  assert.match(page({ point, benchmark: { ...benchmark, plan_cost_usd_per_task: 0.25 } }), /USD\/task[\s\S]*\$0\.2500/);
+  assert.match(page({ point, benchmark: null }), /USD\/task[\s\S]*\$0\.0396\/MTok/);
+  assert.match(page({ point: { ...point, unmetered: true, real_usd_per_mtok: 0 }, benchmark: null }), /USD\/task[\s\S]*≈\$0/);
+  assert.doesNotMatch(page({ point, benchmark }, "free"), /USD\/task/);
+});
