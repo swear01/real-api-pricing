@@ -956,7 +956,7 @@ function Explorer({
                     <span className="results-count">
                       {state.view === "pareto" ? (
                         <>
-                          <b>{state.configuration === "all" ? rows.filter((r) => r.mapping).length : pts.length}</b> {t("pts", "點")}
+                          <b>{rows.filter((r) => r.mapping).length}</b> {t("pts", "點")}
                         </>
                       ) : state.view === "allowance" && state.layout === "compare" ? (
                         <>
