@@ -16,7 +16,7 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
     [t("Standard", "標準"), t("Most plans and all metered APIs", "多數方案與所有計量 API"), c.standardTokenMix.cache, c.standardTokenMix.input, c.standardTokenMix.output],
     ["Anthropic", t("Claude; input is billed as a 5-minute cache write", "Claude；輸入按 5 分鐘快取寫入計價"), c.anthropicTokenMix.cache, c.anthropicTokenMix.cacheWrite, c.anthropicTokenMix.output],
     ...(gemini ? [["Gemini", t("Current Gemini subscriptions", "現行 Gemini 訂閱"), gemini.cache, gemini.input, gemini.output] as [string, string, number, number, number]] : []),
-    ...(helium ? [["Gemini 4 Helium", t("Gemini 4 Helium in Google plans", "Google 方案中的 Gemini 4 Helium"), helium.cache, helium.input, helium.output] as [string, string, number, number, number]] : []),
+    ...(helium ? [["Gemini Helium", t("Gemini Helium in Google plans", "Google 方案中的 Gemini Helium"), helium.cache, helium.input, helium.output] as [string, string, number, number, number]] : []),
     [t("Low cache", "低快取"), t("Plans measured with few cache hits", "實測快取命中偏低的方案"), c.lowCacheTokenMix.cache, c.lowCacheTokenMix.input, c.lowCacheTokenMix.output],
   ];
   const confidence: [string, string][] = [

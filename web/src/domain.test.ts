@@ -28,7 +28,6 @@ import {
   defaultState,
   accessLine,
   displayPlan,
-  formerPlan,
   effortLabel,
   firstUrl,
   isCacheAdjustable,
@@ -39,6 +38,7 @@ import {
   groups,
   pareto,
   planKey,
+  planSearchText,
   PLAN_SLOT,
   price,
   priceExact,
@@ -688,7 +688,7 @@ test("Language conversion only changes display units and labels", () => {
   assert.equal(allowance(p, "zh"), "77.4 億");
   assert.equal(
     displayPlan("GLM (老客 ¥149) 闲时", "en"),
-    "GLM (v2 ¥149) Off-peak",
+    "GLM v2 Off-peak",
   );
   // Every archived reasoning-effort level has a Chinese label.
   for (const e of new Set(data.configurations.map((c) => c.reasoning_effort)))
@@ -1525,16 +1525,37 @@ test("searching for a plan's former name finds the renamed plan", () => {
   // Data cached before the rename still shows the current name.
   assert.equal(displayPlan("Kimi 会员 199", "en"), "Kimi Allegretto (legacy)");
   assert.equal(displayPlan("Droid Max", "en"), "Factory Max");
-  assert.equal(formerPlan("Droid Max"), "Droid Max");
+  assert.equal(planSearchText("Droid Max"), "Droid Max");
   assert.equal(displayPlan("constructor", "en"), "constructor");
 });
 test("plans that are no longer sold are marked in both languages", () => {
-  assert.equal(displayPlan("Kimi Allegretto 199", "zh"), "Kimi Allegretto 199（舊制）");
+  assert.equal(displayPlan("Kimi Allegretto 199", "zh"), "Kimi Allegretto（舊制）");
   assert.equal(displayPlan("Kimi Allegretto 199", "en"), "Kimi Allegretto (legacy)");
-  assert.equal(displayPlan("Kimi Pro 199", "zh"), "Kimi Pro 199");
+  assert.equal(displayPlan("Kimi Pro 199", "zh"), "Kimi Pro");
   assert.equal(displayPlan("Kimi Pro 199", "en"), "Kimi Pro");
   assert.equal(displayPlan("MiniMax Token Plan Max", "zh"), "MiniMax Token Plan Max（舊制）");
-  assert.equal(displayPlan("MiniMax M Plan Go (CN)", "en"), "MiniMax M Plan Go (CN)");
+  assert.equal(displayPlan("MiniMax M Plan Go (CN)", "en"), "MiniMax Go (CN)");
+});
+test("plan names are shortened without making two plans look alike", () => {
+  for (const [plan, zh, en] of [
+    ["GLM Coding Lite (新客 ¥118) 闲时", "GLM Coding Lite v3 離峰", "GLM Coding Lite v3 Off-peak"],
+    ["Step Plan Max (老客 ¥699) 忙时", "Step Plan Max (舊客) 尖峰", "Step Plan Max (Existing) Peak"],
+    ["阿里云百炼 Token Plan Lite (¥39)", "百煉 Token Plan Lite", "Alibaba CN Token Plan Lite"],
+    ["火山方舟 Coding Plan Pro", "方舟 Coding Plan Pro", "Volcengine Coding Plan Pro"],
+    ["MiniMax M Plan Scale (CN Annual)", "MiniMax Scale 年付", "MiniMax Scale (CN, annual)"],
+    ["Muse Code High Usage (Contributor)", "Muse Code High (Contributor)", "Muse Code High (Contributor)"],
+  ]) {
+    assert.equal(displayPlan(plan, "zh"), zh);
+    assert.equal(displayPlan(plan, "en"), en);
+  }
+  const plans = [...new Set(data.points.map((p) => p.plan))];
+  for (const lang of ["zh", "en"])
+    assert.equal(new Set(plans.map((p) => displayPlan(p, lang))).size, plans.length, lang);
+  // The full name still finds the plan.
+  const s = { ...allState(), view: "table" as const, query: "阿里雲百煉" };
+  assert.ok(tableRows(rowsFor(data, s), s).length);
+  const gemini = { ...allState(), view: "table" as const, query: "Gemini 4 Neon" };
+  assert.ok(tableRows(rowsFor(data, gemini), gemini).length);
 });
 test("links with Helium's former id still resolve", () => {
   const id = "google_ai_pro_us::gemini-4-helium";

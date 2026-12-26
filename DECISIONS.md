@@ -3,6 +3,12 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-26 · 显示名改用常用简称，Gemini 去掉「4」
+
+- **Gemini**：Google 官方定价页与模型页现写 Gemini Carbon / Neon / Helium / Hydrogen，不再带「4」；Argon 已不在页面上，按同一写法处理。只改显示名与按量方案名，模型 id（`gemini-4-*`）不变，旧链接自动对应。
+- **套餐简称（只在网站与 CLI 显示层处理，`adopted.csv` 保留全名）**：价格等其他栏位已有的信息不再写进名称，例如「GLM Coding Lite (新客 ¥118) 闲时」显示为「GLM Coding Lite v3 離峰」，「MiniMax M Plan Scale (CN Annual)」显示为「MiniMax Scale 年付」，「阿里云百炼 Token Plan Lite (¥39)」显示为「百煉 Token Plan Lite」，Muse Code 去掉 Usage，Kimi 去掉月费数字。
+- 全名、旧名与简称都能搜索；测试确认缩短后没有两个套餐同名。
+
 ## 2026-12-26 · 新增 Factory Plus 与 MiniMax M Plan Scale
 
 依据 `new-tiers-round1-2026-12-26.json`，两档都没有独立实测，全部标 `low`。
