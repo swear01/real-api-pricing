@@ -137,8 +137,8 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       <h2>{t("Capability scores", "能力分數")}</h2>
       <p>
         {t(
-          "Benchmark versions are never mixed within a board. A model has one point per published reasoning effort; “Best only” above the chart keeps its highest score.",
-          "同一張榜不混用不同評測版本。模型公布了幾種推理強度就有幾個點；圖表上方的「只看最高分」只留分數最高的設定。",
+          "Benchmark versions are never mixed within a board. A model on a plan has one point per published setup, such as each reasoning effort; “Best only” above the chart keeps the setup with the highest score.",
+          "同一張榜不混用不同評測版本。同一方案的同一模型，評測公布了幾種設定（例如各推理強度）就有幾個點；圖表上方的「只看最高分」只留分數最高的設定。",
         )}{" "}
         {t(
           "Terminal-Bench 4.1 averages the runs of tbench.ai, Artificial Analysis and Vals AI, model by model and at the same reasoning effort. Each source counts once.",

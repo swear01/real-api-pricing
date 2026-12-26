@@ -665,7 +665,7 @@ export default memo(function FloatingWorkbench({
 
       {/* 3. Effort levels: one point per level, or the best one only */}
       {scored && (
-        <div className="lg-seg lg-effort" role="group" aria-label={zh ? "推理強度" : "Reasoning effort"}>
+        <div className="lg-seg lg-effort" role="group" aria-label={zh ? "每個模型顯示的設定" : "Setups shown per model"}>
           {(
             [
               ["all", zh ? "所有推理強度" : "All efforts"],
