@@ -511,7 +511,7 @@ def refresh_vibe_code_bench(day: str):
         slug = key.split("/", 1)[1]
         model = mapped(known, key, slug, slug.lower())
         effort = r.get("reasoning_effort")
-        if not re.fullmatch(r"[a-z]+", effort or ""):  # some models take a number instead of a level
+        if not (isinstance(effort, str) and re.fullmatch(r"[a-z]+", effort)):  # some models take a number instead of a level
             effort = None
         if not model:
             unmapped.append(f"{board}: {key}")
@@ -597,14 +597,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="report differences without writing files")
     parser.add_argument("--date", default=(datetime.now(timezone.utc) + timedelta(hours=8)).date().isoformat())
-    parser.add_argument("--only", metavar="BOARD", help="refresh one source, e.g. terminal-bench41")
+    sources = {"aa": refresh_aa, "terminal-bench41": refresh_terminal_bench,
+               "code-arena": lambda d: refresh_arena(d, "arena_code"),
+               "agent-arena": lambda d: refresh_arena(d, "arena_agent_mode"),
+               "frontier-cs2": refresh_frontier_cs, "vibe-code-bench": refresh_vibe_code_bench}
+    parser.add_argument("--only", choices=sources, help="refresh one source")
     args = parser.parse_args()
     day, failed, written = args.date, False, []
-    for slug, refresh in (("aa", refresh_aa), ("terminal-bench41", refresh_terminal_bench),
-                          ("code-arena", lambda d: refresh_arena(d, "arena_code")),
-                          ("agent-arena", lambda d: refresh_arena(d, "arena_agent_mode")),
-                          ("frontier-cs2", refresh_frontier_cs),
-                          ("vibe-code-bench", refresh_vibe_code_bench)):
+    for slug, refresh in sources.items():
         if args.only not in (None, slug):
             continue
         try:
