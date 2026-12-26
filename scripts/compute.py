@@ -27,6 +27,7 @@ BOARDS = (
     "aa_terminal_bench_4",
     "aa_coding_agent_index",
     "frontier_cs_2",
+    "vibe_code_bench",
 )
 SCORE_FILES = (
     "scores-2026-09.json",
@@ -90,6 +91,7 @@ SCORE_FILES = (
     "scores-aa-weekly-carry-2026-12-25.json",
     "scores-code-arena-weekly-2026-12-25.json",
     "scores-agent-arena-weekly-2026-12-25.json",
+    "scores-vibe-code-bench-round1-2026-12-26.json",
 )
 LIST_PRICE_FILES = (
     "list-prices-2026-09.json",

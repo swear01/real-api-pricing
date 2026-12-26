@@ -16,6 +16,7 @@ BOARDS = {
     'TB4终端榜': ('terminal-bench-4', 'Terminal-Bench 4.1'),
     'TB4·AA榜': ('aa-terminal-bench-4', 'Terminal-Bench 4.1 (AA)'),
     'FrontierCS2榜': ('frontier-cs-2', 'FrontierCS 2'),
+    'VibeCode榜': ('vibe-code-bench', 'Vibe Code Bench'),
 }
 OVERVIEWS = [
     ('monthly-allowance-overview-fee-0-30-usd', 'Monthly allowance · $0–30 / 月额度 · $0–30'),

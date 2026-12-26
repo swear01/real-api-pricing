@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import html as htmllib
 import json
 import math
 import re
@@ -476,6 +477,67 @@ def refresh_frontier_cs(day: str):
     return (board,), archive, unmapped, name
 
 
+# ---- Vals AI Vibe Code Bench ------------------------------------------------
+
+VALS_URL = "https://www.vals.ai/benchmarks/vibe-code-bench"
+VALS_VERSION = "1.1.1"
+VALS_NOTE = ("Vals AI Vibe Code Bench: accuracy on building web apps from scratch with the OpenHands harness. "
+             "The interval is one standard error either side.")
+
+
+def astro(value):
+    """Astro props wrap every value as [0, value] or [1, [items]]."""
+    if isinstance(value, list) and len(value) == 2 and value[0] in (0, 1):
+        if value[0] == 1:
+            return [astro(v) for v in value[1]]
+        value = value[1]
+    return {k: astro(v) for k, v in value.items()} if isinstance(value, dict) else value
+
+
+def refresh_vibe_code_bench(day: str):
+    board = "vibe_code_bench"
+    page = get(VALS_URL)
+    views = [astro(json.loads(htmllib.unescape(m[1])))["benchmarkView"]
+             for m in re.finditer(r'<astro-island[^>]*? props="([^"]*)"', page)
+             if "cost_per_test" in m[1] and "reasoning_effort" in m[1]]
+    if not views:
+        raise SourceChanged("no benchmark rows with reasoning effort")
+    meta, rows = views[0]["metadata"], views[0]["tasks"]["overall"]
+    if meta["version"] != VALS_VERSION:
+        raise SourceChanged(f"Vibe Code Bench is now version {meta['version']}")
+    known = labels((board,), "entryId")
+    scores, unmapped = [], []
+    for rank, (key, r) in enumerate(sorted(rows.items(), key=lambda kv: -kv[1]["accuracy"]), 1):
+        slug = key.split("/", 1)[1]
+        model = mapped(known, key, slug, slug.lower())
+        effort = r.get("reasoning_effort")
+        if not re.fullmatch(r"[a-z]+", effort or ""):  # some models take a number instead of a level
+            effort = None
+        if not model:
+            unmapped.append(f"{board}: {key}")
+            continue
+        tokens = r.get("token_totals") or {}
+        scores.append({"boardId": board, "model": model,
+                       "variantLabel": f"{r['harness']} - {slug}" + (f" ({effort})" if effort else ""),
+                       "score": r["accuracy"], "secondary": {
+            "configurationRank": rank, "agentHarness": r["harness"], "reasoningEffort": effort,
+            "ciMinus": r["stderr"], "ciPlus": r["stderr"], "intervalKind": "standard error",
+            "meanCostUsdPerTask": r["cost_per_test"], "nTasks": r.get("token_tasks_measured"),
+            "inputTokens": tokens.get("input_tokens"), "outputTokens": tokens.get("output_tokens"),
+            "reasoningTokens": tokens.get("reasoning_tokens"), "cacheReadTokens": tokens.get("cache_read_tokens"),
+            "cacheWriteTokens": tokens.get("cache_write_tokens"), "latencySec": r.get("latency"),
+            "provider": r.get("provider"), "entryId": key},
+            "source": VALS_URL, "checkedAt": day, "note": VALS_NOTE})
+    archive = {
+        "collectedAt": day,
+        "collectionMethod": f"scripts/refresh_leaderboards.py read the benchmark view embedded in {VALS_URL} on {day}.",
+        "boards": [{"boardId": board, "name": "Vibe Code Bench", "metric": "Accuracy %", "url": VALS_URL,
+                    "snapshotDate": meta["updated"],
+                    "note": f"Vals AI Vibe Code Bench v{VALS_VERSION}, {len(rows)} models, updated {meta['updated']}."}],
+        "scores": scores, "unmappedPublicRows": unmapped}
+    return (board,), archive, unmapped, "none"
+
+
 # ---- Compare, write, register -------------------------------------------------
 
 PUBLISHED = ("model", "score", "score_low", "score_high", "score_is_estimated", "score_is_self_reported", "agent_harness",
@@ -535,12 +597,16 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="report differences without writing files")
     parser.add_argument("--date", default=(datetime.now(timezone.utc) + timedelta(hours=8)).date().isoformat())
+    parser.add_argument("--only", metavar="BOARD", help="refresh one source, e.g. terminal-bench41")
     args = parser.parse_args()
     day, failed, written = args.date, False, []
     for slug, refresh in (("aa", refresh_aa), ("terminal-bench41", refresh_terminal_bench),
                           ("code-arena", lambda d: refresh_arena(d, "arena_code")),
                           ("agent-arena", lambda d: refresh_arena(d, "arena_agent_mode")),
-                          ("frontier-cs2", refresh_frontier_cs)):
+                          ("frontier-cs2", refresh_frontier_cs),
+                          ("vibe-code-bench", refresh_vibe_code_bench)):
+        if args.only not in (None, slug):
+            continue
         try:
             boards, archive, unmapped, previous = refresh(day)
         except Exception as error:  # one broken source must not stop the others

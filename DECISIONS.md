@@ -3,6 +3,15 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-26 · 新增 Vals AI 的 Vibe Code Bench
+
+- **新增 `vibe_code_bench`（`scores-vibe-code-bench-round1-2026-12-26.json`，v1.1.1，榜单更新于 2026-12-22）**：从零搭建网页应用的正确率，全部用 OpenHands 框架，公开 64 个模型，对应到本项目 49 条。榜上附每题成本与 token 总量，因此按每题花费显示。
+- **不收 Vals Index**：混合金融、法律、税务与编程，只覆盖约一半现役模型。
+- **区间**：榜单给的是标准误，存档的 `ciMinus` / `ciPlus` 为正负一个标准误，不是 95% 区间。
+- **型号对应**：新增别名写在 `config/leaderboard-aliases.json`。`mistral-large-4-oss` 按标价重算与榜单成本一致，视为 Mistral Large 4；`ergo-1.0-2026-12-11` 是另一个日期版本，不并入 Ergo 1.0。
+- **旁证**：用本项目标价乘榜单 token，MiniMax M4、Kimi K3.1 Pro、Inkling 2 Small 等多数模型与榜单成本相差不到 1%。GLM-5.4 榜单成本低于现行标价（7.30 对 12.50 美元），按规则改用重算值。
+- **授权**：Vals 网站允许抓取，但没有写明资料能否转载，因此只收分数、成本与用量，并注明来源与链接。
+
 ## 2026-12-26 · 有每题成本的榜改用「每题花费」，不再显示 token 单价
 
 - **适用范围**：AA Intelligence、AA Coding Agent、Terminal-Bench 4.1 官方榜、FrontierCS 2（平均成本）与 Agent Arena（中位数）。这些榜的图与数据表按每题花费排序、画图、算前沿；Code Arena、AA Omniscience、AA 自测 Terminal-Bench 没有公布成本，仍用 $/MTok。「真实单价」与「月额度」两页不属于任何榜，维持不变。README 静态图也暂不改。

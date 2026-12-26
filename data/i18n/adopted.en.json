@@ -2277,6 +2277,10 @@
     {
       "zh": "沿用同一评测版本的较早快照：榜单页已不再列出该模型。",
       "en": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
+    },
+    {
+      "zh": "Vals AI Vibe Code Bench：以 OpenHands 框架从零搭建网页应用的正确率。区间为正负一个标准误。",
+      "en": "Vals AI Vibe Code Bench: accuracy on building web apps from scratch with the OpenHands harness. The interval is one standard error either side."
     }
   ]
 }

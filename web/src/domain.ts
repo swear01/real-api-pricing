@@ -1077,6 +1077,7 @@ const METRIC_ZH: Record<string, string> = {
   "Coding Agent Index": "程式設計 Agent 指數",
   "Average task score": "平均任務分",
   "Pass@1 %": "Pass@1 %",
+  "Accuracy %": "正確率 %",
 };
 const EFFORT: Record<string, [string, string]> = {
   none: ["None", "無推理"],

@@ -105,7 +105,7 @@ fee-band 与额外 min/max-fee 条件同时给出时取交集。all 不解除额
 - `--config best|all`：best 选择最高匹配配置，按网站原始映射顺序处理并列，并附加 best_tie_count；all 展开全部配置。显式指定 config 需要 --board。
 - `--min-score <number>`：包含边界，排除无分点，需要 --board。
 - `--scored-only`：排除无分点，需要 --board。
-- `--frontier`：筛选集中真实单价更低、分数更高的非支配点，需要 --board；至少一项严格更好才算支配，同价同分保留；在 limit 之前计算。
+- `--frontier`：筛选集中真实单价更低、分数更高的非支配点，需要 --board；至少一项严格更好才算支配，同价同分保留；在 limit 之前计算。榜单有公布每题成本时，价格改用该榜的每题花费（USD/task），没有成本的行不参与前沿。
 - `--sort price|fee|allowance|score|model|plan[:asc|desc]`：默认 price:asc；不写方向时默认为 asc；score 排序需要 --board。null 始终最后，同值按 point ID、configuration ID 排序。
 
 --config all 时行标识为 point_id + configuration_id；无匹配配置时仍保留一条 benchmark=null 的价格行。只有 min-score/scored-only/frontier 才排除这类行。
@@ -128,7 +128,7 @@ list 支持 --search 和 --limit；search 在资源标识和显示名上整段�
 
 ## 5. 表格与详情输出
 
-价格记录的默认表格固定包含：Model、Company、Channel、Plan、USD/MTok、Monthly tokens、Monthly fee USD、Billing、Confidence、Point ID。price/allowance 另有 Rank，两者统一列序，通过 View 和排序说明明确主要排名指标。cli-table3 配合 string-width 和 wrap-ansi 按字符显示宽度计算列宽与换行，保留中文等文本的完整内容；重定向时使用固定宽度。表格太宽时将完整 Point ID 放到同一记录的续行，其他独立列仍保留，不截断 ID。
+价格记录的默认表格固定包含：Model、Company、Channel、Plan、USD/MTok、Monthly tokens、Monthly fee USD、Billing、Confidence、Point ID。table 视图指定有每题成本的榜单时，USD/MTok 列改为 USD/task，默认排序与 --sort price 也按每题花费；缺成本的行仍显示 token 单价并注明 /MTok，不计额度的模型显示 ≈$0。--min-price / --max-price 始终按 USD/MTok 筛选。price/allowance 另有 Rank，两者统一列序，通过 View 和排序说明明确主要排名指标。cli-table3 配合 string-width 和 wrap-ansi 按字符显示宽度计算列宽与换行，保留中文等文本的完整内容；重定向时使用固定宽度。表格太宽时将完整 Point ID 放到同一记录的续行，其他独立列仍保留，不截断 ID。
 
 表格显示复用网站英文格式：price、allowance、query 的真实单价和月费使用 price；show、compare 核心表的真实单价使用 priceExact（最多 6 位有效数字）。月费保留美元符号，例如 $200、$0.7376；CNY 套餐在同一格换行附加原币价，例如 $39 与下一行 ¥199。额度使用 allowance 的 B（十亿 token）。API、不计额度点或未知值没有月额度分母时统一显示 —，无数值月费也显示 —；不将空值替换为 N/A 或 Unknown。不计额度促销说明放在该记录的续行，月费仍按采用值显示。
 

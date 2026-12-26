@@ -22,6 +22,7 @@ BOARDS = {
     "terminal_bench_4": ("TB4终端榜", "Terminal-Bench 4.1"),
     "aa_terminal_bench_4": ("TB4·AA榜", "TB4.1 (AA)"),
     "frontier_cs_2": ("FrontierCS2榜", "FrontierCS 2"),
+    "vibe_code_bench": ("VibeCode榜", "Vibe Code Bench"),
     "deepswe_1_1": ("DeepSWE榜", "DeepSWE v1.1"),
 }
 # 色值与 id 前缀统一来自 config/channel-colors.json；此处只定图例顺序。
