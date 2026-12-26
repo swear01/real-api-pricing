@@ -789,7 +789,18 @@ export function restore(
 /** The Artificial Analysis run of Terminal-Bench was a board of its own until 2026-12-26. */
 const renamedBoard = (board: string | null) => (board === "aa_terminal_bench_4" ? "terminal_bench_4" : board);
 /** Display names that were renamed after links were shared (xAI → SpaceXAI; Cursor joined SpaceXAI in 2026-08). */
-const RENAMED = new Map([...RENAMED_PLANS, ["xAI", "SpaceXAI"], ["Cursor", "SpaceXAI"]]);
+const RENAMED = new Map([
+  ...RENAMED_PLANS,
+  ["xAI", "SpaceXAI"],
+  ["Cursor", "SpaceXAI"],
+  // Agent setups got one spelling across boards on 2026-12-26 (HARNESS_NAMES in benchmark_configs.py).
+  ["mini-swe-agent", "mini-SWE-agent"],
+  ["Mini-SWE-agent", "mini-SWE-agent"],
+  ["Codex CLI", "Codex"],
+  ["Antigravity CLI", "Antigravity"],
+  ["Kimi Code CLI", "Kimi Code"],
+  ["Opencode", "OpenCode"],
+]);
 /** Only names that are gone: "Cursor" is still the maker of Composer. */
 const renameEntity = (v: string, known: string[]) => (known.includes(v) ? v : (RENAMED.get(v) ?? v));
 /** The original "#s=<json>" share format; kept so old links still resolve. */

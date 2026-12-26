@@ -88,6 +88,8 @@ export interface Configuration {
     name: string;
     variant: string;
     score: number;
+    score_low: number | null;
+    score_high: number | null;
     api_cost_usd_per_task: number | null;
     url: string;
     archive: string;

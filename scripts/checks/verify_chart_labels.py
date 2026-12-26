@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from plot_quotas import chart_variant
+from plot_quotas import chart_variant, localise_variant
 
 for harness in ("DeepSeek Harness Minimal", "mini-SWE"):
     variant = f"{harness} - DeepSeek V4.1 Flash (max) [vendor self-report]"
@@ -17,6 +17,7 @@ for harness in ("DeepSeek Harness Minimal", "mini-SWE"):
 
 short = "Codex - GPT-6 Astra (max)"
 assert chart_variant({"board_variant": short}, "en") == short
+assert localise_variant("Average of a 1.0, b 2.0", "zh") == "平均：a 1.0、b 2.0"
 assert chart_variant({"board_variant": "Average of a 1.0, b 2.0", "board_label": short}, "en") == short
 assert chart_variant({"board_variant": short}, "zh") == short
 long = "A long benchmark configuration with enough words to exceed the chart label width"

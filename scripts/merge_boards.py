@@ -3,7 +3,9 @@
 tbench.ai, Artificial Analysis and Vals AI run the same 66 tasks. A row of the merged board is one
 model at one reasoning effort: its score and its API cost are plain averages in which every source
 counts once. Averaging, instead of taking the best run, keeps models that were tested more often
-from gaining an advantage. The source rows stay in the archives and under "sources".
+from gaining an advantage. The source rows stay in the archives and, shortened, under "sources".
+So do their score intervals: Artificial Analysis publishes none and the others define theirs
+differently, so an average has no interval of its own.
 """
 from __future__ import annotations
 
@@ -98,6 +100,7 @@ def _merge(board: str, model: str, effort: str | None, rows: list[dict]) -> dict
         "checked_at": max(r["checked_at"] for r in rows),
         "raw_record": {"variantLabel": variant, "note": NOTE},
         "sources": [dict(name=SOURCE_NAMES[r["board"]], variant=r["variant"], score=r["score"],
+                         score_low=r["score_low"], score_high=r["score_high"],
                          agent_harness=r["agent_harness"], reasoning_effort=r["reasoning_effort"],
                          api_cost_usd_per_task=r["api_cost_usd_per_task"], api_cost_basis=r["api_cost_basis"],
                          url=r["source"], archive=r["archive"], configuration_id=r["configuration_id"]) for r in rows],

@@ -1769,7 +1769,12 @@ function Details({
                               <a href={safeUrl(s.url)} target="_blank" rel="noreferrer">{s.name}</a>
                               <small>{s.variant}</small>
                             </th>
-                            <td className="numeric">{scoreText(s.score, lang)}</td>
+                            <td className="numeric">
+                              {scoreText(s.score, lang)}
+                              {s.score_low !== null && s.score_high !== null && (
+                                <small>{`${scoreText(s.score_low, lang)} – ${scoreText(s.score_high, lang)}`}</small>
+                              )}
+                            </td>
                             <td className="numeric">
                               {s.api_cost_usd_per_task === null ? "—" : price(s.api_cost_usd_per_task)}
                             </td>

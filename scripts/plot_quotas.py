@@ -304,7 +304,10 @@ def localise_variant(variant: str, language: str) -> str:
     # Static charts are published per language, so the provenance marker has to follow
     # the chart's language; otherwise a Chinese chart carries an English tag. Wording
     # matches plot_svg.py so the pareto and frontier families agree.
-    return variant.replace(SELF_REPORT_MARKER, SELF_REPORT_MARKER_ZH) if language == "zh" else variant
+    if language != "zh":
+        return variant
+    variant = variant.replace(SELF_REPORT_MARKER, SELF_REPORT_MARKER_ZH)
+    return re.sub("^Average of ", "平均：", variant).replace(", ", "、") if variant.startswith("Average of ") else variant
 
 
 def chart_variant(row: dict, language: str) -> str:

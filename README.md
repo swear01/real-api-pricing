@@ -103,7 +103,7 @@ Agent Arena Overall (snapshot 2026-12-22). Uses the Agent Arena Index adopted on
 
 ![Terminal-Bench 4.1](charts/en/pareto/pareto-terminal-bench-4.svg)
 
-The 66 Terminal-Bench 4.1 tasks, as run by three sources: the official [tbench.ai](https://www.tbench.ai/leaderboard) leaderboard, [Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) and [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1) (snapshot 2026-12-26). When several sources ran the same model at the same reasoning effort, its score and cost per task are averages in which each source counts once, which leaves <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> rows. The sources use different agent harnesses; every original row is kept in the configuration archive.
+The 66 Terminal-Bench 4.1 tasks, as run by three sources: the official [tbench.ai](https://www.tbench.ai/leaderboard) leaderboard, [Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) and [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1) (snapshot 2026-12-26). When several sources ran the same model at the same reasoning effort, its score and cost per task are averages in which each source counts once, which leaves <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> rows. The sources use different agent harnesses; the original rows are kept in `data/research/`.
 
 ### Vibe Code Bench
 

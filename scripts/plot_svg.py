@@ -741,13 +741,17 @@ def draw(board, meta, points, tier, language="zh"):
         "OpenDesign Harness reference; product/quota alignment unverified, not channel measurements."
         if board == "open_design_arena" else
         "Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements."
-        if board in ("aa_coding_agent_index", "terminal_bench_4", "deepswe_1_1") else
+        if board in ("aa_coding_agent_index", "deepswe_1_1") else
+        "Average of every source that ran the model at the effort shown. Product/quota alignment unverified, not channel measurements."
+        if board in MERGED else
         "Claude Max / Ultra: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model."
     ) if language == "en" else (
         "OpenDesign Harness 配置参考；产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
         if board == "open_design_arena" else
         "最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
-        if board in ("aa_coding_agent_index", "terminal_bench_4", "deepswe_1_1") else
+        if board in ("aa_coding_agent_index", "deepswe_1_1") else
+        "同一模型、同一effort取各来源平均。产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
+        if board in MERGED else
         "Claude Max / Ultra：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。"
     ))
     promo = ("≈$0 = SWE-2: unmetered in Devin Desktop/CLI on Pro/Max/Teams (docs still say Nov 30)" +

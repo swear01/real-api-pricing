@@ -95,7 +95,7 @@ Agent Arena Overall（快照 2026-12-22）。自 2026-11-18 起官方改用 Agen
 
 ![Terminal-Bench 4.1](charts/zh/pareto/帕累托_TB4终端榜.svg)
 
-同样 66 道 Terminal-Bench 4.1 题，合并三个来源：官方榜 [tbench.ai](https://www.tbench.ai/leaderboard)、[Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) 与 [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1)（快照 2026-12-26）。同一模型、同一推理强度有多个来源时，分数与每题成本取平均，每个来源只计一次，合并后共 <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> 条。各来源使用的 Agent 框架不同，原始记录全部保留在配置存档中。
+同样 66 道 Terminal-Bench 4.1 题，合并三个来源：官方榜 [tbench.ai](https://www.tbench.ai/leaderboard)、[Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) 与 [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1)（快照 2026-12-26）。同一模型、同一推理强度有多个来源时，分数与每题成本取平均，每个来源只计一次，合并后共 <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> 条。各来源使用的 Agent 框架不同，原始记录保留在 `data/research/`。
 
 ### Vibe Code Bench
 

@@ -64,6 +64,7 @@ for c in merged:
     by_source = {}
     for s in c["sources"]:
         assert feeding[s["configuration_id"]]["model"] == c["model"] and feeding[s["configuration_id"]]["score"] == s["score"]
+        assert all(feeding[s["configuration_id"]][k] == s[k] for k in ("score_low", "score_high"))
         by_source.setdefault(s["name"], []).append(s)
     for field, value in (("score", c["score"]), ("api_cost_usd_per_task", c["api_cost_usd_per_task"])):
         means = [sum(v) / len(v) for v in ([s[field] for s in rows if s[field] is not None] for rows in by_source.values()) if v]
