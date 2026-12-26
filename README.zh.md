@@ -55,7 +55,7 @@ node cli/dist/main.js allowance --company Anthropic --fee-band 0-30
 
 [SVG](charts/zh/pareto/帕累托_AA智力榜.svg) · [PNG](charts/zh/pareto/帕累托_AA智力榜.png) · [English SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [English PNG](charts/en/pareto/pareto-aa-intelligence.png) · 图见页首
 
-Artificial Analysis Intelligence Index v5.1（快照 2026-12-26）。新旧版本（如 v5.1 与旧 v5.0.2、v4.3）的分数不能直接比：换版后分数变低，不代表模型变差了。标 [AA estimate] 的是 AA 自己的估计值。
+Artificial Analysis Intelligence Index v5.1（快照 <!-- stat:snapshot_aa_intelligence_index -->2026-12-26<!-- /stat -->）。新旧版本（如 v5.1 与旧 v5.0.2、v4.3）的分数不能直接比：换版后分数变低，不代表模型变差了。标 [AA estimate] 的是 AA 自己的估计值。
 
 ### AA 全知榜（世界知识）
 
@@ -63,7 +63,7 @@ Artificial Analysis Intelligence Index v5.1（快照 2026-12-26）。新旧版�
 
 ![AA 全知榜](charts/zh/pareto/帕累托_AA全知榜.svg)
 
-Artificial Analysis 知识与幻觉基准 AA-Omniscience v1.1（快照 2026-12-26）。采用主榜核心指标 Net Score（-100～100；0 表示答对与答错持平，负值表示幻觉多于答对），准确率与非幻觉率保留在配置存档中。
+Artificial Analysis 知识与幻觉基准 AA-Omniscience v1.1（快照 <!-- stat:snapshot_aa_omniscience -->2026-12-26<!-- /stat -->）。采用主榜核心指标 Net Score（-100～100；0 表示答对与答错持平，负值表示幻觉多于答对），准确率与非幻觉率保留在配置存档中。
 
 ### AA 编程 Agent 榜
 
@@ -71,7 +71,7 @@ Artificial Analysis 知识与幻觉基准 AA-Omniscience v1.1（快照 2026-12-2
 
 ![AA 编程 Agent 榜](charts/zh/pareto/帕累托_AA编程Agent榜.svg)
 
-Coding Agent Index v2.1（快照 2026-12-26）。每个分数对应一组测过的 harness × 模型 × effort。effort 调高不改变每 token 单价，但可能让每个任务多用 token。
+Coding Agent Index v2.1（快照 <!-- stat:snapshot_aa_coding_agent_index -->2026-12-26<!-- /stat -->）。每个分数对应一组测过的 harness × 模型 × effort。effort 调高不改变每 token 单价，但可能让每个任务多用 token。
 
 ### Code Arena
 
@@ -79,7 +79,7 @@ Coding Agent Index v2.1（快照 2026-12-26）。每个分数对应一组测过�
 
 ![Code Arena](charts/zh/pareto/帕累托_CodeArena榜.svg)
 
-取 WebDev Overall 的 Arena Score（快照 2026-12-21），衡量的是做网页应用，不代表通用编程能力。
+取 WebDev Overall 的 Arena Score（快照 <!-- stat:snapshot_arena_code -->2026-12-23<!-- /stat -->），衡量的是做网页应用，不代表通用编程能力。
 
 ### Agent Arena
 
@@ -87,7 +87,7 @@ Coding Agent Index v2.1（快照 2026-12-26）。每个分数对应一组测过�
 
 ![Agent Arena](charts/zh/pareto/帕累托_AgentArena榜.svg)
 
-Agent Arena Overall（快照 2026-12-22）。自 2026-11-18 起官方改用 Agent Arena Index，与旧版 Net Improvement % 不可直接比较。
+Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!-- /stat -->）。自 2026-11-18 起官方改用 Agent Arena Index，与旧版 Net Improvement % 不可直接比较。
 
 ### Terminal-Bench 4.1
 
@@ -95,7 +95,7 @@ Agent Arena Overall（快照 2026-12-22）。自 2026-11-18 起官方改用 Agen
 
 ![Terminal-Bench 4.1](charts/zh/pareto/帕累托_TB4终端榜.svg)
 
-同样 66 道 Terminal-Bench 4.1 题，合并三个来源：官方榜 [tbench.ai](https://www.tbench.ai/leaderboard)、[Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) 与 [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1)（快照 2026-12-26）。同一模型、同一推理强度有多个来源时，分数与每题成本取平均，每个来源只计一次，合并后共 <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> 条。各来源使用的 Agent 框架不同，原始记录保留在 `data/research/`。
+同样 66 道 Terminal-Bench 4.1 题，合并三个来源：官方榜 [tbench.ai](https://www.tbench.ai/leaderboard)、[Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) 与 [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1)（快照 <!-- stat:snapshot_terminal_bench_4 -->2026-12-26<!-- /stat -->）。同一模型、同一推理强度有多个来源时，分数与每题成本取平均，每个来源只计一次，合并后共 <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> 条。各来源使用的 Agent 框架不同，原始记录保留在 `data/research/`。
 
 ### Vibe Code Bench
 
@@ -103,7 +103,7 @@ Agent Arena Overall（快照 2026-12-22）。自 2026-11-18 起官方改用 Agen
 
 ![Vibe Code Bench](charts/zh/pareto/帕累托_VibeCode榜.svg)
 
-[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench) 的从零搭建网页应用评测（v1.1.1，快照 2026-12-22），收录的 <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> 个配置全部使用 OpenHands 框架。
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench) 的从零搭建网页应用评测（v1.1.1，快照 <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->），收录的 <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> 个配置全部使用 OpenHands 框架。
 
 ## 全部套餐的单价与月额度
 

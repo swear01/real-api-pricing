@@ -63,7 +63,7 @@ Each leaderboard gets its own chart, with its own scores and snapshot date. A mo
 
 [SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [PNG](charts/en/pareto/pareto-aa-intelligence.png) · [中文 SVG](charts/zh/pareto/帕累托_AA智力榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_AA智力榜.png) · chart shown at the top
 
-Artificial Analysis Intelligence Index v5.1 (snapshot 2026-12-26). Scores are not comparable with earlier index versions (such as v5.0.2 or v4.3): a lower number after the version change does not mean a model got worse. Rows marked [AA estimate] are Artificial Analysis's own estimates.
+Artificial Analysis Intelligence Index v5.1 (snapshot <!-- stat:snapshot_aa_intelligence_index -->2026-12-26<!-- /stat -->). Scores are not comparable with earlier index versions (such as v5.0.2 or v4.3): a lower number after the version change does not mean a model got worse. Rows marked [AA estimate] are Artificial Analysis's own estimates.
 
 ### AA-Omniscience v1.1
 
@@ -71,7 +71,7 @@ Artificial Analysis Intelligence Index v5.1 (snapshot 2026-12-26). Scores are no
 
 ![AA-Omniscience v1.1](charts/en/pareto/pareto-aa-omniscience.svg)
 
-Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot 2026-12-26). Uses the headline Net Score (-100 to 100, where 0 means equal correct and wrong answers and negative scores mean more hallucinations than correct answers); accuracy and non-hallucination rates are preserved in the configuration archive.
+Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot <!-- stat:snapshot_aa_omniscience -->2026-12-26<!-- /stat -->). Uses the headline Net Score (-100 to 100, where 0 means equal correct and wrong answers and negative scores mean more hallucinations than correct answers); accuracy and non-hallucination rates are preserved in the configuration archive.
 
 ### AA Coding Agent
 
@@ -79,7 +79,7 @@ Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot 2026-12
 
 ![AA Coding Agent](charts/en/pareto/pareto-aa-coding-agent.svg)
 
-Coding Agent Index v2.1 (snapshot 2026-12-26). Each score belongs to a tested harness × model × effort configuration. Higher effort doesn't change the price per token, but it can change how many tokens a task uses.
+Coding Agent Index v2.1 (snapshot <!-- stat:snapshot_aa_coding_agent_index -->2026-12-26<!-- /stat -->). Each score belongs to a tested harness × model × effort configuration. Higher effort doesn't change the price per token, but it can change how many tokens a task uses.
 
 ### Code Arena
 
@@ -87,7 +87,7 @@ Coding Agent Index v2.1 (snapshot 2026-12-26). Each score belongs to a tested ha
 
 ![Code Arena](charts/en/pareto/pareto-code-arena.svg)
 
-The WebDev Overall Arena Score (snapshot 2026-12-21). It measures web-app building, not general coding ability.
+The WebDev Overall Arena Score (snapshot <!-- stat:snapshot_arena_code -->2026-12-23<!-- /stat -->). It measures web-app building, not general coding ability.
 
 ### Agent Arena
 
@@ -95,7 +95,7 @@ The WebDev Overall Arena Score (snapshot 2026-12-21). It measures web-app buildi
 
 ![Agent Arena](charts/en/pareto/pareto-agent-arena.svg)
 
-Agent Arena Overall (snapshot 2026-12-22). Uses the Agent Arena Index adopted on 2026-11-18 (not comparable with the retired Net Improvement % scale).
+Agent Arena Overall (snapshot <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!-- /stat -->). Uses the Agent Arena Index adopted on 2026-11-18 (not comparable with the retired Net Improvement % scale).
 
 ### Terminal-Bench 4.1
 
@@ -103,7 +103,7 @@ Agent Arena Overall (snapshot 2026-12-22). Uses the Agent Arena Index adopted on
 
 ![Terminal-Bench 4.1](charts/en/pareto/pareto-terminal-bench-4.svg)
 
-The 66 Terminal-Bench 4.1 tasks, as run by three sources: the official [tbench.ai](https://www.tbench.ai/leaderboard) leaderboard, [Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) and [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1) (snapshot 2026-12-26). When several sources ran the same model at the same reasoning effort, its score and cost per task are averages in which each source counts once, which leaves <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> rows. The sources use different agent harnesses; the original rows are kept in `data/research/`.
+The 66 Terminal-Bench 4.1 tasks, as run by three sources: the official [tbench.ai](https://www.tbench.ai/leaderboard) leaderboard, [Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) and [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1) (snapshot <!-- stat:snapshot_terminal_bench_4 -->2026-12-26<!-- /stat -->). When several sources ran the same model at the same reasoning effort, its score and cost per task are averages in which each source counts once, which leaves <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> rows. The sources use different agent harnesses; the original rows are kept in `data/research/`.
 
 ### Vibe Code Bench
 
@@ -111,7 +111,7 @@ The 66 Terminal-Bench 4.1 tasks, as run by three sources: the official [tbench.a
 
 ![Vibe Code Bench](charts/en/pareto/pareto-vibe-code-bench.svg)
 
-[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot 2026-12-22). All <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> archived configurations run on the OpenHands harness.
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->). All <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> archived configurations run on the OpenHands harness.
 
 ## Real price and monthly allowance, all plans
 
