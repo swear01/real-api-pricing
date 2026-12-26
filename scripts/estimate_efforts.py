@@ -6,8 +6,9 @@ these models at two to five efforts, but on part of the tasks and with the older
 Score: logit(estimate) = logit(board score) + slope * (logit(study score) - logit(study score at the
 board's effort)). The slope comes from the models that both leaderboards list and says how a
 difference in v1.1 carries over to v1.1.1. Cost: the board's cost times the study's cost ratio.
-The interval is one standard error either side, like the board's own: the sampling errors of both
-study scores plus the scatter of the models around the fit.
+The interval is one standard error either side, like the board's own: the sampling errors of the
+board score and both study scores, plus the scatter of the models around the fit. They are added as if
+independent; the board and the study may share runs, so the interval is rather too wide than too narrow.
 
 The study fits one version of the board; a snapshot of another version gets no estimates.
 An estimate never replaces a published effort, and never counts as a model's best score or as part
@@ -24,7 +25,7 @@ from cost_per_task import sig
 
 STUDY_FILE = "vals-effort-study-vibe-code-bench-2026-12-27.json"
 STUDY = Path(__file__).resolve().parents[1] / "data" / "research" / STUDY_FILE
-NOTE = ("Estimate, not a leaderboard result. Vals AI publishes one effort for this model; the others are scaled from its "
+NOTE = ("Estimate, not a leaderboard result. Vals AI does not list this effort for the model; it is scaled from its "
         "reasoning-effort study, which used the older v1.1 grading and part of the tasks. The interval is one standard "
         "error either side.")
 
@@ -37,8 +38,9 @@ def expit(x: float) -> float:
     return 100 / (1 + math.exp(-x))
 
 
-def logit_error(record: dict) -> float:
-    return record["standardError"] * 100 / (record["score"] * (100 - record["score"]))
+def logit_error(score: float, error: float) -> float:
+    """A standard error in points, on the logit scale."""
+    return error * 100 / (score * (100 - score))
 
 
 def fit(pairs: list[dict]) -> tuple[float, float]:
@@ -72,7 +74,8 @@ def estimate_efforts(configs: list[dict], boards_meta: dict[str, dict]) -> list[
             if (anchor["model"], effort) in taken:
                 continue
             center = logit(anchor["score"]) + slope * (logit(r["score"]) - logit(base["score"]))
-            error = math.hypot(slope * logit_error(r), slope * logit_error(base), scatter)
+            error = math.hypot(logit_error(anchor["score"], anchor["score_high"] - anchor["score"]), scatter,
+                               *(slope * logit_error(s["score"], s["standardError"]) for s in (r, base)))
             ratio = r["meanCostUsdPerTask"] / base["meanCostUsdPerTask"]
             label = f"{anchor['agent_harness']} - {entry.split('/', 1)[1]} ({effort})"
             identity = json.dumps([board, anchor["model"], entry, effort, "estimate"])
