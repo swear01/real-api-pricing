@@ -3,6 +3,15 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-26 · 有每题成本的榜改用「每题花费」，不再显示 token 单价
+
+- **适用范围**：AA Intelligence、AA Coding Agent、Terminal-Bench 4.1 官方榜、FrontierCS 2（平均成本）与 Agent Arena（中位数）。这些榜的图与数据表按每题花费排序、画图、算前沿；Code Arena、AA Omniscience、AA 自测 Terminal-Bench 没有公布成本，仍用 $/MTok。「真实单价」与「月额度」两页不属于任何榜，维持不变。README 静态图也暂不改。
+- **公式**：方案每题花费 = 该榜的每题 API 成本 ×（方案真实单价 ÷ API 标价）。单价比两边用同一负载（标准 / Anthropic / Gemini 等）；`measured` 行没有已知负载，按标准档比较。每个榜只用自己的成本配自己的分数，不跨榜换算。
+- **成本过期**：Terminal-Bench 官方榜有 token 分项，按现行标价重算后高出 5% 以上时改用重算值（导入价已结束，如 Gemini Carbon 4.12→8.23 美元）；低于榜单时保留原值，因为差额来自长上下文加价（如 Haiku 5.5、Grok 4.7）。其他榜没有分项，沿用榜单数字，可能仍含当时的优惠价。
+- **Haiku 5.5**：Claude 订阅与官方 API 的单价按 90/10 分段混合，比较时标价也用同一混合价；其他渠道按 ≤100K 档。
+- **补标价（`list-prices-dec2026-round5-2026-12-26.json`）**：GLM-5.4、Kimi K3.1 Pro、MiniMax M4 / M3.1 Flash、GPT-6 Luna、Gemini 3.8 Flash、Mistral Large 4、Ergo 1.0、Inkling 2 Small、Qwen3.8 27B。Kimi 官网价格表读不到，取 OpenRouter 上 Moonshot 的 $2/$10，缓存 $0.20 取自 OpenCode Go 与 GOAT。Gemini 3.8 Flash 用 2027-01-01 起的常设价，不采年底前半价。
+- **仍算不出**：Inkling、Nemotron 3 Ultra、Mistral Medium 3.5 没有可靠标价；FrontierCS 2 未公布 MiniMax M4 与 Step 5 的成本。这些方案不画在图上，图下注明数量，数据表改列 token 单价。
+
 ## 2026-12-26 · 显示名改用常用简称，Gemini 去掉「4」
 
 - **Gemini**：Google 官方定价页与模型页现写 Gemini Carbon / Neon / Helium / Hydrogen，不再带「4」；Argon 已不在页面上，按同一写法处理。只改显示名与按量方案名，模型 id（`gemini-4-*`）不变，旧链接自动对应。

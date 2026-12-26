@@ -133,4 +133,26 @@ assert next(c for c in configs if c["board"] == "aa_coding_agent_index" and c["m
 assert next(c for c in configs if c["board"] == "aa_intelligence_index" and c["model"] == "qwen4-max")["reasoning_effort"] is None
 assert next(c for c in configs if c["board"] == "aa_coding_agent_index" and c["model"] == "qwen3.8-max")["reasoning_effort"] is None
 assert next(c for c in configs if c["board"] == "frontier_cs_2" and c["model"] == "qwen4-max")["reasoning_effort"] is None
+# Cost per task: an official API pays the board's API cost, and a point's row repeats its best configuration.
+boards = read("derived/points.json")["boards"]
+for board, meta in boards.items():
+    kind = meta["cost_per_task"]
+    assert (kind is not None) == any(c["api_cost_usd_per_task"] is not None for c in configs if c["board"] == board)
+    for c in (c for c in configs if c["board"] == board and c["api_cost_usd_per_task"] is not None):
+        shown = c[f"{kind}_cost_usd_per_task"]
+        assert shown is not None, f"{board} mixes mean and median costs: {c['variant']}"
+        assert c["api_cost_usd_per_task"] > shown * 1.04 if c["api_cost_basis"] == "current_list_price" else abs(c["api_cost_usd_per_task"] / shown - 1) < 1e-4
+links_by_key = {(x["point_id"], x["configuration_id"]): x for x in links}
+for p in points:
+    official = p["billing"] == "metered" and not p["id"].startswith(("deepseek_v41_flash_offpeak", "deepseek_v41_flash_1214_offpeak"))
+    for board in BOARDS:
+        cost, api = p[board + "__plan_cost_usd_per_task"], p[board + "__api_cost_usd_per_task"]
+        if p[board + "__score"] is not None:
+            assert links_by_key[(p["id"], p[board + "__configuration_id"])]["plan_cost_usd_per_task"] == cost
+        if p["unmetered"]:
+            assert cost in (0, None)
+        elif cost is not None:
+            assert cost > 0
+            if official:
+                assert abs(cost / api - 1) < 0.005, (p["id"], board, cost, api)
 print(f"PASS: {len(configs)} configurations preserved, {len(links)} explicit mappings, exact modes, source CIs/costs and price inputs verified")

@@ -13,6 +13,9 @@ import {
   number,
   scoreText,
   price,
+  priceName,
+  rowFor,
+  unitSuffix,
   unmeteredNote,
 } from "./domain";
 
@@ -29,6 +32,7 @@ function itemLetter(index: number) {
 export default memo(function SelectionCompareBar({
   points,
   rows,
+  pointRows,
   picked,
   view,
   lang,
@@ -41,6 +45,8 @@ export default memo(function SelectionCompareBar({
 }: {
   points: Point[];
   rows: Row[];
+  /** Every point priced for the current board, for picks the filters hide. */
+  pointRows: Map<string, Row>;
   picked: string[];
   view: View;
   lang: Lang;
@@ -95,11 +101,16 @@ export default memo(function SelectionCompareBar({
     });
     return raw.map((p, i) => ({
       p,
-      row: rowById.get(p.id) ?? { key: p.id, point: p, mapping: null, score: null },
+      row: rowById.get(p.id) ?? pointRows.get(p.id) ?? rowFor(p, null, "mtok"),
       fill: fills[i],
       letter: itemLetter(i),
     }));
-  }, [picked, byId, rowById, dark]);
+  }, [picked, byId, rowById, pointRows, dark]);
+  // One unit for the whole comparison: per task only when every item has that cost.
+  const unit = items.every((x) => x.row.unit === "task" && x.row.price !== null) ? "task" : "mtok";
+  const priceOf = (x: { p: Point; row: Row }) => (unit === "task" ? x.row.price! : x.p.real_usd_per_mtok);
+  const name = priceName(unit, lang);
+  const suffix = unitSuffix(unit, lang);
 
   if (!items.length) return null;
 
@@ -241,7 +252,7 @@ export default memo(function SelectionCompareBar({
                 <strong>{p.model_display}</strong>
                 <small>
                   {displayPlan(p.plan, lang)} · {price(p.price_usd)}
-                  {zh ? "/月" : "/mo"} · {price(p.real_usd_per_mtok)}/M tokens
+                  {zh ? "/月" : "/mo"} · {price(priceOf({ p, row }))}{suffix}
                 </small>
               </span>
               <span className="inline-cmp-stat">
@@ -256,12 +267,10 @@ export default memo(function SelectionCompareBar({
   };
 
   const renderPriceComparison = () => {
-    const priced = items.filter((x) => x.p.real_usd_per_mtok > 0);
-    const maxPrice = priced.length ? Math.max(...priced.map((x) => x.p.real_usd_per_mtok)) : 1;
-    const minPrice = priced.length ? Math.min(...priced.map((x) => x.p.real_usd_per_mtok)) : 0;
-    const sorted = [...items].sort(
-      (a, b) => a.p.real_usd_per_mtok - b.p.real_usd_per_mtok,
-    );
+    const priced = items.map(priceOf).filter((v) => v > 0);
+    const maxPrice = priced.length ? Math.max(...priced) : 1;
+    const minPrice = priced.length ? Math.min(...priced) : 0;
+    const sorted = [...items].sort((a, b) => priceOf(a) - priceOf(b));
 
     return (
       <div className="dock-body">
@@ -269,25 +278,25 @@ export default memo(function SelectionCompareBar({
           <span>
             {priced.length >= 2 && maxPrice > minPrice ? (
               <>
-                {zh ? "最低真實單價 " : "Lowest real price "}
-                <strong>{price(minPrice)}</strong>
+                {zh ? `最低${name} ` : `Lowest ${name.toLowerCase()} `}
+                <strong>{price(minPrice)}{suffix}</strong>
                 {" · "}
                 {zh
                   ? `最高為最低的 ${number(maxPrice / minPrice, lang, 2)}×`
                   : `highest is ${number(maxPrice / minPrice, lang, 2)}× cheapest`}
               </>
             ) : zh ? (
-              "按真實單價由低到高排列"
+              `按${name}由低到高排列`
             ) : (
-              "Ordered by real unit price, cheapest first"
+              `Ordered by ${name.toLowerCase()}, cheapest first`
             )}
           </span>
         </div>
         <div className="inline-cmp-bars">
           {sorted.map(({ p, row, fill }) => {
-            const val = p.real_usd_per_mtok;
+            const val = priceOf({ p, row });
             const widthPct = val > 0 && maxPrice > 0 ? Math.max(3, (val / maxPrice) * 100) : 0;
-            const isCheapest = val === sorted[0].p.real_usd_per_mtok;
+            const isCheapest = val === priceOf(sorted[0]);
             const diffText = isUnmetered(p)
               ? unmeteredNote(p, lang)
               : isCheapest
@@ -336,7 +345,7 @@ export default memo(function SelectionCompareBar({
   };
 
   const renderMatrixComparison = () => {
-    const priced = items.map((x) => x.p.real_usd_per_mtok).filter((v) => v >= 0);
+    const priced = items.map(priceOf);
     const bestPrice = priced.length ? Math.min(...priced) : null;
     const allowances = items.map((x) => x.p.monthly_yi).filter((v): v is number => v !== null);
     const bestAllowance = allowances.length ? Math.max(...allowances) : null;
@@ -351,7 +360,7 @@ export default memo(function SelectionCompareBar({
           <thead>
             <tr>
               <th scope="col">{zh ? "模型 · 方案" : "Model · plan"}</th>
-              <th scope="col">{zh ? "真實單價" : "Real price"}</th>
+              <th scope="col">{name}</th>
               <th scope="col" className="cmp-fee">{zh ? "月費" : "Monthly fee"}</th>
               <th scope="col">{zh ? "月額度" : "Monthly allowance"}</th>
               <th scope="col">{zh ? "分數" : "Score"}</th>
@@ -370,7 +379,7 @@ export default memo(function SelectionCompareBar({
                     </small>
                   </button>
                 </th>
-                <td className={best(p.real_usd_per_mtok === bestPrice)}>{price(p.real_usd_per_mtok)}</td>
+                <td className={best(priceOf({ p, row }) === bestPrice)}>{price(priceOf({ p, row }))}</td>
                 <td className="cmp-fee">
                   {p.billing === "metered" ? (zh ? "計量" : "Metered") : price(p.price_usd)}
                 </td>
@@ -445,7 +454,7 @@ export default memo(function SelectionCompareBar({
                 aria-pressed={activeMode === "price"}
                 onClick={() => setMode("price")}
               >
-                {zh ? "真實單價" : "Real price"}
+                {name}
               </button>
               {allowanceItems.length >= 2 && (
                 <button

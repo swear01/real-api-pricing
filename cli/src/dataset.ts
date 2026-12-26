@@ -82,6 +82,8 @@ const configurationSchema = z.object({
   mean_cost_usd_per_task: nullableNumber.optional(),
   median_cost_per_task_usd: nullableNumber.optional(),
   median_cost_usd_per_task: nullableNumber.optional(),
+  api_cost_usd_per_task: nullableNumber.optional(),
+  api_cost_basis: z.enum(["reported", "current_list_price"]).nullable().optional(),
 }).passthrough();
 
 // Packed mappings inherit benchmark fields from configurations. Older external
@@ -93,6 +95,7 @@ const mappingSchema = configurationSchema.omit({ model: true }).partial().extend
   mapping_confidence: z.enum(["high", "medium", "low"]),
   mapping_note: z.string(),
   quota_effort_matched: z.boolean().nullable(),
+  plan_cost_usd_per_task: nullableNumber.optional(),
 }).passthrough();
 
 const mixFraction = finite.min(0).max(1);
@@ -122,6 +125,7 @@ const snapshotSchema = z.object({
     metric: nonempty,
     url: z.url(),
     snapshot: date,
+    cost_per_task: z.enum(["mean", "median"]).nullable().optional(),
   }).passthrough()),
   conventions: z.object({
     usdPerCny: finite.positive(),

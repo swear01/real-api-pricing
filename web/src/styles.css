@@ -944,6 +944,11 @@ input[type="search"]::-webkit-search-cancel-button {
   color: var(--faint);
   font-size: 11.5px;
 }
+.chart-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
 .frontier-table {
   width: 100%;
   margin: 8px 0 4px;

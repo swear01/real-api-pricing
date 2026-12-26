@@ -276,3 +276,23 @@ test("copy creates an isolated unsaved provider with a new identity and date", a
   assert.equal(JSON.stringify(provider), before);
   assert.deepEqual(parseCustomProviders(exportCustomProviders([second])), [second]);
 });
+test("a relay restates the copied cost per task at its own price", () => {
+  const list = { cached: 1, input: 1, output: 1, currency: "USD" };
+  const base = {
+    ...site,
+    points: site.points.map((p) => ({ ...p, list_price: list })),
+    configurations: site.configurations.map((c) => ({ ...c, api_cost_usd_per_task: 4 })),
+    mappings: site.mappings.map((m) => ({ ...m, plan_cost_usd_per_task: 0.1 })),
+  };
+  const relay = {
+    ...provider, id: "half", name: "Half",
+    models: [{ ...provider.models[0], model: site.points[0].model, currency: "USD" as const, cached: 0.5, input: 0.5, output: 0.5 }],
+  };
+  const costs = (d: SiteData) =>
+    mergeCustomProviders(d, [relay]).mappings
+      .filter((m) => m.point_id.startsWith("custom::half")).map((m) => m.plan_cost_usd_per_task);
+  assert.ok(costs(base).length);
+  assert.ok(costs(base).every((v) => v === 2));
+  // Without a list price there is nothing to compare with.
+  assert.ok(costs({ ...base, points: site.points.map((p) => ({ ...p, list_price: null })) }).every((v) => v === null));
+});

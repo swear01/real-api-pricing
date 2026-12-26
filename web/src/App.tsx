@@ -84,6 +84,11 @@ import {
   effortLabel,
   firstUrl,
   mappingNoteLabel,
+  number,
+  priceUnit,
+  rowFor,
+  rowPrice,
+  unitSuffix,
 } from "./domain";
 
 const REPO = "https://github.com/swear01/real-api-pricing";
@@ -269,7 +274,14 @@ const TableRowItem = memo(function TableRowItem({
         </span>
       </td>
       <td className="numeric real-price">
-        {price(p.real_usd_per_mtok)}
+        {row.price === null ? (
+          <>
+            {price(p.real_usd_per_mtok)}
+            <small>/M tokens</small>
+          </>
+        ) : (
+          price(row.price)
+        )}
       </td>
       <td className="numeric">
         {p.billing === "metered" ? "—" : price(p.price_usd)}
@@ -499,6 +511,19 @@ function Explorer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeData, indexedMappings, view, selected,
       selectedModels, vendors, channels, plans, billing, confidence, feeBand, showSuperseded],
+  );
+  const unit = priceUnit(data, state);
+  // Every point with its best score, for prices shown outside the filtered rows.
+  const pointRows = useMemo(
+    () =>
+      new Map(
+        activeData.points.map((p) => {
+          const ms = indexedMappings.get(p.id) ?? [];
+          const best = ms.length ? ms.reduce((a, b) => (a.score >= b.score ? a : b)) : null;
+          return [p.id, rowFor(p, best, unit)];
+        }),
+      ),
+    [activeData, indexedMappings, unit],
   );
   const shown = useMemo(
     () => tableRows(rows, state),
@@ -920,6 +945,7 @@ function Explorer({
                   <FloatingWorkbench
                     baseData={data}
                     activeData={activeData}
+                    pointRows={pointRows}
                     state={state}
                     theme={theme}
                     opts={opts}
@@ -1191,7 +1217,7 @@ function Explorer({
                             <th className="row-number">#</th>
                             {sortHead("model", "Model", "模型")}
                             {sortHead("plan", "Plan", "方案")}
-                            {sortHead("price", "$/M tokens", "$/M tokens", true)}
+                            {sortHead("price", `$${unitSuffix(unit, "en")}`, `$${unitSuffix(unit, "zh")}`, true)}
                             {sortHead("fee", "Monthly fee", "月費", true)}
                             {sortHead("allowance", "Tokens / month", "token / 月", true)}
                             {sortHead("score", "Score", "分數", true)}
@@ -1249,6 +1275,7 @@ function Explorer({
               <SelectionCompareBar
                 points={activeData.points}
                 rows={rows}
+                pointRows={pointRows}
                 picked={state.picked}
                 view={state.view}
                 lang={state.lang}
@@ -1415,7 +1442,7 @@ function Explorer({
                                         {displayPlan(p.plan, state.lang)}
                                       </span>
                                       <small>
-                                        {price(p.real_usd_per_mtok)}/M tokens
+                                        {rowPrice(pointRows.get(p.id)!, state.lang)}
                                       </small>
                                     </label>
                                   ))}
@@ -1640,6 +1667,9 @@ function Details({
         const scale = cacheScaleFactor(basePoint, data.conventions, cacheRate);
         const adjustable = isCacheAdjustable(basePoint);
         const inCompare = pickedSet.has(p.id);
+        const priced = rows.find((r) => r.point.id === p.id && r.unit === "task" && r.price !== null);
+        const perTask = priced !== undefined;
+        const cost = priced?.price ?? null;
         return (
         <article key={p.id}>
           <div className="detail-title">
@@ -1660,7 +1690,7 @@ function Details({
             <i className="vendor-dot" style={{ background: color(p) }} />
             {[displayPlan(p.plan, lang), accessLine(p), dataDateLine(p, lang)].filter(Boolean).join(" · ")}
           </p>
-          {cacheRate !== null && (
+          {cacheRate !== null && !perTask && (
             <p className={adjustable ? "detail-cache-note is-adjusted" : "detail-cache-note"}>
               {adjustable && scale !== null
                 ? t(
@@ -1675,8 +1705,12 @@ function Details({
           )}
           <div className="detail-metrics">
             <div>
-              <small>{t("Real price ($/M tokens)", "真實單價（$/M tokens）")}</small>
-              <strong>{price(p.real_usd_per_mtok)}</strong>
+              <small>
+                {perTask
+                  ? t("Real cost per task", "每題花費")
+                  : t("Real price ($/M tokens)", "真實單價（$/M tokens）")}
+              </small>
+              <strong>{price(perTask ? cost : p.real_usd_per_mtok)}</strong>
             </div>
             {p.billing !== "metered" && (
               <>
@@ -1786,10 +1820,30 @@ function Details({
                         : { high: "High", medium: "Medium", low: "Low" })[m.mapping_confidence] ??
                         m.mapping_confidence}
                     </dd>
-                    {(m.mean_cost_usd_per_task ?? m.median_cost_usd_per_task) != null && (
+                    {m.api_cost_usd_per_task != null && (
                       <>
-                        <dt>{t("API cost per test task", "每個測試任務的 API 成本")}</dt>
-                        <dd>{price((m.mean_cost_usd_per_task ?? m.median_cost_usd_per_task)!)}</dd>
+                        <dt>{t("API cost per task", "每題 API 成本")}</dt>
+                        <dd>
+                          {price(m.api_cost_usd_per_task)}
+                          {data.boards[m.board]?.cost_per_task === "median" && t(" · median", " · 中位數")}
+                          {m.api_cost_basis === "current_list_price" &&
+                            t(
+                              ` · at today's list price; the board shows ${price(m.mean_cost_usd_per_task ?? null)}`,
+                              ` · 按現行標價重算，榜單為 ${price(m.mean_cost_usd_per_task ?? null)}`,
+                            )}
+                        </dd>
+                      </>
+                    )}
+                    {m.api_cost_usd_per_task != null && m.plan_cost_usd_per_task != null && (
+                      <>
+                        <dt>{t("On this plan", "用此方案")}</dt>
+                        <dd>
+                          {price(m.plan_cost_usd_per_task)}
+                          {t(
+                            ` · ${number((100 * m.plan_cost_usd_per_task) / m.api_cost_usd_per_task, lang, 1)}% of the API cost`,
+                            ` · API 成本的 ${number((100 * m.plan_cost_usd_per_task) / m.api_cost_usd_per_task, lang, 1)}%`,
+                          )}
+                        </dd>
                       </>
                     )}
                   </dl>

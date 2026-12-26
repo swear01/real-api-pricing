@@ -7,11 +7,14 @@ export default memo(function CacheRateSlider({
   onChange,
   conventions,
   lang,
+  perTask,
 }: {
   cacheRate: number | null;
   onChange: (next: number | null) => void;
   conventions: SiteData["conventions"];
   lang: Lang;
+  /** The board prices tasks from its own token counts, which this setting does not change. */
+  perTask: boolean;
 }) {
   const zh = lang === "zh";
   // The local draft moves the thumb at once; the chart follows once per frame.
@@ -72,6 +75,7 @@ export default memo(function CacheRateSlider({
           : zh
             ? "所有能換算的方案都改用這個命中率。"
             : "Every plan that can be converted now uses this rate."}
+        {perTask && (zh ? "每題花費用榜單實測的 token，不受影響。" : " Cost per task uses the board's own token counts and does not change.")}
       </p>
     </div>
   );

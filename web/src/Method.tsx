@@ -19,6 +19,10 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
     ...(helium ? [["Gemini Helium", t("Gemini Helium in Google plans", "Google 方案中的 Gemini Helium"), helium.cache, helium.input, helium.output] as [string, string, number, number, number]] : []),
     [t("Low cache", "低快取"), t("Plans measured with few cache hits", "實測快取命中偏低的方案"), c.lowCacheTokenMix.cache, c.lowCacheTokenMix.input, c.lowCacheTokenMix.output],
   ];
+  const costBoards = Object.values(data.boards)
+    .filter((b) => b.cost_per_task)
+    .map((b) => (b.cost_per_task === "median" ? `${b.name}${t(" (median)", "（中位數）")}` : b.name))
+    .join(t(", ", "、"));
   const confidence: [string, string][] = [
     [t("High", "高"), t("Read back from the vendor's usage panel, measured until the limit was hit, or an official token table", "由廠商用量面板反推、實測到用滿，或官方 token 表")],
     [t("Medium", "中"), t("Usage logs plus a reported allowance, or an official multiplier applied to a high-confidence plan", "用量紀錄加上回報的額度，或以高可信度方案乘上官方倍率")],
@@ -41,6 +45,30 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
           "。這是把整月額度全部用在這個模型的結果。",
         )}
       </p>}
+
+      <h2>{t("Cost per task", "每題花費")}</h2>
+      <p>
+        {t(
+          "Models use very different numbers of tokens for the same task. On boards that publish what each test task costs through the API, the chart and the table therefore show the cost per task instead of the price per token:",
+          "同一道題，不同模型用掉的 token 差很多。因此榜單有公布每題 API 成本時，圖表和資料表改用每題花費，不顯示 token 單價：",
+        )}
+      </p>
+      <p className="method-formula">
+        {t(
+          "Cost per task = the board's API cost per task × (the plan's real price ÷ the API list price)",
+          "每題花費 ＝ 榜單的每題 API 成本 ×（方案真實單價 ÷ API 標價）",
+        )}
+      </p>
+      <p>
+        {t(
+          `Boards with costs: ${costBoards}. Costs from different boards cannot be compared, because the tasks differ. Failed tasks count too, and most models ran at their highest reasoning effort, so everyday tasks usually cost less.`,
+          `有成本的榜單：${costBoards}。各榜題目不同，花費不能跨榜比較。沒解出的題目也計入，而且模型大多開最高思考強度，日常使用通常更便宜。`,
+        )}{" "}
+        {t(
+          "Where a board publishes token counts and an introductory price has since ended, the cost is restated at today's list price.",
+          "榜單有公布 token 數、而當時的優惠價已結束時，改按現行標價重算。",
+        )}
+      </p>
 
       <h2>{t("What counts as a token", "token 怎麼計")}</h2>
       <p>

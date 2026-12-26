@@ -17,7 +17,7 @@ import {
   MagnifyingGlass,
   X,
 } from "@phosphor-icons/react";
-import type { FilterKey, Lang, Point, SiteData, State } from "./types";
+import type { FilterKey, Lang, Point, Row, SiteData, State } from "./types";
 import ProviderLogo from "./ProviderLogo";
 import CacheRateSlider from "./CacheRateSlider";
 import { dotColors, FALLBACK_COLOR } from "./palette";
@@ -29,6 +29,8 @@ import {
   manufacturer,
   modelFamilyLabel,
   price,
+  priceUnit,
+  rowPrice,
 } from "./domain";
 
 type ActivePop = "models" | "plans" | "more" | null;
@@ -246,9 +248,13 @@ const ListOptionRow = memo(function ListOptionRow({
 
 const EXTRA_KEYS: FilterKey[] = ["billing", "confidence", "effort", "harness", "modes"];
 
+/** All of a model's plans share its board cost, so its rows are either all priced or all unpriced. */
+const cheapness = (r: Row) => r.price ?? r.point.real_usd_per_mtok;
+
 export default memo(function FloatingWorkbench({
   baseData,
   activeData,
+  pointRows,
   state,
   theme,
   opts,
@@ -261,6 +267,8 @@ export default memo(function FloatingWorkbench({
 }: {
   baseData: SiteData;
   activeData: SiteData;
+  /** Every point priced for the current board. */
+  pointRows: Map<string, Row>;
   state: State;
   theme: "light" | "dark";
   opts: Record<FilterKey, string[]>;
@@ -287,15 +295,13 @@ export default memo(function FloatingWorkbench({
   const moreBtnRef = useRef<HTMLButtonElement>(null);
 
   const cheapestByModel = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const p of activeData.points) {
-      const prev = map.get(p.model);
-      if (prev === undefined || p.real_usd_per_mtok < prev) {
-        map.set(p.model, p.real_usd_per_mtok);
-      }
+    const map = new Map<string, Row>();
+    for (const r of pointRows.values()) {
+      const prev = map.get(r.point.model);
+      if (!prev || cheapness(r) < cheapness(prev)) map.set(r.point.model, r);
     }
     return map;
-  }, [activeData.points]);
+  }, [pointRows]);
 
   // Catalogs stay strictly in deterministic order — never re-ordered on click!
   const modelCatalog = useMemo(() => {
@@ -800,7 +806,7 @@ export default memo(function FloatingWorkbench({
                 </div>
               ) : (
                 visibleModels.map((m) => {
-                  const cheapest = cheapestByModel.get(m.slug) ?? 0;
+                  const cheapest = cheapestByModel.get(m.slug);
                   return (
                     <ListOptionRow
                       key={m.slug}
@@ -808,7 +814,11 @@ export default memo(function FloatingWorkbench({
                       checked={selectedModelsSet.has(m.slug)}
                       title={m.name}
                       sub={`${m.maker} · ${m.planCount}${zh ? " 個方案" : " plans"}`}
-                      meta={cheapest === 0 ? (zh ? "免費" : "Free") : `${zh ? "最低 " : "from "}${price(cheapest)}`}
+                      meta={
+                        !cheapest || cheapness(cheapest) === 0
+                          ? zh ? "免費" : "Free"
+                          : `${zh ? "最低 " : "from "}${rowPrice(cheapest, state.lang)}`
+                      }
                       icon={<ProviderLogo provider={m.maker} size={20} />}
                       onlyLabel={zh ? "只看" : "Only"}
                       onToggle={toggleModel}
@@ -1142,6 +1152,7 @@ export default memo(function FloatingWorkbench({
           onChange={(cacheRate) => onPatch({ cacheRate })}
           conventions={activeData.conventions}
           lang={state.lang}
+          perTask={priceUnit(baseData, state) === "task"}
         />
 
         {EXTRA_KEYS.map((k) => (

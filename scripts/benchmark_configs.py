@@ -112,8 +112,9 @@ def mapping(record):
 
 def score_fields(record):
     keys = ("configuration_id", "variant", "score", "score_is_estimated", "score_is_self_reported", "agent_harness", "reasoning_effort", "service_mode",
-            "score_low", "score_high", "mean_cost_usd_per_task", "median_cost_usd_per_task", "source")
-    fields = {k: record[k] if record else None for k in keys}
+            "score_low", "score_high", "mean_cost_usd_per_task", "median_cost_usd_per_task",
+            "api_cost_usd_per_task", "api_cost_basis", "source")
+    fields = {k: record.get(k) if record else None for k in keys}
     fields.update(mapping(record) if record else {k: None for k in
                   ("mapping_kind", "mapping_confidence", "mapping_note", "quota_effort_matched")})
     return fields

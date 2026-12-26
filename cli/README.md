@@ -78,6 +78,12 @@ rap --help
 rap query --help
 ```
 
+On boards that publish an API cost per task (Terminal-Bench, AA Intelligence, AA
+Coding Agent, Agent Arena and FrontierCS), `query --board` shows, sorts and picks
+the frontier by the cost of one task on each plan instead of USD/MTok. JSON
+keeps both: `benchmark.plan_cost_usd_per_task` and `point.real_usd_per_mtok`. In
+CSV the cost per task is inside `benchmark_json`.
+
 Price ranks by USD/MTok ascending, including metered APIs and points without
 benchmark scores. Allowance ranks subscriptions with a known monthly token
 allowance descending. Fee bands are `[0,30]`, `(30,100]` and `(100,300]` USD;

@@ -155,11 +155,11 @@ function bestMapping(mappings: Mapping[]): Benchmark | null {
 
 /** Strict dominance preserves every configuration/point tied at the same price and score. */
 function frontierRows(rows: Row[]): Row[] {
-  const scored = rows.filter((row) => row.score !== null);
+  const scored = rows.filter((row) => row.score !== null && row.price !== null);
   return scored.filter((row) => !scored.some((other) =>
-    other.point.real_usd_per_mtok <= row.point.real_usd_per_mtok &&
+    other.price! <= row.price! &&
     other.score! >= row.score! &&
-    (other.point.real_usd_per_mtok < row.point.real_usd_per_mtok || other.score! > row.score!),
+    (other.price! < row.price! || other.score! > row.score!),
   ));
 }
 
@@ -228,7 +228,9 @@ export function executeQuery(ctx: DatasetContext, opts: QueryOptions): Result<Qu
     inRange(p.real_usd_per_mtok, opts.minPrice, opts.maxPrice) &&
     inRange(p.monthly_tokens, opts.minTokens, opts.maxTokens),
   );
-  let rows = tableRows(rowsFor({ ...data, points }, state), state).filter((row) =>
+  // Without --board the implicit board only decides the row order of ties, so prices stay per token.
+  const boards = opts.board ? data.boards : {};
+  let rows = tableRows(rowsFor({ ...data, points, boards }, state), state).filter((row) =>
     (!opts.scoredOnly || row.score !== null) &&
     (opts.minScore === undefined || (row.score !== null && row.score >= opts.minScore)),
   );

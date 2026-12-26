@@ -10,6 +10,7 @@ import csv
 import json
 from pathlib import Path
 from benchmark_configs import configuration, candidates, routed_board, score_fields
+from cost_per_task import api_cost, plan_price_ratio, sig
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, RESEARCH, OUT = ROOT / "data", ROOT / "data" / "research", ROOT / "derived"
@@ -104,6 +105,7 @@ LIST_PRICE_FILES = (
     "list-prices-dec2026-helium-2026-12-19.json",
     "list-prices-dec2026-round3-2026-12-24.json",
     "list-prices-dec2026-round4-2026-12-26.json",
+    "list-prices-dec2026-round5-2026-12-26.json",
 )
 
 
@@ -221,6 +223,12 @@ def load_list_prices() -> dict[str, dict]:
 
 def main() -> None:
     scores, list_prices = [s for s in load_scores() if s["board"] in BOARDS], load_list_prices()
+    for s in scores:
+        s["api_cost_usd_per_task"], s["api_cost_basis"] = api_cost(s, list_prices, CONVENTIONS["usdPerCny"])
+    # Which statistic a board publishes; boards without costs keep the price per token.
+    cost_kind = {b: next((kind for kind in ("mean", "median")
+                          if any(s["board"] == b and s[f"{kind}_cost_usd_per_task"] is not None for s in scores)), None)
+                 for b in BOARDS}
     boards_meta = {b["boardId"]: b for archive in score_archives() if not archive.get("supplement") for b in archive["boards"]}
     # supplement 档案可以声明新榜（如 aa_terminal_bench_4）的元数据；已存在榜仍以快照档为准。
     for archive in score_archives():
@@ -262,6 +270,12 @@ def main() -> None:
                 data_date_from=r.get("data_date_from") or None,
                 superseded_by=superseded_by(model),
             )
+            ratio = plan_price_ratio(r["plan_id"], model, p["workload"], real, lp, CONVENTIONS)
+
+            def plan_cost(config):
+                cost = config and config["api_cost_usd_per_task"]
+                return 0.0 if ratio == 0 else sig(cost * ratio) if cost and ratio else None
+
             for b in BOARDS:
                 options = candidates(r, scores, b)
                 # Explicit optional summary projection; full configuration rows are also published.
@@ -270,8 +284,10 @@ def main() -> None:
                 p[f"{b}__configuration_count"] = len(options)
                 for field, value in score_fields(selected).items():
                     p[f"{b}__{field}"] = value
+                p[f"{b}__plan_cost_usd_per_task"] = plan_cost(selected) if selected and cost_kind[b] else None
                 for option in options:
-                    configuration_points.append(dict(point_id=p["id"], board=b, **score_fields(option)))
+                    configuration_points.append(dict(point_id=p["id"], board=b, **score_fields(option),
+                                                     plan_cost_usd_per_task=plan_cost(option) if cost_kind[b] else None))
             points.append(p)
 
     adopted_models = {p["model"] for p in points}
@@ -293,7 +309,8 @@ def main() -> None:
         w.writerows(points)
     (OUT / "points.json").write_text(json.dumps(dict(
         generatedAt=CONVENTIONS["updatedAt"], mix={k: round(v, 4) for k, v in STANDARD_MIX.items() if isinstance(v, (int, float))},
-        boards={b: dict(name=boards_meta[b]["name"].replace("🏆 ", ""), metric=boards_meta[b]["metric"], url=boards_meta[b]["url"], snapshot=boards_meta[b]["snapshotDate"]) for b in BOARDS},
+        boards={b: dict(name=boards_meta[b]["name"].replace("🏆 ", ""), metric=boards_meta[b]["metric"], url=boards_meta[b]["url"], snapshot=boards_meta[b]["snapshotDate"],
+                       cost_per_task=cost_kind[b]) for b in BOARDS},
         points=points,
     ), ensure_ascii=False, indent=1), encoding="utf-8")
 

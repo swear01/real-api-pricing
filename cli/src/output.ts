@@ -134,21 +134,29 @@ function table(headers: string[], rows: Cell[][]): string {
 
 const confidenceLabel = (value: string) => ({ high: "High", medium: "Medium", low: "Low" })[value] ?? value;
 
-function coreCells(row: QueryRow, ranking: boolean, exactPrice = false): Cell[] {
+/** As on the website: unmetered models cost $0, and rows without a cost show their price per token. */
+function taskPrice({ point: p, benchmark }: QueryRow): string {
+  if (p.unmetered) return price(0);
+  const cost = benchmark?.plan_cost_usd_per_task;
+  return cost == null ? `${price(p.real_usd_per_mtok)}/MTok` : price(cost);
+}
+
+function coreCells(row: QueryRow, ranking: boolean, exactPrice = false, perTask = false): Cell[] {
   const p = row.point;
   const monthlyFee = p.billing === "metered" ? "—" : price(p.price_usd);
   const cells: Cell[] = [
     p.model_display, p.company_display, p.channel, p.plan_display,
-    (exactPrice ? priceExact : price)(p.real_usd_per_mtok), allowance(p, "en"),
+    perTask ? taskPrice(row) : (exactPrice ? priceExact : price)(p.real_usd_per_mtok), allowance(p, "en"),
     monthlyFee + (p.currency === "CNY" && p.original_price !== null ? `\n¥${p.original_price}` : ""),
     p.billing === "metered" ? "Metered API" : "Subscription", confidenceLabel(p.confidence), p.id,
   ];
   return ranking ? [row.rank, ...cells] : cells;
 }
 
-function coreTable(rows: QueryRow[], ranking = false, exactPrice = false): string {
-  const headers = ranking ? ["Rank", ...CORE_HEADERS] : CORE_HEADERS;
-  const cells = rows.map((row) => coreCells(row, ranking, exactPrice));
+function coreTable(rows: QueryRow[], ranking = false, exactPrice = false, perTask = false): string {
+  const core = perTask ? CORE_HEADERS.map((h) => h === "USD/MTok" ? "USD/task" : h) : CORE_HEADERS;
+  const headers = ranking ? ["Rank", ...core] : core;
+  const cells = rows.map((row) => coreCells(row, ranking, exactPrice, perTask));
   const naturalWidth = headers.reduce((sum, header, i) =>
     sum + cells.reduce((longest, row) => Math.max(longest, lineWidth(text(row[i], ""))), lineWidth(header)) + 3,
   1);
@@ -165,6 +173,11 @@ function coreTable(rows: QueryRow[], ranking = false, exactPrice = false): strin
   }
   return result.toString();
 }
+
+/** Table queries on a board that publishes costs are priced per task, as on the website. */
+const pricedPerTask = (result: Result, context?: DatasetContext): boolean =>
+  result.meta.view === "table" && result.meta.board !== null &&
+  Boolean(context?.data.boards[result.meta.board]?.cost_per_task);
 
 function workload(p: PublicPoint, context?: DatasetContext): string {
   if (context) return workloadLine(p, context.data.conventions, "en");
@@ -216,6 +229,8 @@ function benchmarkCells(b: Benchmark): [string, Cell][] {
     ["Benchmark checked at", b.checked_at],
     ["Mean cost USD/task", price(b.mean_cost_usd_per_task ?? null)],
     ["Median cost USD/task", price(b.median_cost_usd_per_task ?? b.median_cost_per_task_usd ?? null)],
+    ["API cost USD/task, adopted", price(b.api_cost_usd_per_task ?? null)],
+    ["Cost on this plan USD/task", price(b.plan_cost_usd_per_task ?? null)],
   ];
 }
 function boardSnapshot(b: Benchmark, result: Result, context?: DatasetContext): string {
@@ -366,7 +381,7 @@ function csvRows(result: Result): { columns: string[]; rows: RecordRow[] } {
 }
 type DisplayOptions = Pick<QueryOptions, "sort" | "feeBand" | "config">;
 
-function summary(result: Result, exportedRows?: number, options?: DisplayOptions): string {
+function summary(result: Result, exportedRows?: number, options?: DisplayOptions, context?: DatasetContext): string {
   const meta = result.meta;
   const lines: string[] = [];
   if (meta.command !== "info") {
@@ -390,6 +405,7 @@ function summary(result: Result, exportedRows?: number, options?: DisplayOptions
   } else if (meta.view === "table" && options) {
     const sort = options.sort.includes(":") ? options.sort : `${options.sort}:asc`;
     lines.push(`Order: ${sort}`);
+    if (pricedPerTask(result, context)) lines.push("Price: USD per benchmark task on each plan; --min-price and --max-price stay in USD/MTok.");
   }
   for (const warning of meta.warnings) {
     lines.push(warning.point_id ? `${warning.message} [${warning.point_id}]` : warning.message);
@@ -404,7 +420,7 @@ export function renderResult(result: Result, format: Format, context?: DatasetCo
     const { columns, rows } = csvRows(result);
     return {
       stdout: stringify(rows, { header: true, columns, cast: { boolean: (value) => String(value) } }),
-      stderr: summary(result, rows.length, options),
+      stderr: summary(result, rows.length, options, context),
     };
   }
   let stdout: string;
@@ -418,8 +434,9 @@ export function renderResult(result: Result, format: Format, context?: DatasetCo
   else if (result.meta.command === "show") stdout = showTable(result, context);
   else if (result.meta.command === "compare") stdout = compareTable(result, context);
   else {
-    stdout = coreTable(result.rows as QueryRow[], result.meta.view === "price" || result.meta.view === "allowance");
+    const rows = result.rows as QueryRow[];
+    stdout = coreTable(rows, result.meta.view === "price" || result.meta.view === "allowance", false, pricedPerTask(result, context));
     if (result.meta.view === "table" && result.meta.board) stdout += "\n\n" + queryBenchmarks(result.rows as QueryRow[]);
   }
-  return { stdout: stdout + "\n", stderr: summary(result, undefined, options) };
+  return { stdout: stdout + "\n", stderr: summary(result, undefined, options, context) };
 }
