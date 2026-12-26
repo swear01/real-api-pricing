@@ -78,7 +78,7 @@ Total: 7 | Returned: 3 | Truncated: true
 Order: USD/MTok ascending; ties by Point ID.
 ```
 
-price 始终一点一行，内部固定选最高匹配配置；`--sort`、`--min-score`、`--scored-only`、`--frontier` 和显式 `--config` 不适用于排名视图。直接传给 price 时 Commander 报未知参数；通过 query 的排名视图传入时会报告只适用于 table。
+price 始终一点一行，内部固定选最高匹配配置（已公布的分数优先于估算值）；`--sort`、`--min-score`、`--scored-only`、`--frontier` 和显式 `--config` 不适用于排名视图。直接传给 price 时 Commander 报未知参数；通过 query 的排名视图传入时会报告只适用于 table。
 
 按量 API 仍能在 price 中查询，它的月额度和月费为不适用：
 
@@ -378,7 +378,7 @@ Total: 5 | Returned: 3 | Truncated: true
 Order: score:desc
 ```
 
-`--config best` 默认选所筛配置中的最高分；`--frontier` 须指定 `--board`，在完整筛选结果上计算后才应用 limit。无分记录默认保留，只有 `--min-score`、`--scored-only` 或 `--frontier` 才排除它们。JSON/CSV 的字段结构、前沿与缺失值规则见设计规范。
+`--config best` 默认选所筛配置中的最高分，已公布的分数优先于估算值；`--frontier` 须指定 `--board`，在完整筛选结果上计算后才应用 limit。无分记录默认保留，只有 `--min-score`、`--scored-only` 或 `--frontier` 才排除它们。JSON/CSV 的字段结构、前沿与缺失值规则见设计规范。
 
 ## 6. `rap show`：单条记录与采用依据
 

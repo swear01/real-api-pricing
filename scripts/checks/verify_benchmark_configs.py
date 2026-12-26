@@ -130,6 +130,12 @@ assert all(p["mapping_note"] and p["mapping_confidence"] and p["quota_effort_mat
 study = json.loads(STUDY.read_text(encoding="utf-8"))
 vibe = {b["boardId"]: b for name in SCORE_FILES for b in read("data/research/" + name)["boards"]}
 assert estimates == estimate_efforts(configs, vibe)
+# A second published effort of a studied model removes that estimate and duplicates none; 0 and 100 are skipped.
+first = estimates[0]
+second = {**first, "estimated_from": None, "raw_record": by_id[first["estimated_from"]]["raw_record"]}
+again = [c["configuration_id"] for c in estimate_efforts([*configs, second], vibe)]
+assert sorted(again) == sorted(c["configuration_id"] for c in estimates[1:])
+assert not estimate_efforts([{**c, "score": 100.0} for c in configs], vibe)
 # Another version of the board gets no estimates.
 assert not estimate_efforts(configs, {study["boardId"]: {"note": "Vals AI Vibe Code Bench v1.2, 70 models"}})
 measured_efforts = {(c["board"], c["model"], c["reasoning_effort"]) for c in configs}

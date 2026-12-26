@@ -68,11 +68,12 @@ def estimate_efforts(configs: list[dict], boards_meta: dict[str, dict]) -> list[
     for anchor in published:
         entry = anchor["raw_record"].get("secondary", {}).get("entryId")
         base = records.get(entry, {}).get(anchor["reasoning_effort"])
-        if not base:
-            continue
+        if not base or not all(0 < x["score"] < 100 for x in (anchor, base)):
+            continue  # the logit has no value at 0 and 100
         for effort, r in records[entry].items():
-            if (anchor["model"], effort) in taken:
+            if (anchor["model"], effort) in taken or not 0 < r["score"] < 100:
                 continue
+            taken.add((anchor["model"], effort))
             center = logit(anchor["score"]) + slope * (logit(r["score"]) - logit(base["score"]))
             error = math.hypot(logit_error(anchor["score"], anchor["score_high"] - anchor["score"]), scatter,
                                *(slope * logit_error(s["score"], s["standardError"]) for s in (r, base)))

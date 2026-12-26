@@ -152,7 +152,7 @@ program.command("show <point-id>").description("Show price, allowance, evidence 
     await output(cmd, context => executeShow(context, id, cmd.opts().board));
   });
 program.command("compare <point-ids...>").description("Compare at least two distinct price points, in input order.")
-  .option("--board <id>", "Include this board's highest configuration per point")
+  .option("--board <id>", "Include this board's highest published configuration per point")
   .action(async (ids: string[], _options, cmd: Command) => {
     if (ids.length < 2) throw new CliError("compare requires at least two distinct point IDs.");
     await output(cmd, context => executeCompare(context, ids, cmd.opts().board));
