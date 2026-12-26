@@ -24,7 +24,7 @@ import { dotColors, FALLBACK_COLOR } from "./palette";
 import {
   colors,
   displayPlan,
-  formerPlan,
+  planSearchText,
   effortLabel,
   manufacturer,
   modelFamilyLabel,
@@ -353,7 +353,7 @@ export default memo(function FloatingWorkbench({
         fee: sample.price_usd,
         unmetered: Boolean(sample.unmetered),
         modelCount: ps.length,
-        search: `${disp} ${plan} ${formerPlan(plan)} ${sample.plan_en ?? ""} ${sample.channel} ${sample.local_price ?? ""}`.toLowerCase(),
+        search: `${disp} ${planSearchText(plan)} ${sample.plan_en ?? ""} ${sample.channel} ${sample.local_price ?? ""}`.toLowerCase(),
       };
       items.push(item);
       byPlanItem.set(plan, item);

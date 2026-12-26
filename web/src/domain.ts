@@ -16,6 +16,11 @@ export function matchesFeeBand(fee: number | null, id: string): boolean {
 export const COMPARE_MAX = 3;
 /** Plan names replaced in 2026-12; old links, searches and cached CLI data still use them. */
 const RENAMED_PLANS = new Map([
+  ["Gemini 4 Argon API", "Gemini Argon API"],
+  ["Gemini 4 Carbon API", "Gemini Carbon API"],
+  ["Gemini 4 Neon API", "Gemini Neon API"],
+  ["Gemini 4 Helium API", "Gemini Helium API"],
+  ["Gemini 4 Hydrogen API", "Gemini Hydrogen API"],
   ["ChatGPT Pro 10x", "ChatGPT Pro 100"],
   ["ChatGPT Pro 20x", "ChatGPT Pro 200"],
   ["Claude Max 5x (9/14+)", "Claude Max"],
@@ -36,11 +41,12 @@ const RENAMED_PLANS = new Map([
   ["Muse Code Maximum (Contributor)", "Muse Code Maximum Usage (Contributor)"],
 ]);
 const FORMER_PLANS = new Map([...RENAMED_PLANS].map(([old, now]) => [now, old]));
-/** The name a plan had before 2026-12, so that searching for it still works ("" if it never changed). */
-export function formerPlan(plan: string): string {
-  const old = RENAMED_PLANS.has(plan) ? plan : (FORMER_PLANS.get(plan) ?? "");
-  const zh = toTraditional(old);
-  return zh === old ? old : `${old} ${zh}`;
+/** The name a plan had before 2026-12 ("" if it never changed). */
+const formerPlan = (plan: string) => (RENAMED_PLANS.has(plan) ? plan : (FORMER_PLANS.get(plan) ?? ""));
+/** Everything a plan may be searched by besides its display name: full, traditional-character and former names. */
+export function planSearchText(plan: string): string {
+  const names = [plan, formerPlan(plan)].filter(Boolean);
+  return [...new Set([...names, ...names.map(toTraditional)])].join(" ");
 }
 /** Prefix of a comparison slot that has a plan but no model yet. */
 export const PLAN_SLOT = "plan:";
@@ -238,7 +244,7 @@ export function tableRows(rows: Row[], s: State): Row[] {
     .filter(
       (r) =>
         !q ||
-        `${r.point.label} ${r.point.model} ${displayPlan(r.point.plan, s.lang)} ${r.point.channel} ${r.mapping?.variant ?? ""} ${formerPlan(r.point.plan)}`
+        `${r.point.label} ${r.point.model} ${r.point.model.replaceAll("-", " ")} ${displayPlan(r.point.plan, s.lang)} ${r.point.channel} ${r.mapping?.variant ?? ""} ${planSearchText(r.point.plan)}`
           .toLocaleLowerCase()
           .includes(q),
     )
@@ -352,8 +358,7 @@ export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
     r.point.model,
     r.point.label,
     displayPlan(r.point.plan, lang),
-    r.point.plan,
-    formerPlan(r.point.plan),
+    planSearchText(r.point.plan),
     r.point.plan_en ?? "",
     r.point.channel,
     manufacturer(r.point.vendor),
@@ -485,8 +490,7 @@ export function searchCandidates(
       .toLocaleLowerCase();
   const planHay = (r: Row) =>
     [
-      r.point.plan,
-      formerPlan(r.point.plan),
+      planSearchText(r.point.plan),
       displayPlan(r.point.plan, lang),
       r.point.plan_en ?? "",
       r.point.channel,
@@ -1130,14 +1134,24 @@ const TRADITIONAL: Record<string, string> = {
   时: "時", 闲: "閒", 间: "間", 会: "會", 员: "員", 云: "雲", 炼: "煉",
 };
 const toTraditional = (s: string) => [...s].map((c) => TRADITIONAL[c] ?? c).join("");
+/** The name people use for a plan: details that other columns or the tier name already give are dropped. */
+function shortPlan(plan: string): string {
+  return plan
+    .replace(/^(GLM .*?)\((老客|新客) ¥\d+\)/, (_, name, gen) => `${name}${gen === "老客" ? "v2" : "v3"}`)
+    .replace(/ \(¥\d+\)/, "")
+    .replace(/ \(老客 ¥\d+\)/, " (老客)")
+    .replace(/^(Kimi [A-Z][a-z]+) \d+$/, "$1")
+    .replace(/^(Muse Code \w+) Usage\b/, "$1")
+    .replace(/^MiniMax M Plan (\w+) \(CN Annual\)$/, "MiniMax $1 (CN) 年付")
+    .replace(/^MiniMax M Plan /, "MiniMax ")
+    .replace(/^MiMo Token Plan /, "MiMo ")
+    .replace("夜间0.8×", "夜间");
+}
 export function displayPlan(plan: string, lang: string): string {
   plan = RENAMED_PLANS.get(plan) ?? plan;
-  if (plan.startsWith("GLM "))
-    plan = plan.replaceAll("老客", "v2").replaceAll("新客", "v3");
-  // Kimi's CN and global tiers are one point: Chinese keeps the CNY fee that tells
-  // the old and new tiers apart, English shows the international tier name.
-  if (lang !== "zh")
-    plan = plan.replace(/^(Kimi Andante) \d+$/, "$1 (CN)").replace(/^(Kimi [A-Z][a-z]+) \d+$/, "$1");
+  plan = shortPlan(plan);
+  if (lang === "zh") plan = plan.replace("阿里云百炼", "百炼").replace("火山方舟", "方舟").replace(/^(MiniMax (?:Go|Explore|Build|Scale)) \(CN\)/, "$1");
+  else plan = plan.replace(/^Kimi Andante$/, "Kimi Andante (CN)");
   // No longer sold; existing subscribers keep them (docs.grok.com, kimi.com and
   // platform.minimax.cn, 2026-12).
   if (/^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/.test(plan))
@@ -1145,8 +1159,8 @@ export function displayPlan(plan: string, lang: string): string {
   if (lang === "zh")
     return toTraditional(plan).replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
   const words: Record<string, string> = {
-    阿里云百炼: "Alibaba Cloud CN",
-    火山方舟: "Volcengine Ark",
+    阿里云百炼: "Alibaba CN",
+    火山方舟: "Volcengine",
     標準版: "Standard",
     高級版: "Premium",
     旗艦版: "Flagship",
@@ -1156,7 +1170,8 @@ export function displayPlan(plan: string, lang: string): string {
     中间值: "Midpoint",
     忙时: "Peak",
     " 日间": " (Day)",
-    " 夜间0.8×": " (Night 0.8x)",
+    " 夜间": " (Night)",
+    " (CN) 年付": " (CN, annual)",
     "促销至 ": "promo until ",
     "导入价至 ": "intro until ",
   };

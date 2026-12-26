@@ -55,7 +55,7 @@ import {
   dataDateLine,
   defaultState,
   displayPlan,
-  formerPlan,
+  planSearchText,
   filterKeys,
   groups,
   isCacheAdjustable,
@@ -1352,7 +1352,7 @@ function Explorer({
                 {models
                   .filter(([, points]) =>
                     points.some((p) =>
-                      `${p.model_display} ${p.channel} ${displayPlan(p.plan, state.lang)} ${formerPlan(p.plan)}`
+                      `${p.model_display} ${p.channel} ${displayPlan(p.plan, state.lang)} ${planSearchText(p.plan)}`
                         .toLowerCase()
                         .includes(modelSearch.toLowerCase()),
                     ),
