@@ -17,7 +17,7 @@ AI coding subscriptions sell a monthly fee, not a per-token price. This project 
 - The black line is the Pareto frontier: for every point on it, no other point is both cheaper and higher-scoring.
 - Subscription prices assume you use the whole allowance. Use half of it and your real price doubles.
 
-Snapshot: <!-- stat:snapshot -->2026-12-25<!-- /stat --> · <!-- stat:points_total -->585<!-- /stat --> plan × model points · [all charts, SVG / PNG, both languages](charts/README.md)
+Snapshot: <!-- stat:snapshot -->2026-12-26<!-- /stat --> · <!-- stat:points_total -->637<!-- /stat --> plan × model points · [all charts, SVG / PNG, both languages](charts/README.md)
 
 ## Query from the terminal
 
@@ -125,7 +125,7 @@ UC Berkeley BAIR's 48-task computer science R&D benchmark (snapshot 2026-12-20),
 
 ### Real price
 
-All <!-- stat:points_priced -->585<!-- /stat --> priced subscription and API points on one $/MTok scale.
+All <!-- stat:points_priced -->637<!-- /stat --> priced subscription and API points on one $/MTok scale.
 
 [SVG](charts/en/overview/real-price-overview.svg) · [PNG](charts/en/overview/real-price-overview.png) · [Table](charts/en/overview/real-price-overview-table.txt) · [中文 SVG](charts/zh/overview/单价总览.svg) · [中文 PNG](charts/zh/overview/单价总览.png) · [中文表](charts/zh/overview/单价总览表.txt)
 
@@ -133,7 +133,7 @@ All <!-- stat:points_priced -->585<!-- /stat --> priced subscription and API poi
 
 ### Monthly allowance
 
-The <!-- stat:points_allowance -->561<!-- /stat --> subscription points with a monthly allowance, split into three bands by monthly fee in USD. Each band is ranked on its own. The undivided chart and a hybrid-scale view are in the [chart index](charts/README.md).
+The <!-- stat:points_allowance -->610<!-- /stat --> subscription points with a monthly allowance, split into three bands by monthly fee in USD. Each band is ranked on its own. The undivided chart and a hybrid-scale view are in the [chart index](charts/README.md).
 
 **$0–30** · [SVG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg) · [PNG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png) · [Table](charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt) · [中文 SVG](charts/zh/overview/额度总览_月费0-30美元.svg) · [中文 PNG](charts/zh/overview/额度总览_月费0-30美元.png) · [中文表](charts/zh/overview/额度总览表_月费0-30美元.txt)
 
@@ -153,27 +153,27 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 
 | Points | Count |
 |---|---:|
-| All plan × model points | <!-- stat:points_total -->585<!-- /stat --> |
-| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->561<!-- /stat --> |
+| All plan × model points | <!-- stat:points_total -->637<!-- /stat --> |
+| Subscriptions with a monthly allowance | <!-- stat:points_allowance -->610<!-- /stat --> |
 | Free during a promotion (≈$0) | <!-- stat:points_unmetered -->0<!-- /stat --> |
-| Metered APIs at list price | <!-- stat:points_metered -->24<!-- /stat --> |
+| Metered APIs at list price | <!-- stat:points_metered -->27<!-- /stat --> |
 
 | Leaderboard | Scored points |
 |---|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->335<!-- /stat --> |
-| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->368<!-- /stat --> |
-| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->338<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->510<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->506<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->485<!-- /stat --> |
-| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->368<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->333<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->357<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->395<!-- /stat --> |
+| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->373<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->568<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->565<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->529<!-- /stat --> |
+| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->395<!-- /stat --> |
+| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->366<!-- /stat --> |
 
 The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->47<!-- /stat --> points), OpenCode Go (<!-- stat:plans_opencode_go -->54<!-- /stat -->), Factory Max (<!-- stat:plans_droid_max -->37<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->12<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->10<!-- /stat -->).
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->617<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->5911<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->620<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->6476<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
 
 ## Known limitations
 

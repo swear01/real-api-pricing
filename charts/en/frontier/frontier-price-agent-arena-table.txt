@@ -1,17 +1,19 @@
-Agent Arena · Overall (Ranking / Pareto) | Agent Arena Index | 2026-12-02
+Agent Arena · Overall (Ranking / Pareto) | Agent Arena Index | 2026-12-23
 Selected by price and score across all subscriptions/APIs (including unmetered ≈$0 promo points, as in the Pareto charts), not by allowance. Equivalent plans retained; unscored models excluded; uncertainty not modeled.
 Effective token price | Subscriptions and APIs compared
 Dollar/credit and API rates use 97% cache / 2.5% input / 0.5% output; direct total-token measurements are not normalized
-Allowances within a plan are not additive. Claude Max (9/14+): estimated permanent allowances from 2026-09-14, not current boosted limits. Source: adopted.csv.
+Allowances within a plan are not additive. Claude Max / Ultra: estimated permanent allowances from 2026-09-14, not current boosted limits. Source: adopted.csv.
 Color = plan/API provider; confidence [H] high / [M] medium / [L] low; numbers indicate row order, not model capability. Ties listed sequentially.
 † Kimi: CNY199 K3 uses a K3-256K-dominant / ~84% weekly sample ×5 = 1.451B; pure K2.7 uses 11.9M / 0.76% = 1.568B. Other tiers are scaled by official ratios. Same-name CN/global tiers are merged; fee and unit price use the international USD list ($19/$39/$99), ¥ is the domestic list price. OpenCode Go uses official dollar pools and rates under the standard workload. OpenDesign Go uses its official $60 monthly credit base (the card's $220/$55/$18 are the 0.27x equivalent caps), per-model multipliers and catalogue rates under the standard workload.
 FX: 1 USD = 6.7787 CNY (2026-09-04, CFETS central parity, via Xinhua); CNY monthly fees divided by this rate (merged same-name Kimi tiers use the international USD list instead).
 FX source: https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html
-No.  Plan                   Monthly fee  Served model         Monthly tokens (B)  USD/MTok  Confidence  Agent Arena Index  Score variant                       Harness  Reasoning effort  Mapping
----  ---------------------  -----------  -------------------  ------------------  --------  ----------  -----------------  ----------------------------------  -------  ----------------  -----------------------------
-1    Claude Max 5x (9/14+)  USD 100      Claude Haiku 5.5     358.049             0.00028   low         1098               Claude Haiku 5.5 (High)             —        high              agent_configuration_reference
-2    OpenCode Go            USD 10       DeepSeek V4.1 Flash  10.352              0.00097   medium      1104               DeepSeek-V4.1-Flash-20261017 (Max)  —        max               agent_configuration_reference
-3    Google AI Ultra 20x    USD 199.99   Gemini 3.8 Flash     75.66               0.00264   low         1121               Gemini 3.8 Flash (High)             —        high              agent_configuration_reference
-4    Claude Max 5x (9/14+)  USD 100      Claude Sonnet 5.5    36.668              0.00273   low         1284               Claude Sonnet 5.5 (Max)             —        max               agent_configuration_reference
-5    Claude Max 5x (9/14+)  USD 100      Claude Opus 5.5      18.334              0.00545   medium      1350               Claude Opus 5.5 (Max)               —        max               agent_configuration_reference
-6    Devin Max              USD 200      Claude Fable 5.2     1.242               0.16103   low         1433               Claude Fable 5.2 (Max)              —        max               agent_configuration_reference
+No.  Plan               Monthly fee  Served model              Monthly tokens (B)  USD/MTok  Confidence  Agent Arena Index  Score variant                       Harness  Reasoning effort  Mapping
+---  -----------------  -----------  ------------------------  ------------------  --------  ----------  -----------------  ----------------------------------  -------  ----------------  -----------------------------
+1    Claude Pro         USD 20       Claude Haiku 5.5          59.6423             0.00034   low         1111               Claude Haiku 5.5 (High)             —        high              agent_configuration_reference
+2    Command Code GOAT  USD 10       DeepSeek V4.1 Flash 1214  10.352              0.00097   medium      1154               DeepSeek-V4.1-Flash-20261214 (Max)  —        max               agent_configuration_reference
+3    OpenCode Go        USD 10       DeepSeek V4.1 Flash 1214  10.352              0.00097   medium      1154               DeepSeek-V4.1-Flash-20261214 (Max)  —        max               agent_configuration_reference
+4    OpenDesign Go      USD 10       Kimi K3.2 Flash           5.176               0.00193   medium      1221               Kimi K3.2 Flash (Max)               —        max               agent_configuration_reference
+5    Claude Ultra       USD 200      Claude Sonnet 5.6         46.7874             0.00427   low         1341               Claude Sonnet 5.6 (Max)             —        max               agent_configuration_reference
+6    Claude Pro         USD 20       Claude Opus 5.5           2.5721              0.00778   medium      1388               Claude Opus 5.5 (Max)               —        max               agent_configuration_reference
+7    ChatGPT Pro 200    USD 200      GPT-6.3 Astra             8.0264              0.02492   low         1395               GPT-6.3 Astra (Max)                 —        max               agent_configuration_reference
+8    Claude Max         USD 100      Claude Fable 5.2          2.2429              0.04459   low         1449               Claude Fable 5.2 (Max)              —        max               agent_configuration_reference
