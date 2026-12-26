@@ -784,7 +784,12 @@ export function restore(
     state[k] = wanted.filter((v) => opts[k].includes(v));
     if (state[k].length !== wanted.length) warning = true;
   }
-  return { state, warning };
+  return fitBoard(data, state, warning);
+}
+/** A setup filter that the link's board does not have would hide every score. */
+function fitBoard(data: SiteData, state: State, warning: boolean): { state: State; warning: boolean } {
+  const fitted = { ...state, ...switchBoard(data, state, state.board) };
+  return { state: fitted, warning: warning || SETUP_KEYS.some((k) => fitted[k].length !== state[k].length) };
 }
 /** The Artificial Analysis run of Terminal-Bench was a board of its own until 2026-12-26. */
 const renamedBoard = (board: string | null) => (board === "aa_terminal_bench_4" ? "terminal_bench_4" : board);
@@ -853,7 +858,7 @@ function restoreLegacy(
         if (state[k].length !== raw[k].length) warning = true;
       } else if (raw[k] !== undefined) warning = true;
     }
-    return { state, warning };
+    return fitBoard(data, state, warning);
   } catch {
     return { state, warning: true };
   }

@@ -949,15 +949,19 @@ test("Chart search candidates match each kind against its own scope", () => {
   );
 });
 test("Links with the old names of agent setups keep their filter", () => {
-  const current = new Set(data.mappings.map((m) => m.agent_harness));
+  const current = new Set(boardSetups(data, "aa_coding_agent_index").harness);
   for (const [old, name] of [["Codex CLI", "Codex"], ["mini-swe-agent", "mini-SWE-agent"], ["Opencode", "OpenCode"],
     ["Antigravity CLI", "Antigravity"], ["Kimi Code CLI", "Kimi Code"]]) {
     if (!current.has(name)) continue;
-    const { state, warning } = restore(`#harness=${encodeURIComponent(old)}`, data);
+    const { state, warning } = restore(`#board=aa_coding_agent_index&harness=${encodeURIComponent(old)}`, data);
     assert.equal(warning, false, old);
     assert.deepEqual(state.harness, [name]);
   }
   assert.ok(current.has("Codex"));
+  // The merged board has no harness filter; keeping the value would hide every score.
+  const merged = restore("#board=terminal_bench_4&harness=Codex", data);
+  assert.equal(merged.warning, true);
+  assert.deepEqual(merged.state.harness, []);
 });
 test("Links from before Cursor joined SpaceXAI and from the card layout still work", () => {
   const joined = restore("#channels=Cursor&channels=SpaceXAI&vendors=Cursor", data);

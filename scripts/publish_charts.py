@@ -42,6 +42,8 @@ def exports():
             if not base.endswith('_全量'):
                 continue
             tag = base.removeprefix('帕累托_').removesuffix('_全量')
+            if tag not in BOARDS:  # left in _build by a board that has been removed since
+                continue
             slug, title = BOARDS[tag]
             name = f'pareto-{slug}' if language == 'en' else f'帕累托_{tag}'
             category = 'pareto'
@@ -59,6 +61,8 @@ def exports():
         elif base.startswith('前沿'):
             category = 'frontier'
             prefix, tag = base.split('_', 1)
+            if tag not in BOARDS:  # left in _build by a board that has been removed since
+                continue
             slug, title = BOARDS[tag]
             name = base if language == 'zh' else f'frontier-{"allowance" if "额度" in prefix else "price"}-{slug}' + ('-table' if '表' in prefix else '')
         else:
