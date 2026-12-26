@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import copy
-import html as htmllib
 import json
 import math
 import re
@@ -155,21 +154,48 @@ def resolve(rows, **roots):
 AA_BOARDS = ("aa_intelligence_index", "aa_terminal_bench_4", "aa_omniscience", "aa_coding_agent_index")
 
 
+# Evaluation page slug and number of tasks (as in the page's own cost charts) per board. The page's
+# API lists every model and effort level, also those that the leaderboard page no longer shows.
+AA_EVALUATIONS = {"aa_intelligence_index": ("artificial-analysis-intelligence-index", None),
+                  "aa_terminal_bench_4": ("terminalbench-4-1", 66), "aa_omniscience": ("omniscience", 3000)}
+AA_TB_NOTE = ("Terminal-Bench 4.1 run by Artificial Analysis on its own harness; "
+              "cost per task is the evaluation's API cost divided by its 66 tasks.")
+
+
 def effort_of(label: str | None):
-    match = re.search(r"\((minimal|low|medium|high|xhigh|max|none|non-reasoning)\)$", label or "", re.I)
+    match = re.search(r"\((minimal|low|medium|high|xhigh|max|persistent|none|non-reasoning)\)$", label or "", re.I)
     return match[1].lower() if match else None
+
+
+def aa_evaluation(slug: str) -> list[dict]:
+    rows = [r for r in json.loads(get(f"{AA}/api/evaluations/{slug}/models")) if r.get("score") is not None]
+    if not rows:
+        raise SourceChanged(f"no scored rows in the {slug} API")
+    return rows
+
+
+def aa_cost(row: dict, tasks: int | None) -> dict:
+    """Cost per task and the token totals behind it; free or unpriced models have no cost."""
+    if tasks is None:
+        total = ((row.get("costPerTask") or {}).get("cost") or {}).get("total")
+        return {"costPerTaskUsd": r4(total) or None, "meanCostUsdPerTask": r4(total) or None}
+    total, tokens = (row.get("evalCost") or {}).get("total"), row.get("tokenCounts") or {}
+    cache = row.get("evalCacheTokens") or {}
+    return {"meanCostUsdPerTask": float(f"{total / tasks:.6g}") if total else None, "nTasks": tasks,
+            "inputTokens": tokens.get("inputTokens"), "outputTokens": tokens.get("outputTokens"),
+            "reasoningTokens": tokens.get("reasoningTokens"),
+            "cacheReadTokens": cache.get("cacheRead"), "cacheWriteTokens": cache.get("cacheWrite")}
 
 
 def refresh_aa(day: str):
     name, previous = newest("aa_intelligence_index")
     payload = flight(get(f"{AA}/leaderboards/models"))
-    raw = grab(payload, '"initialModels":')
-    raw = resolve(raw, initialModels=raw)
     known_version = re.search(r"v\d[\d.]*", next(b["name"] for b in previous["boards"]
                                                   if b["boardId"] == "aa_intelligence_index"))[0]
     versions = set(re.findall(r"Intelligence Index (v\d+(?:\.\d+)*)", payload))
-    if versions and known_version not in versions:
-        raise SourceChanged(f"Intelligence Index is now {sorted(versions)}, archive has {known_version}")
+    if known_version not in versions:
+        raise SourceChanged(f"Intelligence Index is now {sorted(versions) or 'unversioned'}, archive has {known_version}")
+    raw = {board: aa_evaluation(slug) for board, (slug, _) in AA_EVALUATIONS.items()}
     page = get(f"{AA}/agents/coding-agents")
     payload = flight(page)
     known_version = re.search(r"v\d[\d.]*", next(b["name"] for b in newest("aa_coding_agent_index")[1]["boards"]
@@ -180,8 +206,8 @@ def refresh_aa(day: str):
     best = grab(payload, '{"rows":')
     code = grab(payload, '"benchmarkRows":')
     code = resolve(code, **{"best:props:rows": best, "benchmarkRows": code})
-    leftovers = re.findall(r'"\$[0-9a-zA-Z]+:[^"]*"', json.dumps([raw, code]))
-    if leftovers or not all(isinstance(r, dict) for r in raw + code):
+    leftovers = re.findall(r'"\$[0-9a-zA-Z]+:[^"]*"', json.dumps(code))
+    if leftovers or not all(isinstance(r, dict) for r in code):
         raise SourceChanged(f"{len(leftovers)} unresolved page references")
 
     known = labels(AA_BOARDS, "modelId", "hostConfigId", "slug")
@@ -190,46 +216,42 @@ def refresh_aa(day: str):
             if row["boardId"] == "aa_coding_agent_index" and row["secondary"].get("displayModel"):
                 known[base_name(row["secondary"]["displayModel"])] = row["model"]
     template = {row["boardId"]: row for row in reversed(previous["scores"])}
+    sources = {board: f"{AA}/evaluations/{slug}" for board, (slug, _) in AA_EVALUATIONS.items()}
     scores, unmapped = [], []
 
     def add(board, model, label, score, secondary):
         row = {"model": model, "boardId": board, "variantLabel": label, "score": r4(score),
-               "secondary": secondary, "source": template[board]["source"], "checkedAt": day}
-        if "note" in template[board]:
-            row["note"] = template[board]["note"]
+               "secondary": secondary, "source": sources.get(board, template[board]["source"]), "checkedAt": day}
+        note = AA_TB_NOTE if board == "aa_terminal_bench_4" else template[board].get("note")
+        if note:
+            row["note"] = note
         scores.append(row)
 
-    value_of = {"aa_intelligence_index": lambda r: r["intelligenceIndex"],
-                "aa_terminal_bench_4": lambda r: r["scores"].get("terminalbench-4-1"),
-                "aa_omniscience": lambda r: r["omniscience"]}
-    for board, value in value_of.items():
+    for board, (_, tasks) in AA_EVALUATIONS.items():
         rank = 0
-        for r in sorted((r for r in raw if value(r) is not None), key=lambda r: -value(r)):
-            score = value(r) * 100 if board == "aa_terminal_bench_4" else value(r)
+        for r in sorted(raw[board], key=lambda r: -r["score"]):
+            fraction = board == "aa_terminal_bench_4"
+            score = r["score"] * 100 if fraction else r["score"]
             slug, label = r["release"]["slug"], r["shortName"]
             model = mapped(known, r["id"], slug, label)
             if not model:
                 unmapped.append({"boardId": board, "label": label, "release": r["release"], "score": r4(score)})
                 continue
             rank += 1
-            secondary = {"configurationRank": rank, "modelId": r["id"], "slug": slug, "shortName": label}
-            if board == "aa_terminal_bench_4":
-                secondary.update(agentHarness="Artificial Analysis", reasoningEffort=effort_of(label),
-                                 terminalBench41Fraction=value(r))
+            secondary = {"configurationRank": rank, "modelId": r["id"], "slug": slug, "shortName": label,
+                         "reasoningEffort": effort_of(label), **aa_cost(r, tasks)}
+            if fraction:
+                secondary.update(agentHarness="Artificial Analysis", terminalBench41Fraction=r["score"])
                 add(board, model, f"Artificial Analysis - {label}", score, secondary)
                 continue
             secondary["scoreRoundedDisplay"] = math.floor(score + 0.5)
             if board == "aa_intelligence_index":
-                cost = r4(r.get("intelligenceIndexCostPerTask"))
-                secondary.update(intelligenceIndexIsEstimated=bool(r.get("intelligenceIndexIsEstimated", False)),
-                                 costPerTaskUsd=cost, meanCostUsdPerTask=cost)
+                secondary["intelligenceIndexIsEstimated"] = bool(r.get("intelligenceIndexIsEstimated", False))
             else:
-                secondary.update(omniscienceNetScore=value(r),
-                                 omniscienceAccuracy=r4(r["scores"]["omniscience-accuracy"] * 100),
-                                 omniscienceNonHallucination=r4(r["scores"]["omniscience-non-hallucination"] * 100),
+                secondary.update(omniscienceNetScore=r["score"], omniscienceAccuracy=r4(r["accuracy"] * 100),
+                                 omniscienceNonHallucination=r4((1 - r["hallucinationRate"]) * 100),
                                  evaluationVersion=template[board]["secondary"]["evaluationVersion"])
-            secondary.update(isReasoning=r["isReasoning"], deprecated=r["deprecated"],
-                             modelCreatorName=r["modelCreatorName"], reasoningEffort=effort_of(label))
+            secondary.update(isReasoning=r["isReasoning"], deprecated=r["deprecated"], modelCreatorName=r["creator"]["name"])
             add(board, model, label, score, secondary)
 
     rank = 0
@@ -263,16 +285,17 @@ def refresh_aa(day: str):
     for board in boards:
         old_day = board["snapshotDate"]
         board["snapshotDate"] = day
-        board["note"] = re.sub(r"\d+ records", f"{len(raw)} records", board.get("note", "").replace(old_day, day))
+        board["note"] = re.sub(r"\d+ records", f"{len(raw['aa_intelligence_index'])} records", board.get("note", "").replace(old_day, day))
+        if board["boardId"] == "aa_terminal_bench_4":
+            board.update(url=f"{AA}/evaluations/terminalbench-4-1", note=AA_TB_NOTE)
     archive = {
         "collectedAt": day, "revises": f"data/research/{name}",
-        "collectionMethod": f"scripts/refresh_leaderboards.py fetched {AA}/leaderboards/models and /agents/coding-agents "
-                            f"on {day}; the Next.js payloads ({len(raw)} models, {len(code)} coding configurations) are "
-                            "kept under rawRecords with their references resolved.",
+        "collectionMethod": f"scripts/refresh_leaderboards.py fetched the model lists of the evaluation pages "
+                            f"({AA}/api/evaluations/<slug>/models: {', '.join(f'{b} {len(rows)}' for b, rows in raw.items())} rows) and "
+                            f"the {len(code)} configurations of {AA}/agents/coding-agents on {day}; all are kept under rawRecords.",
         "boards": boards, "scores": scores, "unmappedPublicRows": unmapped,
-        "rawRecords": {"note": previous["rawRecords"]["note"], "aa_intelligence_index": raw,
-                       "aa_coding_agent_index": code,
-                       "aa_omniscience": [r for r in raw if r["omniscience"] is not None]},
+        "rawRecords": {"note": "Unmodified rows as published, with page references resolved.", **raw,
+                       "aa_coding_agent_index": code},
     }
     seen = {(u["boardId"], u["label"]) for u in previous["unmappedPublicRows"]}
     return AA_BOARDS, archive, [f"{u['boardId']}: {u['label']}" for u in unmapped
@@ -405,135 +428,59 @@ def refresh_arena(day: str, board: str):
     return (board,), archive, [f"{board}: {u}" for u in unmapped if u not in ignored], name
 
 
-# ---- FrontierCS -------------------------------------------------------------
+# ---- Vals AI ------------------------------------------------------------------
 
-def refresh_frontier_cs(day: str):
-    board = "frontier_cs_2"
-    name, previous = newest(board)
-    page = get("https://frontier-cs.org/")
-    match = re.search(r"fcs2-data\.js\?v=(\w+)", page)
-    if not match:
-        raise SourceChanged("fcs2-data.js is no longer linked")
-    source = f"https://frontier-cs.org/assets/js/fcs2-data.js?v={match[1]}"
-    script = get(source)
-
-    def literal(constant: str) -> dict:
-        body = re.search(rf"\b{constant}=\{{(.*?)\}}", script)
-        if not body:
-            raise SourceChanged(f"{constant} is missing")
-        return {k.strip('"'): json.loads(re.sub(r"(?<!\d)\.(\d)", r"0.\1", v))
-                for k, v in re.findall(r'("[^"]+"|[\w-]+):(\[[^\]]*\])', body[1])}
-    index, passed, cost = literal("ECI"), literal("PASS"), literal("COST")
-    entries = [dict(re.findall(r'(\w+):"([^"]*)"', m)) for m in re.findall(r'\{(id:"[^}]*)\}', script)]
-    entries = {e["id"]: e for e in entries if "h" in e and e["id"] in index}
-    old = {row["secondary"]["frontierModelId"]: row for row in previous["scores"]}
-    by_name = {row["secondary"]["officialModelName"]: row["model"] for row in previous["scores"]}
-    blank = dict.fromkeys(previous["scores"][0]["secondary"])
-    fixed = ("reasoningEffortNote", "ciMethod", "costBasis", "fciTaskCount")
-    scores, unmapped = [], []
-    for key, (fci, low, high, *_) in index.items():
-        row = copy.deepcopy(old.get(key))
-        if row is None:
-            entry = entries.get(key)
-            model = entry and mapped(by_name, entry["name"])
-            if not model:
-                unmapped.append(f"{board}: {entry['name'] if entry else key}")
-                continue
-            first = previous["scores"][0]
-            row = {**copy.deepcopy(first), "model": model, "variantLabel": f"{entry['h']} - {entry['name']}",
-                   "secondary": {**blank, **{k: first["secondary"].get(k) for k in fixed}, "frontierModelId": key,
-                                 "officialModelName": entry["name"], "agentHarness": entry["h"], "lab": entry.get("lab")}}
-        x, c = row["secondary"], cost.get(key)
-        if x.get("tasksPassed") != passed[key][1]:
-            for field in ("meanFinalScore", "meanScoreMinusReference", "meanScoreNote", "failedRunCount", "failedTasks"):
-                x[field] = None
-        x.update(fciScore=fci, fciCiLow=low, fciCiHigh=high, ciMinus=round(fci - low, 1), ciPlus=round(high - fci, 1),
-                 passRatePct=passed[key][0], tasksPassed=passed[key][1], totalTasks=passed[key][2],
-                 meanCostUsdPerTask=c and c[0], meanCostUsdPerRun=c and c[0])
-        row.update(score=fci, source=source, checkedAt=day)
-        scores.append(row)
-    scores.sort(key=lambda row: -row["score"])
-    rates = sorted((row["secondary"]["passRatePct"] for row in scores), reverse=True)
-    for rank, row in enumerate(scores, 1):
-        row["secondary"].update(configurationRank=rank, passRateRank=rates.index(row["secondary"]["passRatePct"]) + 1)
-    updated = re.search(r'\bUPDATED="([^"]+)"', script)
-    updated_day = previous["boards"][0]["snapshotDate"]
-    if updated:
-        try:
-            updated_day = datetime.strptime(updated[1], "%B %d, %Y").date().isoformat()
-        except ValueError:
-            pass
-    archive = copy.deepcopy(previous)
-    archive.update(collectedAt=day, revises=f"data/research/{name}", scores=scores,
-                   collectionMethod=f"scripts/refresh_leaderboards.py parsed the ECI, PASS and COST literals of {source} on "
-                                    f"{day} without executing the script. Per-run fields are carried only where the pass "
-                                    "count is unchanged.")
-    archive["extraction"].update(scriptVersion=match[1], entries=len(index), note="")
-    if updated:
-        archive["extraction"].update(pageLastUpdatedDisplayed=updated[1], dataJsUpdatedConstant=updated[1])
-    archive["boards"][0].update(snapshotDate=updated_day,
-                                note=f"48-task FrontierCS 2 leaderboard ({len(index)} configurations, page updated {updated_day}).")
-    archive["rawPayload"].update({"eci": index, "pass": passed, "cost": cost, "models": list(entries.values())})
-    return (board,), archive, unmapped, name
+VALS = "https://www.vals.ai"
+VALS_BOARDS = {
+    "vibe_code_bench": dict(
+        slug="vibe-code-bench", version="1.1.1", name="Vibe Code Bench", metric="Accuracy %",
+        note="Vals AI Vibe Code Bench: accuracy on building web apps from scratch with the OpenHands harness. "
+             "The interval is one standard error either side."),
+    "vals_terminal_bench_4": dict(
+        slug="terminal-bench-4-1", version="4.1", name="Terminal-Bench 4.1 (Vals AI)", metric="Resolution Rate %",
+        note="Terminal-Bench 4.1 run by Vals AI with mini-SWE-agent. The interval is one standard error either side."),
+}
 
 
-# ---- Vals AI Vibe Code Bench ------------------------------------------------
-
-VALS_URL = "https://www.vals.ai/benchmarks/vibe-code-bench"
-VALS_VERSION = "1.1.1"
-VALS_NOTE = ("Vals AI Vibe Code Bench: accuracy on building web apps from scratch with the OpenHands harness. "
-             "The interval is one standard error either side.")
-
-
-def astro(value):
-    """Astro props wrap every value as [0, value] or [1, [items]]."""
-    if isinstance(value, list) and len(value) == 2 and value[0] in (0, 1):
-        if value[0] == 1:
-            return [astro(v) for v in value[1]]
-        value = value[1]
-    return {k: astro(v) for k, v in value.items()} if isinstance(value, dict) else value
-
-
-def refresh_vibe_code_bench(day: str):
-    board = "vibe_code_bench"
-    page = get(VALS_URL)
-    views = [astro(json.loads(htmllib.unescape(m[1])))["benchmarkView"]
-             for m in re.finditer(r'<astro-island[^>]*? props="([^"]*)"', page)
-             if "cost_per_test" in m[1] and "reasoning_effort" in m[1]]
-    if not views:
-        raise SourceChanged("no benchmark rows with reasoning effort")
-    meta, rows = views[0]["metadata"], views[0]["tasks"]["overall"]
-    if meta["version"] != VALS_VERSION:
-        raise SourceChanged(f"Vibe Code Bench is now version {meta['version']}")
-    known = labels((board,), "entryId")
+def refresh_vals(day: str, board: str):
+    info = VALS_BOARDS[board]
+    url = f"{VALS}/benchmarks/{info['slug']}"
+    view = re.search(r"/_astro/benchmark_view_[\w.-]+\.json", get(url))
+    if not view:
+        raise SourceChanged("the page no longer links its data file")
+    data = json.loads(get(VALS + view[0]))
+    meta, rows = data["metadata"], data["tasks"]["overall"]
+    if meta["version"] != info["version"]:
+        raise SourceChanged(f"{info['name']} is now version {meta['version']}")
+    known = labels(tuple(VALS_BOARDS), "entryId")
     scores, unmapped = [], []
     for rank, (key, r) in enumerate(sorted(rows.items(), key=lambda kv: -kv[1]["accuracy"]), 1):
         slug = key.split("/", 1)[1]
         model = mapped(known, key, slug, slug.lower())
-        effort = r.get("reasoning_effort")
-        if not (isinstance(effort, str) and re.fullmatch(r"[a-z]+", effort)):  # some models take a number instead of a level
-            effort = None
+        # Claude and MiniMax models state their level as compute_effort; some models take a number instead.
+        effort = next((e for e in (r.get("reasoning_effort"), r.get("compute_effort"))
+                       if isinstance(e, str) and re.fullmatch(r"[a-z]+", e)), None)
         if not model:
             unmapped.append(f"{board}: {key}")
             continue
-        tokens = r.get("token_totals") or {}
+        tokens, harness = r.get("token_totals") or {}, r.get("harness") or meta["harness"]
         scores.append({"boardId": board, "model": model,
-                       "variantLabel": f"{r['harness']} - {slug}" + (f" ({effort})" if effort else ""),
+                       "variantLabel": f"{harness} - {slug}" + (f" ({effort})" if effort else ""),
                        "score": r["accuracy"], "secondary": {
-            "configurationRank": rank, "agentHarness": r["harness"], "reasoningEffort": effort,
+            "configurationRank": rank, "agentHarness": harness, "reasoningEffort": effort,
             "ciMinus": r["stderr"], "ciPlus": r["stderr"], "intervalKind": "standard error",
             "meanCostUsdPerTask": r["cost_per_test"], "nTasks": r.get("token_tasks_measured"),
             "inputTokens": tokens.get("input_tokens"), "outputTokens": tokens.get("output_tokens"),
             "reasoningTokens": tokens.get("reasoning_tokens"), "cacheReadTokens": tokens.get("cache_read_tokens"),
             "cacheWriteTokens": tokens.get("cache_write_tokens"), "latencySec": r.get("latency"),
             "provider": r.get("provider"), "entryId": key},
-            "source": VALS_URL, "checkedAt": day, "note": VALS_NOTE})
+            "source": url, "checkedAt": day, "note": info["note"]})
     archive = {
         "collectedAt": day,
-        "collectionMethod": f"scripts/refresh_leaderboards.py read the benchmark view embedded in {VALS_URL} on {day}.",
-        "boards": [{"boardId": board, "name": "Vibe Code Bench", "metric": "Accuracy %", "url": VALS_URL,
+        "collectionMethod": f"scripts/refresh_leaderboards.py read {VALS}{view[0]}, the data file of {url}, on {day}.",
+        "boards": [{"boardId": board, "name": info["name"], "metric": info["metric"], "url": url,
                     "snapshotDate": meta["updated"],
-                    "note": f"Vals AI Vibe Code Bench v{VALS_VERSION}, {len(rows)} models, updated {meta['updated']}."}],
+                    "note": f"Vals AI {info['name']} v{info['version']}, {len(rows)} models, updated {meta['updated']}."}],
         "scores": scores, "unmappedPublicRows": unmapped}
     return (board,), archive, unmapped, "none"
 
@@ -600,7 +547,8 @@ def main() -> int:
     sources = {"aa": refresh_aa, "terminal-bench41": refresh_terminal_bench,
                "code-arena": lambda d: refresh_arena(d, "arena_code"),
                "agent-arena": lambda d: refresh_arena(d, "arena_agent_mode"),
-               "frontier-cs2": refresh_frontier_cs, "vibe-code-bench": refresh_vibe_code_bench}
+               "vibe-code-bench": lambda d: refresh_vals(d, "vibe_code_bench"),
+               "vals-terminal-bench41": lambda d: refresh_vals(d, "vals_terminal_bench_4")}
     parser.add_argument("--only", choices=sources, help="refresh one source")
     args = parser.parse_args()
     day, failed, written = args.date, False, []

@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
 from compute import DISPLAY
+from merge_boards import MERGED
 from palette import channel_of, palette
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,8 +78,6 @@ BOARD_CN = {
     "aa_omniscience": "AA全知榜",
     "aa_coding_agent_index": "AA编程Agent榜",
     "terminal_bench_4": "TB4终端榜",
-    "aa_terminal_bench_4": "TB4·AA榜",
-    "frontier_cs_2": "FrontierCS2榜",
     "vibe_code_bench": "VibeCode榜",
     "deepswe_1_1": "DeepSWE榜",
 }
@@ -202,6 +201,13 @@ def sorted_rows(rows: list[dict], view: str) -> list[dict]:
     return sorted(rows, key=lambda r: float(r["real_usd_per_mtok"]))
 
 
+def merged_label(model: str, point: dict, board: str) -> str:
+    """A merged row's variant lists its sources, not the model, so a chart needs its own label."""
+    effort = point.get(f"{board}__reasoning_effort")
+    return (DISPLAY.get(model, model) + (f" ({effort})" if effort else "")
+            + (SELF_REPORT_MARKER if point.get(f"{board}__score_is_self_reported") else ""))
+
+
 def frontier_rows(rows: list[dict], points: list[dict], board: str) -> list[dict]:
     index = {p["id"]: p for p in points}
     candidates = []
@@ -213,6 +219,7 @@ def frontier_rows(rows: list[dict], points: list[dict], board: str) -> list[dict
             raise ValueError("derived/points.json is stale; run scripts/compute.py first")
         candidates.append({**row, "board_score": point[f"{board}__score"],
                            "board_variant": point[f"{board}__variant"],
+                           "board_label": merged_label(row["served_model"], point, board) if board in MERGED else None,
                            "plan_gen": point.get("plan_gen") or "",
                            "board_harness": point[f"{board}__agent_harness"],
                            "board_effort": point[f"{board}__reasoning_effort"],
@@ -297,11 +304,14 @@ def localise_variant(variant: str, language: str) -> str:
     # Static charts are published per language, so the provenance marker has to follow
     # the chart's language; otherwise a Chinese chart carries an English tag. Wording
     # matches plot_svg.py so the pareto and frontier families agree.
-    return variant.replace(SELF_REPORT_MARKER, SELF_REPORT_MARKER_ZH) if language == "zh" else variant
+    if language != "zh":
+        return variant
+    variant = variant.replace(SELF_REPORT_MARKER, SELF_REPORT_MARKER_ZH)
+    return re.sub("^Average of ", "平均：", variant).replace(", ", "、") if variant.startswith("Average of ") else variant
 
 
 def chart_variant(row: dict, language: str) -> str:
-    variant = localise_variant(row["board_variant"], language)
+    variant = localise_variant(row.get("board_label") or row["board_variant"], language)
     if len(variant) <= 60:
         return variant
     harness = row.get("board_harness")

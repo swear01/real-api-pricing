@@ -50,7 +50,7 @@ guides price, allowance and plan comparisons with this CLI. In Codex, invoke
 - **Off-peak pricing** (GLM, DeepSeek, MiMo) is shown as separate scenario points, not averaged.
 - **Confidence.** Every row is rated high, medium or low. High means a dashboard back-calculation, a controlled test or an official table. Medium means an official multiplier applied to a high-confidence anchor, or several consistent independent sources. Low means a single report or a cross-plan assumption. Derived values are never presented as measurements.
 - **One plan, several models.** Each model on a plan gets its own point. Those allowances are alternatives and do not add up.
-- **Scores** are copied from each leaderboard and never mixed across boards. Static charts use each model's highest archived configuration.
+- **Scores** are copied from each leaderboard and never mixed across boards; only the three runs of Terminal-Bench 4.1 are averaged into one board. Static charts use each model's highest archived configuration.
 - **Unmetered in-plan models.** A model that a plan doesn't meter against its quota is drawn at ≈$0 on a dedicated slot at the right edge. There are <!-- stat:points_unmetered -->0<!-- /stat --> such points at the moment: SWE-2 in Devin Desktop & CLI on Devin Pro (announced permanent 2026-11-12; `docs.devin.ai/desktop/models` still lists 2026-11-30).
 
 Every adopted value, its evidence and the reason for the choice: [DECISIONS.md](DECISIONS.md) and the `decision_note` column of [adopted.csv](data/adopted.csv).
@@ -63,7 +63,7 @@ Each leaderboard gets its own chart, with its own scores and snapshot date. A mo
 
 [SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [PNG](charts/en/pareto/pareto-aa-intelligence.png) · [中文 SVG](charts/zh/pareto/帕累托_AA智力榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_AA智力榜.png) · chart shown at the top
 
-Artificial Analysis Intelligence Index v5.1 (snapshot 2026-12-24). Scores are not comparable with earlier index versions (such as v5.0.2 or v4.3): a lower number after the version change does not mean a model got worse. Rows marked [AA estimate] are Artificial Analysis's own estimates.
+Artificial Analysis Intelligence Index v5.1 (snapshot 2026-12-26). Scores are not comparable with earlier index versions (such as v5.0.2 or v4.3): a lower number after the version change does not mean a model got worse. Rows marked [AA estimate] are Artificial Analysis's own estimates.
 
 ### AA-Omniscience v1.1
 
@@ -71,7 +71,7 @@ Artificial Analysis Intelligence Index v5.1 (snapshot 2026-12-24). Scores are no
 
 ![AA-Omniscience v1.1](charts/en/pareto/pareto-aa-omniscience.svg)
 
-Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot 2026-12-24). Uses the headline Net Score (-100 to 100, where 0 means equal correct and wrong answers and negative scores mean more hallucinations than correct answers); accuracy and non-hallucination rates are preserved in the configuration archive.
+Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot 2026-12-26). Uses the headline Net Score (-100 to 100, where 0 means equal correct and wrong answers and negative scores mean more hallucinations than correct answers); accuracy and non-hallucination rates are preserved in the configuration archive.
 
 ### AA Coding Agent
 
@@ -79,7 +79,7 @@ Artificial Analysis knowledge and hallucination benchmark v1.1 (snapshot 2026-12
 
 ![AA Coding Agent](charts/en/pareto/pareto-aa-coding-agent.svg)
 
-Coding Agent Index v2.1 (snapshot 2026-12-24). Each score belongs to a tested harness × model × effort configuration. Higher effort doesn't change the price per token, but it can change how many tokens a task uses.
+Coding Agent Index v2.1 (snapshot 2026-12-26). Each score belongs to a tested harness × model × effort configuration. Higher effort doesn't change the price per token, but it can change how many tokens a task uses.
 
 ### Code Arena
 
@@ -103,23 +103,7 @@ Agent Arena Overall (snapshot 2026-12-22). Uses the Agent Arena Index adopted on
 
 ![Terminal-Bench 4.1](charts/en/pareto/pareto-terminal-bench-4.svg)
 
-The official 66-task Terminal-Bench 4.1 leaderboard hosted by Stanford, Harbor and the Laude Institute (snapshot 2026-12-21), with all <!-- stat:configs_terminal_bench_4 -->76<!-- /stat --> published configurations.
-
-### Terminal-Bench 4.1 (AA)
-
-[SVG](charts/en/pareto/pareto-aa-terminal-bench-4.svg) · [PNG](charts/en/pareto/pareto-aa-terminal-bench-4.png) · [中文 SVG](charts/zh/pareto/帕累托_TB4·AA榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_TB4·AA榜.png)
-
-![Terminal-Bench 4.1 (AA)](charts/en/pareto/pareto-aa-terminal-bench-4.svg)
-
-The same 66 Terminal-Bench 4.1 tasks run by Artificial Analysis on its own harness (snapshot 2026-12-24). The two Terminal-Bench boards are not interchangeable because harness differences materially shift scores.
-
-### FrontierCS 2
-
-[SVG](charts/en/pareto/pareto-frontier-cs-2.svg) · [PNG](charts/en/pareto/pareto-frontier-cs-2.png) · [中文 SVG](charts/zh/pareto/帕累托_FrontierCS2榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_FrontierCS2榜.png)
-
-![FrontierCS 2](charts/en/pareto/pareto-frontier-cs-2.svg)
-
-UC Berkeley BAIR's 48-task computer science R&D benchmark (snapshot 2026-12-20), with all <!-- stat:configs_frontier_cs_2 -->31<!-- /stat --> published model × harness configurations. Uses the headline FrontierCS Capabilities Index (FCI); pass rates and per-run costs are preserved in the configuration archive.
+The 66 Terminal-Bench 4.1 tasks, as run by three sources: the official [tbench.ai](https://www.tbench.ai/leaderboard) leaderboard, [Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) and [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1) (snapshot 2026-12-26). When several sources ran the same model at the same reasoning effort, its score and cost per task are averages in which each source counts once, which leaves <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> rows. The sources use different agent harnesses; the original rows are kept in `data/research/`.
 
 ### Vibe Code Bench
 
@@ -127,7 +111,7 @@ UC Berkeley BAIR's 48-task computer science R&D benchmark (snapshot 2026-12-20),
 
 ![Vibe Code Bench](charts/en/pareto/pareto-vibe-code-bench.svg)
 
-[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot 2026-12-22). All <!-- stat:configs_vibe_code_bench -->49<!-- /stat --> archived configurations run on the OpenHands harness.
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot 2026-12-22). All <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> archived configurations run on the OpenHands harness.
 
 ## Real price and monthly allowance, all plans
 
@@ -168,21 +152,19 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 
 | Leaderboard | Scored points |
 |---|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->357<!-- /stat --> |
-| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->395<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->375<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->572<!-- /stat --> |
 | AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->373<!-- /stat --> |
 | Code Arena | <!-- stat:scored_arena_code -->568<!-- /stat --> |
 | Agent Arena | <!-- stat:scored_arena_agent_mode -->565<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->529<!-- /stat --> |
-| Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->395<!-- /stat --> |
-| FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->366<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->599<!-- /stat --> |
 | Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->505<!-- /stat --> |
 
 The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->47<!-- /stat --> points), OpenCode Go (<!-- stat:plans_opencode_go -->54<!-- /stat -->), Factory Max (<!-- stat:plans_droid_max -->37<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->12<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->10<!-- /stat -->).
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->669<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->7011<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->735<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->7126<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
 
 ## Known limitations
 

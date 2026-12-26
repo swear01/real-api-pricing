@@ -19,6 +19,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { parse } from "csv-parse/sync";
 import {
   matchesFeeBand,
+  boardSetups,
+  modelNames,
+  switchBoard,
   feeBands,
   allowance,
   applyCacheRate,
@@ -102,6 +105,7 @@ test("Packed website mappings restore every original field without data loss", (
         board_label: _b,
         record_note_zh: _rz,
         record_note_en: _re,
+        sources: _s,
         ...m
       }) => m,
     ),
@@ -454,7 +458,7 @@ test("Monthly allowance excludes APIs, preserves unscored subscriptions and does
 test("Harness/effort/mode filters constrain scores without silently losing unscored plans", () => {
   const rows = rowsFor(data, {
     ...allState(),
-    board: "terminal_bench_4",
+    board: "aa_coding_agent_index",
     harness: ["Codex"],
     effort: ["xhigh"],
   });
@@ -943,6 +947,21 @@ test("Chart search candidates match each kind against its own scope", () => {
     c.points.map((r) => r.point.id),
     searchMatches(gs, "kimi 199", "en").map((r) => r.point.id),
   );
+});
+test("Links with the old names of agent setups keep their filter", () => {
+  const current = new Set(boardSetups(data, "aa_coding_agent_index").harness);
+  for (const [old, name] of [["Codex CLI", "Codex"], ["mini-swe-agent", "mini-SWE-agent"], ["Opencode", "OpenCode"],
+    ["Antigravity CLI", "Antigravity"], ["Kimi Code CLI", "Kimi Code"]]) {
+    if (!current.has(name)) continue;
+    const { state, warning } = restore(`#board=aa_coding_agent_index&harness=${encodeURIComponent(old)}`, data);
+    assert.equal(warning, false, old);
+    assert.deepEqual(state.harness, [name]);
+  }
+  assert.ok(current.has("Codex"));
+  // The merged board has no harness filter; keeping the value would hide every score.
+  const merged = restore("#board=terminal_bench_4&harness=Codex", data);
+  assert.equal(merged.warning, true);
+  assert.deepEqual(merged.state.harness, []);
 });
 test("Links from before Cursor joined SpaceXAI and from the card layout still work", () => {
   const joined = restore("#channels=Cursor&channels=SpaceXAI&vendors=Cursor", data);
@@ -1608,4 +1627,38 @@ test("The cache-rate setting does not change a cost per task", () => {
   const state = { ...allState(), view: "table" as const, board: "terminal_bench_4" };
   const at = (d: SiteData) => new Map(rowsFor(d, state).map((r) => [r.key, r.price]));
   assert.deepEqual(at(applyCacheRate(data, 0.5).data), at(data));
+});
+test("Terminal-Bench 4.1 averages its sources, and its old Artificial Analysis link still works", () => {
+  const merged = data.configurations.filter((c) => c.board === "terminal_bench_4");
+  assert.ok(merged.some((c) => c.sources!.length > 1));
+  for (const c of merged) {
+    const bySource = new Map<string, number[]>();
+    for (const s of c.sources!) bySource.set(s.name, [...(bySource.get(s.name) ?? []), s.score]);
+    const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+    assert.ok(Math.abs(c.score - mean([...bySource.values()].map(mean))) < 0.0051, c.variant);
+    assert.ok(c.sources!.every((s) => s.archive_url === `/data/evidence/${s.archive}`));
+  }
+  assert.equal(new Set(merged.map((c) => `${c.model}|${c.reasoning_effort}`)).size, merged.length);
+  const { state, warning } = restore("#board=aa_terminal_bench_4", data);
+  assert.equal(state.board, "terminal_bench_4");
+  assert.equal(warning, false);
+  assert.equal(restore("#board=frontier_cs_2", data).warning, true);
+});
+test("The filter panel offers only setups of the current board, and switching boards drops the others", () => {
+  const setups = boardSetups(data, "aa_coding_agent_index");
+  assert.ok(setups.harness.includes("Codex") && !setups.harness.includes("OpenHands"));
+  assert.ok(!data.mappings.some((m) => ["Codex CLI", "mini-swe-agent"].includes(m.agent_harness ?? "")));
+  assert.deepEqual(boardSetups(data, "terminal_bench_4").harness, []);
+  const s = { ...allState(), board: "aa_coding_agent_index", harness: ["Codex"], effort: ["max", "minimal"] };
+  assert.deepEqual(switchBoard(data, s, "aa_coding_agent_index"), {
+    board: "aa_coding_agent_index", harness: ["Codex"], effort: ["max"], modes: [],
+  });
+  assert.deepEqual(switchBoard(data, s, "terminal_bench_4").harness, []);
+});
+test("Showing every effort level plots each one and names it", () => {
+  const s = { ...allState(), view: "pareto" as const, board: "terminal_bench_4", configuration: "all" as const };
+  const opus = rowsFor(data, s).filter((r) => r.point.id === "claude_max_20x::claude-opus-5.6");
+  assert.deepEqual(new Set(opus.map((r) => r.mapping!.reasoning_effort)), new Set(["max", "xhigh", "high", "medium", "low"]));
+  assert.ok(modelNames([opus.find((r) => r.mapping!.reasoning_effort === "low")!], "en", true).endsWith("(Low)"));
+  assert.equal(modelNames(opus, "en", false), "Claude Opus 5.6");
 });

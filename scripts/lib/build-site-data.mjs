@@ -137,6 +137,13 @@ export async function buildSiteData({ repo, parseCsv }) {
         evidenceToCopy.add(c.archive);
         out.archive_url = `/data/evidence/${c.archive}`;
       }
+      if (c.sources)
+        out.sources = c.sources.map(({ configuration_id, reasoning_effort, agent_harness, api_cost_basis, ...source }) => {
+          if (!evidenceFiles.includes(source.archive))
+            throw new Error(`Archive file missing from data/research: ${source.archive}`);
+          evidenceToCopy.add(source.archive);
+          return { ...source, archive_url: `/data/evidence/${source.archive}` };
+        });
       return out;
     }),
     mappings: mappings.map((m) => {

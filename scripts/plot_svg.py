@@ -8,6 +8,7 @@ import unicodedata
 from html import escape
 from pathlib import Path
 
+from merge_boards import MERGED
 from palette import FALLBACK, channel_of, luminance, palette, shade
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,8 +21,6 @@ BOARDS = {
     "aa_omniscience": ("AA全知榜", "AA-Omniscience v1.1"),
     "aa_coding_agent_index": ("AA编程Agent榜", "AA Coding Agent"),
     "terminal_bench_4": ("TB4终端榜", "Terminal-Bench 4.1"),
-    "aa_terminal_bench_4": ("TB4·AA榜", "TB4.1 (AA)"),
-    "frontier_cs_2": ("FrontierCS2榜", "FrontierCS 2"),
     "vibe_code_bench": ("VibeCode榜", "Vibe Code Bench"),
     "deepswe_1_1": ("DeepSWE榜", "DeepSWE v1.1"),
 }
@@ -146,7 +145,7 @@ def label_lines(p, language, board=None):
         harness = p.get(board + "__agent_harness")
         if effort:
             name += " · " + effort
-        if harness:
+        if harness and board not in MERGED:
             name = harness + " · " + name
     price = promo_text(p, language) if p.get("unmetered") else fmt_price(p["real_usd_per_mtok"])
     return name, " / ".join(plans), price
@@ -165,10 +164,6 @@ FULL_TIER_LABEL_OFFSETS = {
     ("claude-sonnet-5.5", "aa_coding_agent_index"): (28, -14, "start"),
     ("deepseek-v4.1-flash", "aa_coding_agent_index"): (-64, 52, "end"),
     ("claude-haiku-5.5", "aa_coding_agent_index"): (-18, -46, "middle"),
-    ("kimi-k3.1-pro", "aa_terminal_bench_4"): (-110, -56, "middle"),
-    ("gemini-4-carbon", "aa_terminal_bench_4"): (50, 62, "start"),
-    ("deepseek-v4.1-flash", "aa_terminal_bench_4"): (-20, -64, "middle"),
-    ("claude-haiku-5.5", "aa_terminal_bench_4"): (-8, 40, "end"),
     ("claude-sonnet-5.5", "arena_agent_mode"): (-8, 20, "end"),
     ("deepseek-v4.1-flash", "arena_agent_mode"): (40, 60, "middle"),
     ("claude-haiku-5.5", "arena_agent_mode"): (-8, -60, "middle"),
@@ -208,8 +203,6 @@ def label_position(p, board, x, y, tier="main"):
         return x + 22, y - 54, "start"
     if model == "claude-sonnet-5.5":
         if tier == "full":
-            if board == "aa_terminal_bench_4":
-                return x - 28, y - 50, "end"
             if board == "aa_coding_agent_index":
                 return x - 4, y - 60, "end"
             if board == "aa_intelligence_index":
@@ -220,8 +213,6 @@ def label_position(p, board, x, y, tier="main"):
                 return x - 4, y - 70, "end"
     if model == "claude-opus-5.5":
         if tier == "full":
-            if board == "aa_terminal_bench_4":
-                return x + 12, y - 20, "start"
             if board == "aa_coding_agent_index":
                 return x + 12, y - 34, "start"
     if model == "gpt-6.1-sol":
@@ -240,8 +231,6 @@ def label_position(p, board, x, y, tier="main"):
             return x + 112, y + 159, "end"
         if board == "aa_intelligence_index" and tier == "full":
             return x + 10, y + 0, "start"
-        if board == "aa_terminal_bench_4" and tier == "full":
-            return x - 168, y - 236, "end"
         if board == "open_design_arena" and tier == "full":
             return x - 40, y + 52, "end"
     if model == "mimo-v2.5":
@@ -252,10 +241,6 @@ def label_position(p, board, x, y, tier="main"):
     if model == "step-5-preview":
         if board == "aa_intelligence_index":
             return x + 45, y - 140, "start"
-        if board == "aa_terminal_bench_4":
-            if tier == "full":
-                return x - 4, y - 156, "start"
-            return x - 1, y + 41, "end"
     if model == "gemini-3.8-flash":
         if board == "aa_coding_agent_index":
             return x - 30, y - 30, "end"
@@ -278,8 +263,6 @@ def label_position(p, board, x, y, tier="main"):
             if tier == "full":
                 return x - 120, y - 23, "end"
             return x + 16, y + 15, "start"
-        if board == "aa_terminal_bench_4" and tier == "full":
-            return x - 292, y + 20, "end"
         return x + 23, y - 40, "start"
     if model in {"deepseek-v4-flash", "deepseek-v4.1-flash"}:
         if model == "deepseek-v4.1-flash" and board == "aa_intelligence_index":
@@ -292,14 +275,8 @@ def label_position(p, board, x, y, tier="main"):
             return x + 0, y - 100, "middle"
         if model == "deepseek-v4.1-flash" and board == "arena_code" and tier == "full":
             return x + 0, y - 160, "middle"
-        if model == "deepseek-v4.1-flash" and board == "aa_terminal_bench_4" and tier == "full":
-            return x - 4, y + 124, "end"
         return x - 24, y + 49, "end"
     if model == "gpt-6-luna":
-        if board == "aa_terminal_bench_4":
-            if tier == "full":
-                return x - 8, y + 28, "end"
-            return x - 150, y - 30, "end"
         if board == "aa_intelligence_index":
             return x + 20, y - 40, "start"
         if board == "aa_coding_agent_index":
@@ -314,8 +291,8 @@ def label_position(p, board, x, y, tier="main"):
             return x - 10, y + 118, "end"
         return x - 20, y - 52, "end"
     if model == "gpt-5.6-luna":
-        # TB4 全量里 Luna 分数最低（官方 17.27% / AA 0%），标签整体下移会压过图框下缘。
-        if board in ("terminal_bench_4", "aa_terminal_bench_4"):
+        # TB4 全量里 Luna 分数最低，标签整体下移会压过图框下缘。
+        if board == "terminal_bench_4":
             return x + 5, y + 25, "end"
         if board == "aa_intelligence_index":
             return x - 24, y + 58, "end"
@@ -764,13 +741,17 @@ def draw(board, meta, points, tier, language="zh"):
         "OpenDesign Harness reference; product/quota alignment unverified, not channel measurements."
         if board == "open_design_arena" else
         "Highest archived configuration reference; harness and effort shown. Product/quota alignment unverified, not channel measurements."
-        if board in ("aa_coding_agent_index", "terminal_bench_4", "aa_terminal_bench_4", "deepswe_1_1") else
+        if board in ("aa_coding_agent_index", "deepswe_1_1") else
+        "Average of every source that ran the model at the effort shown. Product/quota alignment unverified, not channel measurements."
+        if board in MERGED else
         "Claude Max / Ultra: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model."
     ) if language == "en" else (
         "OpenDesign Harness 配置参考；产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
         if board == "open_design_arena" else
         "最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
-        if board in ("aa_coding_agent_index", "terminal_bench_4", "aa_terminal_bench_4", "deepswe_1_1") else
+        if board in ("aa_coding_agent_index", "deepswe_1_1") else
+        "同一模型、同一effort取各来源平均。产品/额度实测配置未对齐，不代表各渠道的实测成绩。"
+        if board in MERGED else
         "Claude Max / Ultra：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。"
     ))
     promo = ("≈$0 = SWE-2: unmetered in Devin Desktop/CLI on Pro/Max/Teams (docs still say Nov 30)" +

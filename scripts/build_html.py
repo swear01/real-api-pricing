@@ -109,7 +109,7 @@ function frontAnnotations(front,pts,yk,xrange,yrange,width,height){
   if(line.length){line.unshift([width,line[0][1]]);line.push([0,line[line.length-1][1]]);}
   for(let i=1;i<line.length;i++){const [x,y]=line[i-1],[xx,yy]=line[i];const n=Math.max(2,Math.ceil(Math.hypot(xx-x,yy-y)/10));for(let j=1;j<n;j++)obstacles.push([x+(xx-x)*j/n,y+(yy-y)*j/n]);}
   return [...front].reverse().map(p=>{
-    const models=[...new Set(p.members.map(q=>locVariant(q[yk.replace(/__score$/, "__variant")]||q.model_display)))].join(" / ");
+    const models=[...new Set(p.members.map(q=>{const b=yk.replace(/__score$/, ""),v=q[b+"__variant"],e=q[b+"__reasoning_effort"];return !v||v.startsWith("Average of ")?q.model_display+(e?` (${e})`:""):locVariant(v);}))].join(" / ");
     const plans=[...new Set(p.members.map(q=>q.plan.replace("Claude ","").replace("ChatGPT ","")+(q.local_price?`（${q.local_price} / 国际 $${q.price_usd}）`:"")))];
     const rows=[models,...plans,p.unmetered?"≈$0 · "+promoText(p):priceLabel(p.real_usd_per_mtok)+" / MTok"];
     const w=Math.min(width-12,Math.max(...rows.map(s=>[...s].reduce((n,c)=>n+(c.charCodeAt(0)>255?12:6.6),0)))+18),h=rows.length*17+12;

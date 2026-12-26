@@ -14,8 +14,6 @@ BOARDS = {
     'CodeArena榜': ('code-arena', 'Code Arena'),
     'AgentArena榜': ('agent-arena', 'Agent Arena'),
     'TB4终端榜': ('terminal-bench-4', 'Terminal-Bench 4.1'),
-    'TB4·AA榜': ('aa-terminal-bench-4', 'Terminal-Bench 4.1 (AA)'),
-    'FrontierCS2榜': ('frontier-cs-2', 'FrontierCS 2'),
     'VibeCode榜': ('vibe-code-bench', 'Vibe Code Bench'),
 }
 OVERVIEWS = [
@@ -44,6 +42,8 @@ def exports():
             if not base.endswith('_全量'):
                 continue
             tag = base.removeprefix('帕累托_').removesuffix('_全量')
+            if tag not in BOARDS:  # left in _build by a board that has been removed since
+                continue
             slug, title = BOARDS[tag]
             name = f'pareto-{slug}' if language == 'en' else f'帕累托_{tag}'
             category = 'pareto'
@@ -61,6 +61,8 @@ def exports():
         elif base.startswith('前沿'):
             category = 'frontier'
             prefix, tag = base.split('_', 1)
+            if tag not in BOARDS:  # left in _build by a board that has been removed since
+                continue
             slug, title = BOARDS[tag]
             name = base if language == 'zh' else f'frontier-{"allowance" if "额度" in prefix else "price"}-{slug}' + ('-table' if '表' in prefix else '')
         else:

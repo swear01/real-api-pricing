@@ -11,15 +11,30 @@ archives = [(name, json.loads((ROOT / "data/research" / name).read_text(encoding
             for name in SCORE_FILES]
 raw_archives = {name: archive for name, archive in archives if "rawRecords" in archive}
 count = 0
+
+
+def check_cost(secondary, source):
+    """The archived cost per task is the evaluation's whole cost spread over its tasks."""
+    total = (source.get("evalCost") or {}).get("total")
+    assert (secondary["meanCostUsdPerTask"] is None) == (not total)
+    if total:
+        assert abs(secondary["meanCostUsdPerTask"] * secondary["nTasks"] / total - 1) < 1e-4
+
+
 for name, row in current_score_records(archives):
     if name not in raw_archives or not row["boardId"].startswith("aa_"):
         continue
     secondary = row["secondary"]
-    raw = raw_archives[name]["rawRecords"]["aa_intelligence_index" if row["boardId"] == "aa_terminal_bench_4" else row["boardId"]]
+    records = raw_archives[name]["rawRecords"]
+    # Since 2026-12-26 each board has its own rows from the evaluation API.
+    raw = records.get(row["boardId"]) or records["aa_intelligence_index"]
     if row["boardId"] == "aa_terminal_bench_4":
         source = next(r for r in raw if (r.get("id") == secondary["modelId"] if "modelId" in secondary else r["slug"] == secondary["slug"]))
         if "terminalBench40" in source:
             tb4 = source["terminalBench40"]
+        elif "score" in source:
+            tb4 = source["score"]
+            check_cost(secondary, source)
         elif "terminalbench-4-1" in source.get("scores", {}) and "terminalBench41Fraction" in secondary:
             tb4 = source["scores"]["terminalbench-4-1"]
         else:
@@ -34,6 +49,10 @@ for name, row in current_score_records(archives):
         assert row["variantLabel"] == (source.get("shortName") or source["name"])
     elif row["boardId"] == "aa_omniscience":
         source = next(r for r in raw if (r.get("id") == secondary["modelId"] if "modelId" in secondary else r["slug"] == secondary["slug"]))
+        if "score" in source:
+            source = {**source, "omniscience": source["score"], "scores": {
+                "omniscience-accuracy": source["accuracy"], "omniscience-non-hallucination": 1 - source["hallucinationRate"]}}
+            check_cost(secondary, source)
         expected = source["omniscience"]
         assert row["variantLabel"] == (source.get("shortName") or source["name"])
         assert abs(secondary["omniscienceAccuracy"] - source["scores"]["omniscience-accuracy"] * 100) <= 0.0001

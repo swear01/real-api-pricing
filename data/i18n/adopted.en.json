@@ -2251,36 +2251,16 @@
       "en": "https://ai.google.dev/gemini-api/docs/pricing; paid-tier standing list price $0.075/$1.50/$7.50 (Free tier is rate-limited and logs content for product improvement, excluded from metered pricing); list-prices-nov2026-round1-2026-11-21.json"
     },
     {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。",
-      "en": "Artificial Analysis independent Terminal-Bench 4.1 run on AA's own harness (scores['terminalbench-4-1'] x 100); tracked separately from the official tbench.ai leaderboard."
-    },
-    {
       "zh": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。",
       "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100."
     },
     {
-      "zh": "AA 自家 harness 独立实测的 Terminal-Bench 4.1（models 榜载荷 scores['terminalbench-4-1'] 字段，fraction×100）；与 tbench.ai 官方榜分开计分。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model.",
-      "en": "Artificial Analysis independent Terminal-Bench 4.1 run on AA's own harness (scores['terminalbench-4-1'] x 100); tracked separately from the official tbench.ai leaderboard. Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
-    },
-    {
-      "zh": "AA-Omniscience v1.1 主榜核心指标为 Net Score（-100~100；0 表示正确与错误相等，负值表示错误多于正确）。score 取 models 载荷 omniscience 原始净分；secondary 中 accuracy/non-hallucination 均为 fraction×100。 Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model.",
-      "en": "The main metric on AA-Omniscience v1.1 is Net Score (-100 to 100; 0 means equal correct and wrong answers, and negative values mean more wrong than correct). score uses the raw omniscience net score from the models payload; accuracy and non-hallucination in secondary are fraction x 100. Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
-    },
-    {
-      "zh": "Terminal-Bench 4.1 官方榜记录；分数属于对应的 harness × 模型 × 推理强度配置。",
-      "en": "Official Terminal-Bench 4.1 leaderboard row; score belongs to this harness × model × effort configuration."
-    },
-    {
-      "zh": "FrontierCS 2 官方榜配置；分数为主榜核心指标 FCI。该记录对应具体的模型 × Agent 框架配置。",
-      "en": "Official FrontierCS 2 leaderboard configuration; score is FCI, the site's stated main leaderboard number. The row is specific to this model × agent harness configuration."
-    },
-    {
-      "zh": "沿用同一评测版本的较早快照：榜单页已不再列出该模型。",
-      "en": "Carried from an earlier snapshot of the same benchmark version: the leaderboard page no longer lists this model."
-    },
-    {
       "zh": "Vals AI Vibe Code Bench：以 OpenHands 框架从零搭建网页应用的正确率。区间为正负一个标准误。",
       "en": "Vals AI Vibe Code Bench: accuracy on building web apps from scratch with the OpenHands harness. The interval is one standard error either side."
+    },
+    {
+      "zh": "同一模型、同一推理强度为一条。多个来源都测过时，分数与成本取平均，每个来源只计一次；各来源使用的 Agent 框架不同。",
+      "en": "One model at one reasoning effort. When several sources ran it, score and cost are averages in which each source counts once; the sources use different agent harnesses."
     }
   ]
 }

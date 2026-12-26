@@ -890,33 +890,53 @@
 
 /* More Filters Floating Window */
 .lg-more-pop {
-  padding: 12px 14px 13px;
-  gap: 11px;
+  padding: 14px;
+  gap: 14px;
   overflow-y: auto;
 }
 .lg-more-group {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.lg-more-title {
+  padding-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+.lg-more-group .lg-seg {
+  justify-self: start;
+}
+.lg-more-options {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  flex-wrap: wrap;
+  gap: 0 16px;
 }
 .lg-more-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: var(--muted);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12px;
+}
+.cache-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 .lg-more-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 16px;
+  gap: 6px;
 }
 .lg-filter-chip {
-  min-height: 26px;
-  padding: 2px 0;
-  border: 0;
-  background: none;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid var(--lg-hairline);
+  border-radius: 2px;
+  background: transparent;
   color: var(--ink-2);
   font-size: 12px;
   font-weight: 450;
@@ -927,10 +947,10 @@
   color: var(--ink);
 }
 .lg-filter-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 .lg-more-foot {
   display: flex;

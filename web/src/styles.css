@@ -2747,59 +2747,6 @@ tbody tr.sentinel-row {
     justify-self: end;
   }
 }
-.filter-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 28px;
-}
-.filter-grid fieldset {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.filter-grid legend {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-bottom: 6px;
-  padding: 0 0 8px;
-  border-bottom: 1px solid var(--line-2);
-  font-size: 13px;
-  font-weight: 600;
-}
-.filter-grid legend button {
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font-size: 12px;
-}
-.plan-fee-tiers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  margin-bottom: 8px;
-}
-.plan-fee-tiers > button {
-  padding: 2px 7px;
-  font-size: 11px;
-}
-.filter-options {
-  max-height: 190px;
-  overflow: auto;
-}
-.filter-options label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 0;
-  color: var(--ink-2);
-  font-size: 13px;
-  cursor: pointer;
-}
 .settings > label {
   display: flex;
   justify-content: space-between;
@@ -3001,6 +2948,32 @@ tbody tr.sentinel-row {
 }
 .configuration-detail dd {
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.score-sources {
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.score-sources th,
+.score-sources td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-2);
+}
+.score-sources th {
+  font-weight: 450;
+  text-align: left;
+}
+.score-sources thead th {
+  color: var(--muted);
+  font-size: 12px;
+}
+.score-sources .numeric {
+  text-align: right;
+}
+.score-sources small {
+  display: block;
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
 .configuration-detail p {
@@ -3435,9 +3408,6 @@ tbody tr.sentinel-row {
   }
   .plan-options {
     padding-left: 12px;
-  }
-  .filter-grid {
-    grid-template-columns: 1fr;
   }
   .detail-metrics {
     grid-template-columns: 1fr 1fr;

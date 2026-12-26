@@ -53,8 +53,12 @@ element('effort').value = 'high';
 vm.runInContext('draw()', context);
 {
   const hover = render.traces.flatMap(t=>t.hovertemplate||[]).join('\n');
-  assert(hover.includes('Grok Build - Grok 4.6 (high)'), 'high effort keeps Grok 4.6');
-  assert(!hover.includes('Claude Code - Opus 5 (max)'), 'high effort drops max-only models');
+  const rows = links.filter(c=>c.board==='terminal_bench_4');
+  const high = new Set(rows.filter(c=>c.reasoning_effort==='high').map(c=>c.variant));
+  const other = new Set(rows.filter(c=>c.reasoning_effort!=='high' && !high.has(c.variant)).map(c=>c.variant));
+  assert(high.size && other.size);
+  for (const v of high) assert(hover.includes(v), `high effort keeps ${v}`);
+  for (const v of other) assert(!hover.includes(`（${v}）`), `high effort drops ${v}`);
 }
 element('effort').value = '';
 console.log(`PASS: all ${Object.keys(summary.boards).length} boards render every configuration and summary; mapping/cost details, effort filter and API toggle verified`);
