@@ -213,7 +213,8 @@ const TableRowItem = memo(function TableRowItem({
   const planName = displayPlan(p.plan, lang);
   const config = row.mapping
     ? [
-        row.mapping.agent_harness,
+        // A merged row averages several setups; the detail panel lists them.
+        row.mapping.agent_harness === "Several" ? null : row.mapping.agent_harness,
         // The top effort is the usual setup; only name the exceptions.
         row.mapping.reasoning_effort === "max" ? null : effortLabel(row.mapping.reasoning_effort, lang),
         row.mapping.service_mode,
