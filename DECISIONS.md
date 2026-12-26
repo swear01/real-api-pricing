@@ -3,6 +3,14 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-26 · 新增 Factory Plus 与 MiniMax M Plan Scale
+
+依据 `new-tiers-round1-2026-12-26.json`，两档都没有独立实测，全部标 `low`。
+
+- **Factory Plus（$100/月）**：官网标 Plus 约为 Pro 的 5 倍、Max 约为 10 倍，因此取 Factory Max 实测的 1/2（Opus 5.5 为 12.63 亿/月），其他模型沿用官方倍率表。9 月核对时官网写的是约 1/5 Max，与现在的标示不同，以现行页面为准。不从 Pro 推算，因为 Pro 只有社区口述。
+- **MiniMax M Plan Scale（国内 ¥1,299/月，年付 ¥12,990）**：官方文档写明用量为 Go 的 33 倍，M4 为 49.96 亿/月。价格取自第三方套餐站，官网需登录才显示。
+- **国际站倍率不同**：国际站 Build 为 7.5 倍、Scale 为 11.5 倍，不能套用到国内档。
+
 ## 2026-12-26 · 套餐显示名对齐官方现名
 
 - **只改显示名，`plan_id`、价格与额度都不变**（依据 `plan-names-round1-2026-12-26.json`）：
@@ -17,7 +25,7 @@
 
 - **标为旧制**：Kimi 音乐名档与 MiniMax Token Plan 已停止新购，网站与 CLI 加「（舊制）」/ (legacy)，与 Cursor、SuperGrok 相同。
 - **旧分享链接**：带旧套餐名的链接会自动对应到新名称；用旧名搜索（如 Droid Max、Max 20x）也能找到改名后的套餐。
-- **未加**：Factory Plus（$100）与 MiniMax M Plan Scale 官方在售，但本次只核对名称，未做额度折算。
+- **Factory Plus 与 MiniMax M Plan Scale**：核对名称时发现缺漏，见上一条。
 
 ## 2026-12-26 · 新增 Meta Muse Code 订阅与 Meta API 标价
 

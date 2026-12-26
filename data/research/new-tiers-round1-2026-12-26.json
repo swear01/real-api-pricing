@@ -1,0 +1,29 @@
+{
+  "collectedAt": "2026-12-26",
+  "topic": "Two tiers on sale that the site did not list: Factory Plus and MiniMax M Plan Scale (CN)",
+  "factoryPlus": {
+    "usdPerMonth": 100,
+    "usage": "~5x the usage of Pro",
+    "maxUsage": "~10x the usage of Pro",
+    "sources": [
+      "https://factory.com/pricing"
+    ],
+    "adopted": "Half of the measured Factory Max allowance"
+  },
+  "mPlanScaleCn": {
+    "plan": "Scale",
+    "monthlyCny": 1299,
+    "annualCny": 12990,
+    "usageRelativeToGo": 33,
+    "limits": "Weekly limit only; no 5-hour limit",
+    "usageSources": [
+      "https://platform.minimax.cn/docs/m-plan/faq",
+      "https://platform.minimax.cn/docs/m-plan/intro"
+    ],
+    "priceSources": [
+      "https://codingplan.fyi/platforms/minimax/"
+    ],
+    "priceNote": "The official page shows prices only after sign-in, so the price comes from third-party plan trackers. The official FAQ confirms that annual billing equals ten monthly payments.",
+    "globalSite": "The global site lists different multiples (Build 7.5x, Scale 11.5x of Go); they do not apply to the CN plans"
+  }
+}

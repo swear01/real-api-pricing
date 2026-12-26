@@ -1,4 +1,4 @@
-"""Verify the six generated M3.1 rows and all archived screenshot hashes."""
+"""Verify the eight generated M3.1 rows and all archived screenshot hashes."""
 from __future__ import annotations
 
 import csv
@@ -26,7 +26,7 @@ def main() -> None:
     with (ROOT / 'data/adopted.csv').open(encoding='utf-8-sig', newline='') as f:
         all_rows = list(csv.DictReader(f))
     by_id = {r['plan_id']: r for r in all_rows if r['served_model'] == MODEL}
-    assert len(by_id) == 6, f'Expected 6 M3.1 rows, got {len(by_id)}'
+    assert len(by_id) == 8, f'Expected 8 M3.1 rows, got {len(by_id)}'
     for spec in specs:
         pid, _, price, currency, _, yi, confidence, *_ = spec
         r = by_id[pid]
@@ -49,7 +49,7 @@ def main() -> None:
             monthly = by_id[pid.removesuffix('_annual')]
             assert r['monthly_tokens'] == monthly['monthly_tokens'], pid
             assert math.isclose(float(r['price']) / float(monthly['price']), 5 / 6, rel_tol=1e-12), pid
-    print('PASS: 6 M3.1 rows; raw notes; annual precision; confidence; screenshot hashes.')
+    print('PASS: 8 M3.1 rows; raw notes; annual precision; confidence; screenshot hashes.')
 
 
 if __name__ == '__main__':
