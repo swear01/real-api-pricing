@@ -121,6 +121,14 @@ The same 66 Terminal-Bench 4.1 tasks run by Artificial Analysis on its own harne
 
 UC Berkeley BAIR's 48-task computer science R&D benchmark (snapshot 2026-12-20), with all <!-- stat:configs_frontier_cs_2 -->31<!-- /stat --> published model × harness configurations. Uses the headline FrontierCS Capabilities Index (FCI); pass rates and per-run costs are preserved in the configuration archive.
 
+### Vibe Code Bench
+
+[SVG](charts/en/pareto/pareto-vibe-code-bench.svg) · [PNG](charts/en/pareto/pareto-vibe-code-bench.png) · [中文 SVG](charts/zh/pareto/帕累托_VibeCode榜.svg) · [中文 PNG](charts/zh/pareto/帕累托_VibeCode榜.png)
+
+![Vibe Code Bench](charts/en/pareto/pareto-vibe-code-bench.svg)
+
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench)'s benchmark for building web apps from scratch (v1.1.1, snapshot 2026-12-22). All <!-- stat:configs_vibe_code_bench -->49<!-- /stat --> archived configurations run on the OpenHands harness.
+
 ## Real price and monthly allowance, all plans
 
 ### Real price
@@ -168,12 +176,13 @@ Chinese charts count tokens in 亿 (100 million): 77.37 亿 = 7.737 billion.
 | Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->529<!-- /stat --> |
 | Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->395<!-- /stat --> |
 | FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->366<!-- /stat --> |
+| Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->505<!-- /stat --> |
 
 The largest plan families are Command Code GOAT (<!-- stat:plans_command_code_goat -->47<!-- /stat --> points), OpenCode Go (<!-- stat:plans_opencode_go -->54<!-- /stat -->), Factory Max (<!-- stat:plans_droid_max -->37<!-- /stat -->), Ollama (<!-- stat:plans_ollama -->12<!-- /stat -->) and Step Plan (<!-- stat:plans_step_plan -->10<!-- /stat -->).
 
 **Downloads:** [adopted values (CSV)](data/adopted.csv) · [computed points (CSV)](derived/points.csv) / [JSON](derived/points.json) · [data notes](data/README.md) · [dated evidence](data/research/)
 
-**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->620<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->6476<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
+**Every benchmark configuration**, not just the highest per model: the [configuration archive](derived/benchmark-configurations.json) ([CSV](derived/benchmark-configurations.csv)) keeps all <!-- stat:configs_total -->669<!-- /stat --> records with their original labels, harness, effort, score intervals and task costs. The [plan-to-configuration mappings](derived/benchmark-points.json) ([CSV](derived/benchmark-points.csv)) hold <!-- stat:refs_total -->7011<!-- /stat --> explicit references. Unknown harnesses, efforts and intervals stay empty instead of being guessed. The [all-configuration interactive chart](charts/zh/pareto/帕累托交互图.html) (Chinese; download and open locally, needs network access for Plotly) lets you switch between configurations and effort levels.
 
 ## Known limitations
 

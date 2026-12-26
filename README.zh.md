@@ -113,6 +113,14 @@ Stanford、Harbor 和 Laude Institute 维护的 66 题 Terminal-Bench 4.1 官方
 
 UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026-12-20），<!-- stat:configs_frontier_cs_2 -->31<!-- /stat --> 个公开模型 × harness 配置全部收录。采用官网主榜指标 FCI（FrontierCS Capabilities Index），通过率与单任务成本完整保留在配置存档中。
 
+### Vibe Code Bench
+
+[SVG](charts/zh/pareto/帕累托_VibeCode榜.svg) · [PNG](charts/zh/pareto/帕累托_VibeCode榜.png) · [English SVG](charts/en/pareto/pareto-vibe-code-bench.svg) · [English PNG](charts/en/pareto/pareto-vibe-code-bench.png)
+
+![Vibe Code Bench](charts/zh/pareto/帕累托_VibeCode榜.svg)
+
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench) 的从零搭建网页应用评测（v1.1.1，快照 2026-12-22），收录的 <!-- stat:configs_vibe_code_bench -->49<!-- /stat --> 个配置全部使用 OpenHands 框架。
+
 ## 全部套餐的单价与月额度
 
 ### 真实单价
@@ -160,12 +168,13 @@ UC Berkeley BAIR 维护的 48 题计算机科学前沿研发基准（快照 2026
 | Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->529<!-- /stat --> |
 | Terminal-Bench 4.1（AA） | <!-- stat:scored_aa_terminal_bench_4 -->395<!-- /stat --> |
 | FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->366<!-- /stat --> |
+| Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->505<!-- /stat --> |
 
 点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->47<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->54<!-- /stat --> 个、Factory Max <!-- stat:plans_droid_max -->37<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->12<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->10<!-- /stat --> 个。
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/)
 
-**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->620<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->6476<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
+**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->669<!-- /stat --> 条记录，含原始标签、harness、effort、分数区间和任务成本。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->7011<!-- /stat --> 条明确对应。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
 
 ## 已知局限
 

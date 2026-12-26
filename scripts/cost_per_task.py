@@ -57,7 +57,13 @@ def api_cost(config: dict, prices: dict, usd_per_cny: float) -> tuple[float | No
     price = prices.get(config["model"])
     total, output, cached, uncached, trials = (s.get(k) for k in (
         "totalTokens", "outputTokens", "cachedInputTokens", "uncachedInputTokens", "nTrials"))
-    if price and all(isinstance(v, (int, float)) for v in (total, output, cached, uncached)) and trials:
+    if price and s.get("inputTokens") and s.get("nTasks"):  # Vals AI: totals over all tasks, input includes cache reads
+        cached = s.get("cacheReadTokens") or 0
+        now = token_cost_usd(price, config["model"], cached, max(0, s["inputTokens"] - cached), s["outputTokens"] or 0,
+                             usd_per_cny, True) / 1e6 / s["nTasks"]
+        if now > reported * 1.05:
+            return sig(now), "current_list_price"
+    elif price and all(isinstance(v, (int, float)) for v in (total, output, cached, uncached)) and trials:
         # The official Terminal-Bench board usually counts cached input inside "uncached".
         fresh = uncached - cached if abs(total - uncached - output) <= 2 else uncached
         if fresh >= 0:

@@ -18,6 +18,7 @@ These files are the public redacted edition. Original local evidence is backed u
 | Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->529<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->108<!-- /stat --> |
 | Terminal-Bench 4.1 (AA) | <!-- stat:scored_aa_terminal_bench_4 -->395<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_aa_terminal_bench_4 -->242<!-- /stat --> |
 | FrontierCS 2 | <!-- stat:scored_frontier_cs_2 -->366<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_frontier_cs_2 -->271<!-- /stat --> |
+| Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->505<!-- /stat --> / <!-- stat:points_total -->637<!-- /stat --> | <!-- stat:unscored_vibe_code_bench -->132<!-- /stat --> |
 
 具体缺分模型以 [`points.csv`](../derived/points.csv) / [`points.json`](../derived/points.json) 的空分数字段为准；不为缺失模型补造分数。
 

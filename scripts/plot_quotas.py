@@ -79,6 +79,7 @@ BOARD_CN = {
     "terminal_bench_4": "TB4终端榜",
     "aa_terminal_bench_4": "TB4·AA榜",
     "frontier_cs_2": "FrontierCS2榜",
+    "vibe_code_bench": "VibeCode榜",
     "deepswe_1_1": "DeepSWE榜",
 }
 

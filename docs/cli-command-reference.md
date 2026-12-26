@@ -314,7 +314,7 @@ Total: 1 | Returned: 1 | Truncated: false
 
 ## 5. `rap query`：通用查询
 
-默认 `--view table`，可筛选精确模型、公司、渠道、套餐、计费类型、置信度和数值范围，默认按真实单价升序。表格不要求有评测分数。
+默认 `--view table`，可筛选精确模型、公司、渠道、套餐、计费类型、置信度和数值范围，默认按真实单价升序。`--board` 指定的榜单有公布每题成本时，改显示并按每题花费（USD/task）排序。表格不要求有评测分数。
 
 ```sh
 rap query --model claude-opus-5.5 --channel Factory

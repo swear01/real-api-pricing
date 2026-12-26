@@ -16,6 +16,7 @@ BOARDS = {
     "terminal_bench_4": ("Terminal-Bench 4.1", "Resolution Rate %", "TB4终端榜"),
     "aa_terminal_bench_4": ("Terminal-Bench 4.1 (AA)", "Resolution Rate %", "TB4·AA榜"),
     "frontier_cs_2": ("FrontierCS 2", "FCI", "FrontierCS2榜"),
+    "vibe_code_bench": ("Vibe Code Bench", "Accuracy %", "VibeCode榜"),
 }
 
 data = json.loads((ROOT / "derived/points.json").read_text(encoding="utf-8"))

@@ -101,6 +101,7 @@ const boardLabels: Record<string, string> = {
   terminal_bench_4: "Terminal-Bench 4.1",
   aa_terminal_bench_4: "Terminal-Bench 4.1 (AA)",
   frontier_cs_2: "FrontierCS 2",
+  vibe_code_bench: "Vibe Code Bench",
 };
 const boardZh: Record<string, string> = {
   ...boardLabels,
