@@ -16,8 +16,7 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 | Code Arena / CodeArena榜 | [SVG](en/pareto/pareto-code-arena.svg) | [SVG](zh/pareto/帕累托_CodeArena榜.svg) | [PNG](en/pareto/pareto-code-arena.png) | [PNG](zh/pareto/帕累托_CodeArena榜.png) |
 | Agent Arena / AgentArena榜 | [SVG](en/pareto/pareto-agent-arena.svg) | [SVG](zh/pareto/帕累托_AgentArena榜.svg) | [PNG](en/pareto/pareto-agent-arena.png) | [PNG](zh/pareto/帕累托_AgentArena榜.png) |
 | Terminal-Bench 4.1 / TB4终端榜 | [SVG](en/pareto/pareto-terminal-bench-4.svg) | [SVG](zh/pareto/帕累托_TB4终端榜.svg) | [PNG](en/pareto/pareto-terminal-bench-4.png) | [PNG](zh/pareto/帕累托_TB4终端榜.png) |
-| Terminal-Bench 4.1 (AA) / TB4·AA榜 | [SVG](en/pareto/pareto-aa-terminal-bench-4.svg) | [SVG](zh/pareto/帕累托_TB4·AA榜.svg) | [PNG](en/pareto/pareto-aa-terminal-bench-4.png) | [PNG](zh/pareto/帕累托_TB4·AA榜.png) |
-| FrontierCS 2 / FrontierCS2榜 | [SVG](en/pareto/pareto-frontier-cs-2.svg) | [SVG](zh/pareto/帕累托_FrontierCS2榜.svg) | [PNG](en/pareto/pareto-frontier-cs-2.png) | [PNG](zh/pareto/帕累托_FrontierCS2榜.png) |
+| Vibe Code Bench / VibeCode榜 | [SVG](en/pareto/pareto-vibe-code-bench.svg) | [SVG](zh/pareto/帕累托_VibeCode榜.svg) | [PNG](en/pareto/pareto-vibe-code-bench.png) | [PNG](zh/pareto/帕累托_VibeCode榜.png) |
 
 ## Overviews / 总览
 
@@ -40,16 +39,14 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 | Frontier price · Code Arena / 前沿单价 · CodeArena榜 | [SVG](en/frontier/frontier-price-code-arena.svg) | [SVG](zh/frontier/前沿单价_CodeArena榜.svg) | [PNG](en/frontier/frontier-price-code-arena.png) | [PNG](zh/frontier/前沿单价_CodeArena榜.png) |
 | Frontier price · Agent Arena / 前沿单价 · AgentArena榜 | [SVG](en/frontier/frontier-price-agent-arena.svg) | [SVG](zh/frontier/前沿单价_AgentArena榜.svg) | [PNG](en/frontier/frontier-price-agent-arena.png) | [PNG](zh/frontier/前沿单价_AgentArena榜.png) |
 | Frontier price · Terminal-Bench 4.1 / 前沿单价 · TB4终端榜 | [SVG](en/frontier/frontier-price-terminal-bench-4.svg) | [SVG](zh/frontier/前沿单价_TB4终端榜.svg) | [PNG](en/frontier/frontier-price-terminal-bench-4.png) | [PNG](zh/frontier/前沿单价_TB4终端榜.png) |
-| Frontier price · Terminal-Bench 4.1 (AA) / 前沿单价 · TB4·AA榜 | [SVG](en/frontier/frontier-price-aa-terminal-bench-4.svg) | [SVG](zh/frontier/前沿单价_TB4·AA榜.svg) | [PNG](en/frontier/frontier-price-aa-terminal-bench-4.png) | [PNG](zh/frontier/前沿单价_TB4·AA榜.png) |
-| Frontier price · FrontierCS 2 / 前沿单价 · FrontierCS2榜 | [SVG](en/frontier/frontier-price-frontier-cs-2.svg) | [SVG](zh/frontier/前沿单价_FrontierCS2榜.svg) | [PNG](en/frontier/frontier-price-frontier-cs-2.png) | [PNG](zh/frontier/前沿单价_FrontierCS2榜.png) |
+| Frontier price · Vibe Code Bench / 前沿单价 · VibeCode榜 | [SVG](en/frontier/frontier-price-vibe-code-bench.svg) | [SVG](zh/frontier/前沿单价_VibeCode榜.svg) | [PNG](en/frontier/frontier-price-vibe-code-bench.png) | [PNG](zh/frontier/前沿单价_VibeCode榜.png) |
 | Frontier allowance · AA Intelligence / 前沿额度 · AA智力榜 | [SVG](en/frontier/frontier-allowance-aa-intelligence.svg) | [SVG](zh/frontier/前沿额度_AA智力榜.svg) | [PNG](en/frontier/frontier-allowance-aa-intelligence.png) | [PNG](zh/frontier/前沿额度_AA智力榜.png) |
 | Frontier allowance · AA-Omniscience v1.1 / 前沿额度 · AA全知榜 | [SVG](en/frontier/frontier-allowance-aa-omniscience.svg) | [SVG](zh/frontier/前沿额度_AA全知榜.svg) | [PNG](en/frontier/frontier-allowance-aa-omniscience.png) | [PNG](zh/frontier/前沿额度_AA全知榜.png) |
 | Frontier allowance · AA Coding Agent / 前沿额度 · AA编程Agent榜 | [SVG](en/frontier/frontier-allowance-aa-coding-agent.svg) | [SVG](zh/frontier/前沿额度_AA编程Agent榜.svg) | [PNG](en/frontier/frontier-allowance-aa-coding-agent.png) | [PNG](zh/frontier/前沿额度_AA编程Agent榜.png) |
 | Frontier allowance · Code Arena / 前沿额度 · CodeArena榜 | [SVG](en/frontier/frontier-allowance-code-arena.svg) | [SVG](zh/frontier/前沿额度_CodeArena榜.svg) | [PNG](en/frontier/frontier-allowance-code-arena.png) | [PNG](zh/frontier/前沿额度_CodeArena榜.png) |
 | Frontier allowance · Agent Arena / 前沿额度 · AgentArena榜 | [SVG](en/frontier/frontier-allowance-agent-arena.svg) | [SVG](zh/frontier/前沿额度_AgentArena榜.svg) | [PNG](en/frontier/frontier-allowance-agent-arena.png) | [PNG](zh/frontier/前沿额度_AgentArena榜.png) |
 | Frontier allowance · Terminal-Bench 4.1 / 前沿额度 · TB4终端榜 | [SVG](en/frontier/frontier-allowance-terminal-bench-4.svg) | [SVG](zh/frontier/前沿额度_TB4终端榜.svg) | [PNG](en/frontier/frontier-allowance-terminal-bench-4.png) | [PNG](zh/frontier/前沿额度_TB4终端榜.png) |
-| Frontier allowance · Terminal-Bench 4.1 (AA) / 前沿额度 · TB4·AA榜 | [SVG](en/frontier/frontier-allowance-aa-terminal-bench-4.svg) | [SVG](zh/frontier/前沿额度_TB4·AA榜.svg) | [PNG](en/frontier/frontier-allowance-aa-terminal-bench-4.png) | [PNG](zh/frontier/前沿额度_TB4·AA榜.png) |
-| Frontier allowance · FrontierCS 2 / 前沿额度 · FrontierCS2榜 | [SVG](en/frontier/frontier-allowance-frontier-cs-2.svg) | [SVG](zh/frontier/前沿额度_FrontierCS2榜.svg) | [PNG](en/frontier/frontier-allowance-frontier-cs-2.png) | [PNG](zh/frontier/前沿额度_FrontierCS2榜.png) |
+| Frontier allowance · Vibe Code Bench / 前沿额度 · VibeCode榜 | [SVG](en/frontier/frontier-allowance-vibe-code-bench.svg) | [SVG](zh/frontier/前沿额度_VibeCode榜.svg) | [PNG](en/frontier/frontier-allowance-vibe-code-bench.png) | [PNG](zh/frontier/前沿额度_VibeCode榜.png) |
 
 ## Data tables / 数据表
 
@@ -61,16 +58,14 @@ Token mixes and conversion rules: [CONVENTIONS.md](../CONVENTIONS.md). / 负载�
 | Frontier price · Code Arena / 前沿单价 · CodeArena榜 | [TXT](zh/frontier/前沿单价表_CodeArena榜.txt) | [TXT](en/frontier/frontier-price-code-arena-table.txt) |
 | Frontier price · Agent Arena / 前沿单价 · AgentArena榜 | [TXT](zh/frontier/前沿单价表_AgentArena榜.txt) | [TXT](en/frontier/frontier-price-agent-arena-table.txt) |
 | Frontier price · Terminal-Bench 4.1 / 前沿单价 · TB4终端榜 | [TXT](zh/frontier/前沿单价表_TB4终端榜.txt) | [TXT](en/frontier/frontier-price-terminal-bench-4-table.txt) |
-| Frontier price · Terminal-Bench 4.1 (AA) / 前沿单价 · TB4·AA榜 | [TXT](zh/frontier/前沿单价表_TB4·AA榜.txt) | [TXT](en/frontier/frontier-price-aa-terminal-bench-4-table.txt) |
-| Frontier price · FrontierCS 2 / 前沿单价 · FrontierCS2榜 | [TXT](zh/frontier/前沿单价表_FrontierCS2榜.txt) | [TXT](en/frontier/frontier-price-frontier-cs-2-table.txt) |
+| Frontier price · Vibe Code Bench / 前沿单价 · VibeCode榜 | [TXT](zh/frontier/前沿单价表_VibeCode榜.txt) | [TXT](en/frontier/frontier-price-vibe-code-bench-table.txt) |
 | Frontier allowance · AA Intelligence / 前沿额度 · AA智力榜 | [TXT](zh/frontier/前沿额度表_AA智力榜.txt) | [TXT](en/frontier/frontier-allowance-aa-intelligence-table.txt) |
 | Frontier allowance · AA-Omniscience v1.1 / 前沿额度 · AA全知榜 | [TXT](zh/frontier/前沿额度表_AA全知榜.txt) | [TXT](en/frontier/frontier-allowance-aa-omniscience-table.txt) |
 | Frontier allowance · AA Coding Agent / 前沿额度 · AA编程Agent榜 | [TXT](zh/frontier/前沿额度表_AA编程Agent榜.txt) | [TXT](en/frontier/frontier-allowance-aa-coding-agent-table.txt) |
 | Frontier allowance · Code Arena / 前沿额度 · CodeArena榜 | [TXT](zh/frontier/前沿额度表_CodeArena榜.txt) | [TXT](en/frontier/frontier-allowance-code-arena-table.txt) |
 | Frontier allowance · Agent Arena / 前沿额度 · AgentArena榜 | [TXT](zh/frontier/前沿额度表_AgentArena榜.txt) | [TXT](en/frontier/frontier-allowance-agent-arena-table.txt) |
 | Frontier allowance · Terminal-Bench 4.1 / 前沿额度 · TB4终端榜 | [TXT](zh/frontier/前沿额度表_TB4终端榜.txt) | [TXT](en/frontier/frontier-allowance-terminal-bench-4-table.txt) |
-| Frontier allowance · Terminal-Bench 4.1 (AA) / 前沿额度 · TB4·AA榜 | [TXT](zh/frontier/前沿额度表_TB4·AA榜.txt) | [TXT](en/frontier/frontier-allowance-aa-terminal-bench-4-table.txt) |
-| Frontier allowance · FrontierCS 2 / 前沿额度 · FrontierCS2榜 | [TXT](zh/frontier/前沿额度表_FrontierCS2榜.txt) | [TXT](en/frontier/frontier-allowance-frontier-cs-2-table.txt) |
+| Frontier allowance · Vibe Code Bench / 前沿额度 · VibeCode榜 | [TXT](zh/frontier/前沿额度表_VibeCode榜.txt) | [TXT](en/frontier/frontier-allowance-vibe-code-bench-table.txt) |
 | Monthly allowance · $0–30 / 月额度 · $0–30 | [TXT](zh/overview/额度总览表_月费0-30美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt) |
 | Monthly allowance · $30–100 / 月额度 · $30–100 | [TXT](zh/overview/额度总览表_月费30-100美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-30-100-usd-table.txt) |
 | Monthly allowance · $100–300 / 月额度 · $100–300 | [TXT](zh/overview/额度总览表_月费100-300美元.txt) | [TXT](en/overview/monthly-allowance-overview-fee-100-300-usd-table.txt) |

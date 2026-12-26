@@ -1,0 +1,14 @@
+Vibe Code Bench | Accuracy % | 2026-12-22
+Selected by price and score across all subscriptions/APIs (including unmetered ≈$0 promo points, as in the Pareto charts), not by allowance. Equivalent plans retained; unscored models excluded; uncertainty not modeled.
+Monthly token allowance | Subscription plan x served model
+Default month = 4 weeks; Kimi monthly pool = 5× weekly, Droid month = 2× weekly; full utilization, all token types; APIs have no allowance
+Allowances within a plan are not additive. Claude Max / Ultra: estimated permanent allowances from 2026-09-14, not current boosted limits. Source: adopted.csv.
+Color = plan/API provider; confidence [H] high / [M] medium / [L] low; numbers indicate row order, not model capability. Ties listed sequentially.
+† Kimi: CNY199 K3 uses a K3-256K-dominant / ~84% weekly sample ×5 = 1.451B; pure K2.7 uses 11.9M / 0.76% = 1.568B. Other tiers are scaled by official ratios. Same-name CN/global tiers are merged; fee and unit price use the international USD list ($19/$39/$99), ¥ is the domestic list price. OpenCode Go uses official dollar pools and rates under the standard workload. OpenDesign Go uses its official $60 monthly credit base (the card's $220/$55/$18 are the 0.27x equivalent caps), per-model multipliers and catalogue rates under the standard workload.
+FX: 1 USD = 6.7787 CNY (2026-09-04, CFETS central parity, via Xinhua); CNY monthly fees divided by this rate (merged same-name Kimi tiers use the international USD list instead).
+FX source: https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html
+No.  Plan             Monthly fee  Served model       Monthly tokens (B)  USD/MTok  Confidence  Accuracy %  Score variant                         Harness    Reasoning effort  Mapping
+---  ---------------  -----------  -----------------  ------------------  --------  ----------  ----------  ------------------------------------  ---------  ----------------  -----------------------------
+1    Claude Pro       USD 20       Claude Haiku 5.5   59.6423             0.00034   low         76.586      OpenHands - claude-haiku-5-5 (max)    OpenHands  max               agent_configuration_reference
+2    Claude Ultra     USD 200      Claude Sonnet 5.6  46.7874             0.00427   low         83.286      OpenHands - claude-sonnet-5-6 (high)  OpenHands  high              agent_configuration_reference
+3    ChatGPT Pro 200  USD 200      GPT-6.3 Astra      8.0264              0.02492   low         85.217      OpenHands - gpt-6.3-astra (max)       OpenHands  max               agent_configuration_reference

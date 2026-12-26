@@ -1,4 +1,4 @@
-Artificial Analysis Coding Agent Index v2.1 | Coding Agent Index | 2026-12-25
+Artificial Analysis Coding Agent Index v2.1 | Coding Agent Index | 2026-12-26
 Selected by price and score across all subscriptions/APIs (including unmetered ≈$0 promo points, as in the Pareto charts), not by allowance. Equivalent plans retained; unscored models excluded; uncertainty not modeled.
 Monthly token allowance | Subscription plan x served model
 Default month = 4 weeks; Kimi monthly pool = 5× weekly, Droid month = 2× weekly; full utilization, all token types; APIs have no allowance
@@ -15,5 +15,5 @@ No.  Plan                 Monthly fee  Served model              Monthly tokens 
 4    OpenCode Go          USD 10       Muse Ember 1.1            11.0294             0.00091   medium      45.9441             Muse Code - Muse Ember 1.1 (Max)                                        Muse Code         max               agent_configuration_reference
 5    Command Code GOAT    USD 10       DeepSeek V4.1 Flash 1214  10.352              0.00097   medium      48.9892             DSH - DeepSeek V4.1 Flash 1214 (Max)                                    DeepSeek Harness  max               agent_configuration_reference
 6    OpenCode Go          USD 10       DeepSeek V4.1 Flash 1214  10.352              0.00097   medium      48.9892             DSH - DeepSeek V4.1 Flash 1214 (Max)                                    DeepSeek Harness  max               agent_configuration_reference
-7    Google AI Ultra 20x  USD 199.99   Gemini 4 Carbon           6.2149              0.03218   medium      60.2203             Perplexity CLI - Gemini 4 Carbon (high) + Claude Opus 5.5 critic (max)  Perplexity CLI    —                 agent_configuration_reference
+7    Google AI Ultra 20x  USD 199.99   Gemini Carbon             6.2149              0.03218   medium      60.2203             Perplexity CLI - Gemini 4 Carbon (high) + Claude Opus 5.5 critic (max)  Perplexity CLI    —                 agent_configuration_reference
 8    Claude Pro           USD 20       Claude Opus 5.6           2.5721              0.00778   low         59.7973             Claude Code - Claude Opus 5.6 (Max, Default Fallback)                   Claude Code       max               agent_configuration_reference
