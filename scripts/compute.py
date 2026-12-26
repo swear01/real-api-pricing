@@ -232,7 +232,6 @@ def main() -> None:
     for s in scores:
         s["api_cost_usd_per_task"], s["api_cost_basis"] = api_cost(s, list_prices, CONVENTIONS["usdPerCny"])
     scores = merge_boards(scores)
-    scores += estimate_efforts(scores)
     # Which statistic a board publishes; boards without costs keep the price per token.
     cost_kind = {b: next((kind for kind in ("mean", "median")
                           if any(s["board"] == b and s[f"{kind}_cost_usd_per_task"] is not None for s in scores)), None)
@@ -245,6 +244,8 @@ def main() -> None:
                 boards_meta.setdefault(b["boardId"], b)
     for target, sources in MERGED.items():
         boards_meta[target] = {**boards_meta[target], "snapshotDate": max(boards_meta[b]["snapshotDate"] for b in sources)}
+
+    scores += estimate_efforts(scores, boards_meta)
 
     # Credit plans debit tokens at their own rates, which differ from the API list prices.
     debit_rates = {

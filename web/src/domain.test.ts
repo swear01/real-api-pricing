@@ -1676,22 +1676,23 @@ test("Showing every effort level plots each one and names it", () => {
   assert.equal(modelNames(opus, "en", false), "Claude Opus 5.6");
 });
 
-test("Estimated efforts are plotted but never count as best or frontier", () => {
-  const state = { ...allState(), board: "vibe_code_bench", showSuperseded: true, configuration: "all" as const };
-  const rows = rowsFor(data, state);
-  const estimates = rows.filter((r) => isEstimate(r.mapping));
-  assert.ok(estimates.length);
-  assert.ok(estimates.every((r) => r.mapping!.score_is_estimated && scoreTag(r.mapping, "zh") === "估計"));
-  const gs = groups(rows);
-  assert.ok(gs.some(isEstimateGroup));
-  assert.ok(!pareto(gs).some(isEstimateGroup));
-  // The frontier is the one that the published scores give by themselves.
-  const published = pareto(groups(rows.filter((r) => !isEstimate(r.mapping))));
-  assert.deepEqual(pareto(gs).map((g) => g.key), published.map((g) => g.key));
-  const best = rowsFor(data, { ...state, configuration: "summary" });
-  assert.ok(!best.some((r) => isEstimate(r.mapping)));
-  // GLM-5.3 at high is estimated above its published score at max, which stays the best.
-  const glm = best.find((r) => r.point.model === "glm-5.3" && r.mapping)!;
-  assert.equal(glm.mapping!.reasoning_effort, "max");
-  assert.ok(estimates.some((r) => r.point.id === glm.point.id && r.score! > glm.score!));
+test("Estimated efforts are plotted but never count as best, frontier or a model's score", () => {
+  const state = { ...allState(), board: "vibe_code_bench", configuration: "all" as const };
+  const published = data.mappings.filter((m) => !m.estimated_from);
+  const base = published.find((m) => m.board === state.board && (m.plan_cost_usd_per_task ?? 0) > 0)!;
+  // An estimate that beats every published score at the same price.
+  const estimate = {
+    ...base, configuration_id: "estimate", estimated_from: base.configuration_id, score_is_estimated: true, score: 99,
+  };
+  const without = { ...data, mappings: published };
+  const withIt = { ...data, mappings: [estimate, ...published] };
+  const gs = groups(rowsFor(withIt, state));
+  assert.equal(gs.filter(isEstimateGroup).length, 1);
+  assert.deepEqual(pareto(gs).map((g) => g.key), pareto(groups(rowsFor(without, state))).map((g) => g.key));
+  assert.ok(!rowsFor(withIt, { ...state, configuration: "summary" }).some((r) => isEstimate(r.mapping)));
+  const model = data.points.find((p) => p.id === base.point_id)!.model;
+  const found = searchCandidates(gs, model, "en").models.find((m) => m.value === model)!;
+  assert.ok(found.score !== null && found.score < 99);
+  assert.equal(scoreTag(estimate, "zh"), "估計");
+  assert.equal(scoreTag(base, "zh"), null);
 });

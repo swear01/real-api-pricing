@@ -145,8 +145,8 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
           "Terminal-Bench 4.1 是 tbench.ai、Artificial Analysis 與 Vals AI 三家的平均，只平均同一模型、同一推理強度的成績，每家算一次。",
         )}{" "}
         {t(
-          "Vibe Code Bench publishes one effort per model. For ten models the other efforts are estimates scaled from Vals AI's reasoning-effort study. They are drawn as hollow points and count neither for the frontier nor for “Best only”.",
-          "Vibe Code Bench 每個模型只公布一種推理強度。其中十個模型的其他強度，是依 Vals AI 的推理強度研究換算的估計值，圖上畫成空心點，不計入前沿與「只看最高分」。",
+          "Vibe Code Bench publishes a single effort for nearly every model. For ten models, more efforts are estimated, scaled from Vals AI's reasoning-effort study. Estimates are drawn as hollow points and count neither for the frontier nor for “Best only”.",
+          "Vibe Code Bench 幾乎每個模型都只公布一種推理強度。其中十個模型另有依 Vals AI 推理強度研究換算的估計值，圖上畫成空心點，不計入前沿與「只看最高分」。",
         )}
       </p>
       <table>

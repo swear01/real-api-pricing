@@ -10,7 +10,6 @@ from compute import SCORE_FILES, BOARDS, current_score_records
 from merge_boards import MERGED, merge_boards
 from benchmark_configs import candidates, configuration
 from estimate_efforts import STUDY, estimate_efforts, expit, fit, logit
-from refresh_leaderboards import VALS_BOARDS
 
 def read(name):
     return json.loads((ROOT / name).read_text(encoding="utf-8"))
@@ -129,8 +128,10 @@ assert all(p["mapping_note"] and p["mapping_confidence"] and p["quota_effort_mat
 
 # Estimated efforts: scaled from the published row of the same model, never in place of a published effort.
 study = json.loads(STUDY.read_text(encoding="utf-8"))
-assert VALS_BOARDS[study["boardId"]]["version"] == study["boardVersion"], "refit or drop the estimates for the new version"
-assert estimates and estimates == estimate_efforts(configs)
+vibe = {b["boardId"]: b for name in SCORE_FILES for b in read("data/research/" + name)["boards"]}
+assert estimates == estimate_efforts(configs, vibe)
+# Another version of the board gets no estimates.
+assert not estimate_efforts(configs, {study["boardId"]: {"note": "Vals AI Vibe Code Bench v1.2, 70 models"}})
 measured_efforts = {(c["board"], c["model"], c["reasoning_effort"]) for c in configs}
 for c in estimates:
     anchor = by_id[c["estimated_from"]]

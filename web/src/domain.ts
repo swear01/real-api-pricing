@@ -575,7 +575,8 @@ export function searchCandidates(
     rows: Row[],
   ): SearchGroupCandidate => {
     const row = cheapestRow(rows);
-    const scores = rows
+    const published = rows.filter((r) => !isEstimate(r.mapping));
+    const scores = (published.length ? published : rows)
       .map((r) => r.score)
       .filter((s): s is number => s !== null);
     return {

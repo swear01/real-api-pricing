@@ -8,6 +8,7 @@ import {
   type SearchHits,
   accessLine,
   displayPlan,
+  scoreTag,
   scoreText,
   price,
   rowPrice,
@@ -157,6 +158,7 @@ export default function ChartSearch({
             <small>
               {displayPlan(r.point.plan, lang)} · {accessLine(r.point)} ·{" "}
               {rowPrice(r, lang)} · {scoreText(r.score, lang)}
+              {scoreTag(r.mapping, lang) && ` · ${scoreTag(r.mapping, lang)}`}
             </small>
           </span>
         </>

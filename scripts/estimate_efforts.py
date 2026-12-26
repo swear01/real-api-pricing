@@ -9,6 +9,7 @@ difference in v1.1 carries over to v1.1.1. Cost: the board's cost times the stud
 The interval is one standard error either side, like the board's own: the sampling errors of both
 study scores plus the scatter of the models around the fit.
 
+The study fits one version of the board; a snapshot of another version gets no estimates.
 An estimate never replaces a published effort, and never counts as a model's best score or as part
 of the frontier.
 """
@@ -49,9 +50,11 @@ def fit(pairs: list[dict]) -> tuple[float, float]:
     return slope, math.sqrt(sum(r * r for r in residuals) / (len(xs) - 2))
 
 
-def estimate_efforts(configs: list[dict], study: dict | None = None) -> list[dict]:
+def estimate_efforts(configs: list[dict], boards_meta: dict[str, dict]) -> list[dict]:
     """The estimated configurations to add to the published ones."""
-    study = study or json.loads(STUDY.read_text(encoding="utf-8"))
+    study = json.loads(STUDY.read_text(encoding="utf-8"))
+    if f" v{study['boardVersion']}," not in boards_meta[study["boardId"]]["note"]:
+        return []
     slope, scatter = fit(study["versionPairs"]["rows"])
     board = study["boardId"]
     published = [c for c in configs if c["board"] == board]

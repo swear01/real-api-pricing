@@ -288,7 +288,7 @@ function ChartScene(p: SceneProps) {
                 key={g.rows[0].key}
                 cx={x.toFixed(1)}
                 cy={y.toFixed(1)}
-                r={isolated ? 4.4 : 3.8}
+                r={hollow && p.hits.has(g.key) ? 5.5 : isolated ? 4.4 : 3.8}
                 fill={hollow ? c.surface : col.fill}
                 fillOpacity={isolated ? 0.9 : 0.85 * f}
                 stroke={hollow ? col.fill : col.stroke}
@@ -560,7 +560,7 @@ function placeAll(
       x,
       y,
       // Hits carry a badge too, so other labels keep the badge clearance.
-      r: frontKeys.has(g.key) || hitSet.has(g.key) ? FRONTIER_RADIUS : DOT_RADIUS,
+      r: frontKeys.has(g.key) || (hitSet.has(g.key) && !isEstimateGroup(g)) ? FRONTIER_RADIUS : DOT_RADIUS,
     };
     markers.push(marker);
     anchors.set(g.key, marker);
@@ -695,7 +695,8 @@ export default function Chart({
     [gs, state.find, state.lock, state.lang],
   );
   const hitList = useMemo(() => gs.filter((g) => hits.keys.has(g.key)), [gs, hits]);
-  const badges = useMemo(() => badgeGroups(front, hitList), [front, hitList]);
+  // A logo would hide that a point is hollow, so estimates that match a search stay dots.
+  const badges = useMemo(() => badgeGroups(front, hitList.filter((g) => !isEstimateGroup(g))), [front, hitList]);
   const labelGroups = useMemo(
     () => orderLabelGroups(textLabelGroups(gs, front, state.labels), hitList),
     [gs, front, state.labels, hitList],
