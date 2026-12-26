@@ -35,7 +35,8 @@ def compute_stats() -> dict[str, str]:
         "configs_total": len(configurations),
         "refs_total": len(references),
     }
-    for board in points["boards"]:
+    for board, meta in points["boards"].items():
+        stats[f"snapshot_{board}"] = meta["snapshot"]
         scored = sum(1 for p in points["points"] if p[f"{board}__score"] is not None)
         stats[f"scored_{board}"] = scored
         stats[f"unscored_{board}"] = len(points["points"]) - scored
