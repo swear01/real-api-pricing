@@ -514,6 +514,7 @@ export default memo(function FloatingWorkbench({
     state.models.length > 0 ||
     state.plans.length > 0 ||
     state.channels.length > 0 ||
+    state.configuration === "summary" ||
     extraActiveCount > 0;
 
   const firstModelName = state.models.length
