@@ -31,7 +31,7 @@ function query(args: string[], cwd = root): Result<QueryRow> {
 
 function website(view: "price" | "allowance" | "table", options: Partial<State> = {}, dataset = data): Row[] {
   const state: State = {
-    ...defaultState(), showSuperseded: true, view, frontier: false, sort: view === "allowance" ? "allowance" : "price",
+    ...defaultState(), configuration: "summary", showSuperseded: true, view, frontier: false, sort: view === "allowance" ? "allowance" : "price",
     direction: view === "allowance" ? "desc" : "asc", ...options,
   };
   return tableRows(rowsFor(dataset, state), state);

@@ -236,7 +236,7 @@ test("live price and allowance IDs match website domain ordering under every com
     for (const company of companies)
       for (const feeBand of view === "allowance" ? ["all", "0-30", "30-100", "100-300"] : ["all"]) {
         const state = {
-          ...defaultState(), showSuperseded: true, view, vendors: [company], feeBand,
+          ...defaultState(), configuration: "summary", showSuperseded: true, view, vendors: [company], feeBand,
           sort: view === "price" ? "price" : "allowance",
           direction: view === "price" ? "asc" as const : "desc" as const,
         };
@@ -259,7 +259,7 @@ test("live website parity covers third-party channels, billing, confidence and w
     for (const selected of cases) {
       const opts = options({ ...selected, view });
       const state = {
-        ...defaultState(), showSuperseded: true, view, vendors: opts.companies, channels: opts.channels,
+        ...defaultState(), configuration: "summary", showSuperseded: true, view, vendors: opts.companies, channels: opts.channels,
         billing: opts.billing, confidence: opts.confidence, query: opts.search,
         sort: view === "price" ? "price" : "allowance",
         direction: view === "price" ? "asc" as const : "desc" as const,

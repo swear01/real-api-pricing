@@ -508,7 +508,6 @@ export default memo(function FloatingWorkbench({
     (state.selected !== null ? 1 : 0) +
     (state.cacheRate !== null ? 1 : 0) +
     (state.showSuperseded ? 1 : 0) +
-    (state.configuration === "all" ? 1 : 0) +
     (state.view === "pareto" ? (state.frontier ? 0 : 1) + (state.labels === "all" ? 1 : 0) : 0);
 
   const hasAnyFilter =
@@ -664,7 +663,29 @@ export default memo(function FloatingWorkbench({
         )}
       </button>
 
-      {/* 3. Extra Filters Trigger Pill */}
+      {/* 3. Effort levels: one point per level, or the best one only */}
+      {scored && (
+        <div className="lg-seg lg-effort" role="group" aria-label={zh ? "推理強度" : "Reasoning effort"}>
+          {(
+            [
+              ["all", zh ? "所有推理強度" : "All efforts"],
+              ["summary", zh ? "只看最高分" : "Best only"],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              className={state.configuration === value ? "is-active" : undefined}
+              aria-pressed={state.configuration === value}
+              onClick={() => onPatch({ configuration: value })}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* 4. Extra Filters Trigger Pill */}
       <button
         ref={moreBtnRef}
         type="button"
@@ -1128,29 +1149,6 @@ export default memo(function FloatingWorkbench({
         onClose={closePop}
         triggerGroupRef={barRef}
       >
-        {scored && (
-          <div className="lg-more-group">
-            <span className="lg-more-title">{zh ? "每個模型" : "Per model"}</span>
-            <div className="lg-seg" role="group" aria-label={zh ? "每個模型顯示的設定" : "Setups shown per model"}>
-              {(
-                [
-                  ["summary", zh ? "只看最高分" : "Best score"],
-                  ["all", zh ? "所有推理強度" : "Every effort level"],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={state.configuration === value ? "is-active" : undefined}
-                  aria-pressed={state.configuration === value}
-                  onClick={() => onPatch({ configuration: value })}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
         <div className="lg-more-group">
           <span className="lg-more-title">{zh ? "顯示" : "Show"}</span>
           <div className="lg-more-options">
