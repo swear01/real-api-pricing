@@ -47,7 +47,14 @@ import {
   priceExact,
   restore,
   rowsFor,
+  apiValueLabel,
   barAxis,
+  isScored,
+  rankMetric,
+  rankValue,
+  tokensPerDollar,
+  priceUnit,
+  yiPerDollar,
   barWidth,
   type Lock,
   SEARCH_MARK_CAP,
@@ -1270,15 +1277,29 @@ test("Real prices keep full precision for ordering; summaries stay short, detail
   assert.notEqual(pro10.real_usd_per_mtok, pro20.real_usd_per_mtok);
 });
 test("Ranking bars sit on a fixed decade-aligned log axis, independent of filters", () => {
-  for (const view of ["allowance", "price"] as const) {
-    const axis = barAxis(data, view);
+  const lists = [
+    { view: "price", per: "mtok" },
+    { view: "price", per: "task" },
+    { view: "allowance", rank: "total" },
+    { view: "allowance", rank: "value" },
+  ] as const;
+  assert.deepEqual(
+    lists.map((l) => rankMetric(data, { ...allState(), ...l })),
+    ["price", "task", "total", "value"],
+  );
+  for (const list of lists) {
+    const s = { ...allState(), ...list };
+    const metric = rankMetric(data, s);
+    const axis = barAxis(data, metric, s.board);
     const lo = Math.log10(axis.low),
       hi = Math.log10(axis.high);
     assert.ok(Number.isInteger(Math.round(lo * 1e9) / 1e9) && Number.isInteger(Math.round(hi * 1e9) / 1e9));
     assert.ok(hi > lo);
-    const s = { ...allState(), view };
-    for (const r of rowsFor(data, s)) {
-      const v = view === "allowance" ? r.point.monthly_yi! : r.point.real_usd_per_mtok;
+    const listed = rowsFor(data, s);
+    assert.ok(listed.length > 100, metric);
+    for (const r of listed) {
+      const v = rankValue(r, metric)!;
+      assert.ok(Number.isFinite(v), r.point.id);
       if (v > 0) assert.ok(v >= axis.low && v <= axis.high, r.point.id);
     }
   }
@@ -1289,6 +1310,48 @@ test("Ranking bars sit on a fixed decade-aligned log axis, independent of filter
   assert.equal(barWidth(0, axis), 0);
   // Equal ratios give equal gaps: 10x apart is always one decade (20% here).
   assert.ok(Math.abs(barWidth(51.63, axis) - barWidth(5.163, axis) - 20) < 1e-9);
+});
+test("The price list can be priced per task", () => {
+  const s = { ...allState(), view: "price" as const, per: "task" as const, sort: "price", direction: "asc" as const };
+  const rows = tableRows(rowsFor(data, s), s);
+  // One row per plan and model, at its best published score, and only where the board has a cost.
+  assert.equal(new Set(rows.map((r) => r.point.id)).size, rows.length);
+  assert.ok(rows.every((r) => r.unit === "task" && r.price !== null && r.score !== null));
+  rows.forEach((r, i) => i && assert.ok(r.price! >= rows[i - 1].price!));
+  assert.ok(isScored(data, s));
+  // A board without costs falls back to the price per token, and other views ignore the switch.
+  const plain = { ...s, board: "arena_code" };
+  assert.equal(priceUnit(data, plain), "mtok");
+  assert.equal(rowsFor(data, plain).length, visiblePoints(data, plain).length);
+  assert.ok(!isScored(data, plain));
+  assert.equal(priceUnit(data, { ...s, view: "allowance" }), "mtok");
+});
+test("The allowance list can be ranked by what $1 of the fee buys", () => {
+  const s = { ...allState(), view: "allowance" as const, rank: "value" as const };
+  const rows = tableRows(rowsFor(data, s), { ...s, sort: "value", direction: "desc" });
+  rows.forEach((r, i) => i && assert.ok(yiPerDollar(r.point)! <= yiPerDollar(rows[i - 1].point)!));
+  const p = data.points.find((x) => x.id === "chatgpt_plus::gpt-6.2-sol")!;
+  assert.ok(Math.abs(yiPerDollar(p)! - p.monthly_yi! / 20) < 1e-9);
+  // $1 buys 1 / (price per million) million tokens.
+  assert.ok(Math.abs((yiPerDollar(p)! * 100 * p.real_usd_per_mtok) - 1) < 0.001);
+  assert.equal(tokensPerDollar({ ...p, monthly_yi: 8, price_usd: 20 }, "en"), "40.0 M");
+  assert.equal(tokensPerDollar({ ...p, monthly_yi: 8, price_usd: 20 }, "zh"), "0.40 億");
+  assert.equal(tokensPerDollar({ ...p, monthly_yi: null }, "en"), "—");
+  assert.equal(apiValueLabel({ ...p, list_blended_usd_per_mtok: 0.5, real_usd_per_mtok: 0.04 }), "13×");
+  assert.equal(apiValueLabel({ ...p, list_blended_usd_per_mtok: 0.3999, real_usd_per_mtok: 0.04 }), "10×");
+  assert.equal(apiValueLabel({ ...p, list_blended_usd_per_mtok: null }), "");
+  assert.equal(apiValueLabel(data.points.find((x) => x.billing === "metered")!), "");
+});
+test("Links keep the price and allowance switches", () => {
+  const s = { ...allState(), view: "price" as const, per: "task" as const, rank: "value" as const };
+  const back = restore(serialize(s), data);
+  assert.equal(back.warning, false);
+  assert.equal(back.state.per, "task");
+  assert.equal(back.state.rank, "value");
+  // Older links have neither and open the lists as before.
+  const old = restore("#view=allowance", data).state;
+  assert.deepEqual([old.per, old.rank], ["mtok", "total"]);
+  assert.equal(restore("#per=hour", data).warning, true);
 });
 test("Data date line renders the sample/official/derived kinds and stays empty without a date", () => {
   const p = data.points[0];

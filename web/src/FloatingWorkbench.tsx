@@ -32,6 +32,7 @@ import {
   modelFamilyLabel,
   price,
   priceUnit,
+  isScored,
   rowPrice,
 } from "./domain";
 
@@ -538,7 +539,7 @@ export default memo(function FloatingWorkbench({
   };
 
   // Setup filters only act on scores. A group with one value filters nothing, so it is left out.
-  const scored = state.view === "pareto" || state.view === "table";
+  const scored = isScored(baseData, state);
   const extraOptions = (k: ExtraKey): string[] => {
     if (k === "weights") return ["open", "closed"];
     // The allowance view has no metered plans, so billing would only empty it.
