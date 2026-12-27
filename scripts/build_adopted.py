@@ -2239,16 +2239,38 @@ def _md_usd(pid, model, usd, blend, conf, basis):
     return (pid, model, round(yi, 4), conf, note)
 
 
+# GPT-6.3 Astra × Pro 各档：官方称用量为 6.2 Astra 的 3 倍。ModelDial 标为 12-18 的 Pro 实测，数字与 openai/codex#67942
+#   12-14 的测试完全相同；同一作者 12-17 更新：12-15 18:00~20:00 UTC 起，每 1% 周额度可用量约为之前的 2 倍，故改用更新值。
+#   偏低只见于部分账号：codex#70780 同一账号 12-12 与 12-21 的读数几乎相同，且约为自己 6.2 读数的 2.95 倍。
+#   加权 token = 未命中输入 1、缓存读 0.05、输出 5（与标价同比例），1M 加权 token = $8。
+#   证据：codex-gpt63-astra-metering-round1-2026-12-28.json
+CODEX_ASTRA63_SRC = "https://github.com/openai/codex/issues/67942；codex-gpt63-astra-metering-round1-2026-12-28.json"
+CODEX_ASTRA63_PRO200_MTOK_PER_PCT = 2.78  # 12-16~12-17 多账号中位（区间 2.3~3.3）
+CODEX_ASTRA63_PRO500_MTOK_PER_PCT = 6.35  # 12-16~12-17 区间 6.0~6.7 的中点
+
+
+def _codex_astra63_pro(pid, mtok_per_pct, scale, conf, basis):
+    week = mtok_per_pct * 8.0 * 100 * scale
+    yi = week * MONTH_WEEKS / _ASTRA_BLEND / 100
+    note = (f"codex#67942 于 2026-12-16~17 实测：{basis}，合 API 等值 ${week:,.0f}/周 × {MONTH_WEEKS:g} 周 ÷ 混合价 ${_ASTRA_BLEND:.4f}/MTok"
+            f" = {yi:.4g} 亿/月；ModelDial 引用的 12-14 读数约为一半，原作者 12-17 已更新，不再采用；官方称用量为 6.2 Astra 的 3 倍")
+    return (pid, "gpt-6.3-astra", round(yi, 4), conf, note)
+
+
+CODEX_ASTRA63_PRO = [
+    _codex_astra63_pro("chatgpt_pro_10x", CODEX_ASTRA63_PRO200_MTOK_PER_PCT, 0.5, "low",
+                       f"Pro 200 每 1% 周额度 {CODEX_ASTRA63_PRO200_MTOK_PER_PCT:g}M 加权 token，按官方 10×/20× 取一半"),
+    _codex_astra63_pro("chatgpt_pro_20x", CODEX_ASTRA63_PRO200_MTOK_PER_PCT, 1, "medium",
+                       f"多个 Pro 200 账号每 1% 周额度 2.3~3.3M 加权 token，中位 {CODEX_ASTRA63_PRO200_MTOK_PER_PCT:g}M"),
+    _codex_astra63_pro("chatgpt_pro_500", CODEX_ASTRA63_PRO500_MTOK_PER_PCT, 1, "medium",
+                       f"Pro 500 账号每 1% 周额度 6.0~6.7M 加权 token，取中点 {CODEX_ASTRA63_PRO500_MTOK_PER_PCT:g}M"),
+]
+
+
 MODELDIAL_SUBS = [
-    # GPT-6.3 Astra：ModelDial 一手实测（Plus 12-12 隔离账号；Pro 200 12-18 四步均值；Pro 500 12-18 A-B-A 对照），Pro 100 为 Pro 200 × 0.5
+    # GPT-6.3 Astra：Plus 用 ModelDial 12-12 隔离账号实测；Pro 各档见 CODEX_ASTRA63_PRO
     _md_usd("chatgpt_plus", "gpt-6.3-astra", 428.13, _ASTRA_BLEND, "medium",
             "2026-12-12 Plus 隔离账号实测：30.94M token/$22.73（1× API 计价）对应周额度 -23%，溢出 71M token 计 1,225.42 credits 证实无 2× 长上下文加价；约为 6.2 Astra 的 2.1×（官方口径 3×）；单一来源但为受控实测"),
-    _md_usd("chatgpt_pro_10x", "gpt-6.3-astra", 2374.67, _ASTRA_BLEND, "low",
-            "ModelDial 按其 12-18 Pro 200 实测 × 0.5（$1,096/周→$548/周）缩放，Pro 100 未独立打满"),
-    _md_usd("chatgpt_pro_20x", "gpt-6.3-astra", 4749.33, _ASTRA_BLEND, "medium",
-            "2026-12-18 Pro 200 一手实测：12-14 后四步均值 1.37M 加权 token/1%（$1,096/周），计量率与 6.2 Astra 相同（较其 12-12 估值 -45.2%）"),
-    _md_usd("chatgpt_pro_500", "gpt-6.3-astra", 11128, _ASTRA_BLEND, "medium",
-            "2026-12-18 Pro 500 受控 A-B-A 对照：6.2 为 3.40M/pt（$2,720/周）、6.3 为 3.21M/pt（$2,568/周），6.3 计量为 6.2 的 1.06×"),
     # GPT-6.2 Sol / Astra：ModelDial 以 11-20 隔离基线 × 官方 11-26 计量修正系数（Sol -20%、Astra -28.6%）推得；Plus 与 Wokey 11/30–12/07 混合流量吻合
     _md_usd("chatgpt_plus", "gpt-6.2-sol", 228.8, _SOL62_BLEND, "medium",
             "11-20 隔离基线 × 官方 11-26 计量修正（-20%），Plus 与 Wokey 11/30–12/07 混合流量一致；替代旧「同 6.1 Sol 标价沿用」派生"),
@@ -2321,7 +2343,8 @@ def apply_consensus(rows: list, done: set, anchor_date) -> None:
         blend, our_cache = consensus_blend(*key)
         own_date = DATA_DATES[key][0] if key in DATA_DATES else anchor_date(key)
         own = {"source": "real-api-pricing 当前采用值", "method": "own", "confidence": r["confidence"],
-               "group": "modeldial" if "ModelDial" in r["decision_note"] else "real-api-pricing",
+               "group": ("codex-67942" if "codex#67942" in r["decision_note"]
+                         else "modeldial" if "ModelDial" in r["decision_note"] else "real-api-pricing"),
                "value": r["monthly_yi"] * 100 * blend, "unit": "usd_per_4w_month", "date": own_date}
         obs = [own] + third
         for o in obs:
@@ -2341,7 +2364,7 @@ def apply_consensus(rows: list, done: set, anchor_date) -> None:
         rows[idx[key]] = sub_row(key[0], r["plan_name"], r["price"], r["currency"], key[1], yi, res["confidence"],
                                  r["source"], note, r["chart_tier"])
         dates = sorted({own_date[-10:]} | {o["date"][-10:] for o in third
-                                          if o["group"] in {g for g, _, _ in res["kept"]}})
+                                          if not o.get("excludedReason") and o["group"] in {g for g, _, _ in res["kept"]}})
         DATA_DATES[key] = (dates[0] if dates[0] == dates[-1] else f"{dates[0]}~{dates[-1]}", "sample")
 
 
@@ -2748,9 +2771,9 @@ DATA_DATES.update({
     ("meta_muse_wonder_api", "muse-wonder"): ("2026-12-26", "official"),
     ("meta_muse_ember11_api", "muse-ember-1.1"): ("2026-12-26", "official"),
     ("chatgpt_plus", "gpt-6.3-astra"): ("2026-12-12", "sample"),
-    ("chatgpt_pro_10x", "gpt-6.3-astra"): ("2026-12-18", "sample"),
-    ("chatgpt_pro_20x", "gpt-6.3-astra"): ("2026-12-18", "sample"),
-    ("chatgpt_pro_500", "gpt-6.3-astra"): ("2026-12-18", "sample"),
+    ("chatgpt_pro_10x", "gpt-6.3-astra"): ("2026-12-16~2026-12-17", "sample"),
+    ("chatgpt_pro_20x", "gpt-6.3-astra"): ("2026-12-16~2026-12-17", "sample"),
+    ("chatgpt_pro_500", "gpt-6.3-astra"): ("2026-12-16~2026-12-17", "sample"),
     **{(pid, m): ("2026-11-20~2026-12-07", "sample")
        for pid in ("chatgpt_plus", "chatgpt_pro_10x", "chatgpt_pro_20x", "chatgpt_pro_500") for m in ("gpt-6.2-sol", "gpt-6.2-astra")},
     ("claude_max_20x", "claude-fable-5.2"): ("2026-11-10", "sample"),
@@ -2978,10 +3001,11 @@ def main() -> None:
     for r in rows:
         plan_meta.setdefault(r["plan_id"], (r["plan_name"], r["price"], r["currency"]))
     plan_meta.update(MODELDIAL_NEW_PLANS)
-    for pid, model, yi, conf, note in MODELDIAL_SUBS:
+    for (pid, model, yi, conf, note), src in ([(x, MODELDIAL_SRC) for x in MODELDIAL_SUBS]
+                                              + [(x, CODEX_ASTRA63_SRC) for x in CODEX_ASTRA63_PRO]):
         assert not any(r["plan_id"] == pid and r["served_model"] == model for r in rows), (pid, model)
         name, price, cur = plan_meta[pid]
-        rows.append(sub_row(pid, name, price, cur, model, yi, conf, MODELDIAL_SRC, note))
+        rows.append(sub_row(pid, name, price, cur, model, yi, conf, src, note))
     consensus_done = set()
     apply_consensus(rows, consensus_done, lambda k: None)  # 第 1 轮：锚点行先综合，派生行随锚点联动
     base = {(r["plan_id"], r["served_model"]): r for r in rows}

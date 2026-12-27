@@ -1351,18 +1351,6 @@
       "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $414 per 4-week month ÷ blended price $0.7880/MTok = 525M/month, log spread 0.09; per-group 4-week-month USD and weight: modeldial $395 (w=0.53), fei-craft-316 $488 (w=0.15); previously adopted 501.5M (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
-      "zh": "ModelDial 平均月 API 等值 $2,374.67 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 27.82 亿/月；ModelDial 按其 12-18 Pro 200 实测 × 0.5（$1,096/周→$548/周）缩放，Pro 100 未独立打满",
-      "en": "ModelDial average-month API value $2,374.67 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 2.782B/month; ModelDial scales its 12-18 Pro 200 measurement by 0.5 ($1,096/week → $548/week); Pro 100 not independently exhausted"
-    },
-    {
-      "zh": "多来源综合：3 组独立来源加权几何平均 $6,325/4周月 ÷ 混合价 $0.7880/MTok = 80.26 亿/月，对数离散度 0.38；各组 4 周月美元与权重：modeldial $4,384（w=0.58）、semianalysis $9,668（w=0.29）、magpie $9,171（w=0.25）；原采用 55.635 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
-      "en": "Multi-source consensus: weighted geometric mean of 3 independent source groups $6,325 per 4-week month ÷ blended price $0.7880/MTok = 8.026B/month, log spread 0.38; per-group 4-week-month USD and weight: modeldial $4,384 (w=0.58), semianalysis $9,668 (w=0.29), magpie $9,171 (w=0.25); previously adopted 5.5635B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
-    },
-    {
-      "zh": "ModelDial 平均月 API 等值 $11,128.00 × 4/(52/12) ÷ 本项目混合价 $0.7880/MTok = 130.4 亿/月；2026-12-18 Pro 500 受控 A-B-A 对照：6.2 为 3.40M/pt（$2,720/周）、6.3 为 3.21M/pt（$2,568/周），6.3 计量为 6.2 的 1.06×",
-      "en": "ModelDial average-month API value $11,128.00 × 4/(52/12) ÷ this project's blended price $0.7880/MTok = 13.04B/month; 2026-12-18 controlled A-B-A Pro 500 test: 3.40M/pt ($2,720/week) on 6.2 vs 3.21M/pt ($2,568/week) on 6.3, i.e. 6.3 meters at 1.06× the 6.2 rate"
-    },
-    {
       "zh": "多来源综合：2 组独立来源加权几何平均 $252/4周月 ÷ 混合价 $0.1970/MTok = 12.81 亿/月，对数离散度 0.22；各组 4 周月美元与权重：modeldial $211（w=0.49）、wokey $328（w=0.33）；原采用 10.721 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
       "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $252 per 4-week month ÷ blended price $0.1970/MTok = 1.281B/month, log spread 0.22; per-group 4-week-month USD and weight: modeldial $211 (w=0.49), wokey $328 (w=0.33); previously adopted 1.0721B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
@@ -1417,6 +1405,18 @@
     {
       "zh": "ModelDial 平均月 54.12 亿 × 4/(52/12) = 49.96 亿/月（raw token，未折算：账号真实负载约 98% 缓存）；锚点为 TokenPlanUltra（¥469，与 Build 同价）账号 2026-12-03 M4 上线当日额度重置后实测：¥158.2 API 等值对应周额度 150% 中的 30%，当日 388M M4 token、缓存 98.2%；Go/Explore 按官方 3×/12× 倍率；单账号单日；Scale 不在 ModelDial 数据内，由本站按官方 33× 从 Go 推算；new-tiers-round1-2026-12-26.json；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "ModelDial average month 5.412B × 4/(52/12) = 4.996B/month (raw tokens, not workload-normalized: the account's real workload is ~98% cache); anchored on a TokenPlanUltra account (¥469, same price as Build) measured on 2026-12-03, the M4 launch day, after the quota reset: ¥158.2 of API-equivalent usage = 30% of the 150% weekly allowance, 388M M4 tokens that day at 98.2% cache hit; Go/Explore use the official 3×/12× multipliers; single account, single day; Scale is not in the ModelDial data and is scaled here from Go by the official 33×; new-tiers-round1-2026-12-26.json; FX 1 USD=6.7787 CNY (2026-09-04 CFETS central parity, prev 7.2); https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "多来源综合：2 组独立来源加权几何平均 $4,492/4周月 ÷ 混合价 $0.7880/MTok = 57.01 亿/月，对数离散度 0.01；各组 4 周月美元与权重：codex-67942 $4,448（w=0.13）、codex-70780 $4,520（w=0.21）；原采用 56.447 亿（low）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $4,492 per 4-week month ÷ blended price $0.7880/MTok = 5.701B/month, log spread 0.01; per-group 4-week-month USD and weight: codex-67942 $4,448 (w=0.13), codex-70780 $4,520 (w=0.21); previously adopted 5.6447B (low); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
+    },
+    {
+      "zh": "多来源综合：4 组独立来源加权几何平均 $9,110/4周月 ÷ 混合价 $0.7880/MTok = 115.6 亿/月，对数离散度 0.03；各组 4 周月美元与权重：codex-67942 $8,896（w=0.57）、semianalysis $9,668（w=0.29）、magpie $9,171（w=0.25）、codex-70780 $8,896（w=0.22）；原采用 112.893 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 4 independent source groups $9,110 per 4-week month ÷ blended price $0.7880/MTok = 11.56B/month, log spread 0.03; per-group 4-week-month USD and weight: codex-67942 $8,896 (w=0.57), semianalysis $9,668 (w=0.29), magpie $9,171 (w=0.25), codex-70780 $8,896 (w=0.22); previously adopted 11.2893B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
+    },
+    {
+      "zh": "多来源综合：2 组独立来源加权几何平均 $20,846/4周月 ÷ 混合价 $0.7880/MTok = 264.5 亿/月，对数离散度 0.04；各组 4 周月美元与权重：codex-67942 $20,320（w=0.57）、codex-70780 $22,356（w=0.21）；原采用 257.868 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
+      "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $20,846 per 4-week month ÷ blended price $0.7880/MTok = 26.45B/month, log spread 0.04; per-group 4-week-month USD and weight: codex-67942 $20,320 (w=0.57), codex-70780 $22,356 (w=0.21); previously adopted 25.7868B (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 30.54 亿 × 19.52924726171056",

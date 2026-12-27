@@ -1,0 +1,160 @@
+{
+ "collectedAt": "2026-12-28",
+ "topic": "GPT-6.3 Astra usage on ChatGPT plans: OpenAI's 3x claim against what users measured",
+ "official": [
+  {
+   "date": "2026-12-11",
+   "source": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "quote": "We're increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users"
+  },
+  {
+   "source": "https://help.openai.com/en/articles/20001275",
+   "quote": "On Plus and Pro, you get about 3× as much included usage with GPT-6.3 Astra as with GPT-6.2 Astra on the same plan at Standard speed."
+  },
+  {
+   "source": "https://learn.chatgpt.com/docs/pricing",
+   "observed": "Plus local messages per 5 hours: GPT-6.3 Astra 18-150, GPT-6.2 Astra 6-50"
+  },
+  {
+   "date": "2026-12-13",
+   "source": "https://x.com/thsottiaux/status/2131981965352116608",
+   "quote": "The 3X is permanent on GPT-6.3 Astra.",
+   "readVia": "web search result, not the post itself"
+  },
+  {
+   "date": "2026-12-17",
+   "source": "https://community.openai.com/t/request-for-an-official-status-update-on-gpt-6-3-astra-usage-metering-issues/1435476",
+   "observed": "A forum moderator said the team is looking into reports of fast usage. No cause or fix has been published"
+  }
+ ],
+ "unit": "Weighted tokens: uncached input 1, cached input 0.05, output 5, the same ratios as the list price ($8 / $0.40 / $40), so 1M weighted tokens are worth USD 8",
+ "adopted": {
+  "source": "https://github.com/openai/codex/issues/67942",
+  "reporter": "thomasahle",
+  "before": {
+   "date": "2026-12-14",
+   "pro200MtokPerPct": 1.37,
+   "pro500MtokPerPct": 3.21,
+   "pro500Gpt62MtokPerPct": 3.4
+  },
+  "after": {
+   "date": "2026-12-16 to 2026-12-17",
+   "pro200MtokPerPct": {
+    "median": 2.78,
+    "range": [
+     2.3,
+     3.3
+    ]
+   },
+   "pro500MtokPerPct": {
+    "range": [
+     6.0,
+     6.7
+    ],
+    "midpointUsed": 6.35
+   },
+   "traffic": "96-100% GPT-6.3 Astra, 97-98% of input cached"
+  },
+  "change": "The same reporter measured about twice as much per 1% from 2026-12-15, between about 18:00 and 20:00 UTC, with no change on their side. Other accounts read the higher rate before that date too, so this is not a general doubling",
+  "weeklyUsd": {
+   "pro200": 2224,
+   "pro500": 5080,
+   "pro100": "1112, half of this Pro 200 reading by the official 10x / 20x"
+  }
+ },
+ "modelDialOverlap": "ModelDial's Pro figures labelled 2026-12-18 (1.37M per 1%, USD 1,096 a week; 3.40M and 3.21M on Pro 500) are the same numbers as the 2026-12-14 test in this issue, which its author replaced on 2026-12-17",
+ "crossChecks": [
+  {
+   "plan": "Pro 200",
+   "usdPerWeek": 2417,
+   "date": "2026-12-14",
+   "source": "SemiAnalysis, USD 10,474 per average month, via whichmodelhq.com"
+  },
+  {
+   "plan": "Pro 200",
+   "usdPerWeek": 2293,
+   "date": "2026-12-20 to 2026-12-22",
+   "source": "magpie-gpt63-astra-weekly-round1-2026-12-23.json, one full week"
+  },
+  {
+   "plan": "Pro 200",
+   "usdPerWeek": 1902,
+   "date": "2026-12-19 to 2026-12-20",
+   "source": "https://github.com/openai/codex/issues/68496, some GPT-6.2 Sol mixed in"
+  },
+  {
+   "plan": "Pro 100",
+   "usdPerWeek": 1042,
+   "date": "2026-12-13",
+   "source": "https://github.com/openai/codex/issues/68137"
+  },
+  {
+   "plan": "Pro 100",
+   "usdPerWeek": 465,
+   "date": "2026-12-16",
+   "source": "https://github.com/openai/codex/issues/68137, first 50% of the week"
+  },
+  {
+   "plan": "Pro 500",
+   "usdPerWeek": 2953,
+   "date": "2026-12-14 to 2026-12-16",
+   "source": "https://github.com/openai/codex/issues/68137 (soulduse), USD 5,543 a week at 2%-14%, then about 2,583 on average for the rest of the same week"
+  }
+ ],
+ "limitations": "User reports, not official figures. Some accounts got only about 35-65% of these rates between 2026-12-14 and 2026-12-16, and several users report faster drain after the Chat and Codex limits were merged; OpenAI has not published a cause, so an affected account may get clearly less than the adopted values. Plus is unchanged: its two samples (2026-12-12 and 2026-12-20, USD 395 and 488 per four weeks) give about 2.2 times GPT-6.2 Astra together, short of the stated 3x. Magpie's log does not name its Pro tier; it was placed on Pro 200 by size. One-off limit resets are not counted",
+ "independentAccount": {
+  "source": "https://github.com/openai/codex/issues/70780",
+  "reporter": "yamenfahham",
+  "scope": "Desktop chats, subagents left out, so slightly low if any ran. Credits are at the published Standard rates; 1 credit = USD 0.04",
+  "readings": [
+   {
+    "plan": "Pro 200",
+    "date": "2026-12-12",
+    "meter": "5%-25%",
+    "credits": 10954,
+    "usdPerWeek": 2191
+   },
+   {
+    "plan": "Pro 200",
+    "date": "2026-12-21 to 2026-12-22",
+    "meter": "5%-25%",
+    "credits": 11118,
+    "usdPerWeek": 2224,
+    "used": true
+   },
+   {
+    "plan": "Pro 200",
+    "date": "2026-12-23",
+    "meter": "5%-25%",
+    "credits": 10202,
+    "usdPerWeek": 2040,
+    "note": "10,753 credits with the neighbouring reset timestamp"
+   },
+   {
+    "plan": "Pro 100",
+    "date": "2026-12-21",
+    "meter": "5%-45%",
+    "credits": 11295,
+    "usdPerWeek": 1130,
+    "used": true
+   },
+   {
+    "plan": "Pro 500",
+    "date": "2026-12-18 to 2026-12-19",
+    "meter": "5%-25%",
+    "credits": 27618,
+    "usdPerWeek": 5524,
+    "used": true
+   },
+   {
+    "plan": "Pro 500",
+    "date": "2026-12-20",
+    "meter": "5%-25%",
+    "credits": 28275,
+    "usdPerWeek": 5655,
+    "used": true
+   }
+  ],
+  "ratioToGpt62Astra": "2.95x on the same Pro 200 account over 5%-25%, 2.88x to 3.22x over 14%-20% at Max effort"
+ }
+}
