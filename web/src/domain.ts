@@ -68,6 +68,8 @@ export const colors = channelColors;
 export const defaultState = (): State => ({
   feeBand: "all",
   layout: "list",
+  per: "mtok",
+  rank: "total",
   compare: [],
   picked: [],
   cacheRate: null,
@@ -175,22 +177,37 @@ export function visiblePoints(data: SiteData, s: State): Point[] {
           matchesFeeBand(p.price_usd, s.feeBand))),
   );
 }
+/** Tokens (in 亿, like monthly_yi) that $1 of the monthly fee buys. */
+export const yiPerDollar = (p: Point): number | null =>
+  p.monthly_yi !== null && p.price_usd ? p.monthly_yi / p.price_usd : null;
+/** How many times its fee a plan's allowance is worth at the official API price. */
+export const apiValueRatio = (p: Point): number | null =>
+  p.billing !== "metered" && p.list_blended_usd_per_mtok !== null && p.real_usd_per_mtok > 0
+    ? p.list_blended_usd_per_mtok / p.real_usd_per_mtok
+    : null;
+/** What the bars of the price and allowance lists measure. */
+export type RankMetric = "price" | "task" | "total" | "value";
+export const rankMetric = (data: SiteData, s: Pick<State, "board" | "view" | "per" | "rank">): RankMetric =>
+  s.view === "allowance" ? s.rank : priceUnit(data, s) === "task" ? "task" : "price";
+export const rankValue = (r: Row, metric: RankMetric): number | null =>
+  metric === "total" ? r.point.monthly_yi : metric === "value" ? yiPerDollar(r.point) : r.price;
 /**
- * Decade-aligned log axis for the ranking bars, spanning every point that the
- * unfiltered view could show, so a bar's length depends only on its own value.
+ * Decade-aligned log axis for the ranking bars, spanning every value that the
+ * unfiltered list could show, so a bar's length depends only on its own value.
  */
 export function barAxis(
   data: SiteData,
-  view: State["view"],
+  metric: RankMetric,
+  board = "",
 ): { low: number; high: number } {
-  const values = data.points
-    .filter(
-      (p) =>
-        view !== "allowance" ||
-        (p.billing !== "metered" && p.monthly_yi !== null),
-    )
-    .map((p) => (view === "allowance" ? p.monthly_yi : p.real_usd_per_mtok))
-    .filter((v): v is number => v !== null && Number.isFinite(v) && v > 0);
+  const plans = data.points.filter((p) => p.billing !== "metered");
+  const values = (
+    metric === "task"
+      ? data.mappings.filter((m) => m.board === board).map((m) => m.plan_cost_usd_per_task ?? null)
+      : metric === "price"
+        ? data.points.map((p) => p.real_usd_per_mtok)
+        : plans.map((p) => (metric === "total" ? p.monthly_yi : yiPerDollar(p)))
+  ).filter((v): v is number => v !== null && Number.isFinite(v) && v > 0);
   if (!values.length) return { low: 1, high: 10 };
   const low = Math.floor(Math.log10(Math.min(...values))),
     high = Math.ceil(Math.log10(Math.max(...values)));
@@ -243,9 +260,15 @@ export function pointMappingsIndex(
   return byPoint;
 }
 
-/** Boards that publish costs price the chart and the table per task instead of per token. */
-export const priceUnit = (data: SiteData, s: Pick<State, "board" | "view">): PriceUnit =>
-  (s.view === "pareto" || s.view === "table") && data.boards[s.board]?.cost_per_task ? "task" : "mtok";
+/** Boards that publish costs price the chart and the table per task instead of per token; the price list does on request. */
+export const priceUnit = (data: SiteData, s: Pick<State, "board" | "view" | "per">): PriceUnit =>
+  (s.view === "pareto" || s.view === "table" || (s.view === "price" && s.per === "task")) &&
+  data.boards[s.board]?.cost_per_task
+    ? "task"
+    : "mtok";
+/** Whether the view shows scores, so the board and the test-setup filters matter. */
+export const isScored = (data: SiteData, s: Pick<State, "board" | "view" | "per">): boolean =>
+  s.view === "pareto" || s.view === "table" || (s.view === "price" && priceUnit(data, s) === "task");
 export function rowFor(point: Point, mapping: Mapping | null, unit: PriceUnit, key = point.id): Row {
   const price =
     unit === "mtok" ? point.real_usd_per_mtok : isUnmetered(point) ? 0 : (mapping?.plan_cost_usd_per_task ?? null);
@@ -274,7 +297,9 @@ export function rowsFor(
     // The full table shares the chart's per-configuration score rows.
     if (s.view !== "pareto" && s.view !== "table") {
       const m = mappings.length ? bestMapping(mappings) : null;
-      return [rowFor(p, m, unit)];
+      const row = rowFor(p, m, unit);
+      // A list by cost per task has no place for a model without one.
+      return s.view === "price" && row.price === null ? [] : [row];
     }
     return mappings.length
       ? mappings.map((m) => rowFor(p, m, unit, `${p.id}|${m.configuration_id}`))
@@ -292,9 +317,11 @@ export function tableRows(rows: Row[], s: State): Row[] {
           ? r.score
           : s.sort === "allowance"
             ? r.point.monthly_yi
-            : s.sort === "fee"
-              ? r.point.price_usd
-              : r.price;
+            : s.sort === "value"
+              ? yiPerDollar(r.point)
+              : s.sort === "fee"
+                ? r.point.price_usd
+                : r.price;
   return rows
     .filter(
       (r) =>
@@ -645,6 +672,8 @@ export function serialize(s: State): string {
   if (s.labels !== d.labels) p.set("labels", s.labels);
   if (s.feeBand !== d.feeBand) p.set("fee", s.feeBand);
   if (s.layout !== d.layout) p.set("layout", s.layout);
+  if (s.per !== d.per) p.set("per", s.per);
+  if (s.rank !== d.rank) p.set("rank", s.rank);
   for (const id of s.compare) p.append("cmp", id);
   for (const id of s.picked) p.append("pick", id);
   if (s.cacheRate !== null) p.set("cache", String(Math.round(s.cacheRate * 1000) / 10));
@@ -688,6 +717,8 @@ export function restore(
     labels: ["labels", ["frontier", "all"]],
     fee: ["feeBand", ["all", ...feeBands.map((b) => b.id)]],
     layout: ["layout", ["list", "compare"]],
+    per: ["per", ["mtok", "task"]],
+    rank: ["rank", ["total", "value"]],
     sort: ["sort", ["price", "model", "plan", "score", "allowance", "fee"]],
     dir: ["direction", ["asc", "desc"]],
   };
@@ -924,6 +955,22 @@ export const allowance = (p: Point, lang: string) => {
     new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v) +
     (lang === "zh" ? " 億" : " B")
   );
+};
+/** Tokens per $1 of the fee, always in one unit so that the column can be compared at a glance. */
+export const tokensPerDollar = (p: Point, lang: string) => {
+  const yi = yiPerDollar(p);
+  if (yi === null) return "—";
+  const v = lang === "zh" ? yi : yi * 100;
+  const d = v >= 100 ? 0 : v >= 10 ? 1 : v >= 0.1 ? 2 : 3;
+  return (
+    new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }).format(v) +
+    (lang === "zh" ? " 億" : " M")
+  );
+};
+/** "13×", or "" without a list price to compare with. */
+export const apiValueLabel = (p: Point) => {
+  const v = apiValueRatio(p);
+  return v === null ? "" : `${v.toFixed(v < 9.95 ? 1 : 0)}×`;
 };
 /** Anthropic 5-minute cache write surcharge over fresh input (platform.claude.com). */
 export const ANTHROPIC_CACHE_WRITE_FACTOR = 1.25;

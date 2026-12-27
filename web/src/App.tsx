@@ -91,6 +91,8 @@ import {
   mappingNoteLabel,
   number,
   priceUnit,
+  isScored,
+  rankMetric,
   rowFor,
   rowPrice,
   unitSuffix,
@@ -499,7 +501,7 @@ function Explorer({
   const rows = useMemo(
     () => rowsFor(activeData, state, indexedMappings),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeData, indexedMappings, view, selected,
+    [activeData, indexedMappings, view, state.per, selected,
       selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand, showSuperseded],
   );
   const unit = priceUnit(data, state);
@@ -533,7 +535,8 @@ function Explorer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeData, view, selected, selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand, showSuperseded],
   );
-  const axis = useMemo(() => barAxis(activeData, view), [activeData, view]);
+  const metric = rankMetric(data, state);
+  const axis = useMemo(() => barAxis(activeData, metric, board), [activeData, metric, board]);
   const allowancePoints = useMemo(() => {
     const listed = activeData.points.filter((p) => p.billing !== "metered" && p.monthly_yi !== null);
     const current = new Set(listed.filter((p) => !p.superseded_by).map(planKey));
@@ -714,7 +717,7 @@ function Explorer({
       hintCn: "每個方案、測試設定與來源",
     },
   ];
-  const scored = state.view === "pareto" || state.view === "table";
+  const scored = isScored(data, state);
   const sort = (key: string) =>
     patch({
       sort: key,
@@ -748,7 +751,7 @@ function Explorer({
   );
   // Return to the first row ONLY after switching view, leaderboard, or column sort —
   // never when toggling subscriptions/models, sliding cache rate, or picking rows!
-  const tableSortKey = `${state.view}|${state.board}|${state.sort}|${state.direction}`;
+  const tableSortKey = `${state.view}|${state.board}|${metric}|${state.sort}|${state.direction}`;
   useEffect(() => {
     const el = tableTop.current;
     const top = el?.getBoundingClientRect().top ?? 0;
@@ -855,32 +858,64 @@ function Explorer({
               tabIndex={-1}
               aria-label={t("Data explorer", "資料瀏覽器")}
             >
-                {scored && (
+                {(scored || state.view === "price") && (
                   <div className="workspace-subbar">
-                    <div className="board-tabs" role="group" aria-label={t("Leaderboards", "榜單")}>
-                      {boardOrder(Object.keys(activeData.boards)).map((id) => (
-                        <button
-                          key={id}
-                          className={state.board === id ? "board-tab selected" : "board-tab"}
-                          aria-pressed={state.board === id}
-                          onClick={() => patch(switchBoard(data, state, id))}
-                        >
-                          {(zh ? boardZh : boardLabels)[id] || activeData.boards[id].name}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="subbar-right">
-                      <p className="view-context">
-                        <span>
-                          {metricLabel(boardInfo.metric, state.lang)}
-                          {boardVersion ? ` ${boardVersion}` : ""}
-                        </span>
-                        <a href={boardInfo.url} target="_blank" rel="noreferrer" title={`${t("Snapshot", "快照")} ${boardInfo.snapshot}`}>
-                          {boardInfo.snapshot}
-                          <ArrowUpRight size={12} />
-                        </a>
-                      </p>
-                    </div>
+                    {state.view === "price" && (
+                      <div className="rank-switch" role="group" aria-label={t("Price per", "計價單位")}>
+                        <span className="fee-label">{t("Price per", "計價單位")}</span>
+                        <div className="segmented">
+                          <button aria-pressed={unit === "mtok"} onClick={() => patch({ per: "mtok" })}>
+                            {t("1M tokens", "百萬 token")}
+                          </button>
+                          <button
+                            aria-pressed={unit === "task"}
+                            title={t(
+                              "What one benchmark task costs on the plan, from the tokens the test really used",
+                              "跑完一題評測，在這個方案上實際要花多少",
+                            )}
+                            onClick={() =>
+                              patch({
+                                per: "task",
+                                ...(boardInfo.cost_per_task ? {} : switchBoard(data, state, FIRST_BOARD)),
+                              })
+                            }
+                          >
+                            {t("Task", "每題")}
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                    {scored && (
+                      <>
+                        <div className="board-tabs" role="group" aria-label={t("Leaderboards", "榜單")}>
+                          {boardOrder(Object.keys(activeData.boards))
+                            // A board without costs has nothing to list per task.
+                            .filter((id) => state.view !== "price" || activeData.boards[id].cost_per_task)
+                            .map((id) => (
+                              <button
+                                key={id}
+                                className={state.board === id ? "board-tab selected" : "board-tab"}
+                                aria-pressed={state.board === id}
+                                onClick={() => patch(switchBoard(data, state, id))}
+                              >
+                                {(zh ? boardZh : boardLabels)[id] || activeData.boards[id].name}
+                              </button>
+                            ))}
+                        </div>
+                        <div className="subbar-right">
+                          <p className="view-context">
+                            <span>
+                              {metricLabel(boardInfo.metric, state.lang)}
+                              {boardVersion ? ` ${boardVersion}` : ""}
+                            </span>
+                            <a href={boardInfo.url} target="_blank" rel="noreferrer" title={`${t("Snapshot", "快照")} ${boardInfo.snapshot}`}>
+                              {boardInfo.snapshot}
+                              <ArrowUpRight size={12} />
+                            </a>
+                          </p>
+                        </div>
+                      </>
+                    )}
                   </div>
                 )}
               <div className="workspace-top">
@@ -993,6 +1028,19 @@ function Explorer({
                         <Info size={15} />
                       </span>
                     </div>
+                    {state.layout === "list" && (
+                      <div className="rank-switch" role="group" aria-label={t("Rank by", "排序依據")}>
+                        <span className="fee-label">{t("Rank by", "排序依據")}</span>
+                        <div className="segmented">
+                          <button aria-pressed={state.rank === "total"} onClick={() => patch({ rank: "total" })}>
+                            {t("Monthly total", "每月總額度")}
+                          </button>
+                          <button aria-pressed={state.rank === "value"} onClick={() => patch({ rank: "value" })}>
+                            {t("Per $1", "每 $1 額度")}
+                          </button>
+                        </div>
+                      </div>
+                    )}
                     <div className="layout-switch segmented" role="group" aria-label={t("Layout", "顯示方式")}>
                       {(
                         [
@@ -1087,7 +1135,7 @@ function Explorer({
                   })}
                 </OneLineLegend>
 
-                {(!pts.length || (state.view === "pareto" && !gs.length)) &&
+                {(!pts.length || (state.view === "pareto" && !gs.length) || (state.view === "price" && !rows.length)) &&
                 !(
                   state.view === "allowance" &&
                   state.layout === "compare"
@@ -1122,6 +1170,8 @@ function Explorer({
                   <Ranking
                     rows={rows}
                     state={state}
+                    metric={metric}
+                    boardName={(zh ? boardZh : boardLabels)[state.board] || boardInfo.name}
                     axis={axis}
                     highlight={highlight}
                     onSelect={setDetail}
@@ -1230,10 +1280,6 @@ function Explorer({
       </main>
       <footer className="site-footer">
         <div className="footer-inner">
-          <span>
-            {t("Updated", "更新日期")} {String(data.generatedAt).slice(0, 10)} · {data.points.length}{" "}
-            {t("plan and model combinations", "個方案與模型組合")}
-          </span>
           <nav aria-label={t("Footer", "頁尾")}>
             <a href={`#lang=${state.lang}&view=method`} target="_blank" rel="noreferrer">
               {t("How prices are calculated", "計算方法")}

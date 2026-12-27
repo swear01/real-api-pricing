@@ -154,10 +154,16 @@ export type FilterKey =
   | "effort"
   | "modes";
 export type AllowanceLayout = "list" | "compare";
+export type PriceBasis = "mtok" | "task";
+export type AllowanceRank = "total" | "value";
 export interface State {
   feeBand: string;
   /** Presentation of the monthly-allowance view; other views ignore it. */
   layout: AllowanceLayout;
+  /** What the price list is priced by; other views ignore it. */
+  per: PriceBasis;
+  /** What the allowance list is ordered by: tokens a month, or tokens per $1 of the fee. */
+  rank: AllowanceRank;
   /**
    * Allowance comparison slots in order: a point id once complete,
    * `plan:<planKey>` while only the plan is chosen, "" while empty.

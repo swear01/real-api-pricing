@@ -9,12 +9,17 @@ import { dotColors } from "./palette";
 import {
   accessLine,
   allowance,
+  apiValueLabel,
   barWidth,
   color,
   displayPlan,
+  effortLabel,
   manufacturer,
   price,
+  rankValue,
   tableRows,
+  tokensPerDollar,
+  type RankMetric,
   feeBands,
   unmeteredNote,
 } from "./domain";
@@ -32,10 +37,30 @@ const escape = (s: string) =>
       })[c]!,
   );
 
+/** The number a row is ranked by. */
+const mainText = (r: Row, metric: RankMetric, lang: Lang) =>
+  metric === "total"
+    ? allowance(r.point, lang)
+    : metric === "value"
+      ? tokensPerDollar(r.point, lang)
+      : price(r.price);
+/** The number that puts it in proportion. */
+const sideText = (r: Row, metric: RankMetric, lang: Lang) => {
+  const p = r.point;
+  if (metric === "total") return price(p.price_usd);
+  if (metric === "value") return [price(p.price_usd), apiValueLabel(p)].filter(Boolean).join(" · ");
+  if (metric === "task")
+    return [r.score === null ? "—" : +r.score.toFixed(1), effortLabel(r.mapping?.reasoning_effort ?? null, lang)]
+      .filter(Boolean)
+      .join(" · ");
+  if (p.billing === "metered") return lang === "zh" ? "隨用隨付" : "Pay as you go";
+  return p.monthly_yi === null ? unmeteredNote(p, lang) : allowance(p, lang);
+};
+
 const RankingRowItem = memo(function RankingRowItem({
   row,
   rank,
-  isPrice,
+  metric,
   lang,
   dark,
   decades,
@@ -55,7 +80,7 @@ const RankingRowItem = memo(function RankingRowItem({
   others: number;
   open: boolean;
   onToggleOthers: (model: string) => void;
-  isPrice: boolean;
+  metric: RankMetric;
   lang: Lang;
   dark: boolean;
   decades: number;
@@ -69,7 +94,6 @@ const RankingRowItem = memo(function RankingRowItem({
   const zh = lang === "zh";
   const p = row.point;
   const fill = dotColors(color(p), dark).fill;
-  const val = isPrice ? p.real_usd_per_mtok : p.monthly_yi!;
   const planName = displayPlan(p.plan, lang);
 
   return (
@@ -125,19 +149,9 @@ const RankingRowItem = memo(function RankingRowItem({
           <span style={{ width: `${barPct}%`, background: fill }} />
         </span>
         <span className="rank-value">
-          <strong>{isPrice ? price(val) : allowance(p, lang)}</strong>
+          <strong>{mainText(row, metric, lang)}</strong>
         </span>
-        <span className="rank-sub">
-          {isPrice
-            ? p.billing === "metered"
-              ? zh
-                ? "隨用隨付"
-                : "Pay as you go"
-              : p.monthly_yi === null
-                ? unmeteredNote(p, lang)
-                : allowance(p, lang)
-            : price(p.price_usd)}
-        </span>
+        <span className="rank-sub">{sideText(row, metric, lang)}</span>
       </button>
       {others > 0 ? (
         <button
@@ -166,6 +180,8 @@ const RankingRowItem = memo(function RankingRowItem({
 export default memo(function Ranking({
   rows,
   state,
+  metric,
+  boardName,
   axis,
   highlight,
   onSelect,
@@ -177,6 +193,9 @@ export default memo(function Ranking({
 }: {
   rows: Row[];
   state: State;
+  metric: RankMetric;
+  /** The benchmark behind a cost per task, named in the exported image. */
+  boardName: string;
   axis: { low: number; high: number };
   highlight: string | null;
   onSelect: (rows: Row[]) => void;
@@ -187,7 +206,7 @@ export default memo(function Ranking({
   onlyPicked?: boolean;
 }) {
   const zh = state.lang === "zh",
-    isPrice = state.view === "price";
+    isPrice = metric === "price" || metric === "task";
   const dark = useTheme() === "dark";
   const pickedSet = useMemo(() => new Set(picked), [picked]);
   const openDetail = useCallback((r: Row) => onSelect([r]), [onSelect]);
@@ -196,11 +215,11 @@ export default memo(function Ranking({
     () =>
       tableRows(rows, {
         ...state,
-        sort: isPrice ? "price" : "allowance",
+        sort: isPrice ? "price" : metric === "value" ? "value" : "allowance",
         direction: isPrice ? "asc" : "desc",
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [rows, state.query, state.lang, isPrice],
+    [rows, state.query, state.lang, metric],
   );
   const sorted = useMemo(
     () =>
@@ -241,30 +260,51 @@ export default memo(function Ranking({
   }, [sorted, openModels]);
   const allOpen = lines.length === sorted.length;
 
-  const { limit, sentinel } = useIncremental(lines.length, state.view, 80);
-  const value = (r: Row) => (isPrice ? r.point.real_usd_per_mtok : r.point.monthly_yi!);
-  const bar = (r: Row) => barWidth(value(r), axis);
+  const { limit, sentinel } = useIncremental(lines.length, metric, 80);
+  const bar = (r: Row) => barWidth(rankValue(r, metric) ?? 0, axis);
   const decades = Math.round(Math.log10(axis.high / axis.low));
   const scaleNote = zh ? "對數刻度 · 每格 10 倍" : "log scale · 10× per tick";
   // Header labels for the ten-fold gridlines behind the bars.
   const tick = (k: number) => {
     const v = axis.low * 10 ** k;
-    return isPrice ? `$${+v.toPrecision(1)}` : zh ? `${+v.toPrecision(1)} 億` : `${+(v / 10).toPrecision(1)} B`;
+    if (isPrice) return `$${+v.toPrecision(1)}`;
+    if (zh) return `${+v.toPrecision(1)} 億`;
+    return metric === "value" ? `${+(v * 100).toPrecision(1)} M` : `${+(v / 10).toPrecision(1)} B`;
   };
+  const pick = (en: string, cn: string) => (zh ? cn : en);
   const formatted = (r: Row) =>
-    isPrice
-      ? price(value(r)) + (value(r) === 0 ? " · " + unmeteredNote(r.point, state.lang) : "")
-      : allowance(r.point, state.lang);
-  const unit = isPrice ? "$/M tokens" : zh ? "token / 月" : "tokens / month";
-  const heading = isPrice
-    ? zh
-      ? "真實單價排名"
-      : "Real price ranking"
-    : zh
-      ? "月額度排名"
-      : "Monthly allowance ranking";
+    mainText(r, metric, state.lang) +
+    (metric === "price" && r.price === 0 ? " · " + unmeteredNote(r.point, state.lang) : "") +
+    (metric === "task" ? ` (${pick("score", "分數")} ${sideText(r, metric, state.lang)})` : metric === "value" ? ` (${sideText(r, metric, state.lang)})` : "");
+  const words: Record<RankMetric, { heading: string; unit: string; side: string; plan: string }> = {
+    price: {
+      heading: pick("Real price ranking", "真實單價排名"),
+      unit: "$/M tokens",
+      side: pick("Tokens / month", "token / 月"),
+      plan: pick("Cheapest plan", "最便宜的方案"),
+    },
+    task: {
+      heading: pick("Real cost per task", "每題花費排名"),
+      unit: pick("$/task", "$/題"),
+      side: pick("Score", "分數"),
+      plan: pick("Cheapest plan", "最便宜的方案"),
+    },
+    total: {
+      heading: pick("Monthly allowance ranking", "月額度排名"),
+      unit: pick("tokens / month", "token / 月"),
+      side: pick("Monthly fee", "月費"),
+      plan: pick("Largest plan", "額度最多的方案"),
+    },
+    value: {
+      heading: pick("Allowance per $1", "每 $1 額度排名"),
+      unit: "tokens / $1",
+      side: pick("Fee · vs API price", "月費 · 官方價倍數"),
+      plan: pick("Best value plan", "最划算的方案"),
+    },
+  };
+  const { heading, unit } = words[metric];
   const band = feeBands.find((b) => b.id === state.feeBand);
-  const title = heading + (!isPrice && band ? ` · ${zh ? "月費" : "Monthly fee"} ${band.label}` : "");
+  const title = heading + (metric === "task" ? ` · ${boardName}` : "") + (!isPrice && band ? ` · ${zh ? "月費" : "Monthly fee"} ${band.label}` : "");
 
   useEffect(() => {
     handle.current = {
@@ -288,7 +328,7 @@ export default memo(function Ranking({
               metaSize = rowH < 70 ? 11 : 12,
               valueSize = rowH < 70 ? 16 : 18;
             const fill = dotColors(color(r.point), dark).fill;
-            return `<text x="32" y="${y}" fill="${muted}" font-size="13">${i + 1}</text><text x="75" y="${y}" font-size="${titleSize}" font-weight="600">${escape(r.point.model_display)}</text><text x="75" y="${y + 20}" font-size="${metaSize}" fill="${muted}">${escape(displayPlan(r.point.plan, state.lang) + " · " + accessLine(r.point))}</text><rect x="580" y="${y - 9}" width="280" height="7" rx="3.5" fill="${track}"/><rect x="580" y="${y - 9}" width="${bar(r) * 2.8}" height="7" rx="3.5" fill="${fill}"/>${Array.from({ length: decades - 1 }, (_, k) => `<line x1="${580 + (280 * (k + 1)) / decades}" x2="${580 + (280 * (k + 1)) / decades}" y1="${y - 11}" y2="${y}" stroke="${muted}" stroke-opacity="0.35"/>`).join("")}<text x="1068" y="${y}" text-anchor="end" font-size="${valueSize}" font-weight="600">${escape(formatted(r))}</text><line x1="32" x2="1068" y1="${y + Math.min(40, rowH - 12)}" y2="${y + Math.min(40, rowH - 12)}" stroke="${rule}"/>`;
+            return `<text x="32" y="${y}" fill="${muted}" font-size="13">${i + 1}</text><text x="75" y="${y}" font-size="${titleSize}" font-weight="600">${escape(r.point.model_display)}</text><text x="75" y="${y + 20}" font-size="${metaSize}" fill="${muted}">${escape(displayPlan(r.point.plan, state.lang) + " · " + accessLine(r.point))}</text><rect x="580" y="${y - 10}" width="280" height="14" fill="${track}"/><rect x="580" y="${y - 10}" width="${bar(r) * 2.8}" height="14" fill="${fill}"/>${Array.from({ length: decades - 1 }, (_, k) => `<line x1="${580 + (280 * (k + 1)) / decades}" x2="${580 + (280 * (k + 1)) / decades}" y1="${y - 10}" y2="${y + 4}" stroke="${muted}" stroke-opacity="0.35"/>`).join("")}<text x="1068" y="${y}" text-anchor="end" font-size="${valueSize}" font-weight="600">${escape(formatted(r))}</text><line x1="32" x2="1068" y1="${y + Math.min(40, rowH - 12)}" y2="${y + Math.min(40, rowH - 12)}" stroke="${rule}"/>`;
           })
           .join("")}</g></svg>`;
         const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
@@ -315,7 +355,7 @@ export default memo(function Ranking({
           }
           const link = document.createElement("a");
           link.href = url;
-          link.download = `real-api-pricing-${state.view}-${state.lang}${!isPrice ? `-fee-${state.feeBand}` : ""}.${format}`;
+          link.download = `real-api-pricing-${state.view}${metric === "task" ? `-per-task-${state.board}` : metric === "value" ? "-per-dollar" : ""}-${state.lang}${!isPrice ? `-fee-${state.feeBand}` : ""}.${format}`;
           link.click();
         } finally {
           setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -340,12 +380,10 @@ export default memo(function Ranking({
             <span>
               {modelCount === 1
                 ? zh ? "方案" : "Plan"
-                : isPrice
-                  ? zh ? "最便宜的方案" : "Cheapest plan"
-                  : zh ? "額度最多的方案" : "Largest plan"}
+                : words[metric].plan}
             </span>
           </span>
-          <span className="rank-ticks" title={scaleNote}>
+          <span className={`rank-ticks${decades > 4 ? " is-dense" : ""}`} title={scaleNote}>
             {Array.from({ length: decades - 1 }, (_, k) => (
               <span key={k} style={{ left: `${(100 * (k + 1)) / decades}%` }}>
                 {tick(k + 1)}
@@ -353,7 +391,20 @@ export default memo(function Ranking({
             ))}
           </span>
           <span>{unit}</span>
-          <span>{isPrice ? (zh ? "token / 月" : "Tokens / month") : zh ? "月費" : "Monthly fee"}</span>
+          <span
+            title={
+              metric === "value"
+                ? pick(
+                    "The allowance is worth this many times the fee at the official API price",
+                    "額度換算成官方 API 價格，是月費的幾倍",
+                  )
+                : metric === "task"
+                  ? pick("Each model runs at its best-scoring setting", "每個模型都用得分最高的設定計算")
+                  : undefined
+            }
+          >
+            {words[metric].side}
+          </span>
           {modelCount > 1 && modelCount < sorted.length ? (
             <button
               type="button"
@@ -378,7 +429,7 @@ export default memo(function Ranking({
                 others={others}
                 open={open}
                 onToggleOthers={toggleOthers}
-                isPrice={isPrice}
+                metric={metric}
                 lang={state.lang}
                 dark={dark}
                 decades={decades}

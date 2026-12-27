@@ -786,6 +786,20 @@ input[type="search"]::-webkit-search-cancel-button {
   gap: 6px 8px;
   margin-left: 6px;
 }
+.rank-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.rank-switch + .board-tabs {
+  flex: 0 1 auto;
+  margin-left: 4px;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-strong);
+}
+.rank-switch button {
+  white-space: nowrap;
+}
 .fee-label {
   color: var(--muted);
   font-size: 13px;
@@ -1233,6 +1247,17 @@ input[type="search"]::-webkit-search-cancel-button {
   position: absolute;
   transform: translateX(-50%);
   white-space: nowrap;
+}
+@media (max-width: 1280px) {
+  /* Narrow bars have no room for a label on every tick. */
+  .rank-ticks.is-dense > span:nth-child(odd) {
+    display: none;
+  }
+}
+@media (max-width: 1060px) {
+  .rank-ticks > span {
+    display: none;
+  }
 }
 .conf-col,
 td.conf-col {
@@ -1718,8 +1743,8 @@ body:has(.compare-dock) .site-footer {
 .rank-bar {
   position: relative;
   display: block;
-  height: 6px;
-  background: none;
+  height: 16px;
+  background: var(--surface-3);
   overflow: hidden;
 }
 .rank-bar::after {
@@ -3057,9 +3082,6 @@ tbody tr.sentinel-row {
   display: none;
 }
 @media (max-width: 950px) {
-  .rank-ticks > span {
-    display: none;
-  }
   .ranking-columns,
   .ranking-row {
     grid-template-columns: 26px minmax(170px, 1fr) minmax(50px, 0.4fr) 80px 128px;
@@ -3142,9 +3164,12 @@ tbody tr.sentinel-row {
     padding: 8px 14px;
     gap: 8px;
   }
-  .board-tabs {
+  .board-tabs,
+  .rank-switch + .board-tabs {
     max-width: 100%;
     margin: 0;
+    padding-left: 0;
+    border-left: 0;
   }
   .view-context {
     padding: 0;
