@@ -6,7 +6,8 @@
     "本项目自身采用值由 build_adopted.py 自动作为 method=own 观测加入（ModelDial 来源行记 group=modeldial），此处不重复列出。",
     "aiplandiff 的 Claude / Gemini 数值与本项目逐字相同（含日期区间），判定为下游转载；BenchLeader 明示转载本项目。",
     "SemiAnalysis 数值多经 whichmodelhq / ModelDial / Wokey 页面转述，原文付费墙未核验（verified=false，权重 ×0.7）。",
-    "2026-12-24 更新：Wokey 换成 2026-12-14~12-21 周；新增 Magpie、上游 PR #316、Pro $100 与 Google 共享池观测。Claude 发布期 2× 额度活动至 2027-01-03，按临时促销规则不计。Claude 5.6 观测只留档，不参与综合。"
+    "2026-12-24 更新：Wokey 换成 2026-12-14~12-21 周；新增 Magpie、上游 PR #316、Pro $100 与 Google 共享池观测。Claude 发布期 2× 额度活动至 2027-01-03，按临时促销规则不计。Claude 5.6 观测只留档，不参与综合。",
+    "2026-12-28 更新：GPT-6.3 Astra 的 Pro 档计量在 2026-12-15 改变，之前的读数作废；新增 openai/codex 用户回报。其他单元格不变，asOf 维持 2026-12-24。"
   ],
   "observations": [
     {
@@ -235,7 +236,7 @@
       "date": "2026-12-14",
       "verified": false,
       "url": "https://whichmodelhq.com/guides/plan-multiples-compared",
-      "note": "14 Dec 复测 $10,474/月（52×，「官方说 3×，实测就是 3×」）；与 ModelDial 12-18 实测（6.3 计量同 6.2）冲突"
+      "note": "14 Dec 复测 $10,474/月（52×，「官方说 3×，实测就是 3×」）；与 12-15 计量改变后的 codex#67942、Magpie 读数相差不到 10%"
     },
     {
       "plan": "google_ai_pro_us",
@@ -509,6 +510,65 @@
       "url": "https://modeldial.com/en/subscriptions",
       "note": "由 Max 单账号样本按档位或模型缩放；已除去发布期 2× 活动，91% 缓存",
       "excludedReason": "5 小时窗外推或按档位、模型缩放，不是整周直接实测；按同级同价额度不变规则沿用 5.5"
+    },
+    {
+      "plan": "chatgpt_pro_20x",
+      "model": "gpt-6.3-astra",
+      "method": "controlled",
+      "unit": "usd_per_week",
+      "verified": true,
+      "source": "openai/codex#67942（ModelDial 12-18 引用同一数字）",
+      "group": "codex-67942",
+      "value": 1096,
+      "date": "2026-12-14",
+      "url": "https://github.com/openai/codex/issues/67942",
+      "note": "Pro 200 四步均值 1.37M 加权 token/1%",
+      "excludedReason": "早于 2026-12-15 计量改变，作废"
+    },
+    {
+      "plan": "chatgpt_pro_20x",
+      "model": "gpt-6.3-astra",
+      "method": "single_account",
+      "unit": "usd_per_week",
+      "verified": true,
+      "source": "openai/codex#68496 jeremyakers",
+      "group": "codex-68496-jeremyakers",
+      "value": 1897,
+      "date": "2026-12-20",
+      "n": 1,
+      "url": "https://github.com/openai/codex/issues/68496",
+      "note": "12-19 22:04~12-20 01:45 UTC，11 个百分点：未命中 9.0M / 缓存 323M / 输出 0.2M",
+      "excludedReason": "混有 GPT-6.2 Sol，比例未公布"
+    },
+    {
+      "plan": "chatgpt_pro_20x",
+      "model": "gpt-6.3-astra",
+      "method": "single_account",
+      "unit": "usd_per_week",
+      "verified": true,
+      "source": "openai/codex#70780",
+      "group": "codex-70780",
+      "value": 2196,
+      "date": "2026-12-12",
+      "n": 1,
+      "url": "https://github.com/openai/codex/issues/70780",
+      "note": "12-12 20%→25%：未命中 1,964,514 / 缓存 182,462,592 / 输出 527,716",
+      "excludedReason": "早于 2026-12-15 计量改变；与现行读数接近，只作对照"
+    },
+    {
+      "plan": "chatgpt_pro_10x",
+      "model": "gpt-6.3-astra",
+      "method": "single_account",
+      "unit": "usd_per_week",
+      "verified": true,
+      "source": "openai/codex#68496 WANGchuang715",
+      "group": "codex-68496-wang",
+      "value": 465,
+      "date": "2026-12-16",
+      "n": 1,
+      "url": "https://github.com/openai/codex/issues/68496",
+      "note": "周额度前 50%：5,811 credits；同账号 12-13 前 50% 为 13,028 credits（$1,042/周）",
+      "excludedReason": "窗口跨越 2026-12-15 计量改变，无法拆分"
     }
   ]
 }
