@@ -2763,7 +2763,7 @@ DATA_DATES.update({
 DATA_DATES.update({
     ("kimi_allegro_cn", "kimi-k3.1-pro"): ("2026-10-26~2026-11-02", "sample"),
     ("kimi_allegretto_cn", "kimi-k3.2-flash"): ("2026-12-22", "sample"),
-    ("minimax_m_plan_build_cn", "deepseek-v4.1-flash-1214"): ("2026-12-13~2026-12-28", "sample"),
+    ("minimax_m_plan_build_cn", "deepseek-v4.1-flash-1214"): ("2026-12-13~2026-12-14", "sample"),
     ("minimax_m_plan_go_cn", "minimax-m3.1-flash"): ("2026-10-01", "sample"),
     ("minimax_m_plan_go_global", "minimax-m3.1-flash"): ("2026-10-26", "sample"),
 })
