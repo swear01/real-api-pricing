@@ -41,20 +41,32 @@
      "id": "codingplan",
      "source": "https://codingplan.fyi/platforms/minimax/",
      "observed": "4-week estimates for DeepSeek at peak price: Go 0.635B, Explore 1.904B, Build 7.618B, Scale 20.9B tokens; off-peak is twice that",
-     "calculation": "76.18 x 100 x 0.1288",
-     "buildCny": 981
+     "valueCny": 1350.67,
+     "adopted": false,
+     "whyNot": "The site prices its own estimate at CNY 1,350.67 for Build. It rests on deduction weights the site assumes itself (new input 1, cache hit 0.2, output 4), and it says DeepSeek samples are especially few"
     }
    ],
-   "limitations": "The first figure reads a percentage rounded to whole points (1.5-2.5% gives CNY 749-1,248). The third may not be independent of the first two. MiniMax announced a usage multiplier for DeepSeek without giving a number."
+   "limitations": "The first figure reads a percentage rounded to whole points (1.5-2.5% gives CNY 749-1,248). Only the first two are averaged. MiniMax announced a usage multiplier for DeepSeek without giving a number."
   },
   "m31FlashCn": {
    "basis": "The Go sample in minimax-m31-flash-preview-cn-round1-2026-10-01.json (23,970,451 tokens for 6 points of the weekly quota), converted to the standard mix now that M3.1 Flash has a list price",
    "tokenShares": {"cache": 0.951823, "input": 0.034854, "output": 0.013323},
-   "crossCheck": "codingplan.fyi estimates 1.777B tokens per 4 weeks for Go, 14% lower"
+   "crossCheck": "codingplan.fyi estimates 1.777B tokens per 4 weeks for Go on its own mix, worth CNY 291.99 at list price; this row is worth CNY 292.96",
+   "notConverted": {
+    "source": "https://witchery.cc/article-witchery-474.html",
+    "observed": "2026-10-24, general-release M3.1 Flash on a mainland Go plan: a full 5-hour window was 19.19M tokens and used 10% of the week",
+    "why": "The cache hit rate was below 60% and the output share is not given, so it cannot be converted to the standard mix"
+   }
   },
   "m31FlashGlobal": {
    "source": "https://modeldial.com/en/subscriptions",
-   "observed": "Go: 125.3M tokens at a 97.3% cache hit rate used 98% of a 5-hour window and 8% of the week. The global region is inferred from an English-language report",
+   "observed": "Go: 125.3M tokens at a 97.3% cache hit rate used 98% of a 5-hour window and 8% of the week, with about 0.68% output. ModelDial values the average month at USD 153.37 of API usage (6.787B raw tokens). The global region is inferred from an English-language report",
+   "calculation": "153.37 x 4 / (52 / 12) / 0.0213 per MTok = 6.647B tokens a month",
+   "notConverted": {
+    "source": "https://witchery.cc/article-witchery-474.html",
+    "observed": "2026-10-30, global Go plan: 1.08B tokens over 8 active days at a 94.8% cache hit rate, with 90% of the week used; that is 4.8B raw tokens per 4 weeks",
+    "why": "The output share is not given, and it is unclear whether all 8 days fall in one weekly window"
+   },
    "monthlyUsdPrices": {"Go": 22, "Explore": 55, "Build": 132, "Scale": 200},
    "priceSources": [
     "https://www.toolcolumn.com/learn/minimax-m-plan-pricing-and-limits",
@@ -84,8 +96,8 @@
    "windows": "The 5-hour window is 8% of the month. The weekly limit was removed on 2026-12-23 without changing the monthly total",
    "crossCheck": "K3.1 Pro gives 1.274B tokens a month, the same as the 12.74 yi already adopted"
   },
-  "tierRatios": "Andante : Moderato : Allegretto : Allegro = 1 : 4 : 20 : 60 (official); the new plans hold half of the same-priced legacy plan. The post also reports that one 5-hour window is 4% of the month on legacy plans and 8% on new ones, for the same price",
-  "crossCheck": "codingplan.fyi estimates 0.468B K3.1 Pro tokens a month for Pro against 0.637B here, on a different mix"
+  "tierRatios": "Andante : Moderato : Allegretto : Allegro = 1 : 4 : 20 : 60 (official); the new plans hold half of the same-priced legacy plan",
+  "crossCheck": "codingplan.fyi estimates 0.468B K3.1 Pro tokens a month for Pro against 0.637B here. Its mix has less cache and more input; on that mix this row is about 0.466B. The site may rely on the same measurements"
  },
  "droid": {
   "source": "https://docs.factory.ai/docs/models",

@@ -1088,7 +1088,7 @@ def kimi_gap_rows() -> list[tuple]:
     pro, flash = kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro"), kimi_k32_flash_monthly_yi()
     allegro_pro = kimi_699_monthly_yi()
     k31, k32 = "kimi-k3.1-pro", "kimi-k3.2-flash"
-    v2 = "新版按同价旧档的 1/2（沿用 v2＝v1×1/2 裁定；2026-12-22 社区实测新旧版 5 小时窗分别占月额度 8% 与 4%，可佐证）；第三方估算低 20%~30%；非独立实测"
+    v2 = "新版按同价旧档的 1/2（沿用 v2＝v1×1/2 裁定）；非独立实测"
     specs = [
         ("kimi_moderato_cn", "Kimi Moderato 99", 99, k31, pro * 4 / 20, "medium", f"Allegretto 实测 {pro:g} 亿 × 官方 4/20；非独立实测"),
         ("kimi_allegro_cn", "Kimi Allegro 699", 699, k31, allegro_pro, "medium",
@@ -1123,14 +1123,15 @@ MODELDIAL_SRC = "https://modeldial.com/en/subscriptions；modeldial-subscription
 
 # ---- MiniMax M Plan 补齐：DeepSeek V4.1 Flash 1214、M3.1 Flash 正式版、国际站
 #   证据：plan-model-gaps-round1-2026-12-28.json
-MPLAN_DEEPSEEK_BUILD_CNY = (936, 1014, 981)  # Build 档每 4 周按官方标价折算的人民币，三个来源
+MPLAN_DEEPSEEK_BUILD_CNY = (936, 1014)  # Build 档每 4 周按官方标价折算的人民币，两个来源
 MPLAN_DEEPSEEK_PEAK_CNY = (0.04, 2.0, 8.0)   # 忙时标价；闲时减半，额度相应 2 倍
 MPLAN_M31_CNY = (0.10, 1.0, 4.0)
 MPLAN_M31_GO_TOKENS, MPLAN_M31_GO_FRACTION = 23_970_451, 0.06  # 国内 Go 实测（2026-10-01，预览版）
 MPLAN_M31_GO_SHARES = (0.951823, 0.034854, 0.013323)            # 缓存 / 输入 / 输出
 MPLAN_CN = (("go", "Go", 49, 490, 1), ("explore", "Explore", 119, 1190, 3), ("build", "Build", 469, 4690, 12), ("scale", "Scale", 1299, 12990, 33))
 MPLAN_GLOBAL = (("go", "Go", 22, 1), ("explore", "Explore", 55, 3), ("build", "Build", 132, 7.5), ("scale", "Scale", 200, 11.5))
-MPLAN_M31_GLOBAL_GO_MD_YI = 67.87  # ModelDial 平均月
+MPLAN_M31_USD = (0.015, 0.15, 0.60)
+MPLAN_M31_GLOBAL_GO_MD_USD = 153.37  # ModelDial 平均月的 API 等值美元（raw 67.87 亿）
 
 
 def minimax_mplan_gap_rows() -> list[tuple]:
@@ -1139,6 +1140,7 @@ def minimax_mplan_gap_rows() -> list[tuple]:
     ds_go = build / 12 / blended(*MPLAN_DEEPSEEK_PEAK_CNY) / 100
     m31_worth = sum(share * price for share, price in zip(MPLAN_M31_GO_SHARES, MPLAN_M31_CNY))
     m31_go = MPLAN_M31_GO_TOKENS / MPLAN_M31_GO_FRACTION * MONTH_WEEKS * m31_worth / blended(*MPLAN_M31_CNY) / YI
+    m31_global_go = MPLAN_M31_GLOBAL_GO_MD_USD * MODELDIAL_MONTH / blended(*MPLAN_M31_USD) / 100
     rows = []
     for tier, label, monthly, yearly, multiple in MPLAN_CN:
         for annual in (False, True):
@@ -1147,19 +1149,19 @@ def minimax_mplan_gap_rows() -> list[tuple]:
             price = yearly / 12 if annual else float(monthly)
             scaled = "" if multiple == 1 else f"；本档按官方用量倍率 {multiple}× 从 Go 推算"
             rows.append((pid, name, price, "CNY", "deepseek-v4.1-flash-1214", ds_go * multiple, "low", src,
-                         f"三个来源折算 Build 档每 4 周约 ¥{'/'.join(str(v) for v in MPLAN_DEEPSEEK_BUILD_CNY)}（官方标价），取平均 ¥{build:.0f}，"
+                         f"两个来源折算 Build 档每 4 周约 ¥{'/'.join(str(v) for v in MPLAN_DEEPSEEK_BUILD_CNY)}（官方标价），取平均 ¥{build:.0f}，"
                          f"Go 为其 1/12，÷ 忙时标准负载混合价 ¥{blended(*MPLAN_DEEPSEEK_PEAK_CNY):.4g}/M{scaled}；闲时标价减半，可用量约为 2 倍；"
-                         "实测读数只精确到 1%，来源之间未必独立"))
+                         "实测读数只精确到 1%；第三方套餐站估约 ¥1351，其扣减权重为自行假设，未采用"))
             rows.append((pid, name, price, "CNY", "minimax-m3.1-flash", m31_go * multiple, "low", src,
                          f"沿用国内 Go 预览版实测（{MPLAN_M31_GO_TOKENS:,} token 对应周额度 6%），按正式版标价 ¥0.10/¥1/¥4 折成标准负载，Go 为 {m31_go:.2f} 亿"
-                         f"{scaled}；假设正式版扣减与预览版相同，第三方估算低约 14%"))
+                         f"{scaled}；假设正式版扣减与预览版相同；第三方套餐站按标价折算的估值相近"))
     for tier, label, price, multiple in MPLAN_GLOBAL:
         scaled = "" if multiple == 1 else f"；本档按国际站官方用量倍率 {multiple:g}× 从 Go 推算"
         rows.append((f"minimax_m_plan_{tier}_global", f"MiniMax M Plan {label} (Global)", price, "USD", "minimax-m3.1-flash",
-                     MPLAN_M31_GLOBAL_GO_MD_YI * MODELDIAL_MONTH * multiple, "low",
+                     m31_global_go * multiple, "low",
                      "https://platform.minimax.io/docs/m-plan/faq；" + MODELDIAL_SRC + "；plan-model-gaps-round1-2026-12-28.json",
-                     f"ModelDial Go 样本：1.253 亿 token（输入缓存命中率 97.3%）占周额度 8%，平均月 {MPLAN_M31_GLOBAL_GO_MD_YI} 亿 × {MONTH_WEEKS:g}/(52/12)"
-                     f"{scaled}；未折算（raw token）；国际区由英文报告推断；价格取自第三方套餐站"))
+                     f"ModelDial Go 样本：1.253 亿 token（输入缓存命中率 97.3%）占周额度 8%；平均月等值 ${MPLAN_M31_GLOBAL_GO_MD_USD} × {MONTH_WEEKS:g}/(52/12) ÷ 标准负载混合价 ${blended(*MPLAN_M31_USD):.4g}/M，Go 为 {m31_global_go:.2f} 亿"
+                     f"{scaled}；另一用户用掉周额度 90%、缓存命中率 94.8%，合 raw 48 亿/月，未公布输出占比，无法折算，仅作对照；国际区由英文报告推断；价格取自第三方套餐站"))
     return rows
 
 
@@ -2919,7 +2921,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid.startswith("kimi_") and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k3.2-flash", "kimi-k2.8"):
         return "standard"
-    if pid.startswith("minimax_m_plan_") and "_cn" in pid and model in ("deepseek-v4.1-flash-1214", "minimax-m3.1-flash"):
+    if pid.startswith("minimax_m_plan_") and model in ("deepseek-v4.1-flash-1214", "minimax-m3.1-flash"):
         return "standard"
     if pid in CREDIT_PLAN_IDS:
         return "standard"
