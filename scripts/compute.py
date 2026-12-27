@@ -17,6 +17,7 @@ from merge_boards import MERGED, merge_boards
 ROOT = Path(__file__).resolve().parent.parent
 DATA, RESEARCH, OUT = ROOT / "data", ROOT / "data" / "research", ROOT / "derived"
 CONVENTIONS = json.loads((DATA / "conventions.json").read_text(encoding="utf-8"))
+WEIGHTS = json.loads((ROOT / "config" / "open-weights.json").read_text(encoding="utf-8"))["models"]
 STANDARD_MIX = CONVENTIONS["standardTokenMix"]
 # 网站展示的榜。terminal_bench_4 由三个来源合并（见 merge_boards.py）；其余榜各自独立。
 BOARDS = (
@@ -256,6 +257,9 @@ def main() -> None:
     }
     points, configuration_points = [], []
     with (DATA / "adopted.csv").open(encoding="utf-8-sig") as f:
+        unknown = {r["served_model"] for r in csv.DictReader(f)} - WEIGHTS.keys()
+    assert not unknown, f"add to config/open-weights.json: {sorted(unknown)}"
+    with (DATA / "adopted.csv").open(encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             model = r["served_model"]
             real = float(r["real_usd_per_mtok"])
@@ -280,6 +284,7 @@ def main() -> None:
                 data_date=r.get("data_date") or None, data_date_kind=r.get("data_date_kind") or None,
                 data_date_from=r.get("data_date_from") or None,
                 superseded_by=superseded_by(model),
+                open_weights=WEIGHTS[model] is not None,
             )
             ratio = plan_price_ratio(r["plan_id"], model, p["workload"], real, lp, CONVENTIONS)
 

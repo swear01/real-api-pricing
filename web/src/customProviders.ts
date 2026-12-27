@@ -213,6 +213,7 @@ export function mergeCustomProviders(
         model: mod.model,
         model_display: display,
         vendor: ref?.vendor ?? provider.name,
+        open_weights: ref?.open_weights,
         channel: provider.name,
         label: `${display} ${provider.name}`,
         billing: "metered",

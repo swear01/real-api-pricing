@@ -547,7 +547,6 @@ function placeAll(
   hitCount: number,
   mobile: boolean,
   lang: string,
-  withEffort: boolean,
 ) {
   if (!labelGroups.length) return [];
   const anchors = new Map<string, AnchorPoint>();
@@ -573,7 +572,6 @@ function placeAll(
     mobile,
     lang,
     hitCount <= LABEL_FORCE_CAP ? hitSet : undefined,
-    withEffort,
   );
 }
 
@@ -627,7 +625,7 @@ export default function Chart({
 
   const prevBoard = useRef(state.board);
   const prevHome = useRef(home);
-  const structureKey = `${state.board}|${state.configuration}|${gs.length}`;
+  const structureKey = `${state.board}|${gs.length}`;
   const prevStructure = useRef(structureKey);
   useLayoutEffect(() => {
     const ph = prevHome.current;
@@ -701,7 +699,6 @@ export default function Chart({
     () => orderLabelGroups(textLabelGroups(gs, front, state.labels), hitList),
     [gs, front, state.labels, hitList],
   );
-  const everyEffort = state.configuration === "all";
   const tagged = (g: Group) => {
     const tag = scoreTag(g.rows[0].mapping, state.lang);
     return tag ? ` · ${tag}` : "";
@@ -709,10 +706,10 @@ export default function Chart({
   const placements = useMemo(
     () =>
       width
-        ? placeAll(labelGroups, gs, settled, box, frontKeys, hits.keys, hitList.length, mobile, state.lang, everyEffort)
+        ? placeAll(labelGroups, gs, settled, box, frontKeys, hits.keys, hitList.length, mobile, state.lang)
         : [],
     // fontEpoch: widths measured before the web font arrived are stale.
-    [labelGroups, gs, settled, box, frontKeys, hits, hitList.length, mobile, state.lang, everyEffort, width, fontEpoch], // eslint-disable-line react-hooks/exhaustive-deps
+    [labelGroups, gs, settled, box, frontKeys, hits, hitList.length, mobile, state.lang, width, fontEpoch], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const cardList = useMemo(
     () => cardGroups(gs, front, state.labels, hitList),
@@ -953,7 +950,7 @@ export default function Chart({
         const keyRows = cards.map((g, i) => ({
           n: i + 1,
           color: color(g.rows[0].point),
-          text: `${modelNames(g.rows, state.lang, everyEffort)} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${tagged(g)}`,
+          text: `${modelNames(g.rows, state.lang)} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${tagged(g)}`,
         }));
         const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const m = marginsFor(base.view, plotH, state.lang, false);
@@ -969,7 +966,6 @@ export default function Chart({
           hl.length,
           false,
           state.lang,
-          everyEffort,
         );
         const fontCss = await exportFontCss();
         const host = document.createElement("div");
@@ -1023,7 +1019,7 @@ export default function Chart({
     return () => {
       handle.current = null;
     };
-  }, [handle, state.lang, state.board, everyEffort, zh]);
+  }, [handle, state.lang, state.board, zh]);
 
   const hoverGroup = hoverKey ? gs.find((g) => g.key === hoverKey) : undefined;
   const hoverPoint = hoverGroup?.rows[0]?.point;
@@ -1111,7 +1107,7 @@ export default function Chart({
           <div className="point-hover-card" style={hoverCard} aria-hidden="true">
             <div className="hover-title">
               <BrandMarks point={hoverPoint} size={20} />
-              <b>{modelNames(hoverGroup.rows, state.lang, everyEffort)}</b>
+              <b>{modelNames(hoverGroup.rows, state.lang)}</b>
             </div>
             <div className="hover-plan">
               {displayPlan(hoverPoint.plan, state.lang)} · {accessLine(hoverPoint)}
@@ -1145,8 +1141,8 @@ export default function Chart({
       {gs.some(isEstimateGroup) && (
         <p className="chart-note">
           {zh
-            ? "空心點是估計值：依 Vals AI 的推理強度研究換算，不計入前沿與「只看最高分」。"
-            : "Hollow points are estimates scaled from Vals AI's reasoning-effort study. They count neither for the frontier nor for “Best only”."}
+            ? "空心點是估計值：依 Vals AI 的推理強度研究換算，不計入前沿。"
+            : "Hollow points are estimates scaled from Vals AI's reasoning-effort study. They do not count for the frontier."}
         </p>
       )}
       {unpriced > 0 && (
@@ -1184,7 +1180,7 @@ export default function Chart({
                       onFocus={() => setHoverKey(g.key)}
                       onBlur={() => setHoverKey(null)}
                     >
-                      {modelNames(g.rows, state.lang, everyEffort)}
+                      {modelNames(g.rows, state.lang)}
                     </button>
                   </th>
                   <td>

@@ -17,7 +17,7 @@ import {
   MagnifyingGlass,
   X,
 } from "@phosphor-icons/react";
-import type { FilterKey, Lang, Point, Row, SiteData, State } from "./types";
+import type { FilterKey, Point, Row, SiteData, State } from "./types";
 import ProviderLogo from "./ProviderLogo";
 import CacheRateSlider from "./CacheRateSlider";
 import { dotColors, FALLBACK_COLOR } from "./palette";
@@ -25,8 +25,8 @@ import {
   colors,
   displayPlan,
   planSearchText,
-  effortLabel,
-  harnessLabel,
+  filterLabels,
+  filterValueLabel,
   SETUP_KEYS,
   manufacturer,
   modelFamilyLabel,
@@ -248,7 +248,7 @@ const ListOptionRow = memo(function ListOptionRow({
   );
 });
 
-const EXTRA_KEYS = ["billing", "effort", "confidence", "harness", "modes"] as const;
+const EXTRA_KEYS = ["weights", "billing", "effort", "confidence", "harness", "modes"] as const;
 type ExtraKey = (typeof EXTRA_KEYS)[number];
 
 /** All of a model's plans share its board cost, so its rows are either all priced or all unpriced. */
@@ -514,7 +514,6 @@ export default memo(function FloatingWorkbench({
     state.models.length > 0 ||
     state.plans.length > 0 ||
     state.channels.length > 0 ||
-    state.configuration === "summary" ||
     extraActiveCount > 0;
 
   const firstModelName = state.models.length
@@ -541,31 +540,17 @@ export default memo(function FloatingWorkbench({
   // Setup filters only act on scores. A group with one value filters nothing, so it is left out.
   const scored = state.view === "pareto" || state.view === "table";
   const extraOptions = (k: ExtraKey): string[] => {
-    if (k === "billing") return ["subscription", "metered"];
-    if (k === "confidence") return ["high", "medium", "low"];
+    if (k === "weights") return ["open", "closed"];
+    // The allowance view has no metered plans, so billing would only empty it.
+    if (k === "billing") return state.view === "allowance" && !state.billing.length ? [] : ["subscription", "metered"];
+    if (k === "confidence") return ["low", "medium", "high"];
     const values = scored && setups[k].length > 1 ? setups[k] : [];
     return [...values, ...state[k].filter((v) => !values.includes(v))];
   };
 
-  const formatExtraValue = (k: ExtraKey, v: string, lang: Lang) => {
-    const isZh = lang === "zh";
-    if (v === "unknown") return isZh ? "未標示" : "Not stated";
-    if (k === "effort") return effortLabel(v, lang) ?? v;
-    if (k === "harness") return harnessLabel(v, lang) ?? v;
-    if (v === "subscription") return isZh ? "訂閱" : "Subscription";
-    if (v === "metered") return isZh ? "計量 API" : "Metered API";
-    if (v === "high") return isZh ? "高" : "High";
-    if (v === "medium") return isZh ? "中" : "Medium";
-    if (v === "low") return isZh ? "低" : "Low";
-    return v;
-  };
-
-  const extraTitles: Record<ExtraKey, [string, string]> = {
-    billing: ["Billing", "計費方式"],
-    confidence: ["Allowance confidence", "額度可信度"],
-    effort: ["Reasoning effort", "推理強度"],
-    harness: ["Agent harness", "Agent 框架"],
-    modes: ["Service mode", "服務模式"],
+  const valueHints: Record<string, [string, string]> = {
+    open: ["The weights can be downloaded, under any license", "可以下載權重的模型，不限授權條款"],
+    other: ["Persistent, thinking, minimal, non-reasoning and not stated", "持續模式、思考、極低、非推理與未標示"],
   };
 
   const allVisibleModelsChecked =
@@ -664,29 +649,7 @@ export default memo(function FloatingWorkbench({
         )}
       </button>
 
-      {/* 3. Effort levels: one point per level, or the best one only */}
-      {scored && (
-        <div className="lg-seg lg-effort" role="group" aria-label={zh ? "每個模型顯示的設定" : "Setups shown per model"}>
-          {(
-            [
-              ["all", zh ? "所有推理強度" : "All efforts"],
-              ["summary", zh ? "只看最高分" : "Best only"],
-            ] as const
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              className={state.configuration === value ? "is-active" : undefined}
-              aria-pressed={state.configuration === value}
-              onClick={() => onPatch({ configuration: value })}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* 4. Extra Filters Trigger Pill */}
+      {/* 3. Extra Filters Trigger Pill */}
       <button
         ref={moreBtnRef}
         type="button"
@@ -694,7 +657,7 @@ export default memo(function FloatingWorkbench({
         aria-expanded={openPop === "more"}
         aria-haspopup="dialog"
         onClick={() => togglePop("more")}
-        title={zh ? "計費方式、可信度與評測篩選" : "Billing, confidence & benchmark filters"}
+        title={zh ? "模型權重、計費方式、推理強度與可信度" : "Model weights, billing, effort & confidence"}
       >
         <span className="lg-pill-ic">
           <FunnelSimple size={14} />
@@ -1142,7 +1105,7 @@ export default memo(function FloatingWorkbench({
       <FloatingGlassWindow
         open={openPop === "more"}
         anchor={moreBtnRef.current}
-        width={392}
+        width={552}
         maxHeight={620}
         alignRight
         className="lg-more-pop"
@@ -1186,21 +1149,45 @@ export default memo(function FloatingWorkbench({
 
         {EXTRA_KEYS.map((k) => {
           const values = extraOptions(k);
-          return values.length === 0 ? null : (
+          if (values.length === 0) return null;
+          const title = filterLabels[k][zh ? 1 : 0];
+          const picked = state[k];
+          // Joined buttons pick one value; separate chips pick any number.
+          const single = k === "weights" || k === "billing";
+          // Without scores, a setup group lists only the chosen values, so "every value chosen" says nothing there.
+          const listsAll = single || k === "confidence";
+          const none = picked.length === 0 || (listsAll && values.every((v) => picked.includes(v)));
+          // Picking the last value left is the same as All.
+          const completes = (v: string) =>
+            (listsAll || scored) && values.every((other) => other === v || picked.includes(other));
+          const base = single ? "" : "lg-filter-chip";
+          const cls = (on: boolean) => `${base}${on ? " is-active" : ""}`.trim() || undefined;
+          return (
             <div key={k} className="lg-more-group">
-              <span className="lg-more-title">{extraTitles[k][zh ? 1 : 0]}</span>
-              <div className="lg-more-pills" role="group" aria-label={extraTitles[k][zh ? 1 : 0]}>
-                {values.map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    className={state[k].includes(v) ? "lg-filter-chip is-active" : "lg-filter-chip"}
-                    aria-pressed={state[k].includes(v)}
-                    onClick={() => onToggleFilter(k, v)}
-                  >
-                    {formatExtraValue(k, v, state.lang)}
-                  </button>
-                ))}
+              <span className="lg-more-title">{title}</span>
+              <div className={single ? "lg-seg" : "lg-more-pills"} role="group" aria-label={title}>
+                <button type="button" className={`${cls(none) ?? ""} is-all`.trim()} aria-pressed={none} onClick={() => onPatch({ [k]: [] })}>
+                  {zh ? "全部" : "All"}
+                </button>
+                {values.map((v) => {
+                  const on = !none && picked.includes(v);
+                  return (
+                    <button
+                      key={v}
+                      type="button"
+                      className={cls(on)}
+                      aria-pressed={on}
+                      title={valueHints[v]?.[zh ? 1 : 0]}
+                      onClick={() => {
+                        if (single || none) onPatch({ [k]: [v] });
+                        else if (!on && completes(v)) onPatch({ [k]: [] });
+                        else onToggleFilter(k, v);
+                      }}
+                    >
+                      {filterValueLabel(k, v, state.lang)}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           );

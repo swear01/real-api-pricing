@@ -19,6 +19,7 @@ Follow this workflow whenever modifying adopted pricing or subscription quota da
 
 ### 1. Check Conventions & Model Scores
 - Read `CONVENTIONS.md` and `data/conventions.json` for workload mixes (`standardTokenMix` 97%, `geminiTokenMix` 94%, `anthropicTokenMix` 97% with 5m cache write) and `monthWeeks = 4`.
+- Add a new `served_model` to `config/open-weights.json`: the page of its weights, or null.
 - Verify the target `served_model` exists in `scripts/compute.py` (`DISPLAY`) and `data/research/scores-*.json` so it appears on Pareto charts.
 
 ### 1b. Check External Allowance Sources
@@ -83,5 +84,5 @@ Keep these fork-specific rules intact when syncing upstream or adding new data:
   - Repo & Star links point to `swear01/real-api-pricing` (header and footer in `web/src/App.tsx`).
   - Data fetches and download links use Vite `BASE_URL` (`%BASE_URL%` / `import.meta.env.BASE_URL`) for `/real-api-pricing/`.
   - Keep "My providers" custom-provider UI and the chart-footer unscored-points list removed.
-  - Default reasoning effort filter is `["medium", "high", "xhigh"]` with multi-select checkboxes in `web/src/App.tsx`.
+  - Every reasoning effort shows by default. The filter offers Low to Max; every other level is under "Other" (`effortGroup` in `web/src/domain.ts`).
   - The cache hit rate is a plain slider inside the "Filter & display" panel, without presets.

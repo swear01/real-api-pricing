@@ -57,6 +57,8 @@ import {
   displayPlan,
   planSearchText,
   filterKeys,
+  filterLabels,
+  filterValueLabel,
   groups,
   isCacheAdjustable,
   manufacturer,
@@ -114,17 +116,6 @@ const boardZh: Record<string, string> = {
 const FIRST_BOARD = "aa_intelligence_index";
 const boardOrder = (ids: string[]) =>
   [...ids].sort((a, b) => Number(b === FIRST_BOARD) - Number(a === FIRST_BOARD));
-const filterLabels: Record<FilterKey, [string, string]> = {
-  models: ["Model", "模型"],
-  vendors: ["Model developer", "模型廠商"],
-  channels: ["Channel", "管道"],
-  plans: ["Plan", "方案"],
-  billing: ["Billing", "計費方式"],
-  confidence: ["Allowance confidence", "額度可信度"],
-  harness: ["Agent harness", "Agent 框架"],
-  effort: ["Reasoning effort", "推理強度"],
-  modes: ["Service mode", "服務模式"],
-};
 function localLanguage() {
   try {
     return localStorage.getItem("pricing-language");
@@ -498,7 +489,7 @@ function Explorer({
   }, [toast]);
   const {
     board, harness, effort, modes, configuration, view, selected, showSuperseded,
-    models: selectedModels, vendors, channels, plans, billing, confidence, feeBand,
+    models: selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand,
   } = state;
   // Pre-index the 2,469 benchmark mappings once per board/config change so
   // dragging the cache-rate slider or toggling model/plan filters skips it.
@@ -510,7 +501,7 @@ function Explorer({
     () => rowsFor(activeData, state, indexedMappings),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeData, indexedMappings, view, selected,
-      selectedModels, vendors, channels, plans, billing, confidence, feeBand, showSuperseded],
+      selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand, showSuperseded],
   );
   const unit = priceUnit(data, state);
   // Every point with its best score, for prices shown outside the filtered rows.
@@ -541,7 +532,7 @@ function Explorer({
   const pts = useMemo(
     () => visiblePoints(activeData, state),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [activeData, view, selected, selectedModels, vendors, channels, plans, billing, confidence, feeBand, showSuperseded],
+    [activeData, view, selected, selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand, showSuperseded],
   );
   const axis = useMemo(() => barAxis(activeData, view), [activeData, view]);
   const allowancePoints = useMemo(() => {
@@ -575,7 +566,7 @@ function Explorer({
       counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, view, selected, selectedModels, vendors, plans, billing, confidence, feeBand, showSuperseded]);
+  }, [data, view, selected, selectedModels, vendors, plans, weights, billing, confidence, feeBand, showSuperseded]);
   const setups = useMemo(() => boardSetups(data, state.board), [data, state.board]);
   const selectedIds = useMemo(
     () => new Set(state.selected ?? data.points.map((p) => p.id)),
@@ -663,26 +654,6 @@ function Explorer({
     setOnlyPicked(false);
     setWarning(false);
   }, []);
-  const filterValue = (v: string, key?: FilterKey) =>
-    key === "models"
-      ? (modelNameBySlug.get(v) ?? v)
-      : key === "effort" && v !== "unknown"
-        ? (effortLabel(v, state.lang) ?? v)
-        : key === "harness" && v !== "unknown"
-          ? (harnessLabel(v, state.lang) ?? v)
-        : v === "unknown"
-          ? t("Not stated", "未標示")
-          : v === "subscription"
-            ? t("Subscription", "訂閱")
-            : v === "metered"
-              ? t("Metered API", "計量 API")
-              : v === "high"
-                ? t("High", "高")
-                : v === "medium"
-                  ? t("Medium", "中")
-                  : v === "low"
-                    ? t("Low", "低")
-                    : displayPlan(v, state.lang);
   // Built from state, not location.href: the hash is written on a debounce.
   const shareUrl = location.origin + location.pathname + location.search + serialize(state);
   const copy = async () => {
@@ -1058,7 +1029,8 @@ function Explorer({
                     )}
                     {activeFilters.map(({ k, v }) => (
                       <button key={k + v} onClick={() => toggleFilter(k, v)}>
-                        {filterLabels[k][zh ? 1 : 0]}: {filterValue(v, k)}
+                        {filterLabels[k][zh ? 1 : 0]}:{" "}
+                        {k === "models" ? (modelNameBySlug.get(v) ?? v) : filterValueLabel(k, v, state.lang)}
                         <X size={12} />
                       </button>
                     ))}

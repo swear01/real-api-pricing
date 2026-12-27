@@ -44,6 +44,8 @@ export interface Point {
   debit_rates?: { cached: number; input: number; output: number } | null;
   /** Newest same-tier successor; such points are hidden unless showSuperseded is on. */
   superseded_by?: string | null;
+  /** The weights of this model can be downloaded (config/open-weights.json); absent for unknown custom models. */
+  open_weights?: boolean;
   source: string;
   note: string;
   decision_note: string;
@@ -145,6 +147,7 @@ export type FilterKey =
   | "vendors"
   | "channels"
   | "plans"
+  | "weights"
   | "billing"
   | "confidence"
   | "harness"
@@ -172,11 +175,13 @@ export interface State {
   vendors: string[];
   channels: string[];
   plans: string[];
+  weights: string[];
   billing: string[];
   confidence: string[];
   harness: string[];
   effort: string[];
   modes: string[];
+  /** "summary" keeps the best score per point. Only the CLI (--config best) sets it; the website shows every setup. */
   configuration: "all" | "summary";
   frontier: boolean;
   /** Also show models replaced by a newer model of the same tier. */

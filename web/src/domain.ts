@@ -57,6 +57,7 @@ export const filterKeys: FilterKey[] = [
   "vendors",
   "channels",
   "plans",
+  "weights",
   "billing",
   "confidence",
   "harness",
@@ -78,6 +79,7 @@ export const defaultState = (): State => ({
   vendors: [],
   channels: [],
   plans: [],
+  weights: [],
   billing: [],
   confidence: [],
   harness: [],
@@ -104,8 +106,13 @@ export function colorAlpha(p: Point, alpha: number): string {
 }
 const matches = (items: string[], value: string | null) =>
   !items.length || items.includes(value ?? "unknown");
-/** Efforts and confidence read from strongest to weakest; names stay alphabetical. */
-const LEVELS = ["persistent", "max", "xhigh", "high", "medium", "low", "minimal", "none", "non-reasoning", "unknown"];
+const EFFORTS = ["low", "medium", "high", "xhigh", "max"];
+/** Filter value of an effort: levels that few models have share "other" with unstated ones. */
+export const effortGroup = (effort: string | null) =>
+  effort !== null && EFFORTS.includes(effort) ? effort : "other";
+const weightsOf = (p: Point) => (p.open_weights === undefined ? null : p.open_weights ? "open" : "closed");
+/** Efforts and confidence read from low to high, then the rest; names stay alphabetical. */
+const LEVELS = [...EFFORTS, "other"];
 const levelRank = (v: string) => (LEVELS.includes(v) ? LEVELS.indexOf(v) : LEVELS.length);
 export function options(data: SiteData): Record<FilterKey, string[]> {
   const unique = (values: (string | null)[]) =>
@@ -116,10 +123,11 @@ export function options(data: SiteData): Record<FilterKey, string[]> {
     vendors: unique(data.points.map((p) => p.vendor)),
     channels: unique(data.points.map((p) => p.channel)),
     plans: unique(data.points.map((p) => p.plan)),
+    weights: ["open", "closed"],
     billing: unique(data.points.map((p) => p.billing)),
     confidence: byLevel(data.points.map((p) => p.confidence)),
     harness: unique(data.mappings.map((m) => m.agent_harness)),
-    effort: byLevel(data.mappings.map((m) => m.reasoning_effort)),
+    effort: byLevel(data.mappings.map((m) => effortGroup(m.reasoning_effort))),
     modes: unique(data.mappings.map((m) => m.service_mode)),
   };
 }
@@ -137,12 +145,12 @@ export function switchBoard(data: SiteData, s: State, board: string): Partial<St
   const known = boardSetups(data, board);
   return { board, ...Object.fromEntries(SETUP_KEYS.map((k) => [k, s[k].filter((v) => known[k].includes(v))])) };
 }
-/** Model names of a plotted group; with every effort shown, each name says which one it is. */
-export const modelNames = (rows: Row[], lang: string, withEffort: boolean) =>
+/** Model names of a plotted group, each with its effort. */
+export const modelNames = (rows: Row[], lang: string) =>
   [
     ...new Set(
       rows.map((r) => {
-        const effort = withEffort ? effortLabel(r.mapping?.reasoning_effort ?? null, lang) : null;
+        const effort = effortLabel(r.mapping?.reasoning_effort ?? null, lang);
         return r.point.model_display + (effort ? ` (${effort})` : "");
       }),
     ),
@@ -158,6 +166,7 @@ export function visiblePoints(data: SiteData, s: State): Point[] {
       matches(s.vendors, p.vendor) &&
       matches(s.channels, p.channel) &&
       matches(s.plans, p.plan) &&
+      matches(s.weights, weightsOf(p)) &&
       matches(s.billing, p.billing) &&
       matches(s.confidence, p.confidence) &&
       (s.view !== "allowance" ||
@@ -215,7 +224,8 @@ export function pointMappingsIndex(
     if (
       m.board === s.board &&
       matches(s.harness, m.agent_harness) &&
-      matches(s.effort, m.reasoning_effort) &&
+      // The website filters by group, the CLI by published level.
+      (matches(s.effort, m.reasoning_effort) || s.effort.includes(effortGroup(m.reasoning_effort))) &&
       matches(s.modes, m.service_mode)
     ) {
       const list = byPoint.get(m.point_id);
@@ -632,7 +642,6 @@ export function serialize(s: State): string {
   p.set("lang", s.lang);
   if (s.view !== d.view) p.set("view", s.view);
   if (s.board !== d.board) p.set("board", s.board);
-  if (s.configuration !== d.configuration) p.set("config", s.configuration);
   if (s.labels !== d.labels) p.set("labels", s.labels);
   if (s.feeBand !== d.feeBand) p.set("fee", s.feeBand);
   if (s.layout !== d.layout) p.set("layout", s.layout);
@@ -676,7 +685,6 @@ export function restore(
   const enums: Record<string, [keyof State, string[]]> = {
     lang: ["lang", ["en", "zh"]],
     view: ["view", ["pareto", "price", "allowance", "table", "method"]],
-    config: ["configuration", ["all", "summary"]],
     labels: ["labels", ["frontier", "all"]],
     fee: ["feeBand", ["all", ...feeBands.map((b) => b.id)]],
     layout: ["layout", ["list", "compare"]],
@@ -815,6 +823,8 @@ const RENAMED = new Map([
   ["Antigravity CLI", "Antigravity"],
   ["Kimi Code CLI", "Kimi Code"],
   ["Opencode", "OpenCode"],
+  // Rare effort levels got one shared filter value on 2026-12-28.
+  ...["persistent", "minimal", "non-reasoning", "thinking", "unknown"].map((v): [string, string] => [v, "other"]),
 ]);
 /** Only names that are gone: "Cursor" is still the maker of Composer. */
 const renameEntity = (v: string, known: string[]) => (known.includes(v) ? v : (RENAMED.get(v) ?? v));
@@ -832,7 +842,6 @@ function restoreLegacy(
       feeBand: ["all", ...feeBands.map((b) => b.id)],
       lang: ["en", "zh"],
       view: ["pareto", "price", "allowance", "method"],
-      configuration: ["all", "summary"],
       labels: ["frontier", "all"],
       sort: ["price", "model", "plan", "score", "allowance", "fee"],
       direction: ["asc", "desc"],
@@ -861,11 +870,9 @@ function restoreLegacy(
     const opts = options(data);
     for (const k of filterKeys) {
       if (Array.isArray(raw[k])) {
-        state[k] = raw[k]
-          .filter((v: unknown) => typeof v === "string")
-          .map((v: string) => renameEntity(v, opts[k]))
-          .filter((v: string) => opts[k].includes(v));
-        if (state[k].length !== raw[k].length) warning = true;
+        const wanted = raw[k].map((v: unknown) => (typeof v === "string" ? renameEntity(v, opts[k]) : ""));
+        state[k] = [...new Set<string>(wanted)].filter((v) => opts[k].includes(v));
+        if (!wanted.every((v: string) => opts[k].includes(v))) warning = true;
       } else if (raw[k] !== undefined) warning = true;
     }
     return fitBoard(data, state, warning);
@@ -1141,10 +1148,35 @@ const EFFORT: Record<string, [string, string]> = {
   max: ["Max", "最高"],
   thinking: ["Thinking", "思考"],
   persistent: ["Persistent", "持續模式"],
+  other: ["Other", "其他"],
 };
 /** Reasoning-effort level in the reader's language; unknown levels stay as published. */
 export const effortLabel = (effort: string | null, lang: string) =>
   effort === null ? null : (EFFORT[effort]?.[lang === "zh" ? 1 : 0] ?? effort);
+export const filterLabels: Record<FilterKey, [string, string]> = {
+  models: ["Model", "模型"],
+  vendors: ["Model developer", "模型廠商"],
+  channels: ["Channel", "管道"],
+  plans: ["Plan", "方案"],
+  weights: ["Model weights", "模型權重"],
+  billing: ["Billing", "計費方式"],
+  confidence: ["Allowance confidence", "額度可信度"],
+  harness: ["Agent harness", "Agent 框架"],
+  effort: ["Reasoning effort", "推理強度"],
+  modes: ["Service mode", "服務模式"],
+};
+const FILTER_VALUES: Record<string, [string, string]> = {
+  unknown: ["Not stated", "未標示"],
+  open: ["Open", "開源"],
+  closed: ["Closed", "閉源"],
+  subscription: ["Subscription", "訂閱"],
+  metered: ["Metered API", "計量 API"],
+};
+/** Reader-facing name of a filter value; model names need the data and stay with the caller. */
+export const filterValueLabel = (key: FilterKey, v: string, lang: string): string =>
+  FILTER_VALUES[v]?.[lang === "zh" ? 1 : 0] ??
+  (key === "effort" || key === "confidence" ? effortLabel(v, lang) : key === "harness" ? harnessLabel(v, lang) : null) ??
+  displayPlan(v, lang);
 /** Merged rows come from several agent harnesses; real names stay as published. */
 export const harnessLabel = (harness: string | null, lang: string) =>
   harness === "Several" ? (lang === "zh" ? "多種框架" : "Several harnesses") : harness;

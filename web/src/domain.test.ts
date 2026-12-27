@@ -95,14 +95,39 @@ const data: SiteData = unpackData(JSON.parse(
 // Completeness tests cover every adopted point, including models hidden by default.
 const allState = (): State => ({ ...defaultState(), configuration: "summary", showSuperseded: true });
 
-test("Every reasoning effort shows by default; a link keeps the choice of best scores only", () => {
-  const scored = (s: State) => rowsFor(data, s).filter((r) => r.mapping).length;
-  const { state } = restore("#lang=en", data);
-  assert.equal(state.configuration, "all");
-  const best = { ...state, configuration: "summary" as const };
-  assert.ok(scored(state) > scored(best));
-  assert.equal(restore(serialize(best), data).state.configuration, "summary");
-  assert.equal(restore(serialize(state), data).state.configuration, "all");
+test("Every reasoning effort shows, also from links that kept only the best score", () => {
+  assert.equal(restore("#lang=en", data).state.configuration, "all");
+  const old = restore("#lang=en&config=summary", data);
+  assert.equal(old.state.configuration, "all");
+  assert.equal(old.warning, false);
+});
+test("Rare and unstated efforts share one filter value, and old links map to it", () => {
+  for (const board of Object.keys(data.boards)) {
+    const { effort } = boardSetups(data, board);
+    const order = ["low", "medium", "high", "xhigh", "max", "other"];
+    assert.deepEqual(effort, order.filter((v) => effort.includes(v)), board);
+  }
+  const { state, warning } = restore("#effort=persistent&effort=minimal&effort=unknown&effort=max", data);
+  assert.deepEqual(state.effort, ["other", "max"]);
+  assert.equal(warning, false);
+  assert.equal(restore("#effort=bogus", data).warning, true);
+  const shown = new Set(
+    rowsFor(data, { ...state, effort: ["other"], showSuperseded: true }).filter((r) => r.mapping).map((r) => r.mapping!.reasoning_effort),
+  );
+  assert.ok(shown.has("persistent") && shown.has("minimal") && shown.has(null) && !shown.has("max"));
+});
+test("The weights filter splits every adopted model into open and closed", () => {
+  const models = (weights: string[]) => new Set(visiblePoints(data, { ...allState(), weights }).map((p) => p.model));
+  const open = models(["open"]);
+  const closed = models(["closed"]);
+  assert.ok(open.has("glm-5.4") && open.has("deepseek-v4.1-flash-1214") && open.has("hy4"));
+  assert.ok(closed.has("gpt-6.3-astra") && closed.has("qwen3.8-max") && closed.has("step-5"));
+  assert.ok([...open].every((m) => !closed.has(m)));
+  assert.equal(open.size + closed.size, models([]).size);
+  assert.deepEqual(restore(serialize({ ...allState(), weights: ["open"] }), data).state.weights, ["open"]);
+  // A custom model of unknown origin belongs to neither side.
+  const custom = { ...data, points: [{ ...data.points[0], open_weights: undefined }] };
+  for (const v of ["open", "closed"]) assert.equal(visiblePoints(custom, { ...allState(), weights: [v] }).length, 0);
 });
 test("Packed website mappings restore every original field without data loss", () => {
   const raw = JSON.parse(readFileSync(new URL("../../derived/benchmark-points.json", import.meta.url), "utf8"));
@@ -548,6 +573,7 @@ test("Frontier endpoints extend cheapest score right and highest score left on r
 test("Share links round-trip language, board, exact empty selection and all view settings", () => {
   const s = {
     ...allState(),
+    configuration: "all" as const,
     lang: "zh" as const,
     view: "allowance" as const,
     selected: [],
@@ -1672,8 +1698,7 @@ test("Showing every effort level plots each one and names it", () => {
   const s = { ...allState(), view: "pareto" as const, board: "terminal_bench_4", configuration: "all" as const };
   const opus = rowsFor(data, s).filter((r) => r.point.id === "claude_max_20x::claude-opus-5.6");
   assert.deepEqual(new Set(opus.map((r) => r.mapping!.reasoning_effort)), new Set(["max", "xhigh", "high", "medium", "low"]));
-  assert.ok(modelNames([opus.find((r) => r.mapping!.reasoning_effort === "low")!], "en", true).endsWith("(Low)"));
-  assert.equal(modelNames(opus, "en", false), "Claude Opus 5.6");
+  assert.ok(modelNames([opus.find((r) => r.mapping!.reasoning_effort === "low")!], "en").endsWith("(Low)"));
 });
 
 test("Estimated efforts are plotted but never count as best, frontier or a model's score", () => {
