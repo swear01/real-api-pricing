@@ -17,7 +17,7 @@ AI 编程订阅只标月费，不标每 token 多少钱。本项目把每个套�
 - 黑线是帕累托前沿：线上的每个点，都找不到另一个点比它更便宜、分数又更高。
 - 订阅单价按用满额度计算。只用掉一半，实际单价就翻倍。
 
-快照日期 <!-- stat:snapshot -->2026-12-26<!-- /stat --> · 共 <!-- stat:points_total -->637<!-- /stat --> 个「套餐 × 模型」点 · [全部图表（中英文、SVG / PNG）](charts/README.md)
+快照日期 <!-- stat:snapshot -->2026-12-28<!-- /stat --> · 共 <!-- stat:points_total -->699<!-- /stat --> 个「套餐 × 模型」点 · [全部图表（中英文、SVG / PNG）](charts/README.md)
 
 ## 命令行查询
 
@@ -109,7 +109,7 @@ Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!
 
 ### 真实单价
 
-全部 <!-- stat:points_priced -->637<!-- /stat --> 个有价格的订阅和 API 点，放在同一把 $/MTok 尺子上。
+全部 <!-- stat:points_priced -->699<!-- /stat --> 个有价格的订阅和 API 点，放在同一把 $/MTok 尺子上。
 
 [SVG](charts/zh/overview/单价总览.svg) · [PNG](charts/zh/overview/单价总览.png) · [数据表](charts/zh/overview/单价总览表.txt) · [English SVG](charts/en/overview/real-price-overview.svg) · [English PNG](charts/en/overview/real-price-overview.png) · [English table](charts/en/overview/real-price-overview-table.txt)
 
@@ -117,7 +117,7 @@ Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!
 
 ### 月额度
 
-<!-- stat:points_allowance -->610<!-- /stat --> 个有月额度的订阅点，按美元月费分三档，各档单独排序。不分档的全量图和混合比例图见[图表目录](charts/README.md)。
+<!-- stat:points_allowance -->672<!-- /stat --> 个有月额度的订阅点，按美元月费分三档，各档单独排序。不分档的全量图和混合比例图见[图表目录](charts/README.md)。
 
 **$0–30** · [SVG](charts/zh/overview/额度总览_月费0-30美元.svg) · [PNG](charts/zh/overview/额度总览_月费0-30美元.png) · [数据表](charts/zh/overview/额度总览表_月费0-30美元.txt) · [English SVG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.svg) · [English PNG](charts/en/overview/monthly-allowance-overview-fee-0-30-usd.png) · [English table](charts/en/overview/monthly-allowance-overview-fee-0-30-usd-table.txt)
 
@@ -137,26 +137,26 @@ Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!
 
 | 点 | 数量 |
 |---|---:|
-| 全部「套餐 × 模型」点 | <!-- stat:points_total -->637<!-- /stat --> |
-| 有月额度的订阅 | <!-- stat:points_allowance -->610<!-- /stat --> |
+| 全部「套餐 × 模型」点 | <!-- stat:points_total -->699<!-- /stat --> |
+| 有月额度的订阅 | <!-- stat:points_allowance -->672<!-- /stat --> |
 | 促销期不计额度（≈$0） | <!-- stat:points_unmetered -->0<!-- /stat --> |
 | 按量 API（标价） | <!-- stat:points_metered -->27<!-- /stat --> |
 
 | 榜单 | 有分点 |
 |---|---:|
-| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->375<!-- /stat --> |
-| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->572<!-- /stat --> |
-| AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->373<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->568<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->565<!-- /stat --> |
-| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->599<!-- /stat --> |
-| Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->505<!-- /stat --> |
+| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->419<!-- /stat --> |
+| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->632<!-- /stat --> |
+| AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->395<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->628<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->625<!-- /stat --> |
+| Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->661<!-- /stat --> |
+| Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->559<!-- /stat --> |
 
-点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->47<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->54<!-- /stat --> 个、Factory Max <!-- stat:plans_droid_max -->37<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->12<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->10<!-- /stat --> 个。
+点数最多的几个套餐家族：Command Code GOAT <!-- stat:plans_command_code_goat -->47<!-- /stat --> 个、OpenCode Go <!-- stat:plans_opencode_go -->54<!-- /stat --> 个、Factory Max <!-- stat:plans_droid_max -->38<!-- /stat --> 个、Ollama <!-- stat:plans_ollama -->30<!-- /stat --> 个、Step Plan <!-- stat:plans_step_plan -->10<!-- /stat --> 个。
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/)
 
-**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->735<!-- /stat --> 条已公布的记录，含原始标签、harness、effort、分数区间和任务成本；另附 Vibe Code Bench 的估算强度（`estimated_from` 非空）。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->7126<!-- /stat --> 条对应到已公布记录的明确映射。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
+**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->735<!-- /stat --> 条已公布的记录，含原始标签、harness、effort、分数区间和任务成本；另附 Vibe Code Bench 的估算强度（`estimated_from` 非空）。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->7623<!-- /stat --> 条对应到已公布记录的明确映射。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
 
 ## 已知局限
 
