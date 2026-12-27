@@ -615,6 +615,94 @@
       "en": "Unified standard workload; weekly credits 140000, off-peak coefficient 2×, weekly 4.3702B ×4 weeks = 17.481B; peak/valley midpoint no longer used; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
+      "zh": "Allegretto 实测 12.74 亿 × 官方 4/20；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Moderato $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Measured Allegretto 1.274B × official 4/20; not measured on its own; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Moderato $19 list price (previously domestic ¥99÷6.7787≈$14.60); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "issue #182 的面板全程使用 K3.1 Pro，直接采用其 37.95 亿；与 Allegretto 实测 × 官方 60/20 = 38.22 亿相差不到 1%；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegro $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "The issue #182 panel used K3.1 Pro throughout, so its 3.795B is taken directly; within 1% of measured Allegretto × official 60/20 = 3.822B; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Allegro $99 list price (previously domestic ¥699÷6.7787≈$103.12); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "新版按同价旧档的 1/2（沿用 v2＝v1×1/2 裁定；2026-12-22 社区实测新旧版 5 小时窗分别占月额度 8% 与 4%，可佐证）；第三方估算低 20%~30%；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Plus $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "New plans take 1/2 of the same-priced legacy tier (existing v2 = v1 × 1/2 ruling; supported by a community test on 2026-12-22 in which a 5-hour window was 8% of the month on new plans and 4% on legacy ones); a third-party estimate is 20%~30% lower; not measured on its own; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Plus $19 list price (previously domestic ¥99÷6.7787≈$14.60); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "新版按同价旧档的 1/2（沿用 v2＝v1×1/2 裁定；2026-12-22 社区实测新旧版 5 小时窗分别占月额度 8% 与 4%，可佐证）；第三方估算低 20%~30%；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Pro $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "New plans take 1/2 of the same-priced legacy tier (existing v2 = v1 × 1/2 ruling; supported by a community test on 2026-12-22 in which a 5-hour window was 8% of the month on new plans and 4% on legacy ones); a third-party estimate is 20%~30% lower; not measured on its own; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Pro $39 list price (previously domestic ¥199÷6.7787≈$29.36); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "新版按同价旧档的 1/2（沿用 v2＝v1×1/2 裁定；2026-12-22 社区实测新旧版 5 小时窗分别占月额度 8% 与 4%，可佐证）；第三方估算低 20%~30%；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Max $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "New plans take 1/2 of the same-priced legacy tier (existing v2 = v1 × 1/2 ruling; supported by a community test on 2026-12-22 in which a 5-hour window was 8% of the month on new plans and 4% on legacy ones); a third-party estimate is 20%~30% lower; not measured on its own; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Max $99 list price (previously domestic ¥699÷6.7787≈$103.12); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "官方 Ultra 为 Max 的 2 倍；新版按同价旧档的 1/2（沿用 v2＝v1×1/2 裁定；2026-12-22 社区实测新旧版 5 小时窗分别占月额度 8% 与 4%，可佐证）；第三方估算低 20%~30%；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Ultra $199 标价（旧按国内 ¥1399÷6.7787≈$206.38），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Ultra is officially 2× Max; New plans take 1/2 of the same-priced legacy tier (existing v2 = v1 × 1/2 ruling; supported by a community test on 2026-12-22 in which a 5-hour window was 8% of the month on new plans and 4% on legacy ones); a third-party estimate is 20%~30% lower; not measured on its own; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Ultra $199 list price (previously domestic ¥1399÷6.7787≈$206.38); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "社区付费 Allegretto 受控探针（2026-12-22）：每百万 token 消耗月额度 输入 0.32% / 缓存读 0.0064% / 输出 1.28%，按标准负载换算；单一账号单日，未见官方说明是否为限时系数；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegretto $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Controlled community probe on a paid Allegretto (2026-12-22): each million tokens uses 0.32% (input) / 0.0064% (cache read) / 1.28% (output) of the monthly quota, converted at the standard workload; one account on one day, and no official statement on whether these rates are temporary; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Allegretto $39 list price (previously domestic ¥199÷6.7787≈$29.36); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "Allegretto 实测 48.52 亿 × 官方 1/20；非独立实测；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Measured Allegretto 4.852B × official 1/20; not measured on its own; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "Allegretto 实测 48.52 亿 × 官方 4/20；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Moderato $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Measured Allegretto 4.852B × official 4/20; not measured on its own; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Moderato $19 list price (previously domestic ¥99÷6.7787≈$14.60); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "Allegretto 实测 48.52 亿 × 官方 60/20；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegro $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示",
+      "en": "Measured Allegretto 4.852B × official 60/20; not measured on its own; same-name domestic and overseas tiers merged into one point: monthly fee and unit price use the international Kimi Allegro $99 list price (previously domestic ¥699÷6.7787≈$103.12); price/currency still record the actual domestic price paid; the allowance stays on the domestic-tier basis — the overseas same-name tier's absolute tokens are unmeasured; the merge is for price-tier display only"
+    },
+    {
+      "zh": "三个来源折算 Build 档每 4 周约 ¥936/1014/981（官方标价），取平均 ¥977，Go 为其 1/12，÷ 忙时标准负载混合价 ¥0.1288/M；闲时标价减半，可用量约为 2 倍；实测读数只精确到 1%，来源之间未必独立；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Three sources put Build at about ¥936/1014/981 per 4 weeks at official list price; average ¥977, Go is 1/12 of it, ÷ peak standard-workload blended price ¥0.1288/M; off-peak list prices are half, so usage is about 2×; the measured reading is only precise to 1%, and the sources may not be independent; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "沿用国内 Go 预览版实测（23,970,451 token 对应周额度 6%），按正式版标价 ¥0.10/¥1/¥4 折成标准负载，Go 为 20.63 亿；假设正式版扣减与预览版相同，第三方估算低约 14%；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Uses the China Go measurement of the preview model (23,970,451 tokens = 6% of the weekly quota), converted to the standard workload at the released model's list price ¥0.10/¥1/¥4; Go is 2.063B; assumes the released model is charged like the preview; a third-party estimate is about 14% lower; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "三个来源折算 Build 档每 4 周约 ¥936/1014/981（官方标价），取平均 ¥977，Go 为其 1/12，÷ 忙时标准负载混合价 ¥0.1288/M；本档按官方用量倍率 3× 从 Go 推算；闲时标价减半，可用量约为 2 倍；实测读数只精确到 1%，来源之间未必独立；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Three sources put Build at about ¥936/1014/981 per 4 weeks at official list price; average ¥977, Go is 1/12 of it, ÷ peak standard-workload blended price ¥0.1288/M; this tier is scaled from Go by the official 3× usage multiple; off-peak list prices are half, so usage is about 2×; the measured reading is only precise to 1%, and the sources may not be independent; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "沿用国内 Go 预览版实测（23,970,451 token 对应周额度 6%），按正式版标价 ¥0.10/¥1/¥4 折成标准负载，Go 为 20.63 亿；本档按官方用量倍率 3× 从 Go 推算；假设正式版扣减与预览版相同，第三方估算低约 14%；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Uses the China Go measurement of the preview model (23,970,451 tokens = 6% of the weekly quota), converted to the standard workload at the released model's list price ¥0.10/¥1/¥4; Go is 2.063B; this tier is scaled from Go by the official 3× usage multiple; assumes the released model is charged like the preview; a third-party estimate is about 14% lower; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "三个来源折算 Build 档每 4 周约 ¥936/1014/981（官方标价），取平均 ¥977，Go 为其 1/12，÷ 忙时标准负载混合价 ¥0.1288/M；本档按官方用量倍率 12× 从 Go 推算；闲时标价减半，可用量约为 2 倍；实测读数只精确到 1%，来源之间未必独立；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Three sources put Build at about ¥936/1014/981 per 4 weeks at official list price; average ¥977, Go is 1/12 of it, ÷ peak standard-workload blended price ¥0.1288/M; this tier is scaled from Go by the official 12× usage multiple; off-peak list prices are half, so usage is about 2×; the measured reading is only precise to 1%, and the sources may not be independent; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "沿用国内 Go 预览版实测（23,970,451 token 对应周额度 6%），按正式版标价 ¥0.10/¥1/¥4 折成标准负载，Go 为 20.63 亿；本档按官方用量倍率 12× 从 Go 推算；假设正式版扣减与预览版相同，第三方估算低约 14%；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Uses the China Go measurement of the preview model (23,970,451 tokens = 6% of the weekly quota), converted to the standard workload at the released model's list price ¥0.10/¥1/¥4; Go is 2.063B; this tier is scaled from Go by the official 12× usage multiple; assumes the released model is charged like the preview; a third-party estimate is about 14% lower; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "三个来源折算 Build 档每 4 周约 ¥936/1014/981（官方标价），取平均 ¥977，Go 为其 1/12，÷ 忙时标准负载混合价 ¥0.1288/M；本档按官方用量倍率 33× 从 Go 推算；闲时标价减半，可用量约为 2 倍；实测读数只精确到 1%，来源之间未必独立；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Three sources put Build at about ¥936/1014/981 per 4 weeks at official list price; average ¥977, Go is 1/12 of it, ÷ peak standard-workload blended price ¥0.1288/M; this tier is scaled from Go by the official 33× usage multiple; off-peak list prices are half, so usage is about 2×; the measured reading is only precise to 1%, and the sources may not be independent; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "沿用国内 Go 预览版实测（23,970,451 token 对应周额度 6%），按正式版标价 ¥0.10/¥1/¥4 折成标准负载，Go 为 20.63 亿；本档按官方用量倍率 33× 从 Go 推算；假设正式版扣减与预览版相同，第三方估算低约 14%；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Uses the China Go measurement of the preview model (23,970,451 tokens = 6% of the weekly quota), converted to the standard workload at the released model's list price ¥0.10/¥1/¥4; Go is 2.063B; this tier is scaled from Go by the official 33× usage multiple; assumes the released model is charged like the preview; a third-party estimate is about 14% lower; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "ModelDial Go 样本：1.253 亿 token（输入缓存命中率 97.3%）占周额度 8%，平均月 67.87 亿 × 4/(52/12)；未折算（raw token）；国际区由英文报告推断；价格取自第三方套餐站",
+      "en": "ModelDial Go sample: 125.3M tokens (97.3% input cache hit rate) used 8% of the weekly quota; average month 6.787B × 4/(52/12); raw tokens, not workload-normalized; the global region is inferred from an English report; prices come from third-party plan trackers"
+    },
+    {
+      "zh": "ModelDial Go 样本：1.253 亿 token（输入缓存命中率 97.3%）占周额度 8%，平均月 67.87 亿 × 4/(52/12)；本档按国际站官方用量倍率 3× 从 Go 推算；未折算（raw token）；国际区由英文报告推断；价格取自第三方套餐站",
+      "en": "ModelDial Go sample: 125.3M tokens (97.3% input cache hit rate) used 8% of the weekly quota; average month 6.787B × 4/(52/12); this tier is scaled from Go by the global site's official 3× usage multiple; raw tokens, not workload-normalized; the global region is inferred from an English report; prices come from third-party plan trackers"
+    },
+    {
+      "zh": "ModelDial Go 样本：1.253 亿 token（输入缓存命中率 97.3%）占周额度 8%，平均月 67.87 亿 × 4/(52/12)；本档按国际站官方用量倍率 7.5× 从 Go 推算；未折算（raw token）；国际区由英文报告推断；价格取自第三方套餐站",
+      "en": "ModelDial Go sample: 125.3M tokens (97.3% input cache hit rate) used 8% of the weekly quota; average month 6.787B × 4/(52/12); this tier is scaled from Go by the global site's official 7.5× usage multiple; raw tokens, not workload-normalized; the global region is inferred from an English report; prices come from third-party plan trackers"
+    },
+    {
+      "zh": "ModelDial Go 样本：1.253 亿 token（输入缓存命中率 97.3%）占周额度 8%，平均月 67.87 亿 × 4/(52/12)；本档按国际站官方用量倍率 11.5× 从 Go 推算；未折算（raw token）；国际区由英文报告推断；价格取自第三方套餐站",
+      "en": "ModelDial Go sample: 125.3M tokens (97.3% input cache hit rate) used 8% of the weekly quota; average month 6.787B × 4/(52/12); this tier is scaled from Go by the global site's official 11.5× usage multiple; raw tokens, not workload-normalized; the global region is inferred from an English report; prices come from third-party plan trackers"
+    },
+    {
       "zh": "minimaxi.com/blog/minimax-m3 官方",
       "en": "minimaxi.com/blog/minimax-m3 official"
     },
@@ -955,6 +1043,42 @@
       "en": "Added 418.4M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part pricing (Ollama's list price is about 2× the usual OpenCode/Command deal price; this channel's price table used). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
+      "zh": "新增1.94亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 194M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增2.041亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 204.1M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增28.169亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 2.8169B: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增8.098亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 809.8M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增7.894亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 789.4M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增14.423亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 1.4423B: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增6.257亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 625.7M: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增32.056亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 3.2056B: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增78.782亿：共享月池 $60 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 7.8782B: shared monthly pool $60 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
       "zh": "新增310.559亿：共享月池 $300 ÷ 统一标准负载加权价；Off-Peak；Peak=2×（Ollama 峰窗 12:00–18:00 UTC Mon–Fri，金额对齐 DeepSeek 官方 V4.1 Flash 但窗口不同）；2026-09-10 起分批上线；Ollama 仅此一个 V4.1 变体；ollama-deepseek-v41-round1-2026-09-11.json。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 31.0559B: shared monthly pool $300 ÷ project standard-workload weighted price; Off-Peak; Peak=2× (Ollama's peak window 12:00–18:00 UTC Mon–Fri; amounts align with official DeepSeek V4.1 Flash but the window differs); rolled out in batches from 2026-09-10; Ollama has only this one V4.1 variant; ollama-deepseek-v41-round1-2026-09-11.json. Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
@@ -973,6 +1097,42 @@
     {
       "zh": "新增20.921亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（Ollama 标价约为 OpenCode/Command 常见成交价 2×，用本渠道价表）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
       "en": "Added 2.0921B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part pricing (Ollama's list price is about 2× the usual OpenCode/Command deal price; this channel's price table used). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增9.702亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 970.2M: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增10.204亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 1.0204B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增140.845亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 14.0845B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增40.489亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 4.0489B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增39.468亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 3.9468B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增72.115亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 7.2115B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增31.283亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 3.1283B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增160.282亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 16.0282B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
+    },
+    {
+      "zh": "新增393.908亿：共享月池 $300 ÷ 统一标准负载加权价；官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）。同套餐各模型额度不可相加（共享池按单模型打满）；无面板 token+% 截图，按官方绝对credits+价表",
+      "en": "Added 39.3908B: shared monthly pool $300 ÷ project standard-workload weighted price; official three-part price (checked and added 2026-12-28; plan-model-gaps-round1-2026-12-28.json). Allowances of different models in the same plan are not additive (assuming the shared pool is used up on a single model); no usage-panel token+% screenshot — computed from official absolute credits and the price list"
     },
     {
       "zh": "https://platform.stepfun.com/docs/zh/step-plan/pricing.md 官方 Credit 月池与峰谷 2× 扣减；https://platform.stepfun.com/docs/zh/guides/pricing/details.md 人民币三段价（缓存 ¥0.70/M）；issue #276 Plus 逐小时账单 158.36M Credit 实测验算；stepfun-step5-plan-round6-2026-12-02.json",
@@ -1043,6 +1203,10 @@
       "en": "Added 87.7M: CN monthly 20,000 Credits (= CNY 200 list-worth) / project standard-workload blended CNY 2.28/M; Qianwen flat realtime list price (implicit cache hit CNY 2, input CNY 8, output CNY 28); new-user first-month CNY 19.5 (until 11-30) excluded from standing monthly fee; international same-name tier $6/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
+      "zh": "新增0.877亿：国内站月度20,000 Credits（=¥200 标价等值）÷统一标准负载混合价¥2.28/M；输入¥8、输出¥28 与 GLM-5.3 相同；缓存价未标明，按 GLM-5.3 的¥2 假设；plan-model-gaps-round1-2026-12-28.json；新客首月¥19.5（至11-30）不计入常设月费；国际站同名档 $6/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 87.7M: CN monthly 20,000 Credits (= CNY 200 list-worth) / project standard-workload blended CNY 2.28/M; input CNY 8 and output CNY 28, the same as GLM-5.3; no cache price is shown, so GLM-5.3's CNY 2 is assumed; plan-model-gaps-round1-2026-12-28.json; new-user first-month CNY 19.5 (until 11-30) excluded from standing monthly fee; international same-name tier $6/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
       "zh": "新增5.085亿：国内站月度45,000 Credits（=¥450 标价等值）÷统一标准负载混合价¥0.885/M；千问实时推理标价不分区间（隐式/显式缓存命中¥0.5、输入¥10、输出¥30，显式缓存创建¥12.5不进标准负载）；11-25下线的 qwen4-max-preview（#240）分开留 research；新客首月¥39.5（至11-30）不计入常设月费；国际站同名档 $10/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Added 508.5M: CN monthly 45,000 Credits (= CNY 450 list-worth) / project standard-workload blended CNY 0.885/M; Qianwen flat realtime list price (implicit/explicit cache hit CNY 0.5, input CNY 10, output CNY 30, explicit cache write CNY 12.5 excluded from standard workload); qwen4-max-preview shutting down 11-25 (#240) kept separate in research; new-user first-month CNY 39.5 (until 11-30) excluded from standing monthly fee; international same-name tier $10/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
@@ -1061,6 +1225,10 @@
     {
       "zh": "新增1.974亿：国内站月度45,000 Credits（=¥450 标价等值）÷统一标准负载混合价¥2.28/M；千问实时推理标价不分区间（隐式缓存命中¥2、输入¥8、输出¥28）；新客首月¥39.5（至11-30）不计入常设月费；国际站同名档 $10/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Added 197.4M: CN monthly 45,000 Credits (= CNY 450 list-worth) / project standard-workload blended CNY 2.28/M; Qianwen flat realtime list price (implicit cache hit CNY 2, input CNY 8, output CNY 28); new-user first-month CNY 39.5 (until 11-30) excluded from standing monthly fee; international same-name tier $10/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增1.974亿：国内站月度45,000 Credits（=¥450 标价等值）÷统一标准负载混合价¥2.28/M；输入¥8、输出¥28 与 GLM-5.3 相同；缓存价未标明，按 GLM-5.3 的¥2 假设；plan-model-gaps-round1-2026-12-28.json；新客首月¥39.5（至11-30）不计入常设月费；国际站同名档 $10/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 197.4M: CN monthly 45,000 Credits (= CNY 450 list-worth) / project standard-workload blended CNY 2.28/M; input CNY 8 and output CNY 28, the same as GLM-5.3; no cache price is shown, so GLM-5.3's CNY 2 is assumed; plan-model-gaps-round1-2026-12-28.json; new-user first-month CNY 39.5 (until 11-30) excluded from standing monthly fee; international same-name tier $10/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
       "zh": "新增9.04亿：国内站月度80,000 Credits（=¥800 标价等值）÷统一标准负载混合价¥0.885/M；千问实时推理标价不分区间（隐式/显式缓存命中¥0.5、输入¥10、输出¥30，显式缓存创建¥12.5不进标准负载）；11-25下线的 qwen4-max-preview（#240）分开留 research；附赠独立 Harness 权益不计入模型池；国际站同名档 $18/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
@@ -1083,6 +1251,10 @@
       "en": "Added 350.9M: CN monthly 80,000 Credits (= CNY 800 list-worth) / project standard-workload blended CNY 2.28/M; Qianwen flat realtime list price (implicit cache hit CNY 2, input CNY 8, output CNY 28); bundled separate Harness benefit excluded from model pool; international same-name tier $18/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
+      "zh": "新增3.509亿：国内站月度80,000 Credits（=¥800 标价等值）÷统一标准负载混合价¥2.28/M；输入¥8、输出¥28 与 GLM-5.3 相同；缓存价未标明，按 GLM-5.3 的¥2 假设；plan-model-gaps-round1-2026-12-28.json；附赠独立 Harness 权益不计入模型池；国际站同名档 $18/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 350.9M: CN monthly 80,000 Credits (= CNY 800 list-worth) / project standard-workload blended CNY 2.28/M; input CNY 8 and output CNY 28, the same as GLM-5.3; no cache price is shown, so GLM-5.3's CNY 2 is assumed; plan-model-gaps-round1-2026-12-28.json; bundled separate Harness benefit excluded from model pool; international same-name tier $18/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
       "zh": "新增22.599亿：国内站月度200,000 Credits（=¥2000 标价等值）÷统一标准负载混合价¥0.885/M；千问实时推理标价不分区间（隐式/显式缓存命中¥0.5、输入¥10、输出¥30，显式缓存创建¥12.5不进标准负载）；11-25下线的 qwen4-max-preview（#240）分开留 research；2026-11-09 目录价由¥499降至¥312、额度由18万升至20万 Credits；附赠独立 Harness 权益不计入；国际站同名档 $43/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Added 2.2599B: CN monthly 200,000 Credits (= CNY 2000 list-worth) / project standard-workload blended CNY 0.885/M; Qianwen flat realtime list price (implicit/explicit cache hit CNY 0.5, input CNY 10, output CNY 30, explicit cache write CNY 12.5 excluded from standard workload); qwen4-max-preview shutting down 11-25 (#240) kept separate in research; 2026-11-09 list price cut from CNY 499 to CNY 312 and quota raised from 180K to 200K Credits; bundled separate Harness benefit excluded; international same-name tier $43/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
@@ -1101,6 +1273,10 @@
     {
       "zh": "新增8.772亿：国内站月度200,000 Credits（=¥2000 标价等值）÷统一标准负载混合价¥2.28/M；千问实时推理标价不分区间（隐式缓存命中¥2、输入¥8、输出¥28）；2026-11-09 目录价由¥499降至¥312、额度由18万升至20万 Credits；附赠独立 Harness 权益不计入；国际站同名档 $43/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
       "en": "Added 877.2M: CN monthly 200,000 Credits (= CNY 2000 list-worth) / project standard-workload blended CNY 2.28/M; Qianwen flat realtime list price (implicit cache hit CNY 2, input CNY 8, output CNY 28); 2026-11-09 list price cut from CNY 499 to CNY 312 and quota raised from 180K to 200K Credits; bundled separate Harness benefit excluded; international same-name tier $43/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+    },
+    {
+      "zh": "新增8.772亿：国内站月度200,000 Credits（=¥2000 标价等值）÷统一标准负载混合价¥2.28/M；输入¥8、输出¥28 与 GLM-5.3 相同；缓存价未标明，按 GLM-5.3 的¥2 假设；plan-model-gaps-round1-2026-12-28.json；2026-11-09 目录价由¥499降至¥312、额度由18万升至20万 Credits；附赠独立 Harness 权益不计入；国际站同名档 $43/月同 Credits 池但美元模型单价未验证，按国内人民币口径计；借用官方 qwen3.6-plus 示例与 #247 双向闭环验证的 1 Credit=¥0.01 计费口径，池额与三段价取官方表值；耗尽即停不自动转按量；同套餐各模型额度不可相加；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
+      "en": "Added 877.2M: CN monthly 200,000 Credits (= CNY 2000 list-worth) / project standard-workload blended CNY 2.28/M; input CNY 8 and output CNY 28, the same as GLM-5.3; no cache price is shown, so GLM-5.3's CNY 2 is assumed; plan-model-gaps-round1-2026-12-28.json; 2026-11-09 list price cut from CNY 499 to CNY 312 and quota raised from 180K to 200K Credits; bundled separate Harness benefit excluded; international same-name tier $43/mo shares the same Credits pool but USD per-model rates are unverified, priced on CN CNY basis; reuses the 1 Credit=CNY 0.01 billing rule verified by the official qwen3.6-plus example and #247 loop-closure, with pool and three-part rates from official tables; hard-stops at exhaustion without auto-pay-as-you-go; per-model allowances within the plan do not add; FX 1 USD=6.7787 CNY (2026-09-04 central parity), prior 7.2; CNY monthly fee divided by FX to USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
       "zh": "官方定價頁的每模型每月用量 ÷ 目錄價，按統一標準負載加權。同一方案各模型共用額度，不可相加",
@@ -1439,6 +1615,10 @@
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 13.782894736842104"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 28.503401360544217",
+      "en": "Derived from same-plan claude-opus-5.5 47.7M × 28.503401360544217"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 2.1269035532994924",
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 2.1269035532994924"
     },
@@ -1483,6 +1663,10 @@
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 13.782894736842104"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 28.503401360544217",
+      "en": "Derived from same-plan claude-opus-5.5 143.2M × 28.503401360544217"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 2.1269035532994924",
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 2.1269035532994924"
     },
@@ -1525,6 +1709,10 @@
     {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 13.782894736842104",
       "en": "Derived from same-plan claude-opus-5.5 896M × 13.782894736842104"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 28.503401360544217",
+      "en": "Derived from same-plan claude-opus-5.5 896M × 28.503401360544217"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 2.1269035532994924",
@@ -1911,6 +2099,14 @@
       "en": "Factory official multipliers Opus 5.5 1.6× / minimax-m3.1-flash 0.06×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-12-24.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 2.15 亿 × 16.0",
+      "en": "Derived from same-plan claude-opus-5.5 215M × 16.0"
+    },
+    {
+      "zh": "Factory官方倍率 Opus 5.5 1.6× / deepseek-v4.1-flash-1214 0.1×：同一 Standard Usage 池按倍率折算，非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；plan-model-gaps-round1-2026-12-28.json；Droid Core 模型先扣 Standard Usage，用尽后另有免费开源池（独立限额未实测），本值只计 Standard Usage 部分",
+      "en": "Factory official multipliers Opus 5.5 1.6× / deepseek-v4.1-flash-1214 0.1×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; plan-model-gaps-round1-2026-12-28.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 2.0",
       "en": "Derived from same-plan claude-opus-5.5 2.526B × 2.0"
     },
@@ -2023,6 +2219,10 @@
       "en": "Factory official multipliers Opus 5.5 1.6× / ergo-1.0 0.4×: the same Standard Usage pool scaled by multiplier — not a measurement of this model; inherits the Opus 5.5 row's Anthropic-tier workload, not recomputed for each model's own price gap; docs.factory.ai/docs/models; droid-model-multipliers-2026-12-24.json; Droid Core models draw Standard Usage first, then a separate free open-source pool applies (independent cap unmeasured); this value counts only the Standard Usage part"
     },
     {
+      "zh": "由同套餐 claude-opus-5.5 25.26 亿 × 16.0",
+      "en": "Derived from same-plan claude-opus-5.5 2.526B × 16.0"
+    },
+    {
       "zh": "由同套餐 claude-opus-5.5 12.63 亿 × 2.0",
       "en": "Derived from same-plan claude-opus-5.5 1.263B × 2.0"
     },
@@ -2085,6 +2285,10 @@
     {
       "zh": "由同套餐 claude-opus-5.5 12.63 亿 × 3.2",
       "en": "Derived from same-plan claude-opus-5.5 1.263B × 3.2"
+    },
+    {
+      "zh": "由同套餐 claude-opus-5.5 12.63 亿 × 16.0",
+      "en": "Derived from same-plan claude-opus-5.5 1.263B × 16.0"
     },
     {
       "zh": "新增Fast（产品默认）估算：缓存/输入/输出=0.5/3/15；扣费为Standard的2.8995×；沿用同套餐Grok标准基准77.37亿×0.88976378，不是实测；Grok Fast采用维护者当前账号独立反推30.74亿，不套到Composer；round8随标准基准联动，旧Composer Fast额度72.937亿，促销/跨档混杂未剥离；见cursor-adoption-round8-2026-09-06.json",

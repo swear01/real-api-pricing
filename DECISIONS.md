@@ -3,6 +3,21 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-28 · 补上套餐已提供、但漏收的模型
+
+逐一核对各套餐官方模型列表，补 62 条。证据与算法见 `plan-model-gaps-round1-2026-12-28.json`。
+
+- **MiniMax M Plan 国内档 × DeepSeek V4.1 Flash 1214（low）**：官方 FAQ 写明四档都含 DeepSeek，与 M4 共用周额度。三个来源折算 Build 档每 4 周约 ¥936 / ¥1,014 / ¥981（官方标价），取平均 ¥977，其他档按官方 1/3/12/33× 推算。Go 为 6.32 亿/月，按忙时标价；闲时约为 2 倍。
+- **MiniMax M Plan 国内档 × M3.1 Flash 正式版（low）**：此前只有预览版，网站默认隐藏已被取代的模型，等于看不到。正式版已有标价，因此把同一份 Go 样本按 ¥0.10/¥1/¥4 折成标准负载，得 20.63 亿/月；第三方估算 17.77 亿。预览版各行保留 raw 原值，不改。
+- **MiniMax M Plan 国际站（新增四档，low）**：采用 ModelDial 的 M3.1 Flash 样本，Go 为 62.65 亿/月，倍率为国际站的 1/3/7.5/11.5×。M4 与 DeepSeek 没有国际站样本，不从国内比例推算。
+- **Kimi 各档 × K3.1 Pro**：此前只有 Allegretto 有此模型，其余六档只剩已被取代的 K3，默认看不到。旧版按官方 1:4:20:60；Allegro 直接用 issue #182 的实测 37.95 亿（原本就是 K3.1 Pro 的面板）。新版按同价旧档的一半，标 low：第三方估算低两到三成。
+- **Kimi 各档 × K3.2 Flash**：社区在付费 Allegretto 上的受控探针（2026-12-22）给出月额度系数，标准负载下 48.52 亿/月；同一帖子的 K3.1 Pro 换算为 12.74 亿，与现采用值一致。
+- **Factory Droid × DeepSeek V4.1 Flash 1214**：官方倍率 0.1×（旧版 0.12×）。
+- **Ollama Pro / Max**：官方价目表新增 GLM-5.4、Kimi K3.1 Pro、MiniMax M3.1 Flash、Hy4、Ergo 1.0、Inkling 2 Small、Mistral Large 4、MiMo V2.6 Pro / Flash。
+- **阿里云 Token Plan × GLM-5.4（low）**：输入、输出价与 GLM-5.3 相同，缓存价未标明，按相同处理。
+- **Cursor 旧版套餐 × GPT-6 Luna**：官方标价 $0.01/$0.1/$0.5，按同一美元池换算。
+- **核对后不收**：GOAT 没有 GPT-6.2 Sol，OpenCode Go 没有 Gemini Carbon，Synthetic 没有 GLM-5.4，Factory 没有 MiniMax M4 与 Qwen4 Max。Devin 的公开模型表停在 2026-11-09，看不到新模型；火山方舟的 K3.2 Flash 查不到扣减系数。
+
 ## 2026-12-27 · Vibe Code Bench 补上估算的推理强度
 
 - **补 20 条估算值（`scripts/estimate_efforts.py`）**：Vals 榜单几乎每个模型都只公布一种强度（Muse Spark 1.3 有两种）；它的[推理强度研究](https://www.vals.ai/research/reasoning-effort)另测了 10 个模型的 2–5 种强度，但采用旧版 v1.1 评分，且只跑了部分题目，不能直接放进 v1.1.1 榜。此前「没有公布的不推算」对本榜作废，其他榜仍不推算。
