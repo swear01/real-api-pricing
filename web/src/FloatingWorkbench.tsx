@@ -1154,7 +1154,9 @@ export default memo(function FloatingWorkbench({
           const picked = state[k];
           // Joined buttons pick one value; separate chips pick any number.
           const single = k === "weights" || k === "billing";
-          const none = picked.length === 0 || values.every((v) => picked.includes(v));
+          const none = picked.length === 0 || (single && values.every((v) => picked.includes(v)));
+          // Picking the last value left on this board is the same as All.
+          const completes = (v: string) => scored && setups[k as (typeof SETUP_KEYS)[number]].every((other) => other === v || picked.includes(other));
           const base = single ? "" : "lg-filter-chip";
           const cls = (on: boolean) => `${base}${on ? " is-active" : ""}`.trim() || undefined;
           return (
@@ -1173,7 +1175,11 @@ export default memo(function FloatingWorkbench({
                       className={cls(on)}
                       aria-pressed={on}
                       title={valueHints[v]?.[zh ? 1 : 0]}
-                      onClick={() => (single || none ? onPatch({ [k]: [v] }) : onToggleFilter(k, v))}
+                      onClick={() => {
+                        if (single || none) onPatch({ [k]: [v] });
+                        else if (!on && completes(v)) onPatch({ [k]: [] });
+                        else onToggleFilter(k, v);
+                      }}
                     >
                       {filterValueLabel(k, v, state.lang)}
                     </button>
