@@ -393,6 +393,108 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0039578575" data-score="35.72" data-x="934.052" data-y="482.797" transform="translate(934.052 482.797)"><title>GLM 5.3 Flash (v2) · GLM Max (v2 ¥469) off-peak · $0.00396/MTok · 35.72 · highAverage of tbench.ai 37.0, Artificial Analysis 32.8, Vals AI 37.4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FFC21A" opacity=".68" stroke="#AD8412" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.074568289" data-score="64.34" data-x="519.423" data-y="309.609" transform="translate(519.423 309.609)"><title>Kimi K3.1 Pro (v1) · Kimi Moderato · $19 / CN ¥99 · $0.07457/MTok · 64.34 · mediumAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.026086957" data-score="64.34" data-x="667.746" data-y="309.609" transform="translate(667.746 309.609)"><title>Kimi K3.1 Pro (v1) · Kimi Allegro · $99 / CN ¥699 · $0.02609/MTok · 64.34 · mediumAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.14913658" data-score="64.34" data-x="421.536" data-y="309.609" transform="translate(421.536 309.609)"><title>Kimi K3.1 Pro (v2) · Kimi Plus · $19 / CN ¥99 · $0.14914/MTok · 64.34 · lowAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.06122449" data-score="64.34" data-x="547.268" data-y="309.609" transform="translate(547.268 309.609)"><title>Kimi K3.1 Pro (v2) · Kimi Pro · $39 / CN ¥199 · $0.06122/MTok · 64.34 · lowAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.052173913" data-score="64.34" data-x="569.858" data-y="309.609" transform="translate(569.858 309.609)"><title>Kimi K3.1 Pro (v2) · Kimi Max · $99 / CN ¥699 · $0.05217/MTok · 64.34 · lowAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.052437418" data-score="64.34" data-x="569.147" data-y="309.609" transform="translate(569.147 309.609)"><title>Kimi K3.1 Pro (v2) · Kimi Ultra · $199 / CN ¥1399 · $0.05244/MTok · 64.34 · lowAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0080379225" data-score="58.59" data-x="834.001" data-y="344.404" transform="translate(834.001 344.404)"><title>Kimi K3.2 Flash (v1) · Kimi Allegretto · $39 / CN ¥199 · $0.00804/MTok · 58.59 · mediumArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.029796062" data-score="58.59" data-x="648.972" data-y="344.404" transform="translate(648.972 344.404)"><title>Kimi K3.2 Flash (v1) · Kimi Andante (CN) · $0.0298/MTok · 58.59 · mediumArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.019579555" data-score="58.59" data-x="708.269" data-y="344.404" transform="translate(708.269 344.404)"><title>Kimi K3.2 Flash (v1) · Kimi Moderato · $19 / CN ¥99 · $0.01958/MTok · 58.59 · mediumArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.006801319" data-score="58.59" data-x="857.593" data-y="344.404" transform="translate(857.593 344.404)"><title>Kimi K3.2 Flash (v1) · Kimi Allegro · $99 / CN ¥699 · $0.0068/MTok · 58.59 · mediumArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.03915911" data-score="58.59" data-x="610.382" data-y="344.404" transform="translate(610.382 344.404)"><title>Kimi K3.2 Flash (v2) · Kimi Plus · $19 / CN ¥99 · $0.03916/MTok · 58.59 · lowArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.016075845" data-score="58.59" data-x="736.114" data-y="344.404" transform="translate(736.114 344.404)"><title>Kimi K3.2 Flash (v2) · Kimi Pro · $39 / CN ¥199 · $0.01608/MTok · 58.59 · lowArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.013602638" data-score="58.59" data-x="759.705" data-y="344.404" transform="translate(759.705 344.404)"><title>Kimi K3.2 Flash (v2) · Kimi Max · $99 / CN ¥699 · $0.0136/MTok · 58.59 · lowArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.013671338" data-score="58.59" data-x="758.994" data-y="344.404" transform="translate(758.994 344.404)"><title>Kimi K3.2 Flash (v2) · Kimi Ultra · $199 / CN ¥1399 · $0.01367/MTok · 58.59 · lowArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8C8117" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.011459297" data-score="54.55" data-x="783.920" data-y="368.851" transform="translate(783.920 368.851)"><title>DeepSeek V4.1 Flash 1214 · MiniMax M Plan Go (CN) · $0.01146/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00350372" data-score="25.76" data-x="951.264" data-y="543.068" transform="translate(951.264 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Go (CN) · $0.0035/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0095494143" data-score="54.55" data-x="809.667" data-y="368.851" transform="translate(809.667 368.851)"><title>DeepSeek V4.1 Flash 1214 · MiniMax M Plan Go (CN Annual) · $0.00955/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0029197666" data-score="25.76" data-x="977.012" data-y="543.068" transform="translate(977.012 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Go (CN Annual) · $0.00292/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0092760837" data-score="54.55" data-x="813.768" data-y="368.851" transform="translate(813.768 368.851)"><title>DeepSeek V4.1 Flash 1214 · MiniMax M Plan Explore (CN) · $0.00928/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0028362989" data-score="25.76" data-x="981.108" data-y="543.068" transform="translate(981.108 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Explore (CN) · $0.00284/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0077300698" data-score="54.55" data-x="839.516" data-y="368.851" transform="translate(839.516 368.851)"><title>DeepSeek V4.1 Flash 1214 · MiniMax M Plan Explore (CN Annual) · $0.00773/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0023635824" data-score="25.76" data-x="1006.856" data-y="543.068" transform="translate(1006.856 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Explore (CN Annual) · $0.00236/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0091397915" data-score="54.55" data-x="815.859" data-y="368.851" transform="translate(815.859 368.851)"><title>DeepSeek V4.1 Flash 1214 · MiniMax M Plan Build (CN) · $0.00914/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0027945999" data-score="25.76" data-x="983.199" data-y="543.068" transform="translate(983.199 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Build (CN) · $0.00279/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0076164929" data-score="54.55" data-x="841.607" data-y="368.851" transform="translate(841.607 368.851)"><title>DeepSeek V4.1 Flash 1214 · MiniMax M Plan Build (CN Annual) · $0.00762/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0023288333" data-score="25.76" data-x="1008.947" data-y="543.068" transform="translate(1008.947 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Build (CN Annual) · $0.00233/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0092053525" data-score="54.55" data-x="814.849" data-y="368.851" transform="translate(814.849 368.851)"><title>DeepSeek V4.1 Flash 1214 · MiniMax M Plan Scale (CN) · $0.00921/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0028146395" data-score="25.76" data-x="982.190" data-y="543.068" transform="translate(982.190 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Scale (CN) · $0.00281/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0076711271" data-score="54.55" data-x="840.597" data-y="368.851" transform="translate(840.597 368.851)"><title>DeepSeek V4.1 Flash 1214 · MiniMax M Plan Scale (CN Annual) · $0.00767/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0023455329" data-score="25.76" data-x="1007.938" data-y="543.068" transform="translate(1007.938 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Scale (CN Annual) · $0.00235/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.003309963" data-score="25.76" data-x="959.298" data-y="543.068" transform="translate(959.298 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Go (Global) · $0.00331/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0027583025" data-score="25.76" data-x="985.046" data-y="543.068" transform="translate(985.046 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Explore (Global) · $0.00276/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0026479757" data-score="25.76" data-x="990.810" data-y="543.068" transform="translate(990.810 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Build (Global) · $0.00265/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.002616575" data-score="25.76" data-x="992.495" data-y="543.068" transform="translate(992.495 543.068)"><title>MiniMax M3.1 Flash · MiniMax M Plan Scale (Global) · $0.00262/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012047541" data-score="4.8" data-x="776.850" data-y="669.903" transform="translate(776.850 669.903)"><title>MiniMax M3 · MiniMax Token Plan Plus · $0.01205/MTok · 4.8 · highAverage of tbench.ai 7.6, Artificial Analysis 2.0 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
 </g>
@@ -453,7 +555,7 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.04899559" data-score="64.34" data-x="578.734" data-y="309.609" transform="translate(578.734 309.609)"><title>Kimi K3.1 Pro · OpenCode Go / Kimi K3.1 Pro · Command Code GOAT · $0.049/MTok · 64.34 · mediumAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Average of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.097991181" data-score="64.34" data-x="480.847" data-y="309.609" transform="translate(480.847 309.609)"><title>Kimi K3.1 Pro · OpenCode Go Plus · $0.09799/MTok · 64.34 · mediumAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.097991181" data-score="64.34" data-x="480.847" data-y="309.609" transform="translate(480.847 309.609)"><title>Kimi K3.1 Pro · OpenCode Go Plus / Kimi K3.1 Pro · Ollama Pro · $0.09799/MTok · 64.34 · mediumAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Average of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012693255" data-score="19.9" data-x="1094.652" data-y="578.528" transform="translate(1094.652 578.528)"><title>MiMo V2.6 Flash · OpenCode Go · $0.00127/MTok · 19.9 · mediumAverage of tbench.ai 16.1, Artificial Analysis 23.7 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -646,6 +748,30 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.047801147" data-score="4.8" data-x="582.220" data-y="669.903" transform="translate(582.220 669.903)"><title>MiniMax M3 · Ollama Pro · $0.0478/MTok · 4.8 · mediumAverage of tbench.ai 7.6, Artificial Analysis 2.0 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.10309278" data-score="43.53" data-x="473.680" data-y="435.536" transform="translate(473.680 435.536)"><title>GLM 5.4 · Ollama Pro · $0.10309/MTok · 43.53 · mediumAverage of tbench.ai 44.2, Artificial Analysis 46.5, Vals AI 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0071000036" data-score="25.76" data-x="851.523" data-y="543.068" transform="translate(851.523 543.068)"><title>MiniMax M3.1 Flash · Ollama Pro / MiniMax M3.1 Flash · Ollama Max · $0.0071/MTok · 25.76 · mediumAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Average of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.024697456" data-score="38.05" data-x="675.476" data-y="468.697" transform="translate(675.476 468.697)"><title>Hy4 · Ollama Pro · $0.0247/MTok · 38.05 · mediumAverage of tbench.ai 37.9, Artificial Analysis 37.9, Vals AI 38.4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.025335698" data-score="42.63" data-x="671.872" data-y="440.983" transform="translate(671.872 440.983)"><title>Ergo 1.0 · Ollama Pro · $0.02534/MTok · 42.63 · mediumAverage of tbench.ai 33.9, Artificial Analysis 50.0, Vals AI 43.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.013866741" data-score="13.1" data-x="756.990" data-y="619.677" transform="translate(756.990 619.677)"><title>Inkling 2 Small · Ollama Pro / Inkling 2 Small · Ollama Max · $0.01387/MTok · 13.1 · mediumAverage of tbench.ai 13.0, Artificial Analysis 14.1, Vals AI 12.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Average of tbench.ai 13.0, Artificial Analysis 14.1, Vals AI 12.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0319642" data-score="27.58" data-x="639.052" data-y="532.054" transform="translate(639.052 532.054)"><title>Mistral Large 4 · Ollama Pro · $0.03196/MTok · 27.58 · mediumClaude Code - Mistral Large 4 (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0062390816" data-score="31.41" data-x="869.778" data-y="508.878" transform="translate(869.778 508.878)"><title>MiMo V2.6 Pro · Ollama Pro · $0.00624/MTok · 31.41 · mediumAverage of tbench.ai 27.0, Artificial Analysis 35.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.002538651" data-score="19.9" data-x="996.765" data-y="578.528" transform="translate(996.765 578.528)"><title>MiMo V2.6 Flash · Ollama Pro · $0.00254/MTok · 19.9 · mediumAverage of tbench.ai 16.1, Artificial Analysis 23.7 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0032200001" data-score="33.03" data-x="963.189" data-y="499.075" transform="translate(963.189 499.075)"><title>DeepSeek V4.1 Flash · Ollama Max · $0.00322/MTok · 33.03 · mediumAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
@@ -659,6 +785,27 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.047798862" data-score="4.8" data-x="582.227" data-y="669.903" transform="translate(582.227 669.903)"><title>MiniMax M3 · Ollama Max · $0.0478/MTok · 4.8 · mediumAverage of tbench.ai 7.6, Artificial Analysis 2.0 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.10307153" data-score="43.53" data-x="473.709" data-y="435.536" transform="translate(473.709 435.536)"><title>GLM 5.4 · Ollama Max · $0.10307/MTok · 43.53 · mediumAverage of tbench.ai 44.2, Artificial Analysis 46.5, Vals AI 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.098000784" data-score="64.34" data-x="480.833" data-y="309.609" transform="translate(480.833 309.609)"><title>Kimi K3.1 Pro · Ollama Max · $0.098/MTok · 64.34 · mediumAverage of tbench.ai 59.7, Artificial Analysis 69.2, Vals AI 64.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.024698066" data-score="38.05" data-x="675.472" data-y="468.697" transform="translate(675.472 468.697)"><title>Hy4 · Ollama Max · $0.0247/MTok · 38.05 · mediumAverage of tbench.ai 37.9, Artificial Analysis 37.9, Vals AI 38.4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.025336982" data-score="42.63" data-x="671.865" data-y="440.983" transform="translate(671.865 440.983)"><title>Ergo 1.0 · Ollama Max · $0.02534/MTok · 42.63 · mediumAverage of tbench.ai 33.9, Artificial Analysis 50.0, Vals AI 43.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.031966244" data-score="27.58" data-x="639.043" data-y="532.054" transform="translate(639.043 532.054)"><title>Mistral Large 4 · Ollama Max · $0.03197/MTok · 27.58 · mediumClaude Code - Mistral Large 4 (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0062390038" data-score="31.41" data-x="869.780" data-y="508.878" transform="translate(869.780 508.878)"><title>MiMo V2.6 Pro · Ollama Max · $0.00624/MTok · 31.41 · mediumAverage of tbench.ai 27.0, Artificial Analysis 35.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025386639" data-score="19.9" data-x="996.764" data-y="578.528" transform="translate(996.764 578.528)"><title>MiMo V2.6 Flash · Ollama Max · $0.00254/MTok · 19.9 · mediumAverage of tbench.ai 16.1, Artificial Analysis 23.7 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0087082286" data-score="45.45" data-x="822.690" data-y="423.918" transform="translate(822.690 423.918)"><title>Step 5 · Step Plan Plus (¥99) off-peak · $0.00871/MTok · 45.45 · highArtificial Analysis - Step 5 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -703,6 +850,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.06560223" data-score="41.06" data-x="537.515" data-y="450.483" transform="translate(537.515 450.483)"><title>GLM 5.3 · Alibaba Cloud Token Plan Lite (¥39) · $0.0656/MTok · 41.06 · mediumAverage of tbench.ai 41.2, Artificial Analysis 40.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.06560223" data-score="43.53" data-x="537.515" data-y="435.536" transform="translate(537.515 435.536)"><title>GLM 5.4 · Alibaba Cloud Token Plan Lite (¥39) · $0.0656/MTok · 43.53 · lowAverage of tbench.ai 44.2, Artificial Analysis 46.5, Vals AI 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.022918686" data-score="48.05" data-x="686.032" data-y="408.185" transform="translate(686.032 408.185)"><title>Qwen4 Max · Alibaba Cloud Token Plan Essential (¥79) · $0.02292/MTok · 48.05 · mediumAverage of tbench.ai 45.1, Artificial Analysis 49.5, Vals AI 49.5 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
@@ -713,6 +863,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.059038257" data-score="41.06" data-x="552.403" data-y="450.483" transform="translate(552.403 450.483)"><title>GLM 5.3 · Alibaba Cloud Token Plan Essential (¥79) · $0.05904/MTok · 41.06 · mediumAverage of tbench.ai 41.2, Artificial Analysis 40.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.059038257" data-score="43.53" data-x="552.403" data-y="435.536" transform="translate(552.403 435.536)"><title>GLM 5.4 · Alibaba Cloud Token Plan Essential (¥79) · $0.05904/MTok · 43.53 · lowAverage of tbench.ai 44.2, Artificial Analysis 46.5, Vals AI 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.022682972" data-score="48.05" data-x="687.491" data-y="408.185" transform="translate(687.491 408.185)"><title>Qwen4 Max · Alibaba Cloud Token Plan Standard (¥139) · $0.02268/MTok · 48.05 · mediumAverage of tbench.ai 45.1, Artificial Analysis 49.5, Vals AI 49.5 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -727,6 +880,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.058436611" data-score="41.06" data-x="553.849" data-y="450.483" transform="translate(553.849 450.483)"><title>GLM 5.3 · Alibaba Cloud Token Plan Standard (¥139) · $0.05844/MTok · 41.06 · mediumAverage of tbench.ai 41.2, Artificial Analysis 40.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.058436611" data-score="43.53" data-x="553.849" data-y="435.536" transform="translate(553.849 435.536)"><title>GLM 5.4 · Alibaba Cloud Token Plan Standard (¥139) · $0.05844/MTok · 43.53 · lowAverage of tbench.ai 44.2, Artificial Analysis 46.5, Vals AI 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.02036662" data-score="48.05" data-x="702.703" data-y="408.185" transform="translate(702.703 408.185)"><title>Qwen4 Max · Alibaba Cloud Token Plan Pro (¥312) · $0.02037/MTok · 48.05 · mediumAverage of tbench.ai 45.1, Artificial Analysis 49.5, Vals AI 49.5 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
@@ -737,6 +893,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.052469818" data-score="41.06" data-x="569.060" data-y="450.483" transform="translate(569.060 450.483)"><title>GLM 5.3 · Alibaba Cloud Token Plan Pro (¥312) · $0.05247/MTok · 41.06 · mediumAverage of tbench.ai 41.2, Artificial Analysis 40.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.052469818" data-score="43.53" data-x="569.060" data-y="435.536" transform="translate(569.060 435.536)"><title>GLM 5.4 · Alibaba Cloud Token Plan Pro (¥312) · $0.05247/MTok · 43.53 · lowAverage of tbench.ai 44.2, Artificial Analysis 46.5, Vals AI 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0013799956" data-score="33.03" data-x="1082.847" data-y="499.075" transform="translate(1082.847 499.075)"><title>DeepSeek V4.1 Flash · OpenDesign Go · $0.00138/MTok · 33.03 · mediumAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1145,6 +1304,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.030422878" data-score="14.6" data-x="646.032" data-y="610.600" transform="translate(646.032 610.600)"><title>GPT 5.6 Luna · Cursor Pro (Other Models) · $0.03042/MTok · 14.6 · mediumAverage of tbench.ai 17.6, Artificial Analysis 11.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.014710209" data-score="13.89" data-x="748.651" data-y="614.896" transform="translate(748.651 614.896)"><title>GPT-6 Luna · Cursor Pro (Other Models) · $0.01471/MTok · 13.89 · mediumAverage of tbench.ai 15.2, Artificial Analysis 12.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.19704433" data-score="57.68" data-x="382.196" data-y="349.911" transform="translate(382.196 349.911)"><title>GPT-6.1 Sol · Cursor Pro (Other Models) · $0.19704/MTok · 57.68 · mediumAverage of tbench.ai 60.9, Artificial Analysis 56.6, Vals AI 55.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
@@ -1182,6 +1344,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.030399757" data-score="14.6" data-x="646.139" data-y="610.600" transform="translate(646.139 610.600)"><title>GPT 5.6 Luna · Cursor Pro+ (Other Models) · $0.0304/MTok · 14.6 · mediumAverage of tbench.ai 17.6, Artificial Analysis 11.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.014699757" data-score="13.89" data-x="748.751" data-y="614.896" transform="translate(748.751 614.896)"><title>GPT-6 Luna · Cursor Pro+ (Other Models) · $0.0147/MTok · 13.89 · mediumAverage of tbench.ai 15.2, Artificial Analysis 12.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.19697965" data-score="57.68" data-x="382.243" data-y="349.911" transform="translate(382.243 349.911)"><title>GPT-6.1 Sol · Cursor Pro+ (Other Models) · $0.19698/MTok · 57.68 · mediumAverage of tbench.ai 60.9, Artificial Analysis 56.6, Vals AI 55.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1224,6 +1389,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.016194988" data-score="14.6" data-x="735.071" data-y="610.600" transform="translate(735.071 610.600)"><title>GPT 5.6 Luna · Cursor Ultra (Other Models) · $0.01619/MTok · 14.6 · lowAverage of tbench.ai 17.6, Artificial Analysis 11.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0078311602" data-score="13.89" data-x="837.681" data-y="614.896" transform="translate(837.681 614.896)"><title>GPT-6 Luna · Cursor Ultra (Other Models) · $0.00783/MTok · 13.89 · lowAverage of tbench.ai 15.2, Artificial Analysis 12.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.10494831" data-score="57.68" data-x="471.160" data-y="349.911" transform="translate(471.160 349.911)"><title>GPT-6.1 Sol · Cursor Ultra (Other Models) · $0.10495/MTok · 57.68 · lowAverage of tbench.ai 60.9, Artificial Analysis 56.6, Vals AI 55.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1467,6 +1635,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0034883924" data-score="25.76" data-x="951.883" data-y="543.068" transform="translate(951.883 543.068)"><title>MiniMax M3.1 Flash · Factory Pro · $0.00349/MTok · 25.76 · lowAverage of Artificial Analysis 25.8, Vals AI 25.8 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FDC5A0" opacity=".68" stroke="#AC866D" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0058139535" data-score="54.55" data-x="879.744" data-y="368.851" transform="translate(879.744 368.851)"><title>DeepSeek V4.1 Flash 1214 · Factory Pro · $0.00581/MTok · 54.55 · lowArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FDC5A0" opacity=".68" stroke="#AC866D" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.039588282" data-score="64.58" data-x="608.842" data-y="308.157" transform="translate(608.842 308.157)"><title>Claude Sonnet 5.5 · Factory Max / Claude Sonnet 5.5 · Factory Plus · $0.03959/MTok · 64.58 · mediumAverage of tbench.ai 63.9, Artificial Analysis 66.2, Vals AI 63.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Average of tbench.ai 63.9, Artificial Analysis 66.2, Vals AI 63.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FDC5A0" opacity=".68" stroke="#AC866D" stroke-width=".9"/>
 </g>
@@ -1573,6 +1744,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FDC5A0" opacity=".68" stroke="#AC866D" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.019794141" data-score="42.63" data-x="706.730" data-y="440.983" transform="translate(706.730 440.983)"><title>Ergo 1.0 · Factory Max / Ergo 1.0 · Factory Plus · $0.01979/MTok · 42.63 · mediumAverage of tbench.ai 33.9, Artificial Analysis 50.0, Vals AI 43.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Average of tbench.ai 33.9, Artificial Analysis 50.0, Vals AI 43.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FDC5A0" opacity=".68" stroke="#AC866D" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0049485352" data-score="54.55" data-x="902.505" data-y="368.851" transform="translate(902.505 368.851)"><title>DeepSeek V4.1 Flash 1214 · Factory Max / DeepSeek V4.1 Flash 1214 · Factory Plus · $0.00495/MTok · 54.55 · mediumArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Artificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FDC5A0" opacity=".68" stroke="#AC866D" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.027711578" data-score="41.06" data-x="659.214" data-y="450.483" transform="translate(659.214 450.483)"><title>GLM 5.3 · Factory Plus · $0.02771/MTok · 41.06 · lowAverage of tbench.ai 41.2, Artificial Analysis 40.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1745,7 +1919,7 @@
 <path d="M802.6 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="816.600" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >502 subscription positions / 27 API positions / 6 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >560 subscription positions / 27 API positions / 6 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Average of every source that ran the model at the effort shown. Product/quota alignment unverified, not channel measurements.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >www.tbench.ai/leaderboard</text>
