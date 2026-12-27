@@ -26,7 +26,6 @@ import AllowanceCompare from "./AllowanceCompare";
 import FloatingWorkbench from "./FloatingWorkbench";
 import SelectionCompareBar from "./SelectionCompareBar";
 import "./glass.css";
-import ResizeHandle from "./ResizeHandle";
 import { useIncremental } from "./useIncremental";
 import ProviderLogo, { BrandMarks } from "./ProviderLogo";
 import { feeBands } from "./domain";
@@ -440,7 +439,7 @@ function Explorer({
   const [detail, setDetail] = useState<Row[] | null>(null);
   const [modelSearch, setModelSearch] = useState("");
   const [onlyPicked, setOnlyPicked] = useState(false);
-  const tableScroll = useRef<HTMLDivElement>(null);
+  const tableTop = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState("");
   const chart = useRef<ChartHandle | null>(null);
   const zh = state.lang === "zh";
@@ -747,16 +746,17 @@ function Explorer({
       </button>
     </th>
   );
-  // Reset table scroll ONLY when switching view, leaderboard, or explicit column sort —
+  // Return to the first row ONLY after switching view, leaderboard, or column sort —
   // never when toggling subscriptions/models, sliding cache rate, or picking rows!
   const tableSortKey = `${state.view}|${state.board}|${state.sort}|${state.direction}`;
   useEffect(() => {
-    if (tableScroll.current) tableScroll.current.scrollTop = 0;
+    const el = tableTop.current;
+    const top = el?.getBoundingClientRect().top ?? 0;
+    if (top < 0) window.scrollBy(0, top);
   }, [tableSortKey]);
   const { limit: tableLimit, sentinel: tableSentinel } = useIncremental(
     tableShown.length,
     `${state.view}|${state.board}`,
-    tableScroll,
   );
   const boardInfo = activeData.boards[state.board];
   const boardVersion = boardInfo.name.match(/\bv\d+(?:\.\d+)+/)?.[0];
@@ -1148,13 +1148,10 @@ function Explorer({
                 {state.view === "table" && pts.length > 0 && (
                   <div className="table-view">
                     <div
-                      className="table-scroll"
-                      ref={tableScroll}
-                      role="region"
-                      tabIndex={0}
-                      aria-label={t("Data table", "資料表")}
+                      className="table-wrap"
+                      ref={tableTop}
                     >
-                      <table>
+                      <table aria-label={t("Data table", "資料表")}>
                         <thead>
                           <tr>
                             <th className="pick-col" aria-label={t("Compare", "比較")} />
@@ -1207,10 +1204,6 @@ function Explorer({
                         </div>
                       )}
                     </div>
-                    <ResizeHandle
-                      target={tableScroll}
-                      label={t("Drag to resize · double-click to reset", "拖曳調整高度 · 連點兩下重設")}
-                    />
                   </div>
                 )}
             </section>
