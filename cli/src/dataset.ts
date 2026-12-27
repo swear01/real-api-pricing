@@ -49,6 +49,7 @@ const pointSchema = z.object({
     currency: nonempty,
   }).nullable().optional(),
   debit_rates: z.object({ cached: nonnegative, input: nonnegative, output: nonnegative }).nullable().optional(),
+  open_weights: z.boolean().optional(),
   d: nullableNumber.optional(),
   tier: z.string().optional(),
   source: z.string(),

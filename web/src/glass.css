@@ -896,7 +896,7 @@
 }
 .lg-more-group {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-columns: 124px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
 }
@@ -908,6 +908,9 @@
 }
 .lg-more-group .lg-seg {
   justify-self: start;
+}
+.lg-more-group .lg-seg > button.is-active:not(.is-all) {
+  color: var(--accent);
 }
 .lg-more-options {
   display: flex;
@@ -952,6 +955,12 @@
   color: var(--accent);
   font-weight: 600;
 }
+/* Accent marks an active filter, so "All" stays neutral. */
+.lg-filter-chip.is-all.is-active {
+  border-color: var(--line-strong);
+  background: var(--lg-well);
+  color: var(--ink);
+}
 .lg-more-foot {
   display: flex;
   align-items: center;
@@ -962,6 +971,9 @@
 }
 
 @media (max-width: 640px) {
+  .lg-more-group {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
   .lg-columns {
     grid-template-columns: 116px minmax(0, 1fr);
   }

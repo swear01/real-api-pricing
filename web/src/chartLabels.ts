@@ -82,8 +82,8 @@ export function textLabelGroups(
   return densify(gs, front);
 }
 
-export function modelLabel(g: Group, lang = "en", withEffort = false): string {
-  const name = modelNames(g.rows, lang, withEffort);
+export function modelLabel(g: Group, lang = "en"): string {
+  const name = modelNames(g.rows, lang);
   const tag = isEstimateGroup(g)
     ? lang === "zh"
       ? " [估計]"
@@ -324,7 +324,6 @@ export function placeTextLabels(
   mobile: boolean,
   lang = "en",
   forced?: Set<string>,
-  withEffort = false,
 ): ArenaPlacement[] {
   if (!groups.length) return [];
   const placed: { box: Box; lead: Segment | null }[] = [];
@@ -333,7 +332,7 @@ export function placeTextLabels(
   for (const g of groups) {
     const anchor = anchors.get(g.key);
     if (!anchor) continue;
-    const label = modelLabel(g, lang, withEffort);
+    const label = modelLabel(g, lang);
     const maker = isThirdParty(g.rows[0].point)
       ? manufacturer(g.rows[0].point.vendor)
       : null;
