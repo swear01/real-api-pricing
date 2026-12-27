@@ -3378,14 +3378,22 @@ tbody tr.sentinel-row {
     padding: 30px 0 44px;
   }
 }
-/* Between phone and desktop the table is wider than the page: scroll it sideways. */
-@media (min-width: 701px) and (max-width: 950px) {
-  .table-wrap {
-    overflow-x: auto;
+/* Long names wrap when the window is narrow, so every column stays on the page. */
+.table-wrap td:is(:nth-child(3), :nth-child(4)),
+.table-wrap td:is(:nth-child(3), :nth-child(4)) * {
+  white-space: normal;
+}
+/* Keep a focused control clear of the headings fixed at the top. */
+html:has(.table-wrap, .ranking-list) {
+  scroll-padding-top: 48px;
+}
+@media (max-width: 860px) {
+  html:has(.table-wrap) {
+    scroll-padding-top: 92px;
   }
 }
-/* Phones: each table row becomes two lines, with the headings laid out alike. */
-@media (max-width: 700px) {
+/* Phones and small tablets: each table row becomes two lines, with the headings laid out alike. */
+@media (max-width: 860px) {
   .table-wrap table,
   .table-wrap :is(thead, tbody) {
     display: block;

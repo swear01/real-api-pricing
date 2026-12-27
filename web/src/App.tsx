@@ -780,7 +780,8 @@ function Explorer({
   const tableSortKey = `${state.view}|${state.board}|${state.sort}|${state.direction}`;
   useEffect(() => {
     const el = tableTop.current;
-    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView();
+    const top = el?.getBoundingClientRect().top ?? 0;
+    if (top < 0) window.scrollBy(0, top);
   }, [tableSortKey]);
   const { limit: tableLimit, sentinel: tableSentinel } = useIncremental(
     tableShown.length,
