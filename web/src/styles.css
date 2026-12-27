@@ -3387,6 +3387,10 @@ tbody tr.sentinel-row {
 html:has(.table-wrap, .ranking-list) {
   scroll-padding-top: 48px;
 }
+/* The headings themselves are always in view: focusing one must not move the page. */
+.table-wrap thead button {
+  scroll-margin-top: -100px;
+}
 @media (max-width: 860px) {
   html:has(.table-wrap) {
     scroll-padding-top: 92px;
