@@ -1154,9 +1154,12 @@ export default memo(function FloatingWorkbench({
           const picked = state[k];
           // Joined buttons pick one value; separate chips pick any number.
           const single = k === "weights" || k === "billing";
-          const none = picked.length === 0 || (single && values.every((v) => picked.includes(v)));
-          // Picking the last value left on this board is the same as All.
-          const completes = (v: string) => scored && setups[k as (typeof SETUP_KEYS)[number]].every((other) => other === v || picked.includes(other));
+          // Without scores, a setup group lists only the chosen values, so "every value chosen" says nothing there.
+          const listsAll = single || k === "confidence";
+          const none = picked.length === 0 || (listsAll && values.every((v) => picked.includes(v)));
+          // Picking the last value left is the same as All.
+          const completes = (v: string) =>
+            (listsAll || scored) && values.every((other) => other === v || picked.includes(other));
           const base = single ? "" : "lg-filter-chip";
           const cls = (on: boolean) => `${base}${on ? " is-active" : ""}`.trim() || undefined;
           return (
