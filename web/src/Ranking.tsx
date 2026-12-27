@@ -17,6 +17,8 @@ import {
   manufacturer,
   price,
   rankValue,
+  scoreTag,
+  scoreText,
   tableRows,
   tokensPerDollar,
   type RankMetric,
@@ -50,7 +52,12 @@ const sideText = (r: Row, metric: RankMetric, lang: Lang) => {
   if (metric === "total") return price(p.price_usd);
   if (metric === "value") return [price(p.price_usd), apiValueLabel(p)].filter(Boolean).join(" · ");
   if (metric === "task")
-    return [r.score === null ? "—" : +r.score.toFixed(1), effortLabel(r.mapping?.reasoning_effort ?? null, lang)]
+    return [
+      scoreText(r.score, lang),
+      effortLabel(r.mapping?.reasoning_effort ?? null, lang),
+      // An estimated or self-reported score must not pass for a leaderboard result.
+      scoreTag(r.mapping, lang),
+    ]
       .filter(Boolean)
       .join(" · ");
   if (p.billing === "metered") return lang === "zh" ? "隨用隨付" : "Pay as you go";
@@ -452,9 +459,11 @@ export default memo(function Ranking({
         ) : (
           <div className="empty">
             <h3>{zh ? "無符合結果" : "No matches"}</h3>
-            <button onClick={() => onQuery("")}>
-              {zh ? "清除搜尋" : "Clear search"}
-            </button>
+            {state.query ? (
+              <button onClick={() => onQuery("")}>{zh ? "清除搜尋" : "Clear search"}</button>
+            ) : (
+              <p>{pick("The picked plans have nothing to show in this list.", "勾選的方案在這份排行裡沒有資料。")}</p>
+            )}
           </div>
         )}
       </div>

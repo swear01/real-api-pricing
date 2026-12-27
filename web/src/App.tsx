@@ -564,11 +564,14 @@ function Explorer({
   // listed (and clickable) while one or more are isolated.
   const legendCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const p of visiblePoints(data, { ...state, channels: [] }))
-      counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
+    const all = { ...state, channels: [] };
+    // The price list leaves out models without a cost per task.
+    const points =
+      view === "price" ? rowsFor(data, all, indexedMappings).map((r) => r.point) : visiblePoints(data, all);
+    for (const p of points) counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, view, selected, selectedModels, vendors, plans, weights, billing, confidence, feeBand, showSuperseded]);
+  }, [data, indexedMappings, view, state.per, selected, selectedModels, vendors, plans, weights, billing, confidence, feeBand, showSuperseded]);
   const setups = useMemo(() => boardSetups(data, state.board), [data, state.board]);
   const selectedIds = useMemo(
     () => new Set(state.selected ?? data.points.map((p) => p.id)),
@@ -650,6 +653,8 @@ function Explorer({
       view: s.view,
       board: s.board,
       layout: s.layout,
+      per: s.per,
+      rank: s.rank,
       compare: s.compare,
       picked: s.picked,
     }));
@@ -968,7 +973,7 @@ function Explorer({
                         </>
                       ) : (
                         <>
-                          <b>{state.view === "table" ? tableShown.length : shown.length}</b>{" "}
+                          <b>{tableShown.length}</b>{" "}
                           {t("rows", "列")}
                         </>
                       )}
