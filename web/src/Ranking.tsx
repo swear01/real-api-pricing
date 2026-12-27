@@ -1,9 +1,8 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useState } from "react";
 import { Check } from "@phosphor-icons/react";
 import type { Lang, Row, State } from "./types";
 import type { ChartHandle } from "./Chart";
 import ProviderLogo from "./ProviderLogo";
-import ResizeHandle from "./ResizeHandle";
 import { useIncremental } from "./useIncremental";
 import { useTheme } from "./theme";
 import { dotColors } from "./palette";
@@ -190,7 +189,6 @@ export default memo(function Ranking({
   const zh = state.lang === "zh",
     isPrice = state.view === "price";
   const dark = useTheme() === "dark";
-  const scrollRef = useRef<HTMLDivElement>(null);
   const pickedSet = useMemo(() => new Set(picked), [picked]);
   const openDetail = useCallback((r: Row) => onSelect([r]), [onSelect]);
 
@@ -212,7 +210,8 @@ export default memo(function Ranking({
     [baseSorted, onlyPicked, pickedSet],
   );
 
-  // One line per model, its best plan; the other plans open below it.
+  // One line per model, its best plan; the other plans open below it. A lone
+  // model always shows all its plans, so the list is never one line long.
   const [openModels, setOpenModels] = useState<ReadonlySet<string>>(new Set());
   const toggleOthers = useCallback((model: string) => {
     setOpenModels((old) => {
@@ -228,12 +227,13 @@ export default memo(function Ranking({
       if (list) list.push(r);
       else byModel.set(r.point.model, [r]);
     }
+    const lone = byModel.size === 1;
     const lines = [...byModel.values()].flatMap((list, i) => {
-      const open = openModels.has(list[0].point.model);
+      const open = lone || openModels.has(list[0].point.model);
       return (open ? list : list.slice(0, 1)).map((row, k) => ({
         row,
         rank: k ? null : i + 1,
-        others: k ? 0 : list.length - 1,
+        others: k || lone ? 0 : list.length - 1,
         open,
       }));
     });
@@ -241,16 +241,7 @@ export default memo(function Ranking({
   }, [sorted, openModels]);
   const allOpen = lines.length === sorted.length;
 
-  // Reset scroll position ONLY when switching views (Price <-> Allowance),
-  // never when toggling subscriptions/models, adjusting cache hit rate, or picking rows.
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollTop = 0;
-    el.scrollLeft = 0;
-  }, [state.view]);
-
-  const { limit, sentinel } = useIncremental(lines.length, state.view, scrollRef, 80);
+  const { limit, sentinel } = useIncremental(lines.length, state.view, 80);
   const value = (r: Row) => (isPrice ? r.point.real_usd_per_mtok : r.point.monthly_yi!);
   const bar = (r: Row) => barWidth(value(r), axis);
   const decades = Math.round(Math.log10(axis.high / axis.low));
@@ -274,7 +265,6 @@ export default memo(function Ranking({
       : "Monthly allowance ranking";
   const band = feeBands.find((b) => b.id === state.feeBand);
   const title = heading + (!isPrice && band ? ` · ${zh ? "月費" : "Monthly fee"} ${band.label}` : "");
-  const regionLabel = zh ? `${title}，可捲動清單` : `${title}, scrollable list`;
 
   useEffect(() => {
     handle.current = {
@@ -341,19 +331,19 @@ export default memo(function Ranking({
 
   return (
     <section className="web-ranking" aria-label={title}>
-      <div
-        className="ranking-scroll"
-        ref={scrollRef}
-        tabIndex={0}
-        role="region"
-        aria-label={regionLabel}
-      >
+      <div className="ranking-list">
         <div className={`ranking-columns${hasPick ? " has-pick" : ""}`}>
           {hasPick && <span />}
           <span>#</span>
           <span className="rank-identity">
             <span>{zh ? "模型" : "Model"}</span>
-            <span>{isPrice ? (zh ? "最便宜的方案" : "Cheapest plan") : zh ? "額度最多的方案" : "Largest plan"}</span>
+            <span>
+              {modelCount === 1
+                ? zh ? "方案" : "Plan"
+                : isPrice
+                  ? zh ? "最便宜的方案" : "Cheapest plan"
+                  : zh ? "額度最多的方案" : "Largest plan"}
+            </span>
           </span>
           <span className="rank-ticks" title={scaleNote}>
             {Array.from({ length: decades - 1 }, (_, k) => (
@@ -364,7 +354,7 @@ export default memo(function Ranking({
           </span>
           <span>{unit}</span>
           <span>{isPrice ? (zh ? "token / 月" : "Tokens / month") : zh ? "月費" : "Monthly fee"}</span>
-          {modelCount < sorted.length ? (
+          {modelCount > 1 && modelCount < sorted.length ? (
             <button
               type="button"
               className="link-button"
@@ -417,14 +407,6 @@ export default memo(function Ranking({
           </div>
         )}
       </div>
-      <ResizeHandle
-        target={scrollRef}
-        label={
-          zh
-            ? "拖曳調整高度 · 連點兩下重設"
-            : "Drag to resize · double-click to reset"
-        }
-      />
       <small className="ranking-scale-note" aria-hidden="true">
         {scaleNote}
       </small>
