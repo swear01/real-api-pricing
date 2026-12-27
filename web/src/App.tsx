@@ -568,10 +568,12 @@ function Explorer({
     // The price list leaves out models without a cost per task.
     const points =
       view === "price" ? rowsFor(data, all, indexedMappings).map((r) => r.point) : visiblePoints(data, all);
+    // A chosen channel stays listed at 0, so it can be switched off where it was switched on.
+    for (const c of state.channels) counts.set(c, 0);
     for (const p of points) counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, indexedMappings, view, state.per, selected, selectedModels, vendors, plans, weights, billing, confidence, feeBand, showSuperseded]);
+  }, [data, indexedMappings, view, state.per, channels, selected, selectedModels, vendors, plans, weights, billing, confidence, feeBand, showSuperseded]);
   const setups = useMemo(() => boardSetups(data, state.board), [data, state.board]);
   const selectedIds = useMemo(
     () => new Set(state.selected ?? data.points.map((p) => p.id)),

@@ -279,10 +279,16 @@ export default memo(function Ranking({
     return metric === "value" ? `${+(v * 100).toPrecision(1)} M` : `${+(v / 10).toPrecision(1)} B`;
   };
   const pick = (en: string, cn: string) => (zh ? cn : en);
+  /** Second line under the value in the image; the web list has a column for it. */
+  const formattedSide = (r: Row) =>
+    metric === "task"
+      ? `${pick("Score", "分數")} ${sideText(r, metric, state.lang)}`
+      : metric === "value"
+        ? sideText(r, metric, state.lang)
+        : "";
   const formatted = (r: Row) =>
     mainText(r, metric, state.lang) +
-    (metric === "price" && r.price === 0 ? " · " + unmeteredNote(r.point, state.lang) : "") +
-    (metric === "task" ? ` (${pick("score", "分數")} ${sideText(r, metric, state.lang)})` : metric === "value" ? ` (${sideText(r, metric, state.lang)})` : "");
+    (metric === "price" && r.price === 0 ? " · " + unmeteredNote(r.point, state.lang) : "");
   const words: Record<RankMetric, { heading: string; unit: string; side: string; plan: string }> = {
     price: {
       heading: pick("Real price ranking", "真實單價排名"),
@@ -335,7 +341,7 @@ export default memo(function Ranking({
               metaSize = rowH < 70 ? 11 : 12,
               valueSize = rowH < 70 ? 16 : 18;
             const fill = dotColors(color(r.point), dark).fill;
-            return `<text x="32" y="${y}" fill="${muted}" font-size="13">${i + 1}</text><text x="75" y="${y}" font-size="${titleSize}" font-weight="600">${escape(r.point.model_display)}</text><text x="75" y="${y + 20}" font-size="${metaSize}" fill="${muted}">${escape(displayPlan(r.point.plan, state.lang) + " · " + accessLine(r.point))}</text><rect x="580" y="${y - 10}" width="280" height="14" fill="${track}"/><rect x="580" y="${y - 10}" width="${bar(r) * 2.8}" height="14" fill="${fill}"/>${Array.from({ length: decades - 1 }, (_, k) => `<line x1="${580 + (280 * (k + 1)) / decades}" x2="${580 + (280 * (k + 1)) / decades}" y1="${y - 10}" y2="${y + 4}" stroke="${muted}" stroke-opacity="0.35"/>`).join("")}<text x="1068" y="${y}" text-anchor="end" font-size="${valueSize}" font-weight="600">${escape(formatted(r))}</text><line x1="32" x2="1068" y1="${y + Math.min(40, rowH - 12)}" y2="${y + Math.min(40, rowH - 12)}" stroke="${rule}"/>`;
+            return `<text x="32" y="${y}" fill="${muted}" font-size="13">${i + 1}</text><text x="75" y="${y}" font-size="${titleSize}" font-weight="600">${escape(r.point.model_display)}</text><text x="75" y="${y + 20}" font-size="${metaSize}" fill="${muted}">${escape(displayPlan(r.point.plan, state.lang) + " · " + accessLine(r.point))}</text><rect x="580" y="${y - 10}" width="280" height="14" fill="${track}"/><rect x="580" y="${y - 10}" width="${bar(r) * 2.8}" height="14" fill="${fill}"/>${Array.from({ length: decades - 1 }, (_, k) => `<line x1="${580 + (280 * (k + 1)) / decades}" x2="${580 + (280 * (k + 1)) / decades}" y1="${y - 10}" y2="${y + 4}" stroke="${muted}" stroke-opacity="0.35"/>`).join("")}<text x="1068" y="${y}" text-anchor="end" font-size="${valueSize}" font-weight="600">${escape(formatted(r))}</text>${formattedSide(r) && `<text x="1068" y="${y + 20}" text-anchor="end" font-size="${metaSize}" fill="${muted}">${escape(formattedSide(r))}</text>`}<line x1="32" x2="1068" y1="${y + Math.min(40, rowH - 12)}" y2="${y + Math.min(40, rowH - 12)}" stroke="${rule}"/>`;
           })
           .join("")}</g></svg>`;
         const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
