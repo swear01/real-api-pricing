@@ -1,0 +1,142 @@
+{
+ "collectedAt": "2026-12-28",
+ "topic": "Models that plans already offer but the site did not list: MiniMax M Plan (DeepSeek V4.1 Flash, M3.1 Flash GA, global tiers), Kimi (K3.1 Pro, K3.2 Flash), Factory Droid, Ollama Cloud, Alibaba Token Plan and Cursor",
+ "minimaxMPlan": {
+  "officialSources": [
+   "https://platform.minimaxi.com/docs/m-plan/faq.md",
+   "https://platform.minimaxi.com/docs/m-plan/usage-rules.md",
+   "https://platform.minimaxi.com/docs/guides/pricing-paygo.md",
+   "https://platform.minimax.io/docs/m-plan/faq.md"
+  ],
+  "models": "All four tiers support M4, M3.1 Flash and DeepSeek V4.1 Flash (served version DeepSeek-V4.1-Flash-1214), sharing one weekly quota. M4 and DeepSeek use only the weekly quota; other models also use the 5-hour quota below Scale.",
+  "usageRelativeToGo": {
+   "cn": {"Go": 1, "Explore": 3, "Build": 12, "Scale": 33},
+   "global": {"Go": 1, "Explore": 3, "Build": 7.5, "Scale": 11.5}
+  },
+  "listPricesPerMTok": {
+   "order": "cache read / input / output",
+   "deepseek-v4.1-flash-1214 peak, CNY": [0.04, 2, 8],
+   "deepseek-v4.1-flash-1214 off-peak, CNY": [0.02, 1, 4],
+   "minimax-m3.1-flash, CNY": [0.10, 1, 4],
+   "peakHours": "Weekdays 09:00-12:00 and 14:00-18:00, UTC+8"
+  },
+  "deepseekCn": {
+   "unit": "CNY at official API list price per 4 weeks, Build tier",
+   "observations": [
+    {
+     "id": "sohu",
+     "source": "https://timeline.sohu.com/news/4568ng17Nc",
+     "observed": "Hands-on with a Build plan: 91.26M DeepSeek tokens at 98-99% cache used 2% of the weekly quota; the same workload cost CNY 5.13 per 100M tokens on DeepSeek's own bill",
+     "calculation": "0.9126 x 5.13 / 0.02 x 4",
+     "buildCny": 936
+    },
+    {
+     "id": "smzdm",
+     "source": "https://post.smzdm.com/p/anv555l3/",
+     "observed": "Scale: the DeepSeek quota is worth about CNY 2,988 a month at the official price. Month length is not stated; read as 30 days",
+     "calculation": "2988 x 28 / 30 x 12 / 33",
+     "buildCny": 1014
+    },
+    {
+     "id": "codingplan",
+     "source": "https://codingplan.fyi/platforms/minimax/",
+     "observed": "4-week estimates for DeepSeek at peak price: Go 0.635B, Explore 1.904B, Build 7.618B, Scale 20.9B tokens; off-peak is twice that",
+     "valueCny": 1350.67,
+     "adopted": false,
+     "whyNot": "The site prices its own estimate at CNY 1,350.67 for Build. It rests on deduction weights the site assumes itself (new input 1, cache hit 0.2, output 4), and it says DeepSeek samples are especially few"
+    }
+   ],
+   "limitations": "The first figure reads a percentage rounded to whole points (1.5-2.5% gives CNY 749-1,248). Only the first two are averaged. MiniMax announced a usage multiplier for DeepSeek without giving a number."
+  },
+  "m31FlashCn": {
+   "basis": "The Go sample in minimax-m31-flash-preview-cn-round1-2026-10-01.json (23,970,451 tokens for 6 points of the weekly quota), converted to the standard mix now that M3.1 Flash has a list price",
+   "tokenShares": {"cache": 0.951823, "input": 0.034854, "output": 0.013323},
+   "crossCheck": "codingplan.fyi estimates 1.777B tokens per 4 weeks for Go on its own mix, worth CNY 291.99 at list price; this row is worth CNY 292.96",
+   "notConverted": {
+    "source": "https://witchery.cc/article-witchery-474.html",
+    "observed": "2026-10-24, general-release M3.1 Flash on a mainland Go plan: a full 5-hour window was 19.19M tokens and used 10% of the week",
+    "why": "The cache hit rate was below 60% and the output share is not given, so it cannot be converted to the standard mix"
+   }
+  },
+  "m31FlashGlobal": {
+   "source": "https://modeldial.com/en/subscriptions",
+   "observed": "Go: 125.3M tokens at a 97.3% cache hit rate used 98% of a 5-hour window and 8% of the week, with about 0.68% output. ModelDial values the average month at USD 153.37 of API usage (6.787B raw tokens). The global region is inferred from an English-language report",
+   "calculation": "153.37 x 4 / (52 / 12) / 0.0213 per MTok = 6.647B tokens a month",
+   "notConverted": {
+    "source": "https://witchery.cc/article-witchery-474.html",
+    "observed": "2026-10-30, global Go plan: 1.08B tokens over 8 active days at a 94.8% cache hit rate, with 90% of the week used; that is 4.8B raw tokens per 4 weeks",
+    "why": "The output share is not given, and it is unclear whether all 8 days fall in one weekly window"
+   },
+   "monthlyUsdPrices": {"Go": 22, "Explore": 55, "Build": 132, "Scale": 200},
+   "priceSources": [
+    "https://www.toolcolumn.com/learn/minimax-m-plan-pricing-and-limits",
+    "https://codingplan.org/"
+   ],
+   "notAdopted": "There is no global sample for M4 or DeepSeek, so neither is listed"
+  }
+ },
+ "kimi": {
+  "officialSources": [
+   "https://www.kimi.com/code/docs/kimi-code/models.html",
+   "https://www.kimi.com/code/docs/kimi-code/membership.html"
+  ],
+  "access": {
+   "kimi-k3.1-pro": "Moderato and above; Plus and above",
+   "kimi-k3.2-flash": "Andante and above; Plus and above"
+  },
+  "measurement": {
+   "source": "https://linux.do/t/topic/3405450",
+   "account": "Legacy Allegretto, CNY 199, 2026-12-22 (updated 2026-12-23)",
+   "method": "Controlled requests against the coding API: a 98K-token prefix, 12 cache hits, then three 2,048-token outputs; readings from /usages checked against the console's monthly usage",
+   "unit": "Fraction of the monthly quota per 1M tokens: cache read / input / output",
+   "monthlyCoefficients": {
+    "kimi-k3.2-flash": [0.000064, 0.0032, 0.0128],
+    "kimi-k3.1-pro": [0.00005628, 0.01124, 0.08988]
+   },
+   "windows": "The 5-hour window is 8% of the month. The weekly limit was removed on 2026-12-23 without changing the monthly total",
+   "crossCheck": "K3.1 Pro gives 1.274B tokens a month, the same as the 12.74 yi already adopted"
+  },
+  "tierRatios": "Andante : Moderato : Allegretto : Allegro = 1 : 4 : 20 : 60 (official); the new plans hold half of the same-priced legacy plan",
+  "crossCheck": "codingplan.fyi estimates 0.468B K3.1 Pro tokens a month for Pro against 0.637B here. Its mix has less cache and more input; on that mix this row is about 0.466B. The site may rely on the same measurements"
+ },
+ "droid": {
+  "source": "https://docs.factory.ai/docs/models",
+  "multipliers": {"deepseek-v4.1-flash-1214": 0.1, "deepseek-v4.1-flash-1017": 0.12, "deepseek-v4.1-flash": 0.12}
+ },
+ "ollama": {
+  "source": "https://ollama.com/pricing",
+  "monthlyCreditsUsd": {"Pro": 60, "Max": 300},
+  "usdPerMTok": {
+   "order": "cache read / input / output",
+   "glm-5.4": [0.26, 1.4, 4.4],
+   "kimi-k3.1-pro": [0.2, 2.0, 10.0],
+   "minimax-m3.1-flash": [0.015, 0.15, 0.6],
+   "hy4": [0.042, 0.834, 2.501],
+   "ergo-1.0": [0.033, 1.1, 3.3],
+   "inkling-2-small": [0.03, 0.3, 1.0],
+   "mistral-large-4": [0.07, 0.7, 2.1],
+   "mimo-v2.6-pro": [0.0036, 0.435, 0.87],
+   "mimo-v2.6-flash": [0.0028, 0.14, 0.28]
+  }
+ },
+ "aliyunTokenPlan": {
+  "sources": [
+   "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+   "https://platform.qianwenai.com/docs/developer-guides/getting-started/model-prices"
+  ],
+  "glm-5.4": "Input CNY 8, output CNY 28 per MTok, the same as GLM-5.3. No cache price is shown; assumed equal to GLM-5.3 (CNY 2)"
+ },
+ "cursor": {
+  "source": "https://cursor.com/docs/models-and-pricing",
+  "gpt-6-luna": [0.01, 0.1, 0.5],
+  "note": "The page now covers the X Subscription and calls Pro, Pro+ and Ultra legacy plans that keep working with two monthly pools"
+ },
+ "checkedAndNotAdded": {
+  "command_code_goat": "GPT-6.2 Sol is not in the plan's model list",
+  "opencode_go": "Gemini Carbon is not in the plan's model list",
+  "synthetic": "GLM-5.4 is not in the plan's model list",
+  "minimax-m4 and qwen4-max on Droid": "Not in Factory's model list",
+  "devin": "The public model table is dated 2026-11-09 and does not show Opus 5.6, Sonnet 5.6 or Gemini Helium",
+  "volcengine_coding": "Kimi K3.2 Flash is offered, but no deduction rate was found"
+ }
+}

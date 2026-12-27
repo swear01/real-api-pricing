@@ -1070,6 +1070,101 @@ assert kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro-highspeed") == 6.37
 assert kimi_allegretto_probe_monthly_yi("kimi-k2.8") == 15.65
 
 
+# Kimi K3.2 Flash（2026-12-22 上线）：同一方法在旧版 Allegretto 上的社区探针，直接取控制台月额度系数
+#   （每百万 token 消耗月额度的比例）；同帖 K3.1 Pro 换算为 12.74 亿/月，与上面的采用值一致。
+KIMI_K32_FLASH_MONTH_COEF = (0.000064, 0.0032, 0.0128)  # (cache_read, input, output)
+KIMI_GAPS_SRC = "https://www.kimi.com/code/docs/kimi-code/models.html；plan-model-gaps-round1-2026-12-28.json"
+
+
+def kimi_k32_flash_monthly_yi() -> float:
+    return round(1 / blended(*KIMI_K32_FLASH_MONTH_COEF) / 100, 2)
+
+
+assert kimi_k32_flash_monthly_yi() == 48.52
+
+
+def kimi_gap_rows() -> list[tuple]:
+    """各档 K3.1 Pro 与 K3.2 Flash：旧版按官方 1:4:20:60，新版按同价旧档的 1/2。"""
+    pro, flash = kimi_allegretto_probe_monthly_yi("kimi-k3.1-pro"), kimi_k32_flash_monthly_yi()
+    allegro_pro = kimi_699_monthly_yi()
+    k31, k32 = "kimi-k3.1-pro", "kimi-k3.2-flash"
+    v2 = "新版按同价旧档的 1/2（沿用 v2＝v1×1/2 裁定）；非独立实测"
+    specs = [
+        ("kimi_moderato_cn", "Kimi Moderato 99", 99, k31, pro * 4 / 20, "medium", f"Allegretto 实测 {pro:g} 亿 × 官方 4/20；非独立实测"),
+        ("kimi_allegro_cn", "Kimi Allegro 699", 699, k31, allegro_pro, "medium",
+         f"issue #182 的面板全程使用 K3.1 Pro，直接采用其 {allegro_pro:g} 亿；与 Allegretto 实测 × 官方 60/20 = {pro * 3:.2f} 亿相差不到 1%"),
+        ("kimi_plus_cn", "Kimi Plus 99", 99, k31, pro * 4 / 20 / 2, "low", v2),
+        ("kimi_pro_cn", "Kimi Pro 199", 199, k31, pro / 2, "low", v2),
+        ("kimi_max_cn", "Kimi Max 699", 699, k31, allegro_pro / 2, "low", v2),
+        ("kimi_ultra_cn", "Kimi Ultra 1399", 1399, k31, allegro_pro, "low", "官方 Ultra 为 Max 的 2 倍；" + v2),
+        ("kimi_allegretto_cn", "Kimi Allegretto 199", 199, k32, flash, "medium",
+         "社区付费 Allegretto 受控探针（2026-12-22）：每百万 token 消耗月额度 输入 0.32% / 缓存读 0.0064% / 输出 1.28%，按标准负载换算；单一账号单日，未见官方说明是否为限时系数"),
+        ("kimi_andante_cn", "Kimi Andante 49", 49, k32, flash / 20, "medium", f"Allegretto 实测 {flash:g} 亿 × 官方 1/20；非独立实测"),
+        ("kimi_moderato_cn", "Kimi Moderato 99", 99, k32, flash * 4 / 20, "medium", f"Allegretto 实测 {flash:g} 亿 × 官方 4/20；非独立实测"),
+        ("kimi_allegro_cn", "Kimi Allegro 699", 699, k32, flash * 60 / 20, "medium", f"Allegretto 实测 {flash:g} 亿 × 官方 60/20；非独立实测"),
+        ("kimi_plus_cn", "Kimi Plus 99", 99, k32, flash * 4 / 20 / 2, "low", v2),
+        ("kimi_pro_cn", "Kimi Pro 199", 199, k32, flash / 2, "low", v2),
+        ("kimi_max_cn", "Kimi Max 699", 699, k32, flash * 60 / 20 / 2, "low", v2),
+        ("kimi_ultra_cn", "Kimi Ultra 1399", 1399, k32, flash * 60 / 20, "low", "官方 Ultra 为 Max 的 2 倍；" + v2),
+    ]
+    probe = "https://linux.do/t/topic/3405450；"
+    return [(pid, name, price, "CNY", model, yi, conf,
+             ("kimi-allegro-weekly-panel-x-2026-11-02.json；" if pid in ("kimi_allegro_cn", "kimi_max_cn", "kimi_ultra_cn") and model == k31
+              else "kimi-allegretto-k31-pro-coefficients-round1-2026-11-29.json；" if model == k31 else probe) + KIMI_GAPS_SRC, note)
+            for pid, name, price, model, yi, conf, note in specs]
+
+
+# ---- ModelDial 额度数据（2026-12-18 维护者授权采用；data/research/modeldial-subscriptions-2026-12-18.json）
+# ModelDial 平均月 = 周 × 52/12；本项目月 = MONTH_WEEKS 周。周池行一律取其 API 等值美元 × MONTH_WEEKS/(52/12)，
+# 再除以本项目对应负载混合价得 token，保证月长与负载口径一致（OpenAI 行与其 token 列结果相同，Claude 行改按 Anthropic 档）。
+MODELDIAL_MONTH = MONTH_WEEKS / (52 / 12)
+MODELDIAL_SRC = "https://modeldial.com/en/subscriptions；modeldial-subscriptions-2026-12-18.json"
+
+
+# ---- MiniMax M Plan 补齐：DeepSeek V4.1 Flash 1214、M3.1 Flash 正式版、国际站
+#   证据：plan-model-gaps-round1-2026-12-28.json
+MPLAN_DEEPSEEK_BUILD_CNY = (936, 1014)  # Build 档每 4 周按官方标价折算的人民币，两个来源
+MPLAN_DEEPSEEK_PEAK_CNY = (0.04, 2.0, 8.0)   # 忙时标价；闲时减半，额度相应 2 倍
+MPLAN_M31_CNY = (0.10, 1.0, 4.0)
+MPLAN_M31_GO_TOKENS, MPLAN_M31_GO_FRACTION = 23_970_451, 0.06  # 国内 Go 实测（2026-10-01，预览版）
+MPLAN_M31_GO_SHARES = (0.951823, 0.034854, 0.013323)            # 缓存 / 输入 / 输出
+MPLAN_CN = (("go", "Go", 49, 490, 1), ("explore", "Explore", 119, 1190, 3), ("build", "Build", 469, 4690, 12), ("scale", "Scale", 1299, 12990, 33))
+MPLAN_GLOBAL = (("go", "Go", 22, 1), ("explore", "Explore", 55, 3), ("build", "Build", 132, 7.5), ("scale", "Scale", 200, 11.5))
+MPLAN_M31_USD = (0.015, 0.15, 0.60)
+MPLAN_M31_GLOBAL_GO_MD_USD = 153.37  # ModelDial 平均月的 API 等值美元（raw 67.87 亿）
+
+
+def minimax_mplan_gap_rows() -> list[tuple]:
+    src = "https://platform.minimaxi.com/docs/m-plan/faq；plan-model-gaps-round1-2026-12-28.json"
+    build = sum(MPLAN_DEEPSEEK_BUILD_CNY) / len(MPLAN_DEEPSEEK_BUILD_CNY)
+    ds_go = build / 12 / blended(*MPLAN_DEEPSEEK_PEAK_CNY) / 100
+    m31_worth = sum(share * price for share, price in zip(MPLAN_M31_GO_SHARES, MPLAN_M31_CNY))
+    m31_go = MPLAN_M31_GO_TOKENS / MPLAN_M31_GO_FRACTION * MONTH_WEEKS * m31_worth / blended(*MPLAN_M31_CNY) / YI
+    m31_global_go = MPLAN_M31_GLOBAL_GO_MD_USD * MODELDIAL_MONTH / blended(*MPLAN_M31_USD) / 100
+    rows = []
+    for tier, label, monthly, yearly, multiple in MPLAN_CN:
+        for annual in (False, True):
+            pid = f"minimax_m_plan_{tier}_cn" + ("_annual" if annual else "")
+            name = f"MiniMax M Plan {label} (CN{' Annual' if annual else ''})"
+            price = yearly / 12 if annual else float(monthly)
+            scaled = "" if multiple == 1 else f"；本档按官方用量倍率 {multiple}× 从 Go 推算"
+            rows.append((pid, name, price, "CNY", "deepseek-v4.1-flash-1214", ds_go * multiple, "low", src,
+                         f"两个来源折算 Build 档每 4 周约 ¥{'/'.join(str(v) for v in MPLAN_DEEPSEEK_BUILD_CNY)}（官方标价），取平均 ¥{build:.0f}，"
+                         f"Go 为其 1/12，÷ 忙时标准负载混合价 ¥{blended(*MPLAN_DEEPSEEK_PEAK_CNY):.4g}/M{scaled}；闲时标价减半，可用量约为 2 倍；"
+                         "实测读数只精确到 1%；第三方套餐站估约 ¥1351，其扣减权重为自行假设，未采用"))
+            rows.append((pid, name, price, "CNY", "minimax-m3.1-flash", m31_go * multiple, "low", src,
+                         f"沿用国内 Go 预览版实测（{MPLAN_M31_GO_TOKENS:,} token 对应周额度 6%），按正式版标价 ¥0.10/¥1/¥4 折成标准负载，Go 为 {m31_go:.2f} 亿"
+                         f"{scaled}；假设正式版扣减与预览版相同；第三方套餐站按标价折算的估值相近"))
+    for tier, label, price, multiple in MPLAN_GLOBAL:
+        scaled = "" if multiple == 1 else f"；本档按国际站官方用量倍率 {multiple:g}× 从 Go 推算"
+        rows.append((f"minimax_m_plan_{tier}_global", f"MiniMax M Plan {label} (Global)", price, "USD", "minimax-m3.1-flash",
+                     m31_global_go * multiple, "low",
+                     "https://platform.minimax.io/docs/m-plan/faq；" + MODELDIAL_SRC + "；plan-model-gaps-round1-2026-12-28.json",
+                     f"ModelDial Go 样本：1.253 亿 token（输入缓存命中率 97.3%）占周额度 8%；平均月等值 ${MPLAN_M31_GLOBAL_GO_MD_USD} × {MONTH_WEEKS:g}/(52/12) ÷ 标准负载混合价 ${blended(*MPLAN_M31_USD):.4g}/M，Go 为 {m31_global_go:.2f} 亿"
+                     f"{scaled}；另一用户用掉周额度 90%、缓存命中率 94.8%，合 raw 48 亿/月，未公布输出占比，无法折算，仅作对照；国际区由英文报告推断；价格取自第三方套餐站"))
+    return rows
+
+
 def claude_pro_opus5_panel_monthly_yi() -> float:
     # 旧 @shownotover 面板口径（18.78），仅作对照
     return round(
@@ -1567,6 +1662,11 @@ def command_code_goat_rows() -> list[tuple]:
 # 证据：data/research/code-subscriptions-round1-2026-09-06.json（ollama.com/pricing 当前有明确 input/cache/output 的模型）。
 OLLAMA_PRO_CREDITS_USD = 60
 OLLAMA_MAX_CREDITS_USD = 300
+OLLAMA_MODELS_1228 = {  # 2026-12-28 核对新增
+    "glm-5.4": (0.26, 1.4, 4.4), "kimi-k3.1-pro": (0.2, 2.0, 10.0), "minimax-m3.1-flash": (0.015, 0.15, 0.6),
+    "hy4": (0.042, 0.834, 2.501), "ergo-1.0": (0.033, 1.1, 3.3), "inkling-2-small": (0.03, 0.3, 1.0),
+    "mistral-large-4": (0.07, 0.7, 2.1), "mimo-v2.6-pro": (0.0036, 0.435, 0.87), "mimo-v2.6-flash": (0.0028, 0.14, 0.28),
+}
 OLLAMA_MODELS = (
     ("deepseek-v4.1-flash", 0.003, 0.15, 0.60, "Off-Peak；Peak=2×（Ollama 峰窗 12:00–18:00 UTC Mon–Fri，金额对齐 DeepSeek 官方 V4.1 Flash 但窗口不同）；2026-09-10 起分批上线；Ollama 仅此一个 V4.1 变体；ollama-deepseek-v41-round1-2026-09-11.json"),
     ("deepseek-v4-flash", 0.007, 0.22, 0.66, "Off-Peak；Peak=2×（12:00–18:00 UTC Mon–Fri），与项目/OpenCode DeepSeek 峰谷口径一致"),
@@ -1579,6 +1679,7 @@ OLLAMA_MODELS = (
     ("kimi-k2.7-code", 0.19, 0.95, 4.0, "官网三段价"),
     ("minimax-m3", 0.12, 0.6, 2.4, "官网三段价（Ollama 标价约为 OpenCode/Command 常见成交价 2×，用本渠道价表）"),
     ("minimax-m2.7", 0.06, 0.3, 1.2, "官网三段价"),
+    *((model, *price, "官网三段价（2026-12-28 核对新增；plan-model-gaps-round1-2026-12-28.json）") for model, price in OLLAMA_MODELS_1228.items()),
 )
 
 
@@ -1719,6 +1820,7 @@ ALIYUN_TOKEN_MODELS = (
     ("qwen3.8-flash", 0.1, 0.8, 2.7, "千问实时推理标价不分区间（隐式缓存命中¥0.1、输入¥0.8、输出¥2.7）；官方「限时夜间折扣」22:00-08:00 享4折无截止日，留注不入主值"),
     ("deepseek-v4.1-flash", 0.04, 2.0, 8.0, "忙时（08:00-22:00）标价¥0.04/¥2/¥8（与 deepseek-v4.1-flash-1017 同价，#247 遥测逐位闭环）；闲时标价减半且另有无限时截止日的夜间5折说明，留注不叠加"),
     ("glm-5.3", 2.0, 8.0, 28.0, "千问实时推理标价不分区间（隐式缓存命中¥2、输入¥8、输出¥28）"),
+    ("glm-5.4", 2.0, 8.0, 28.0, "输入¥8、输出¥28 与 GLM-5.3 相同；缓存价未标明，按 GLM-5.3 的¥2 假设；plan-model-gaps-round1-2026-12-28.json"),
 )
 ALIYUN_TOKEN_SOURCE = (
     "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview 官方四档 Credits；"
@@ -1737,7 +1839,7 @@ def aliyun_token_rows() -> list[tuple]:
             blended_cny = blended(cached, inp, out)
             yi = round(worth_cny / blended_cny / 100, 3)
             is_verified = (pid == "aliyun_token_lite_cn" and model == "deepseek-v4.1-flash")
-            conf = "high" if is_verified else "medium"
+            conf = "high" if is_verified else "low" if model == "glm-5.4" else "medium"
             verify_note = (
                 "Lite×DeepSeek V4.1 Flash 双向闭环（#247）：18:00-22:00 忙时整点 7,886,665 tok（读7.354M/入0.479M/出0.053M）×忙时价=¥1.67926848，面板月额度+0.83963424%×20,000=167.926848 Credits，1 Credit=¥0.01 逐位成立（按20,000 Credits官方满池折标准负载，不用0.84%小段直接外推）"
                 if is_verified else
@@ -2038,6 +2140,8 @@ SUBS = [
     #   同名档按 KIMI_INTL 并入国内点、按国际版美元标价展示，仅海外档（Vivace $199）仍不画
     # 智谱 —— 官方周积分与三段积分系数按项目统一标准负载换算；忙时与闲时分开按月展示。
     *glm_rows(),
+    *kimi_gap_rows(),
+    *minimax_mplan_gap_rows(),
     # MiniMax —— 官方绝对月 token：国内 M3 发布文 + 2026-08 迁移说明；海外 M3 发布文（当时 $20/$50/$120，现价 $22/$55/$132）
     ("minimax_token_plus_cn", "MiniMax Token Plan Plus", 49, "CNY", "minimax-m3", 6.0, "high", "minimaxi.com/blog/minimax-m3 官方", "未折算：官方绝对 token 表，不套负载"),
     ("minimax_token_max_cn", "MiniMax Token Plan Max", 119, "CNY", "minimax-m3", 18.0, "high", "minimaxi.com/blog/minimax-m3 官方", "未折算：官方绝对 token 表，不套负载"),
@@ -2103,19 +2207,20 @@ DROID_MULTIPLIERS = {
     "gpt-6.3-astra": 3.2, "gpt-6.2-astra": 3.2, "gpt-6.2-sol": 0.8, "gpt-6.1-sol": 0.8,
     "gemini-4-helium": 0.6, "gemini-4-hydrogen": 0.6, "gemini-4-neon": 1.2, "gemini-4-carbon": 1.6, "gemini-4-argon": 1.6,
     "glm-5.4": 0.56, "kimi-k3.1-pro": 0.8, "minimax-m3.1-flash": 0.06, "muse-spark-1.3": 0.5, "ergo-1.0": 0.4,
+    "deepseek-v4.1-flash-1214": 0.1,  # 2026-12-28 核对新增
 }
 DROID_PROMO_MULTIPLIERS = {"gemini-3.8-flash": ("2027-01-01", 0.6),
                            "gemini-3.7-flash": ("2027-01-01", 0.6)}
 DROID_CORE_MODELS = {"glm-5.4", "kimi-k3.1-pro", "minimax-m3.1-flash", "muse-spark-1.3", "ergo-1.0",
                      "inkling", "mistral-medium-3.5", "glm-5.3-flash", "glm-5.3", "glm-5.2", "glm-5.2-fast", "kimi-k3",
-                     "qwen3.8-max", "nemotron-3-ultra", "deepseek-v4.1-flash", "minimax-m3"}
+                     "qwen3.8-max", "nemotron-3-ultra", "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", "minimax-m3"}
 
 
 def droid_derived_note(model: str) -> str:
     m = DROID_MULTIPLIERS[model]
     note = (f"Factory官方倍率 Opus 5.5 {DROID_OPUS55_MULTIPLIER:g}× / {model} {m:g}×：同一 Standard Usage 池按倍率折算，"
             f"非该模型实测；沿用 Opus 5.5 行 Anthropic 档负载，未按各模型自身价差重算；docs.factory.ai/docs/models；"
-            "droid-model-multipliers-2026-12-24.json")
+            + ("plan-model-gaps-round1-2026-12-28.json" if model == "deepseek-v4.1-flash-1214" else "droid-model-multipliers-2026-12-24.json"))
     promo = DROID_PROMO_MULTIPLIERS.get(model)
     if promo:
         note += f"；{m:g}×为促销倍率，{promo[0]}后恢复{promo[1]:g}×（届时约{DROID_OPUS55_MULTIPLIER / promo[1]:g}×Opus），到期须复核"
@@ -2124,11 +2229,6 @@ def droid_derived_note(model: str) -> str:
     return note
 
 
-# ---- ModelDial 额度数据（2026-12-18 维护者授权采用；data/research/modeldial-subscriptions-2026-12-18.json）
-# ModelDial 平均月 = 周 × 52/12；本项目月 = MONTH_WEEKS 周。周池行一律取其 API 等值美元 × MONTH_WEEKS/(52/12)，
-# 再除以本项目对应负载混合价得 token，保证月长与负载口径一致（OpenAI 行与其 token 列结果相同，Claude 行改按 Anthropic 档）。
-MODELDIAL_MONTH = MONTH_WEEKS / (52 / 12)
-MODELDIAL_SRC = "https://modeldial.com/en/subscriptions；modeldial-subscriptions-2026-12-18.json"
 _ASTRA_BLEND = blended(0.4, 8.0, 40.0)
 _SOL62_BLEND = blended(*GPT61_SOL_LIST)
 
@@ -2322,6 +2422,7 @@ DERIVED = [
           ("claude-fable-5.2", blended_anthropic(FABLE52_LIST[0], ANTHROPIC_CACHE_WRITE_5M["claude-fable-5.2"], FABLE52_LIST[2])),
           ("gpt-5.6-sol", blended(0.4, 4.0, 20.0)),
           ("gpt-5.6-luna", blended(*GPT56_LUNA_LIST)),
+          ("gpt-6-luna", blended(*GPT6_LUNA_LIST)),
           ("gpt-6.1-sol", blended(*GPT61_SOL_LIST)),
           ("gpt-6.2-sol", blended(*GPT61_SOL_LIST)),
           ("gpt-6.2-astra", blended(0.4, 8.0, 40.0)),
@@ -2409,7 +2510,7 @@ DERIVED = [
                     "grok-4.7", "grok-4.6", "deepseek-v4.1-flash", "minimax-m3", "glm-5.3", "glm-5.3-flash",
                     "kimi-k3", "qwen3.8-max", "nemotron-3-ultra",
                     "claude-opus-5.6", "claude-sonnet-5.6", "claude-fable-5.2", "claude-haiku-5.5", "gpt-6.3-astra", "gpt-6.2-sol",
-                    "gemini-4-helium", "gemini-4-neon", "glm-5.4", "kimi-k3.1-pro", "minimax-m3.1-flash")],
+                    "gemini-4-helium", "gemini-4-neon", "glm-5.4", "kimi-k3.1-pro", "minimax-m3.1-flash", "deepseek-v4.1-flash-1214")],
     # xAI：订阅面板额度与公开API标价不同；4.5暂按同订阅4.6额度，非API同价断言
     ("supergrok_heavy", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设51.6亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
     ("supergrok", "grok-4.6", "grok-4.5", 1.0, "medium", "维持同订阅额度假设5.16亿（4.6折算基准随动），尚无4.5独立面板实测；xAI API缓存价差不能直接映射订阅周池；与Cursor渠道分开", False),
@@ -2659,7 +2760,24 @@ DATA_DATES.update({
                    "minimax_m_plan_explore_cn_annual", "minimax_m_plan_build_cn", "minimax_m_plan_build_cn_annual")},
 })
 
+DATA_DATES.update({
+    ("kimi_allegro_cn", "kimi-k3.1-pro"): ("2026-10-26~2026-11-02", "sample"),
+    ("kimi_allegretto_cn", "kimi-k3.2-flash"): ("2026-12-22", "sample"),
+    ("minimax_m_plan_build_cn", "deepseek-v4.1-flash-1214"): ("2026-12-13~2026-12-14", "sample"),
+    ("minimax_m_plan_go_cn", "minimax-m3.1-flash"): ("2026-10-01", "sample"),
+    ("minimax_m_plan_go_global", "minimax-m3.1-flash"): ("2026-10-26", "sample"),
+})
+
 DATA_DATE_INHERIT = {
+    **{(pid, "kimi-k3.1-pro"): ("kimi_allegretto_cn", "kimi-k3.1-pro") for pid in ("kimi_moderato_cn", "kimi_plus_cn", "kimi_pro_cn")},
+    **{(pid, "kimi-k3.1-pro"): ("kimi_allegro_cn", "kimi-k3.1-pro") for pid in ("kimi_max_cn", "kimi_ultra_cn")},
+    **{(pid, "kimi-k3.2-flash"): ("kimi_allegretto_cn", "kimi-k3.2-flash")
+       for pid in ("kimi_andante_cn", "kimi_moderato_cn", "kimi_allegro_cn", "kimi_plus_cn", "kimi_pro_cn", "kimi_max_cn", "kimi_ultra_cn")},
+    **{(f"minimax_m_plan_{tier}_cn{suffix}", model): (f"minimax_m_plan_{anchor}_cn", model)
+       for model, anchor in (("deepseek-v4.1-flash-1214", "build"), ("minimax-m3.1-flash", "go"))
+       for tier in ("go", "explore", "build", "scale") for suffix in ("", "_annual") if (tier, suffix) != (anchor, "")},
+    **{(f"minimax_m_plan_{tier}_global", "minimax-m3.1-flash"): ("minimax_m_plan_go_global", "minimax-m3.1-flash")
+       for tier in ("explore", "build", "scale")},
     **{(f"muse_code_{tier}{mode}", "muse-spark-1.3"): (f"muse_code_high{mode}", "muse-spark-1.3")
        for tier in ("everyday", "power", "max") for mode in ("", "_contributor")},
     **{(pid, "grok-4.7"): ("x_premium", "grok-4.7") for pid in ("x_plus", "x_super", "x_ultra")},
@@ -2721,6 +2839,8 @@ def family_data_date(pid: str, model: str) -> str | None:
             return "2026-11-20"
         return "2026-09-10"
     if pid in ("ollama_pro", "ollama_max"):
+        if model in OLLAMA_MODELS_1228:
+            return "2026-12-28"
         return "2026-09-11" if model == "deepseek-v4.1-flash" else "2026-09-06"
     if pid == "opencode_go":
         return "2026-09-30"
@@ -2730,7 +2850,7 @@ def family_data_date(pid: str, model: str) -> str | None:
         return "2026-12-25" if model in ("minimax-m3.1-flash", "hy4.1-flash", "mistral-large-4", "inkling-2-mini",
                                          "deepseek-v4.1-flash", "glm-5.3-flash", "ling-3.1-flash", "ling-3.1-flash-1019") else "2026-09-30"
     if pid.startswith("aliyun_token_"):
-        return "2026-11-16" if model == "qwen4-max" else "2026-11-09"
+        return {"qwen4-max": "2026-11-16", "glm-5.4": "2026-12-28"}.get(model, "2026-11-09")
     return None
 
 
@@ -2776,7 +2896,7 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
                                 ("devin_pro", "claude-sonnet-5.5"), ("devin_pro", "claude-haiku-5.5"),
                                 ("devin_pro", "claude-fable-5.1"), ("devin_pro", "claude-fable-5.2"), ("devin_pro", "claude-opus-5.5")):
         return "anthropic"
-    if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra", "gemini-4-neon", "gemini-4-hydrogen", "gemini-4-helium", "gemini-4-carbon"):
+    if pid in ("cursor_pro", "cursor_pro_plus", "cursor_ultra") and model in ("gpt-5.6-sol", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra", "gemini-4-neon", "gemini-4-hydrogen", "gemini-4-helium", "gemini-4-carbon"):
         return "standard"
     if pid in ("chatgpt_pro_10x", "chatgpt_pro_20x", "chatgpt_pro_500") and model in ("gpt-6-sol", "gpt-6-luna", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-6.2-astra", "gpt-6.3-astra"):
         return "standard"
@@ -2799,7 +2919,9 @@ def workload_of(pid: str, billing: str, model: str = "") -> str:
         return "standard"
     if pid in ("kimi_allegro_cn", "kimi_max_cn", "kimi_ultra_cn") and model == "kimi-k3":
         return "standard"
-    if pid == "kimi_allegretto_cn" and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k2.8"):
+    if pid.startswith("kimi_") and model in ("kimi-k3.1-pro", "kimi-k3.1-pro-highspeed", "kimi-k3.2-flash", "kimi-k2.8"):
+        return "standard"
+    if pid.startswith("minimax_m_plan_") and model in ("deepseek-v4.1-flash-1214", "minimax-m3.1-flash"):
         return "standard"
     if pid in CREDIT_PLAN_IDS:
         return "standard"
