@@ -175,7 +175,11 @@ const RankingRowItem = memo(function RankingRowItem({
         <button
           type="button"
           className="rank-others"
-          aria-label={`${name}: ${zh ? `另 ${others} 個方案` : `${others} more plans`}`}
+          aria-label={`${name}: ${
+            open
+              ? zh ? `收起另 ${others} 個方案` : `Less, hide ${others} more ${others === 1 ? "plan" : "plans"}`
+              : zh ? `另 ${others} 個方案` : `${others} more ${others === 1 ? "plan" : "plans"}`
+          }`}
           aria-expanded={open}
           onClick={() => onToggleOthers(lineKey(row, metric))}
         >
@@ -183,7 +187,7 @@ const RankingRowItem = memo(function RankingRowItem({
             zh ? "收起" : "Less"
           ) : (
             <>
-              <span className="rank-others-long">{zh ? `另 ${others} 個方案` : `${others} more plans`}</span>
+              <span className="rank-others-long">{zh ? `另 ${others} 個方案` : `${others} more ${others === 1 ? "plan" : "plans"}`}</span>
               <span className="rank-others-short" aria-hidden="true">+{others}</span>
             </>
           )}

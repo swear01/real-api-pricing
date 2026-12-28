@@ -981,6 +981,20 @@
   .lg-row-title {
     white-space: normal;
   }
+  /* The price goes below the name, which would have no width beside it. */
+  .lg-row-main {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    row-gap: 1px;
+  }
+  .lg-row-meta {
+    grid-column: 3;
+    font-size: 11px;
+  }
+  .lg-fee-seg {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
   .lg-pane-bar,
   .lg-pane-actions {
     flex-wrap: wrap;

@@ -46,7 +46,8 @@ const formerPlan = (plan: string) => (RENAMED_PLANS.has(plan) ? plan : (FORMER_P
 /** Everything a plan may be searched by besides its display name: full, traditional-character and former names. */
 export function planSearchText(plan: string): string {
   const names = [plan, formerPlan(plan)].filter(Boolean);
-  return [...new Set([...names, ...names.map(toTraditional)])].join(" ");
+  const traditional = names.map(toTraditional);
+  return [...new Set([...names, ...traditional, ...traditional.map((n) => n.replace("老客", "舊客"))])].join(" ");
 }
 /** Prefix of a comparison slot that has a plan but no model yet. */
 export const PLAN_SLOT = "plan:";
@@ -331,8 +332,11 @@ export function pickedRow(point: Point, effort: string | null, mappings: Mapping
 export function tableRows(rows: Row[], s: State): Row[] {
   const q = s.query.toLocaleLowerCase().trim();
   // An exact name wins; otherwise every word has to match, as in the chart's search.
-  const named = q ? rows.filter((r) => rowMatches(r, [q], s.lang)) : rows;
-  const found = named.length ? named : rows.filter((r) => rowMatches(r, searchTokens(q), s.lang));
+  // The allowance list and the list per million tokens do not show an effort.
+  const matches = (r: Row, words: string[]) =>
+    rowMatches(r, words, s.lang, s.view === "table" || s.view === "pareto" || r.unit === "task");
+  const named = q ? rows.filter((r) => matches(r, [q])) : rows;
+  const found = named.length ? named : rows.filter((r) => matches(r, searchTokens(q)));
   const value = (r: Row): number | string | null =>
     s.sort === "model"
       ? r.point.model_display
@@ -455,7 +459,7 @@ export function modelFamilyLabel(p: Point): string {
 export function searchTokens(query: string): string[] {
   return query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
 }
-export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
+export function rowMatches(r: Row, tokens: string[], lang: string, showsEffort = true): boolean {
   if (!tokens.length) return false;
   const haystack = [
     r.point.model_display,
@@ -471,8 +475,10 @@ export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
   ]
     .join(" ")
     .toLocaleLowerCase();
+  // Whole label only: 高 is also in 最高 and in plan names.
+  const effort = showsEffort ? effortLabel(r.mapping?.reasoning_effort ?? null, lang)?.toLocaleLowerCase() : null;
   // AND semantics: "kimi 199" must hit the plan name and the model together.
-  return tokens.every((t) => haystack.includes(t));
+  return tokens.every((t) => haystack.includes(t) || t === effort);
 }
 /** Matching rows across the plotted groups, deduped by point id, in display order. */
 export function searchMatches(
@@ -1309,8 +1315,9 @@ export const accessLine = (p: Point) =>
 /** Characters of the archived plan names that differ in Traditional Chinese. */
 const TRADITIONAL: Record<string, string> = {
   时: "時", 闲: "閒", 间: "間", 会: "會", 员: "員", 云: "雲", 炼: "煉",
+  国: "國", 汇: "匯", 价: "價", 华: "華", 转: "轉", 载: "載",
 };
-const toTraditional = (s: string) => [...s].map((c) => TRADITIONAL[c] ?? c).join("");
+export const toTraditional = (s: string) => [...s].map((c) => TRADITIONAL[c] ?? c).join("");
 /** The name people use for a plan: details that other columns or the tier name already give are dropped. */
 function shortPlan(plan: string): string {
   return plan

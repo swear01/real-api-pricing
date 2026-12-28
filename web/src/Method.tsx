@@ -1,5 +1,5 @@
 import type { Lang, SiteData } from "./types";
-import { displayPlan, metricLabel, number, price } from "./domain";
+import { displayPlan, metricLabel, number, price, toTraditional } from "./domain";
 
 const REPO = "https://github.com/swear01/real-api-pricing";
 const EXAMPLE = "claude_pro::claude-opus-5.6";
@@ -101,8 +101,8 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       </table>
       <p>
         {t(
-          `Weekly allowances are multiplied by ${c.monthWeeks} for a month. Kimi's separate monthly allowance equals five weeks, and Droid's equals two.`,
-          `每週額度乘以 ${c.monthWeeks} 換算為月額度。Kimi 另有月額度，等於五週；Droid 的月額度等於兩週。`,
+          `Weekly allowances are multiplied by ${c.monthWeeks} for a month. Kimi's separate monthly allowance equals five weeks, and Factory's equals two.`,
+          `每週額度乘以 ${c.monthWeeks} 換算為月額度。Kimi 另有月額度，等於五週；Factory 的月額度等於兩週。`,
         )}{" "}
         {t(
           "Measurements that only give a total, and official token tables, are used as they are and marked as not converted.",
@@ -175,7 +175,7 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       <p className="method-meta">
         1 USD = {c.usdPerCny} CNY{t(" (", "（")}{c.exchangeRate.date}{t(", ", "，")}
         <a href={c.exchangeRate.source} target="_blank" rel="noreferrer">
-          {zh ? c.exchangeRate.labelZh : c.exchangeRate.labelEn}
+          {zh ? toTraditional(c.exchangeRate.labelZh) : c.exchangeRate.labelEn}
         </a>
         {t(")", "）")} ·{" "}
         <a href={`${REPO}/blob/main/SOURCES.md`} target="_blank" rel="noreferrer">

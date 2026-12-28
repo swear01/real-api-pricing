@@ -169,17 +169,19 @@ export default function ChartSearch({
       e.kind === "model"
         ? zh
           ? `${c.points} 個方案 · 最低 ${price(c.cheapest)}${unitSuffix(c.row.unit, lang)} · 分數 ${scoreText(c.score, lang)}`
-          : `${c.points} plans · from ${price(c.cheapest)}${unitSuffix(c.row.unit, lang)} · score ${scoreText(c.score, lang)}`
+          : `${c.points} ${c.points === 1 ? "plan" : "plans"} · from ${price(c.cheapest)}${unitSuffix(c.row.unit, lang)} · score ${scoreText(c.score, lang)}`
         : (() => {
             const fee =
               c.row.point.billing === "metered"
                 ? zh
                   ? "計量 API"
                   : "Metered API"
-                : price(c.row.point.price_usd);
+                : zh
+                  ? `月費 ${price(c.row.point.price_usd)}`
+                  : `${price(c.row.point.price_usd)}/mo`;
             return zh
-              ? `${c.points} 個模型 · ${accessLine(c.row.point)} · 月費 ${fee}`
-              : `${c.points} models · ${accessLine(c.row.point)} · ${fee}/mo`;
+              ? `${c.points} 個模型 · ${accessLine(c.row.point)} · ${fee}`
+              : `${c.points} ${c.points === 1 ? "model" : "models"} · ${accessLine(c.row.point)} · ${fee}`;
           })();
     return (
       <>

@@ -454,9 +454,12 @@ function Explorer({
   );
   const openSingleRow = useCallback((r: Row) => setDetail([r]), []);
   const onlyPicked = state.onlyPicked && state.picked.length > 0;
+  const unit = priceUnit(data, state);
+  // A cost per task has the board's own token mix, so the cache rate waits there unused.
+  const cacheRate = unit === "mtok" ? state.cacheRate : null;
   const { data: activeData } = useMemo(
-    () => applyCacheRate(data, state.cacheRate),
-    [data, state.cacheRate],
+    () => applyCacheRate(data, cacheRate),
+    [data, cacheRate],
   );
   useEffect(() => {
     document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
@@ -479,6 +482,8 @@ function Explorer({
       const parsed = restore(location.hash, data, localLanguage());
       setState(parsed.state);
       setWarning(parsed.warning);
+      setDetail(null);
+      setPanel(null);
     };
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
@@ -504,7 +509,6 @@ function Explorer({
     [activeData, indexedMappings, view, state.per, selected,
       selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand, showSuperseded],
   );
-  const unit = priceUnit(data, state);
   // Every point with its best score, for prices shown outside the filtered rows.
   const pointRows = useMemo(
     () =>
@@ -740,6 +744,8 @@ function Explorer({
       hintCn: "每個方案、測試設定與來源",
     },
   ];
+  const current = tabs.find((n) => n.view === state.view);
+  const heading = current && (zh ? current.cn : current.en);
   const scored = isScored(data, state);
   const sort = (key: string) =>
     patch({
@@ -788,7 +794,15 @@ function Explorer({
   const boardVersion = boardInfo.name.match(/\bv\d+(?:\.\d+)+/)?.[0];
   return (
     <>
-      <a className="skip-link" href="#workspace">
+      <a
+        className="skip-link"
+        href="#workspace"
+        onClick={(e) => {
+          // The hash holds the page's settings, so the link must not replace it.
+          e.preventDefault();
+          (document.getElementById("workspace") ?? document.getElementById("main"))?.focus();
+        }}
+      >
         {t("Skip to the data", "跳到資料")}
       </a>
       <header className="site-header">
@@ -854,7 +868,8 @@ function Explorer({
           </div>
         </div>
       </header>
-      <main className="page" id="main">
+      <main className="page" id="main" tabIndex={-1}>
+        {heading && <h1 className="sr-only">{heading}</h1>}
         {warning && (
           <div className="notice" role="status">
             <Info size={18} />
@@ -1084,11 +1099,11 @@ function Explorer({
                   </div>
                 )}
 
-                {(activeFilters.length > 0 || state.selected !== null || state.cacheRate !== null) && (
+                {(activeFilters.length > 0 || state.selected !== null || cacheRate !== null) && (
                   <div className="chips">
-                    {state.cacheRate !== null && (
+                    {cacheRate !== null && (
                       <button onClick={() => patch({ cacheRate: null })}>
-                        {t("Cache hit rate", "快取命中率")}: {Math.round(state.cacheRate * 100)}%
+                        {t("Cache hit rate", "快取命中率")}: {Math.round(cacheRate * 100)}%
                         <X size={12} />
                       </button>
                     )}
@@ -1271,7 +1286,7 @@ function Explorer({
                               patch({ query: "", onlyPicked: false });
                             }}
                           >
-                            {t("Clear search", "清除搜尋")}
+                            {state.query ? t("Clear search", "清除搜尋") : t("Show all", "顯示全部")}
                           </button>
                         </div>
                       )}
@@ -1560,7 +1575,7 @@ function Explorer({
             rows={detail}
             data={activeData}
             baseData={data}
-            cacheRate={state.cacheRate}
+            cacheRate={cacheRate}
             lang={state.lang}
             picked={state.picked}
             onTogglePick={togglePick}
@@ -1610,11 +1625,14 @@ function Details({
         const priced = rows.find((r) => r.point.id === p.id && r.unit === "task" && r.price !== null);
         const perTask = priced !== undefined;
         const cost = priced?.price ?? null;
+        const efforts = perTask
+          ? [...new Set(rows.filter((r) => r.point.id === p.id).map((r) => effortLabel(r.mapping?.reasoning_effort ?? null, lang)))]
+          : [];
         return (
         <article key={p.id}>
           <div className="detail-title">
             <BrandMarks point={p} />
-            <h3>{p.model_display}</h3>
+            <h3>{[p.model_display, efforts.length === 1 && efforts[0]].filter(Boolean).join(" · ")}</h3>
             <button
               type="button"
               className={`detail-pick-btn${inCompare ? " is-picked" : ""}`}
