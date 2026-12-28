@@ -1,0 +1,21 @@
+{
+  "collectedAt": "2026-12-28",
+  "scope": "GPT-5.6 Sol Standard short-context list price after the promotional $0.40 / $4 / $20 rates archived on 2026-09-05 ended.",
+  "models": [
+    {
+      "model": "gpt-5.6-sol",
+      "vendor": "OpenAI",
+      "input": 5.0,
+      "cachedInput": 0.5,
+      "output": 30.0,
+      "currency": "USD",
+      "variants": {
+        "longContext": { "input": 10.0, "cachedInput": 1.0, "output": 45.0, "note": "prompts with more than 272K input tokens: 2x input and 1.5x output" },
+        "cacheWrite30m": 6.25
+      },
+      "source": "https://developers.openai.com/api/docs/pricing.md",
+      "checkedAt": "2026-12-28",
+      "note": "Standard short-context rates read 2026-12-28: input $5.00, cached input $0.50, output $30.00, 30-minute cache write $6.25. The model page https://developers.openai.com/api/docs/models/gpt-5.6-sol.md lists the same short-context Standard rates. The 2026-09-05 archive recorded promotional $4 / $0.40 / $20 at least through 2026-11-21."
+    }
+  ]
+}

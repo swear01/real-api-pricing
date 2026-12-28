@@ -97,6 +97,12 @@ SCORE_FILES = (
     "scores-aa-weekly-2026-12-26.json",
     "scores-vals-terminal-bench41-weekly-2026-12-26.json",
     "scores-vibe-code-bench-weekly-2026-12-26.json",
+    "scores-aa-weekly-2026-12-28.json",
+    "scores-aa-weekly-2026-12-28-2.json",
+    "scores-code-arena-weekly-2026-12-28.json",
+    "scores-agent-arena-weekly-2026-12-28.json",
+    "scores-vibe-code-bench-weekly-2026-12-28.json",
+    "scores-vals-terminal-bench41-weekly-2026-12-28.json",
 )
 LIST_PRICE_FILES = (
     "list-prices-2026-09.json",
@@ -113,6 +119,7 @@ LIST_PRICE_FILES = (
     "list-prices-dec2026-round3-2026-12-24.json",
     "list-prices-dec2026-round4-2026-12-26.json",
     "list-prices-dec2026-round5-2026-12-26.json",
+    "list-prices-gpt56-sol-2026-12-28.json",
 )
 
 
