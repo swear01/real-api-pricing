@@ -8,12 +8,12 @@ const WORDS = [
   ["社區", "社群"], ["數據", "資料"], ["登錄", "登入"], ["導入", "匯入"], ["匯入價", "導入價"], ["導出", "匯出"], ["字段", "欄位"],
   ["變量", "變數"], ["網關", "閘道"], ["全局", "全域"], ["分辨率", "解析度"], ["創建", "建立"],
   ["調用", "呼叫"], ["實時", "即時"], ["軟件", "軟體"], ["賬", "帳"], ["臺", "台"],
-  ["復現", "重現"], ["不合並", "不合併"], ["並點", "併點"],
+  ["系數", "係數"], ["復現", "重現"], ["不合並", "不合併"], ["並點", "併點"],
 ];
 /** Evidence is recorded in simplified characters; the site's Chinese is traditional. */
 export const toTraditionalText = (text) =>
   WORDS.reduce((s, [from, to]) => s.replaceAll(from, to), convert(text))
-    .replace(/(?<![演換結計])算法/g, "演算法")
+    .replace(/(?<![演換結計估])算法/g, "演算法")
     .replace(/周(?![圍邊知全到詳年])/g, "週");
 
 /** Convert the notes that the Chinese page shows; names, ids and quoted data stay as they are. */
