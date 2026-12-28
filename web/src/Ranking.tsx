@@ -447,7 +447,12 @@ export default memo(function Ranking({
                 setOpenLines(allOpen ? new Set() : new Set(sorted.map((r) => lineKey(r, metric))))
               }
             >
-              {allOpen ? (zh ? "全部收起" : "Collapse all") : zh ? "全部展開" : "Expand all"}
+              <span className="rank-others-long">
+                {allOpen ? (zh ? "全部收起" : "Collapse all") : zh ? "全部展開" : "Expand all"}
+              </span>
+              <span className="rank-others-short" aria-hidden="true">
+                {allOpen ? (zh ? "收起" : "Less") : zh ? "展開" : "All"}
+              </span>
             </button>
           ) : (
             <span />
