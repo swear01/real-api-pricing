@@ -260,6 +260,9 @@ input[type="search"]::-webkit-search-cancel-button {
   border-color: var(--primary-hover);
   color: var(--primary-ink);
 }
+.primary:active:not(:disabled) {
+  background: var(--primary-hover);
+}
 .icon-button {
   width: 36px;
   min-height: 36px;
@@ -305,6 +308,7 @@ input[type="search"]::-webkit-search-cancel-button {
 /* Segmented control: view switch, drag mode, fee bands. */
 .segmented {
   display: inline-flex;
+  min-width: 0;
   align-items: center;
   gap: 0;
   max-width: 100%;
@@ -1461,7 +1465,7 @@ body:has(.compare-dock) .site-footer {
   border-color: transparent;
 }
 .ranking-row:active:not(:disabled) {
-  transform: none;
+  background: transparent;
 }
 
 /* Inline list selection + side-by-side comparison bar */
@@ -1934,7 +1938,7 @@ body:has(.compare-dock) .site-footer {
   background: var(--surface-2);
 }
 .plan-card-row:active:not(:disabled) {
-  transform: none;
+  background: var(--surface-2);
 }
 .plan-card-model {
   min-width: 0;
@@ -2067,9 +2071,6 @@ select:disabled {
 .compare-bar:hover:not(:disabled) {
   background: inherit;
   filter: brightness(1.06);
-}
-.compare-bar:active:not(:disabled) {
-  transform: none;
 }
 .compare-tag {
   position: absolute;
@@ -3230,15 +3231,16 @@ tbody tr.sentinel-row {
     min-height: 32px;
   }
   .workspace-controls {
-    padding: 8px 0;
+    gap: 4px;
+    padding: 4px 0;
   }
   .chart-actions {
     flex: 1 1 auto;
     justify-content: flex-end;
   }
   .workspace-subbar {
-    padding: 8px 0;
-    gap: 8px;
+    padding: 4px 0;
+    gap: 6px 8px;
   }
   .board-tabs {
     max-width: 100%;
@@ -3264,6 +3266,7 @@ tbody tr.sentinel-row {
   }
   .fee-bands {
     flex-basis: 100%;
+    min-width: 0;
     flex-wrap: nowrap;
   }
   .fee-label,
@@ -3272,6 +3275,9 @@ tbody tr.sentinel-row {
   }
   .layout-switch {
     margin-left: 0;
+  }
+  .layout-switch svg {
+    display: none;
   }
   .compare-card {
     padding: 16px 14px 6px;
