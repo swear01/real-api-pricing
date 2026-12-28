@@ -1708,6 +1708,17 @@ test("A search in the lists takes the exact phrase, else every word, across mode
   assert.equal(ids("astra nosuchplan").length, 0);
   assert.equal(ids("  ").length, ids("").length);
 });
+test("A search finds the effort and plan names as the page shows them", () => {
+  const rows = (query: string, lang: "en" | "zh") => {
+    const s = { ...defaultState(), view: "price" as const, per: "task" as const, lang, query };
+    return tableRows(rowsFor(data, s), s);
+  };
+  for (const effort of ["low", "xhigh"]) {
+    const found = rows(effortLabel(effort, "zh")!, "zh");
+    assert.ok(found.length > 0 && found.some((r) => r.mapping?.reasoning_effort === effort), effort);
+  }
+  assert.ok(planSearchText("GLM Coding Pro (老客 ¥149)").includes("舊客"));
+});
 test("Picked only travels with the link, but not without a pick", () => {
   const picked = [data.points[0].id];
   assert.equal(restore(serialize({ ...defaultState(), picked, onlyPicked: true }), data).state.onlyPicked, true);

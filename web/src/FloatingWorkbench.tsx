@@ -507,7 +507,7 @@ export default memo(function FloatingWorkbench({
     EXTRA_KEYS.reduce((n, k) => n + state[k].length, 0) +
     state.vendors.length +
     (state.selected !== null ? 1 : 0) +
-    (state.cacheRate !== null ? 1 : 0) +
+    (state.cacheRate !== null && priceUnit(baseData, state) === "mtok" ? 1 : 0) +
     (state.showSuperseded ? 1 : 0) +
     (state.view === "pareto" ? (state.frontier ? 0 : 1) + (state.labels === "all" ? 1 : 0) : 0);
 

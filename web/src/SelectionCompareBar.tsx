@@ -3,7 +3,7 @@ import { CaretDown, CaretUp, ChartScatter, FunnelSimple, Scales, X } from "@phos
 import type { Lang, Mapping, Point, PriceUnit, Row, View } from "./types";
 import { BrandMarks } from "./ProviderLogo";
 import { useTheme } from "./theme";
-import { dotColors, mix } from "./palette";
+import { dotColors, mix, readableInk } from "./palette";
 import { compareAxis } from "./AllowanceCompare";
 import {
   allowance,
@@ -80,6 +80,18 @@ export default memo(function SelectionCompareBar({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
+  }, []);
+
+  // The page ends below the dock, whatever its height.
+  const dockRef = useCallback((el: HTMLElement | null) => {
+    if (!el) return;
+    const root = document.documentElement;
+    const ro = new ResizeObserver(() => root.style.setProperty("--dock-h", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--dock-h");
+    };
   }, []);
 
   const byId = useMemo(() => new Map(points.map((p) => [p.id, p])), [points]);
@@ -210,7 +222,7 @@ export default memo(function SelectionCompareBar({
                 />
               );
             })}
-            {allowanceItems.map(({ pick, p, letter }, i) => {
+            {allowanceItems.map(({ pick, p, letter, fill }, i) => {
               const value = p.monthly_yi!;
               const pct = axis.pct(value);
               const inside = pct > 78 || (plotW > 0 && ((100 - pct) / 100) * plotW < 108);
@@ -218,7 +230,11 @@ export default memo(function SelectionCompareBar({
                 <span
                   key={pick}
                   className={`compare-tag${inside ? " compare-tag-in" : ""}`}
-                  style={{ left: `${pct}%`, top: i * LANE_STEP + LANE_H / 2 }}
+                  style={{
+                    left: `${pct}%`,
+                    top: i * LANE_STEP + LANE_H / 2,
+                    color: inside ? readableInk(fill) : undefined,
+                  }}
                 >
                   <small>{letter}</small>
                   {yi(value)}
@@ -409,6 +425,7 @@ export default memo(function SelectionCompareBar({
 
   return (
     <section
+      ref={dockRef}
       className={`compare-dock${expanded && canCompare ? " is-expanded" : ""}`}
       aria-label={zh ? "比較欄" : "Comparison dock"}
     >
