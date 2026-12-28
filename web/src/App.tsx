@@ -847,9 +847,7 @@ function Explorer({
                 onClick={() => patch({ view: tab.view })}
               >
                 <span className="tab-long">{t(tab.en, tab.cn)}</span>
-                <span className="tab-short" aria-hidden="true">
-                  {t(tab.shortEn, tab.shortCn)}
-                </span>
+                <span className="tab-short">{t(tab.shortEn, tab.shortCn)}</span>
               </button>
             ))}
           </nav>
