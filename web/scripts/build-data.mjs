@@ -29,6 +29,10 @@ const read = async (p) =>
   JSON.parse(await readFile(path.join(repo, p), "utf8"));
 const { data, evidenceToCopy } = await buildSiteData({ repo, parseCsv: parse });
 localizeNotes(data);
+// Factors computed in full precision (1.5393939393939393) are unreadable on the page; the raw files keep them.
+for (const p of data.points)
+  for (const k of ["source", "source_en", "note", "note_en", "decision_note", "decision_note_en"])
+    if (p[k]) p[k] = p[k].replace(/\d+\.\d{7,}/g, (n) => (n >= 0.001 && n < 10000 ? String(Number(Number(n).toPrecision(5))) : n));
 await mkdir(path.join(out, "evidence"), { recursive: true });
 await writeFile(path.join(out, "site.json"), JSON.stringify(data));
 for (const f of [

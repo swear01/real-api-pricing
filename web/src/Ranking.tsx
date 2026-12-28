@@ -357,7 +357,7 @@ export default memo(function Ranking({
             ? // Browsers draw nothing on a canvas over 65,535 pixels.
               Math.min(65535 / height, Math.max(1, Math.min(2, Math.floor(16384 / height))))
             : 1;
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${bg}"/><g font-family="DM Sans, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="${ink}"><text x="32" y="44" font-size="23" font-weight="600">${escape(title)}</text><text x="32" y="72" font-size="12" fill="${muted}">${escape(`${lines.length} ${zh ? "列" : "rows"} · ${unit} · ${zh ? "長條為對數刻度，每格 10 倍" : "Bars use a logarithmic scale, 10× per tick"} · Real API Pricing`)}</text>${lines
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="${bg}"/><g font-family="DM Sans, Segoe UI, PingFang TC, Noto Sans TC, Microsoft JhengHei, PingFang SC, Microsoft YaHei, sans-serif" fill="${ink}"><text x="32" y="44" font-size="23" font-weight="600">${escape(title)}</text><text x="32" y="72" font-size="12" fill="${muted}">${escape(`${lines.length} ${zh ? "列" : "rows"} · ${unit} · ${zh ? "長條為對數刻度，每格 10 倍" : "Bars use a logarithmic scale, 10× per tick"} · Real API Pricing`)}</text>${lines
           .map(({ row: r, rank }, i) => {
             const y = 112 + i * rowH;
             const titleSize = rowH < 70 ? 14 : 16,

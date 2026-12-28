@@ -149,7 +149,7 @@ const RING_GAPS = [8, 22, 40];
 const sizeCache = new Map<string, { width: number; height: number }>();
 let measureCtx: CanvasRenderingContext2D | null | undefined;
 export const LABEL_FONT =
-  '"DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+  '"DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "PingFang SC", "Microsoft YaHei", sans-serif';
 
 /**
  * Widths measured before the web font arrives are stale; drop them so labels

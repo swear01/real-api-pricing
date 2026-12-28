@@ -638,6 +638,8 @@ test("The comparison opens with ticked plans, else with one model on several cha
   const ticked = [points[3].id, `${points[5].id}|high`];
   assert.deepEqual(defaultCompare(points, mappings, ticked), [points[3].id, points[5].id]);
   assert.deepEqual(defaultCompare([], mappings, ticked), []);
+  const lone = points.filter((p) => p.model === example[0].model && p.channel === example[0].channel);
+  assert.equal(defaultCompare(lone, mappings, []).length, Math.min(3, lone.length));
 });
 test("Default state serializes to a minimal hash and selection states stay distinct", () => {
   assert.equal(serialize(defaultState()), "#lang=en");
