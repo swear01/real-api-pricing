@@ -248,6 +248,8 @@ export default memo(function Ranking({
 
   // One line per model (and effort), its best plan; the other plans open below it.
   // A lone line always shows all its plans, so the list is never one line long.
+  // Plans chosen by name are there to be compared: rank each of them, hide none.
+  const flat = state.plans.length > 0 || (onlyPicked && picked.length > 0);
   const [openLines, setOpenLines] = useState<ReadonlySet<string>>(new Set());
   const toggleOthers = useCallback((line: string) => {
     setOpenLines((old) => {
@@ -264,6 +266,11 @@ export default memo(function Ranking({
       if (list) list.push(r);
       else byLine.set(key, [r]);
     }
+    if (flat)
+      return {
+        lines: sorted.map((row, i) => ({ row, rank: i + 1, others: 0, open: false })),
+        lineCount: sorted.length,
+      };
     const lone = byLine.size === 1;
     const lines = [...byLine].flatMap(([key, list], i) => {
       const open = lone || openLines.has(key);
@@ -275,7 +282,7 @@ export default memo(function Ranking({
       }));
     });
     return { lines, lineCount: byLine.size };
-  }, [sorted, openLines, metric]);
+  }, [sorted, openLines, metric, flat]);
   const allOpen = lines.length === sorted.length;
 
   const { limit, sentinel } = useIncremental(lines.length, metric, 80);
@@ -403,7 +410,7 @@ export default memo(function Ranking({
           <span className="rank-identity">
             <span>{zh ? "模型" : "Model"}</span>
             <span>
-              {lineCount === 1
+              {flat || lineCount === 1
                 ? zh ? "方案" : "Plan"
                 : words[metric].plan}
             </span>
