@@ -13,7 +13,7 @@ export function matchesFeeBand(fee: number | null, id: string): boolean {
   );
 }
 /** Most items the allowance comparison lays over one another. */
-export const COMPARE_MAX = 3;
+export const COMPARE_MAX = 6;
 /** Plan names replaced in 2026-12; old links, searches and cached CLI data still use them. */
 const RENAMED_PLANS = new Map([
   ["Gemini 4 Argon API", "Gemini Argon API"],
@@ -315,6 +315,30 @@ export const pickId = (r: Row): string =>
 export function parsePick(pick: string): { id: string; effort: string | null } {
   const i = pick.indexOf("|");
   return i < 0 ? { id: pick, effort: null } : { id: pick.slice(0, i), effort: pick.slice(i + 1) };
+}
+/**
+ * What the allowance comparison opens with before anything is chosen: the ticked
+ * plans, else the best-scored model that several channels sell, on the cheapest
+ * plan of each, largest allowance first.
+ */
+export function defaultCompare(points: Point[], mappings: Map<string, Mapping[]>, picked: string[]): string[] {
+  const ids = new Set(points.map((p) => p.id));
+  const ticked = [...new Set(picked.map((pick) => parsePick(pick).id))].filter((id) => ids.has(id));
+  if (ticked.length > 1) return ticked.slice(0, COMPARE_MAX);
+  const models = new Map<string, { score: number; channels: Map<string, Point> }>();
+  for (const p of points) {
+    if (p.price_usd === null) continue;
+    const m = models.get(p.model) ?? { score: -Infinity, channels: new Map<string, Point>() };
+    models.set(p.model, m);
+    m.score = Math.max(m.score, ...(mappings.get(p.id) ?? []).map((x) => x.score));
+    const held = m.channels.get(p.channel);
+    if (!held || p.price_usd < held.price_usd!) m.channels.set(p.channel, p);
+  }
+  const sold = [...models.values()].filter((m) => m.channels.size > 1).sort((a, b) => b.score - a.score);
+  const best = sold.find((m) => m.channels.size > 2) ?? sold[0];
+  return best
+    ? [...best.channels.values()].sort((a, b) => b.monthly_yi! - a.monthly_yi!).slice(0, 3).map((p) => p.id)
+    : [];
 }
 /** The picks that a row stands for: its own, its whole plan and model, or any effort of it where the list has one row for all. */
 export const picksOf = (picked: string[], r: Row): string[] =>
