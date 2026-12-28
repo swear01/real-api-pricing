@@ -1304,7 +1304,8 @@ td.conf-col {
 }
 .table-check-btn {
   width: 30px;
-  height: 30px;
+  height: 24px;
+  vertical-align: middle;
 }
 .rank-check-btn:hover,
 .table-check-btn:hover {
@@ -3405,6 +3406,11 @@ tbody tr.sentinel-row {
     padding: 30px 0 44px;
   }
 }
+/* As dense as the ranking lists. */
+.table-wrap tbody td {
+  height: 25px;
+  padding-block: 0;
+}
 /* Long names wrap when the window is narrow, so every column stays on the page. */
 .table-wrap td:is(:nth-child(3), :nth-child(4)),
 .table-wrap td:is(:nth-child(3), :nth-child(4)) * {
@@ -3434,7 +3440,7 @@ html:has(.table-wrap, .ranking-list) {
     grid-template-columns: 34px minmax(0, 1fr) 52px 84px;
     column-gap: 8px;
     align-items: center;
-    padding: 8px 0;
+    padding: 5px 0;
     border-bottom: 1px solid var(--line-2);
     white-space: normal;
   }
