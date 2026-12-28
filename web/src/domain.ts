@@ -319,7 +319,7 @@ export function parsePick(pick: string): { id: string; effort: string | null } {
 /**
  * What the allowance comparison opens with before anything is chosen: the ticked
  * plans, else the best-scored model that several channels sell, on the cheapest
- * plan of each, largest allowance first.
+ * plan of each, largest allowance first. A model of one channel shows its cheapest plans.
  */
 export function defaultCompare(points: Point[], mappings: Map<string, Mapping[]>, picked: string[]): string[] {
   const ids = new Set(points.map((p) => p.id));
@@ -336,9 +336,11 @@ export function defaultCompare(points: Point[], mappings: Map<string, Mapping[]>
   }
   const sold = [...models.values()].filter((m) => m.channels.size > 1).sort((a, b) => b.score - a.score);
   const best = sold.find((m) => m.channels.size > 2) ?? sold[0];
-  return best
-    ? [...best.channels.values()].sort((a, b) => b.monthly_yi! - a.monthly_yi!).slice(0, 3).map((p) => p.id)
-    : [];
+  const top = [...models].sort((a, b) => b[1].score - a[1].score)[0]?.[0];
+  const example = best
+    ? [...best.channels.values()]
+    : points.filter((p) => p.model === top && p.price_usd !== null).sort((a, b) => a.price_usd! - b.price_usd!).slice(0, 3);
+  return example.sort((a, b) => b.monthly_yi! - a.monthly_yi!).slice(0, 3).map((p) => p.id);
 }
 /** The picks that a row stands for: its own, its whole plan and model, or any effort of it where the list has one row for all. */
 export const picksOf = (picked: string[], r: Row): string[] =>

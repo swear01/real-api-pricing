@@ -593,7 +593,8 @@
   background: var(--lg-row-hover);
   color: var(--ink);
 }
-.lg-seg > button.is-active {
+.lg-seg > button.is-active,
+.lg-seg > button.is-active:active:not(:disabled) {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
@@ -721,7 +722,8 @@
   background: var(--lg-row-hover);
   color: var(--ink);
 }
-.lg-rail-btn.is-active {
+.lg-rail-btn.is-active,
+.lg-rail-btn.is-active:active:not(:disabled) {
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 600;
