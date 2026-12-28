@@ -1,5 +1,5 @@
 import type { Lang, SiteData } from "./types";
-import { displayPlan, metricLabel, number, price, toTraditional } from "./domain";
+import { displayPlan, metricLabel, number, price } from "./domain";
 
 const REPO = "https://github.com/swear01/real-api-pricing";
 const EXAMPLE = "claude_pro::claude-opus-5.6";
@@ -175,7 +175,7 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
       <p className="method-meta">
         1 USD = {c.usdPerCny} CNY{t(" (", "（")}{c.exchangeRate.date}{t(", ", "，")}
         <a href={c.exchangeRate.source} target="_blank" rel="noreferrer">
-          {zh ? toTraditional(c.exchangeRate.labelZh) : c.exchangeRate.labelEn}
+          {zh ? c.exchangeRate.labelZh : c.exchangeRate.labelEn}
         </a>
         {t(")", "）")} ·{" "}
         <a href={`${REPO}/blob/main/SOURCES.md`} target="_blank" rel="noreferrer">

@@ -1315,9 +1315,8 @@ export const accessLine = (p: Point) =>
 /** Characters of the archived plan names that differ in Traditional Chinese. */
 const TRADITIONAL: Record<string, string> = {
   时: "時", 闲: "閒", 间: "間", 会: "會", 员: "員", 云: "雲", 炼: "煉",
-  国: "國", 汇: "匯", 价: "價", 华: "華", 转: "轉", 载: "載",
 };
-export const toTraditional = (s: string) => [...s].map((c) => TRADITIONAL[c] ?? c).join("");
+const toTraditional = (s: string) => [...s].map((c) => TRADITIONAL[c] ?? c).join("");
 /** The name people use for a plan: details that other columns or the tier name already give are dropped. */
 function shortPlan(plan: string): string {
   return plan

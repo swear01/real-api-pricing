@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { parse } from "csv-parse/sync";
 import { buildSiteData } from "../../scripts/lib/build-site-data.mjs";
+import { localizeNotes } from "./traditional.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const repo = path.resolve(root, "..");
@@ -27,6 +28,7 @@ if (process.env.VERCEL || process.env.CF_PAGES || process.env.WORKERS_CI) {
 const read = async (p) =>
   JSON.parse(await readFile(path.join(repo, p), "utf8"));
 const { data, evidenceToCopy } = await buildSiteData({ repo, parseCsv: parse });
+localizeNotes(data);
 await mkdir(path.join(out, "evidence"), { recursive: true });
 await writeFile(path.join(out, "site.json"), JSON.stringify(data));
 for (const f of [
