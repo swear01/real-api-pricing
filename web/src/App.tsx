@@ -412,6 +412,8 @@ export default function App() {
   );
 }
 /** Layout-shaped placeholder while site.json loads (no spinner, no layout jump). */
+/** Marks the history entries that this page wrote. */
+const OWN_ENTRY = { app: true };
 function BootSkeleton() {
   return (
     <div className="skeleton" aria-busy="true" aria-label="Loading">
@@ -468,19 +470,30 @@ function Explorer({
       : "Real API Pricing · The cost behind the capability";
     saveLanguage(state.lang);
   }, [state.lang, zh]);
+  // The state the address was last asked to show; null right after the browser moved to another entry.
+  const written = useRef<State | null>(null);
   useEffect(() => {
+    const before = written.current;
+    written.current = state;
+    const url = (s: State) => location.pathname + location.search + serialize(s);
+    if (before && before.view !== state.view) {
+      // Another tab is a step that Back returns from, with the settings it had.
+      history.replaceState(OWN_ENTRY, "", url(before));
+      history.pushState(OWN_ENTRY, "", url(state));
+      return;
+    }
     // Debounced: typing in a search box or dragging a slider must not flood the History API.
     const timer = setTimeout(() => {
-      const hash = serialize(state);
-      if (location.hash !== hash)
-        history.replaceState(null, "", location.pathname + location.search + hash);
+      if (location.hash !== serialize(state) || !history.state) history.replaceState(OWN_ENTRY, "", url(state));
     }, 240);
     return () => clearTimeout(timer);
   }, [state]);
   useEffect(() => {
     const change = () => {
       const parsed = restore(location.hash, data, localLanguage());
-      setState(parsed.state);
+      written.current = null;
+      // Back keeps the language chosen since; only a link from elsewhere sets it.
+      setState((s) => (history.state ? { ...parsed.state, lang: s.lang } : parsed.state));
       setWarning(parsed.warning);
       setDetail(null);
       setPanel(null);
