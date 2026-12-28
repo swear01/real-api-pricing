@@ -10,7 +10,7 @@ import csv
 import json
 from pathlib import Path
 from benchmark_configs import configuration, candidates, routed_board, score_fields
-from cost_per_task import api_cost, plan_price_ratio, sig
+from cost_per_task import api_cost, list_price_at_mix, plan_price_ratio, sig
 from estimate_efforts import estimate_efforts
 from merge_boards import MERGED, merge_boards
 
@@ -220,10 +220,8 @@ def load_list_prices() -> dict[str, dict]:
     for name in LIST_PRICE_FILES:
         for m in json.loads((RESEARCH / name).read_text(encoding="utf-8"))["models"]:
             cached = m["cachedInput"] if m["cachedInput"] is not None else m["input"] * 0.1
-            rate = CONVENTIONS["usdPerCny"] if m["currency"] == "CNY" else 1
             out[m["model"]] = dict(
                 cached=cached, input=m["input"], output=m["output"], currency=m["currency"],
-                blended_usd=(STANDARD_MIX["cache"] * cached + STANDARD_MIX["input"] * m["input"] + STANDARD_MIX["output"] * m["output"]) / rate,
             )
     return out
 
@@ -264,7 +262,7 @@ def main() -> None:
             model = r["served_model"]
             real = float(r["real_usd_per_mtok"])
             lp = list_prices.get(model)
-            lb = lp["blended_usd"] if lp else None
+            lb = list_price_at_mix(r["plan_id"], model, r.get("workload") or "", lp, CONVENTIONS)
             plan_en = r.get("plan_name_en") or None
             gen = r.get("plan_gen") or ""
             gen_tag = f" ({gen})" if gen else ""
@@ -278,7 +276,7 @@ def main() -> None:
                 debit_rates=debit_rates.get(f"{r['plan_id']}::{model}"),
                 price_usd=float(r["price_usd"]) if r["price_usd"] else None,
                 monthly_yi=float(r["monthly_yi"]) if r["monthly_yi"] else None,
-                real_usd_per_mtok=real, list_blended_usd_per_mtok=round(lb, 4) if lb else None,
+                real_usd_per_mtok=real, list_blended_usd_per_mtok=sig(lb) if lb else None,
                 d=round(real / lb, 4) if lb else None, confidence=r["confidence"], tier=r["chart_tier"], source=r["source"], note=r["decision_note"],
                 unmetered=r.get("unmetered") == "true", promo_until=r.get("promo_until") or None,
                 data_date=r.get("data_date") or None, data_date_kind=r.get("data_date_kind") or None,
@@ -286,7 +284,7 @@ def main() -> None:
                 superseded_by=superseded_by(model),
                 open_weights=WEIGHTS[model] is not None,
             )
-            ratio = plan_price_ratio(r["plan_id"], model, p["workload"], real, lp, CONVENTIONS)
+            ratio = plan_price_ratio(real, lb)
 
             def plan_cost(config):
                 cost = config and config["api_cost_usd_per_task"]
