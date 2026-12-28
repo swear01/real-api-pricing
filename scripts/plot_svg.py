@@ -442,6 +442,13 @@ def _label_cost(lx, ly, anchor, widths, own, others, markers, segs, fronts):
     if (union[0] < AXIS_X0 or union[2] > PANEL_X1
             or union[1] < PANEL_Y0 or union[3] > AXIS_Y):
         hard += HARD
+    # 超出画面的文字会被裁掉，比压到别的点更糟：任何留在面板内的位置都优先。
+    if (union[0] < PANEL_X0 or union[2] > PANEL_X1
+            or union[1] < PANEL_Y0 or union[3] > PANEL_Y1):
+        hard += HARD * 20
+    # 压到横轴的价格会和刻度混在一起，也尽量避开。
+    if union[3] > AXIS_Y:
+        hard += HARD * 3
     for rect in rects:
         for m in markers:
             if _hit(rect, m, MARKER_PAD):

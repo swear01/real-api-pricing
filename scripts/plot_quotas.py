@@ -436,9 +436,9 @@ def plot(rows: list[dict], view: str, language: str, board: dict | None = None,
     if board:
         fig.subplots_adjust(left=0.35, right=0.98, top=0.81, bottom=0.20)
     else:
-        fig.subplots_adjust(left=0.205, right=0.99, top=0.90, bottom=0.09, wspace=1.04)
-    if fee_band:
-        fig.subplots_adjust(top=1 - 1.65 / figsize[1], bottom=2.0 / figsize[1])
+        # 标题区与页脚按英寸固定：图随行数增高时不会跟着拉出大片空白。
+        fig.subplots_adjust(left=0.235, right=0.99, wspace=1.18, top=1 - 1.85 / figsize[1],
+                            bottom=(2.3 if mixed_scale else 2.0) / figsize[1])
     positive = [v for v in values if v > 0]
     baseline = min(positive) * 0.60
     # 前沿额度图的最大条目仍需给右侧数值/置信度留出完整文本宽度。
@@ -495,33 +495,28 @@ def plot(rows: list[dict], view: str, language: str, board: dict | None = None,
         title += " · 混合比例" if language == "zh" else " | mixed scale"
     if board:
         title = ("最高配置参考前沿 · " if language == "zh" else "Top-configuration reference frontier | ") + title
-    fig.suptitle(title, fontsize=18 if board else 21, y=1 - 0.15 / figsize[1] if fee_band else 0.978, fontweight="bold")
-    fig.text(0.5, 1 - 0.65 / figsize[1] if fee_band else 0.925 if board else 0.952,
+    fig.suptitle(title, fontsize=18 if board else 21, y=0.978 if board else 1 - 0.15 / figsize[1], fontweight="bold")
+    fig.text(0.5, 0.925 if board else 1 - 0.65 / figsize[1],
              frontier_caption(board) if board else text[f"{view}_subtitle"],
              ha="center", fontsize=10 if board else 11, color="#505A64")
     providers = {channel_of(r["plan_id"]) for r in rows}
     legend = [(name, color) for name, color in VENDOR_COLORS.items() if name in providers]
     handles = [plt.Rectangle((0, 0), 1, 1, color=color) for _, color in legend]
+    legend_rows = -(-len(legend) // 12)  # 一行最多 12 个，否则两端会被裁掉
     fig.legend(handles, [f"{VENDOR_CODES[name]}  {LABEL.get(name, name)}" for name, _ in legend], loc="lower center",
-               bbox_to_anchor=(0.5, 1 - 1.2 / figsize[1] if fee_band else 0.86 if board else 0.916), ncol=len(legend),
+               bbox_to_anchor=(0.5, 0.86 if board else 1 - 1.4 / figsize[1]), ncol=-(-len(legend) // legend_rows),
                fontsize=11, frameon=False, handlelength=1.6, columnspacing=1.8)
     if board:
         footnotes = [frontier_rule(language), text["shared"], text["footer"], exchange_note(language)]
         for y, note in zip((0.115, 0.085, 0.055, 0.025), footnotes):
             fig.text(0.5, y, note, ha="center", fontsize=8, color="#505A64")
-    elif fee_band:
+    else:
         for y, note in zip((1.05, 0.77, 0.49, 0.21), [text["footer"], text["shared"], evidence_note(language), exchange_note(language)]):
             fig.text(0.5, y / figsize[1], note, ha="center", fontsize=9, color="#505A64")
-    else:
-        y0 = 0.062
         if mixed_scale:
             mixed_note = text["mixed_note"].format(
                 ratio1=values[0] / values[2], ratio2=values[1] / values[2])
-            fig.text(0.5, 0.076, mixed_note, ha="center", fontsize=9, color="#505A64")
-        fig.text(0.5, y0, text["footer"], ha="center", fontsize=9, color="#505A64")
-        fig.text(0.5, y0 - 0.018, text["shared"], ha="center", fontsize=9, color="#505A64")
-        fig.text(0.5, y0 - 0.036, evidence_note(language), ha="center", fontsize=9, color="#505A64")
-        fig.text(0.5, y0 - 0.054, exchange_note(language), ha="center", fontsize=9, color="#505A64")
+            fig.text(0.5, 1.33 / figsize[1], mixed_note, ha="center", fontsize=9, color="#505A64")
     if mixed:
         draw_mixed_vs_third(fig, axes, mixed, baseline, view, language)
     stem = output_stem(view, board, language, fee_band=fee_band) + ("_混合比例" if mixed_scale else "")
