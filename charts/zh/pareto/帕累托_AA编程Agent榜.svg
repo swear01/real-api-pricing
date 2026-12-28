@@ -9,7 +9,7 @@
 <text x="56.000" y="146.000" font-size="44" fill="#35483E" text-anchor="start" font-weight="400" class="serif" font-style="italic">Pareto frontier</text>
 <text x="384.000" y="143.000" font-size="16" fill="#858B81" text-anchor="start" font-weight="300" >帕累托前沿 · 全量</text>
 <text x="1388.000" y="76.000" font-size="31" fill="#343A33" text-anchor="end" font-weight="400" class="serif">AA Coding Agent</text>
-<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >榜单快照  2026-12-26</text>
+<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >榜单快照  2026-12-28</text>
 <text x="1388.000" y="136.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Coding Agent Index v2.1</text>
 <rect x="40" y="184" width="1360" height="612" rx="20" fill="#FFFFFF"/>
 <path d="M1128.332 233V705" stroke="#E8EBE7" stroke-dasharray="2 7" opacity=".8"/>
@@ -428,6 +428,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.098522167" data-score="50.1167" data-x="480.084" data-y="418.324" transform="translate(480.084 418.324)"><title>Gemini Helium · Command Code GOAT · $0.09852/MTok · 50.1167 · mediumAntigravity CLI - Gemini Helium (Xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#D3A8F8" opacity=".68" stroke="#8F72A9" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.095328885" data-score="40.5885" data-x="484.737" data-y="522.912" transform="translate(484.737 522.912)"><title>Mistral Large 4 · Command Code GOAT · $0.09533/MTok · 40.5885 · mediumMistral Vibe - Mistral Large 4 (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#D3A8F8" opacity=".68" stroke="#8F72A9" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0027199782" data-score="45.9441" data-x="987.022" data-y="464.125" transform="translate(987.022 464.125)"><title>Muse Ember 1.1 · Command Code GOAT · $0.00272/MTok · 45.9441 · mediumMuse Code - Muse Ember 1.1 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#D3A8F8" opacity=".68" stroke="#8F72A9" stroke-width=".9"/>
 </g>
@@ -440,6 +443,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.011783421" data-score="36.8215" data-x="779.981" data-y="564.262" transform="translate(779.981 564.262)"><title>GLM 5.3 Flash · Ollama Pro · $0.01178/MTok · 36.8215 · mediumZCode - GLM-5.3-Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0319642" data-score="40.5885" data-x="639.052" data-y="522.912" transform="translate(639.052 522.912)"><title>Mistral Large 4 · Ollama Pro · $0.03196/MTok · 40.5885 · mediumMistral Vibe - Mistral Large 4 (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0032200001" data-score="36.8337" data-x="963.189" data-y="564.128" transform="translate(963.189 564.128)"><title>DeepSeek V4.1 Flash · Ollama Max · $0.00322/MTok · 36.8337 · mediumDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
@@ -450,6 +456,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.098000784" data-score="48.638" data-x="480.833" data-y="434.555" transform="translate(480.833 434.555)"><title>Kimi K3.1 Pro · Ollama Max · $0.098/MTok · 48.638 · mediumKimi Code CLI - Kimi K3.1 Pro (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.031966244" data-score="40.5885" data-x="639.043" data-y="522.912" transform="translate(639.043 522.912)"><title>Mistral Large 4 · Ollama Max · $0.03197/MTok · 40.5885 · mediumMistral Vibe - Mistral Large 4 (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.055641349" data-score="32.7277" data-x="560.771" data-y="609.198" transform="translate(560.771 609.198)"><title>Qwen3.8 Max · 阿里云百炼 Token Plan Lite (¥39) · $0.05564/MTok · 32.7277 · mediumClaude Code - Qwen3.8 Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -608,15 +617,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.038095238" data-score="55.2876" data-x="614.272" data-y="361.564" transform="translate(614.272 361.564)"><title>GPT-6.3 Astra · Plus · $0.0381/MTok · 55.2876 · mediumCodex - GPT-6.3 Astra (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.03594924" data-score="55.2876" data-x="622.460" data-y="361.564" transform="translate(622.460 361.564)"><title>GPT-6.3 Astra · Pro 100 · $0.03595/MTok · 55.2876 · lowCodex - GPT-6.3 Astra (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.024917771" data-score="55.2876" data-x="674.221" data-y="361.564" transform="translate(674.221 361.564)"><title>GPT-6.3 Astra · Pro 200 · $0.02492/MTok · 55.2876 · lowCodex - GPT-6.3 Astra (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.038356795" data-score="55.2876" data-x="613.305" data-y="361.564" transform="translate(613.305 361.564)"><title>GPT-6.3 Astra · Pro 500 · $0.03836/MTok · 55.2876 · mediumCodex - GPT-6.3 Astra (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.015614021" data-score="49.7854" data-x="740.230" data-y="421.960" transform="translate(740.230 421.960)"><title>GPT-6.2 Sol · Plus · $0.01561/MTok · 49.7854 · mediumCodex - GPT-6.2 Sol (Xhigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
@@ -646,6 +646,15 @@
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.044585135" data-score="58.4719" data-x="592.056" data-y="326.611" transform="translate(592.056 326.611)"><title>Claude Fable 5.2 · Max · $0.04459/MTok · 58.4719 · lowClaude Code - Claude Fable 5.2 (Xhigh, Default Fallback) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#D97757" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.017542321" data-score="55.2876" data-x="723.785" data-y="361.564" transform="translate(723.785 361.564)"><title>GPT-6.3 Astra · Pro 100 · $0.01754/MTok · 55.2876 · lowCodex - GPT-6.3 Astra (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.01730014" data-score="55.2876" data-x="725.748" data-y="361.564" transform="translate(725.748 361.564)"><title>GPT-6.3 Astra · Pro 200 · $0.0173/MTok · 55.2876 · highCodex - GPT-6.3 Astra (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.01890009" data-score="55.2876" data-x="713.257" data-y="361.564" transform="translate(713.257 361.564)"><title>GPT-6.3 Astra · Pro 500 · $0.0189/MTok · 55.2876 · mediumCodex - GPT-6.3 Astra (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.00033533247" data-score="29.591" data-x="1282.635" data-y="643.629" transform="translate(1282.635 643.629)"><title>Claude Haiku 5.5 · Pro · $0.00034/MTok · 29.591 · lowClaude Code - Claude Haiku 5.5 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#D97757" stroke-width="1.35"/>
@@ -1127,16 +1136,16 @@
 <text x="961.362" y="341.451" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00427</text>
 </g>
 <g class="front-label" data-model="deepseek-v4.1-flash-1214">
-<path d="M1144.017,422.900Q1144.017,417.700 1151.217,417.700" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1157.217" y="398.700" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">DeepSeek Harness · DeepSeek V4.1 Flash 1214 · max</text>
-<text x="1157.217" y="418.700" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Command Code GOAT / OpenCode Go</text>
-<text x="1157.217" y="438.700" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00097</text>
+<path d="M1121.348,439.872Q1121.348,481.700 1067.217,481.700" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1061.217" y="494.700" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">DeepSeek Harness · DeepSeek V4.1 Flash 1214 · max</text>
+<text x="1061.217" y="514.700" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Command Code GOAT / OpenCode Go</text>
+<text x="1061.217" y="534.700" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00097</text>
 </g>
 <g class="front-label" data-model="muse-ember-1.1">
-<path d="M1145.422,478.768Q1145.422,491.125 1148.168,491.125" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1142.168" y="504.125" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Muse Code · Muse Ember 1.1 · max</text>
-<text x="1142.168" y="524.125" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go / OpenCode Go Plus</text>
-<text x="1142.168" y="544.125" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00091</text>
+<path d="M1142.168,449.125Q1142.168,432.387 1142.168,432.387" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1225.607" y="380.687" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Muse Code · Muse Ember 1.1 · max</text>
+<text x="1225.607" y="400.687" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >OpenCode Go / OpenCode Go Plus</text>
+<text x="1225.607" y="420.687" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00091</text>
 </g>
 <g class="front-label" data-model="claude-haiku-5.5">
 <path d="M1269.551,636.294Q1269.551,606.629 1216.635,606.629" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -1187,7 +1196,7 @@
 <path d="M588.68 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="602.680" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >327 个订阅位置 / 22 个 API 位置 / 6 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >330 个订阅位置 / 22 个 API 位置 / 6 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/agents/coding-agents</text>

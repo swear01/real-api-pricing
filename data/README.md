@@ -1,6 +1,6 @@
 # Data / 数据
 
-Current snapshot: <!-- stat:snapshot -->2026-12-28<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->699<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->672<!-- /stat --> subscription rows (<!-- stat:points_allowance -->672<!-- /stat --> with a monthly allowance plus one unmetered row, Devin Pro × SWE-2 at ≈$0/MTok in Desktop/CLI) and <!-- stat:points_metered -->27<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
+Current snapshot: <!-- stat:snapshot -->2026-12-29<!-- /stat -->. The adopted dataset contains <!-- stat:points_total -->699<!-- /stat --> plan × model rows: <!-- stat:points_subscription -->672<!-- /stat --> subscription rows (<!-- stat:points_allowance -->672<!-- /stat --> with a monthly allowance plus one unmetered row, Devin Pro × SWE-2 at ≈$0/MTok in Desktop/CLI) and <!-- stat:points_metered -->27<!-- /stat --> metered API rows. This covers the project's adopted sample, not every plan or model on the market.
 
 These files are the public redacted edition. Original local evidence is backed up outside Git; see [PUBLICATION.md](../PUBLICATION.md). 本目录为公开脱敏版，保留数值、来源与取舍记录，原件仅存于 Git 忽略的本地备份。
 
@@ -10,11 +10,11 @@ These files are the public redacted edition. Original local evidence is backed u
 
 | Board / 榜单 | Scored rows / 有分行 | Unscored rows / 缺分行 |
 |---|---:|---:|
-| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->419<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->280<!-- /stat --> |
-| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->632<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_aa_omniscience -->67<!-- /stat --> |
-| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->395<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_aa_coding_agent_index -->304<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->628<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_arena_code -->71<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->625<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->74<!-- /stat --> |
+| AA Intelligence | <!-- stat:scored_aa_intelligence_index -->423<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_aa_intelligence_index -->276<!-- /stat --> |
+| AA-Omniscience v1.1 | <!-- stat:scored_aa_omniscience -->636<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_aa_omniscience -->63<!-- /stat --> |
+| AA Coding Agent | <!-- stat:scored_aa_coding_agent_index -->398<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_aa_coding_agent_index -->301<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->632<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_arena_code -->67<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->629<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_arena_agent_mode -->70<!-- /stat --> |
 | Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->661<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_terminal_bench_4 -->38<!-- /stat --> |
 | Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->559<!-- /stat --> / <!-- stat:points_total -->699<!-- /stat --> | <!-- stat:unscored_vibe_code_bench -->140<!-- /stat --> |
 

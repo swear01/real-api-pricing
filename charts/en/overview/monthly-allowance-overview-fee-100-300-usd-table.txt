@@ -67,16 +67,16 @@ No.  Plan                                    Monthly fee      Served model      
 57   X Ultra                                 USD 200          Grok 4.6                    12.4489             0.01607   low
 58   Cursor Ultra (Other Models)             USD 200          GPT 5.6 Luna                12.3495             0.01619   low
 59   Synthetic Bigger                        USD 300          GLM 5.3 Flash               12.095              0.0248    medium
-60   Muse Code Maximum Usage                 USD 200          Muse Spark 1.3              10.3111             0.0194    low
-61   Factory Max                             USD 200          Inkling                     10.104              0.01979   medium
-62   Factory Max                             USD 200          Ergo 1.0                    10.104              0.01979   medium
-63   MiniMax Token Plan Ultra (Global)       USD 132          MiniMax M3                  9.8                 0.01347   high
-64   WorkBuddy Flagship                      CNY 700          DeepSeek V4.1 Flash 1214    9.0355              0.01143   low
-65   GLM Coding Max (v3 ¥1078) Off-peak      CNY 1078         GLM 5.4                     8.7704              0.01813   low
-66   GLM Coding Max (v3 ¥1078) Peak          CNY 1078         GLM 5.3 Flash               8.74                0.0182    high
-67   Synthetic Bigger                        USD 300          Ergo 1.0                    8.4337              0.03557   medium
-68   Factory Max                             USD 200          Muse Spark 1.3              8.0832              0.02474   medium
-69   ChatGPT Pro 200                         USD 200          GPT-6.3 Astra               8.0264              0.02492   low
+60   ChatGPT Pro 200                         USD 200          GPT-6.3 Astra               11.5606             0.0173    high
+61   Muse Code Maximum Usage                 USD 200          Muse Spark 1.3              10.3111             0.0194    low
+62   Factory Max                             USD 200          Inkling                     10.104              0.01979   medium
+63   Factory Max                             USD 200          Ergo 1.0                    10.104              0.01979   medium
+64   MiniMax Token Plan Ultra (Global)       USD 132          MiniMax M3                  9.8                 0.01347   high
+65   WorkBuddy Flagship                      CNY 700          DeepSeek V4.1 Flash 1214    9.0355              0.01143   low
+66   GLM Coding Max (v3 ¥1078) Off-peak      CNY 1078         GLM 5.4                     8.7704              0.01813   low
+67   GLM Coding Max (v3 ¥1078) Peak          CNY 1078         GLM 5.3 Flash               8.74                0.0182    high
+68   Synthetic Bigger                        USD 300          Ergo 1.0                    8.4337              0.03557   medium
+69   Factory Max                             USD 200          Muse Spark 1.3              8.0832              0.02474   medium
 70   Cursor Ultra                            USD 200          Grok 4.6                    7.737               0.02585   medium
 71   Cursor Ultra                            USD 200          Grok 4.7                    7.737               0.02585   low
 72   Factory Max                             USD 200          GLM 5.3                     7.2171              0.02771   medium

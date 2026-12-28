@@ -16,4 +16,4 @@ No.  Plan               Monthly fee  Served model              Monthly tokens (B
 5    OpenCode Go        USD 10       DeepSeek V4.1 Flash 1214  10.352              0.00097   medium      1701         DeepSeek-V4.1-Flash-20261214 (Max)  —        max               agent_configuration_reference
 6    OpenDesign Go      USD 10       Kimi K3.2 Flash           5.176               0.00193   medium      1780         Kimi K3.2 Flash (Max)               —        max               agent_configuration_reference
 7    Claude Pro         USD 20       Claude Opus 5.6           2.5721              0.00778   low         1853         Claude Opus 5.6 (High)              —        high              agent_configuration_reference
-8    ChatGPT Pro 200    USD 200      GPT-6.3 Astra             8.0264              0.02492   low         1938         GPT-6.3 Astra (Max)                 —        max               agent_configuration_reference
+8    ChatGPT Pro 200    USD 200      GPT-6.3 Astra             11.5606             0.0173    high        1938         GPT-6.3 Astra (Max)                 —        max               agent_configuration_reference

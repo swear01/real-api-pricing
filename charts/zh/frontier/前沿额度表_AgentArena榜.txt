@@ -11,9 +11,9 @@ Agent Arena · Overall (Ranking / Pareto) | Agent Arena Index | 2026-12-23
 ----  -----------------  -------  ------------------------  ----------  -------  ------  -----------------  ----------------------------------  -------  --------  -----------------------------
 1     Claude Pro         USD 20   Claude Haiku 5.5          596.423     0.00034  low     1111               Claude Haiku 5.5 (High)             —        high      agent_configuration_reference
 2     Claude Ultra       USD 200  Claude Sonnet 5.6         467.874     0.00427  low     1341               Claude Sonnet 5.6 (Max)             —        max       agent_configuration_reference
-3     Command Code GOAT  USD 10   DeepSeek V4.1 Flash 1214  103.52      0.00097  medium  1154               DeepSeek-V4.1-Flash-20261214 (Max)  —        max       agent_configuration_reference
-4     OpenCode Go        USD 10   DeepSeek V4.1 Flash 1214  103.52      0.00097  medium  1154               DeepSeek-V4.1-Flash-20261214 (Max)  —        max       agent_configuration_reference
-5     ChatGPT Pro 200    USD 200  GPT-6.3 Astra             80.264      0.02492  low     1395               GPT-6.3 Astra (Max)                 —        max       agent_configuration_reference
+3     ChatGPT Pro 200    USD 200  GPT-6.3 Astra             115.606     0.0173   high    1395               GPT-6.3 Astra (Max)                 —        max       agent_configuration_reference
+4     Command Code GOAT  USD 10   DeepSeek V4.1 Flash 1214  103.52      0.00097  medium  1154               DeepSeek-V4.1-Flash-20261214 (Max)  —        max       agent_configuration_reference
+5     OpenCode Go        USD 10   DeepSeek V4.1 Flash 1214  103.52      0.00097  medium  1154               DeepSeek-V4.1-Flash-20261214 (Max)  —        max       agent_configuration_reference
 6     OpenDesign Go      USD 10   Kimi K3.2 Flash           51.76       0.00193  medium  1221               Kimi K3.2 Flash (Max)               —        max       agent_configuration_reference
 7     Claude Pro         USD 20   Claude Opus 5.5           25.721      0.00778  medium  1388               Claude Opus 5.5 (Max)               —        max       agent_configuration_reference
 8     Claude Max         USD 100  Claude Fable 5.2          22.429      0.04459  low     1449               Claude Fable 5.2 (Max)              —        max       agent_configuration_reference
