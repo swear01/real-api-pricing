@@ -193,7 +193,7 @@ export default function AllowanceCompare({
             </span>
             <h3>
               {ready
-                ? new Set(items.map((x) => x.p.model)).size === 1
+                ? new Set(items.map((x) => x.p.model_display)).size === 1
                   ? `${items[0].p.model_display} · ${items.map((x) => displayPlan(x.p.plan, state.lang)).join(" vs ")}`
                   : items.map((x) => x.p.model_display).join(" vs ")
                 : zh

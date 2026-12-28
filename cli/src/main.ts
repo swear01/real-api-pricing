@@ -61,7 +61,7 @@ function filters(command: Command) {
     .option("--plan <id>", "Exact plan ID; repeatable", collect)
     .option("--billing <kind>", "subscription | metered; repeatable", collect)
     .option("--confidence <level>", "high | medium | low; repeatable", collect)
-    .option("--search <text>", "Website search; every word must match", "")
+    .option("--search <text>", "Website search: the exact phrase, else every word", "")
     .option("--min-fee <USD>", "Inclusive lower monthly-fee bound", numeric())
     .option("--max-fee <USD>", "Inclusive upper monthly-fee bound", numeric())
     .option("--min-price <USD/MTok>", "Inclusive lower real-price bound", numeric())

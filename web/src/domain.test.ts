@@ -1697,7 +1697,7 @@ test("links with a plan's former name still resolve", () => {
   assert.equal(slot.warning, false);
   assert.deepEqual(slot.state.compare, ["plan:droid_max|Factory Max"]);
 });
-test("A search in the lists matches every word, across model, plan and channel", () => {
+test("A search in the lists takes the exact phrase, else every word, across model, plan and channel", () => {
   const ids = (query: string) => {
     const s = { ...defaultState(), view: "price" as const, query };
     return tableRows(rowsFor(data, s), s).map((r) => r.point.id);

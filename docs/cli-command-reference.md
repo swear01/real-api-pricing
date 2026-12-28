@@ -665,7 +665,7 @@ Options:
   --plan <id>             Exact plan ID; repeatable
   --billing <kind>        subscription | metered; repeatable
   --confidence <level>    high | medium | low; repeatable
-  --search <text>         Website search; every word must match (default: "")
+  --search <text>         Website search: the exact phrase, else every word (default: "")
   --min-fee <USD>         Inclusive lower monthly-fee bound
   --max-fee <USD>         Inclusive upper monthly-fee bound
   --min-price <USD/MTok>  Inclusive lower real-price bound

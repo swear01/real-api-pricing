@@ -558,6 +558,13 @@ function Explorer({
     allowancePoints.some((p) => p.id === v),
   ).length;
   const comparing = state.view === "allowance" && state.layout === "compare";
+  // The capability chart ignores the list search and "Picked only", so its CSV does too.
+  const csvRows = () =>
+    state.view === "pareto"
+      ? tableRows(rows, { ...state, query: "" })
+      : comparing
+        ? comparedRows
+        : tableShown;
   const comparedRows = state.compare.flatMap((id) => pointRows.get(id) ?? []);
   const gs = useMemo(() => groups(rows), [rows]);
   const front = useMemo(() => pareto(gs), [gs]);
@@ -1496,7 +1503,7 @@ function Explorer({
               <button
                 onClick={() =>
                   downloadText(
-                    csv(comparing ? comparedRows : tableShown, state.lang),
+                    csv(csvRows(), state.lang),
                     "real-api-pricing-selection.csv",
                     "text/csv;charset=utf-8",
                   )
