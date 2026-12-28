@@ -13,7 +13,7 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
   const gemini = c.geminiTokenMix;
   const helium = c.geminiHeliumTokenMix;
   const mixes: [string, string, number, number, number][] = [
-    [t("Standard", "標準"), t("Most plans and all metered APIs", "多數方案與所有計量 API"), c.standardTokenMix.cache, c.standardTokenMix.input, c.standardTokenMix.output],
+    [t("Standard", "標準"), t("Most plans and metered APIs", "多數方案與計量 API"), c.standardTokenMix.cache, c.standardTokenMix.input, c.standardTokenMix.output],
     ["Anthropic", t("Claude; input is billed as a 5-minute cache write", "Claude；輸入按 5 分鐘快取寫入計價"), c.anthropicTokenMix.cache, c.anthropicTokenMix.cacheWrite, c.anthropicTokenMix.output],
     ...(gemini ? [["Gemini", t("Current Gemini subscriptions", "現行 Gemini 訂閱"), gemini.cache, gemini.input, gemini.output] as [string, string, number, number, number]] : []),
     ...(helium ? [["Gemini Helium", t("Gemini Helium in Google plans", "Google 方案中的 Gemini Helium"), helium.cache, helium.input, helium.output] as [string, string, number, number, number]] : []),

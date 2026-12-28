@@ -1072,23 +1072,17 @@ export function cacheScaleFactor(
   return b1 / b0;
 }
 
-function customBlendedUsdPerMtok(
-  p: Point,
-  conventions: SiteData["conventions"],
-  cacheRate: number,
-  outputShare: number,
-): number | null {
+/** The API list price at a custom cache hit rate; a context-tier surcharge in it scales along. */
+function customListBlend(p: Point, cacheRate: number, base: ReturnType<typeof customMixParts>): number | null {
   const lp = p.list_price;
-  if (!lp) return null;
+  if (!lp || p.list_blended_usd_per_mtok === null) return null;
   const fresh =
     p.workload === "anthropic" && p.vendor === "Anthropic"
       ? lp.input * ANTHROPIC_CACHE_WRITE_FACTOR
       : lp.input;
-  const next = customMixParts(cacheRate, outputShare);
-  const rate = lp.currency === "CNY" ? conventions.usdPerCny : 1;
-  const blended =
-    (next.cache * lp.cached + next.input * fresh + next.output * lp.output) / rate;
-  return blended > 0 ? blended : null;
+  const at = (mix: typeof base) => mix.cache * lp.cached + mix.input * fresh + mix.output * lp.output;
+  const ratio = at(customMixParts(cacheRate, base.output)) / at(base);
+  return ratio > 0 && Number.isFinite(ratio) ? p.list_blended_usd_per_mtok * ratio : null;
 }
 
 /**
@@ -1111,14 +1105,8 @@ export function applyCacheRate(
     if (factor === null) return p;
     adjustedCount++;
     const base = baseTokenMix(p, data.conventions);
-    const customBlend =
-      p.list_blended_usd_per_mtok === null || !base
-        ? null
-        : customBlendedUsdPerMtok(p, data.conventions, cacheRate, base.output);
-    const nextListBlended =
-      p.list_blended_usd_per_mtok === null || customBlend === null
-        ? p.list_blended_usd_per_mtok
-        : Number(customBlend.toPrecision(6));
+    const customBlend = base && customListBlend(p, cacheRate, base);
+    const nextListBlended = customBlend === null ? p.list_blended_usd_per_mtok : Number(customBlend.toPrecision(6));
     if (Math.abs(factor - 1) < 1e-12) {
       return nextListBlended === p.list_blended_usd_per_mtok
         ? p
