@@ -70,7 +70,7 @@
 <text x="66.000" y="469.000" font-size="12" fill="#697169" text-anchor="middle" font-weight="400" transform="rotate(-90 66 469.0)">Accuracy %</text>
 <text x="720.000" y="775.000" font-size="13" fill="#5D655E" text-anchor="middle" font-weight="400" >Real price · USD per million tokens</text>
 <text x="1338.000" y="775.000" font-size="12" fill="#737B74" text-anchor="end" font-weight="400" >Cheaper →</text>
-<path id="frontier" d="M120.000,271.573 L674.221,271.573 L923.178,282.554 L1282.635,320.656 L1338.000,320.656" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="frontier" d="M120.000,271.573 L725.748,271.573 L923.178,282.554 L1282.635,320.656 L1338.000,320.656" fill="none" stroke="#303630" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.03878976" data-score="64.985" data-x="611.720" data-y="386.627" transform="translate(611.720 386.627)"><title>Muse Spark 1.3 · Muse Code Everyday Usage · $0.03879/MTok · 64.985 · lowOpenHands - muse_spark_1_3_max (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8484FC" opacity=".68"/>
 </g>
@@ -953,16 +953,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.038095238" data-score="85.217" data-x="614.272" data-y="271.573" transform="translate(614.272 271.573)"><title>GPT-6.3 Astra · Plus · $0.0381/MTok · 85.217 · mediumOpenHands - gpt-6.3-astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.03594924" data-score="85.217" data-x="622.460" data-y="271.573" transform="translate(622.460 271.573)"><title>GPT-6.3 Astra · Pro 100 · $0.03595/MTok · 85.217 · lowOpenHands - gpt-6.3-astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="true" data-price="0.024917771" data-score="85.217" data-x="674.221" data-y="271.573" transform="translate(674.221 271.573)"><title>GPT-6.3 Astra · Pro 200 · $0.02492/MTok · 85.217 · lowOpenHands - gpt-6.3-astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#101010" stroke-width="1.35"/>
-<circle r="4" fill="#101010"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.038356795" data-score="85.217" data-x="613.305" data-y="271.573" transform="translate(613.305 271.573)"><title>GPT-6.3 Astra · Pro 500 · $0.03836/MTok · 85.217 · mediumOpenHands - gpt-6.3-astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.015614021" data-score="79.483" data-x="740.230" data-y="304.181" transform="translate(740.230 304.181)"><title>GPT-6.2 Sol · Plus · $0.01561/MTok · 79.483 · mediumOpenHands - gpt-6.2-sol (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
@@ -1016,6 +1006,16 @@
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.031965768" data-score="76.43" data-x="639.045" data-y="321.543" transform="translate(639.045 321.543)"><title>MiniMax M4 · MiniMax M Plan Scale (CN Annual) · $0.03197/MTok · 76.43 · lowOpenHands - MiniMax-M4 (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.017542321" data-score="85.217" data-x="723.785" data-y="271.573" transform="translate(723.785 271.573)"><title>GPT-6.3 Astra · Pro 100 · $0.01754/MTok · 85.217 · lowOpenHands - gpt-6.3-astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="true" data-price="0.01730014" data-score="85.217" data-x="725.748" data-y="271.573" transform="translate(725.748 271.573)"><title>GPT-6.3 Astra · Pro 200 · $0.0173/MTok · 85.217 · highOpenHands - gpt-6.3-astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#101010" stroke-width="1.35"/>
+<circle r="4" fill="#101010"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.01890009" data-score="85.217" data-x="713.257" data-y="271.573" transform="translate(713.257 271.573)"><title>GPT-6.3 Astra · Pro 500 · $0.0189/MTok · 85.217 · mediumOpenHands - gpt-6.3-astra (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.00033533247" data-score="76.586" data-x="1282.635" data-y="320.656" transform="translate(1282.635 320.656)"><title>Claude Haiku 5.5 · Pro · $0.00034/MTok · 76.586 · lowOpenHands - claude-haiku-5-5 (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#D97757" stroke-width="1.35"/>
@@ -1566,10 +1566,10 @@
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#34A853" stroke-width="1.5" opacity=".68"/>
 </g>
 <g class="front-label" data-model="gpt-6.3-astra">
-<path d="M674.747,286.564Q674.747,442.573 680.221,442.573" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="674.221" y="455.573" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">OpenHands · GPT-6.3 Astra · max</text>
-<text x="674.221" y="475.573" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Pro 200</text>
-<text x="674.221" y="495.573" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.02492</text>
+<path d="M726.274,286.564Q726.274,442.573 731.748,442.573" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="725.748" y="455.573" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">OpenHands · GPT-6.3 Astra · max</text>
+<text x="725.748" y="475.573" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >Pro 200</text>
+<text x="725.748" y="495.573" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.0173</text>
 </g>
 <g class="front-label" data-model="claude-sonnet-5.6">
 <path d="M922.652,297.545Q922.652,453.554 917.178,453.554" stroke="#C4CDC3" stroke-width=".8" fill="none"/>

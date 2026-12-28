@@ -9,7 +9,7 @@
 <text x="56.000" y="146.000" font-size="44" fill="#35483E" text-anchor="start" font-weight="400" class="serif" font-style="italic">Pareto frontier</text>
 <text x="384.000" y="143.000" font-size="16" fill="#858B81" text-anchor="start" font-weight="300" >Pareto frontier · Full</text>
 <text x="1388.000" y="76.000" font-size="31" fill="#343A33" text-anchor="end" font-weight="400" class="serif">AA-Omniscience v1.1</text>
-<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Leaderboard snapshot  2026-12-26</text>
+<text x="1388.000" y="107.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Leaderboard snapshot  2026-12-28</text>
 <text x="1388.000" y="136.000" font-size="12" fill="#737771" text-anchor="end" font-weight="400" >Net Score v1.1</text>
 <rect x="40" y="184" width="1360" height="612" rx="20" fill="#FFFFFF"/>
 <path d="M1128.332 233V705" stroke="#E8EBE7" stroke-dasharray="2 7" opacity=".8"/>
@@ -695,6 +695,12 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.098522167" data-score="47.9667" data-x="480.084" data-y="338.929" transform="translate(480.084 338.929)"><title>Gemini Helium · Command Code GOAT · $0.09852/MTok · 47.9667 · mediumGemini Helium (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#D3A8F8" opacity=".68" stroke="#8F72A9" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.095328885" data-score="5.1333" data-x="484.737" data-y="513.216" transform="translate(484.737 513.216)"><title>Mistral Large 4 · Command Code GOAT · $0.09533/MTok · 5.1333 · mediumMistral Large 4 (high) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#D3A8F8" opacity=".68" stroke="#8F72A9" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.011950287" data-score="-8.5667" data-x="777.995" data-y="568.961" transform="translate(777.995 568.961)"><title>Inkling 2 Mini · Command Code GOAT · $0.01195/MTok · -8.5667 · mediumInkling 2 Mini · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#D3A8F8" opacity=".68" stroke="#8F72A9" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0027199782" data-score="9.3667" data-x="987.022" data-y="495.991" transform="translate(987.022 495.991)"><title>Muse Ember 1.1 · Command Code GOAT · $0.00272/MTok · 9.3667 · mediumMuse Ember 1.1 (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#D3A8F8" opacity=".68" stroke="#8F72A9" stroke-width=".9"/>
 </g>
@@ -728,6 +734,9 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.013866741" data-score="16.1" data-x="756.990" data-y="468.593" transform="translate(756.990 468.593)"><title>Inkling 2 Small · Ollama Pro / Inkling 2 Small · Ollama Max · $0.01387/MTok · 16.1 · mediumInkling 2 Small · Exact served-model reference; quota-measurement effort is unverified. / Inkling 2 Small · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0319642" data-score="5.1333" data-x="639.052" data-y="513.216" transform="translate(639.052 513.216)"><title>Mistral Large 4 · Ollama Pro · $0.03196/MTok · 5.1333 · mediumMistral Large 4 (high) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0062390816" data-score="-4.4667" data-x="869.778" data-y="552.278" transform="translate(869.778 552.278)"><title>MiMo V2.6 Pro · Ollama Pro · $0.00624/MTok · -4.4667 · mediumMiMo-V2.6-Pro · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
@@ -759,6 +768,9 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.025336982" data-score="19.0667" data-x="671.865" data-y="456.522" transform="translate(671.865 456.522)"><title>Ergo 1.0 · Ollama Max · $0.02534/MTok · 19.0667 · mediumAmazon Ergo · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.031966244" data-score="5.1333" data-x="639.043" data-y="513.216" transform="translate(639.043 513.216)"><title>Mistral Large 4 · Ollama Max · $0.03197/MTok · 5.1333 · mediumMistral Large 4 (high) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#FCA0B2" opacity=".68" stroke="#AB6D79" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0062390038" data-score="-4.4667" data-x="869.780" data-y="552.278" transform="translate(869.780 552.278)"><title>MiMo V2.6 Pro · Ollama Max · $0.00624/MTok · -4.4667 · mediumMiMo-V2.6-Pro · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -1089,15 +1101,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.038095238" data-score="44.9" data-x="614.272" data-y="351.407" transform="translate(614.272 351.407)"><title>GPT-6.3 Astra · Plus · $0.0381/MTok · 44.9 · mediumGPT-6.3 Astra (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.03594924" data-score="44.9" data-x="622.460" data-y="351.407" transform="translate(622.460 351.407)"><title>GPT-6.3 Astra · Pro 100 · $0.03595/MTok · 44.9 · lowGPT-6.3 Astra (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.024917771" data-score="44.9" data-x="674.221" data-y="351.407" transform="translate(674.221 351.407)"><title>GPT-6.3 Astra · Pro 200 · $0.02492/MTok · 44.9 · lowGPT-6.3 Astra (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.038356795" data-score="44.9" data-x="613.305" data-y="351.407" transform="translate(613.305 351.407)"><title>GPT-6.3 Astra · Pro 500 · $0.03836/MTok · 44.9 · mediumGPT-6.3 Astra (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.015614021" data-score="40.3667" data-x="740.230" data-y="369.853" transform="translate(740.230 369.853)"><title>GPT-6.2 Sol · Plus · $0.01561/MTok · 40.3667 · mediumGPT-6.2 Sol (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
@@ -1151,6 +1154,15 @@
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.031965768" data-score="16.4" data-x="639.045" data-y="467.372" transform="translate(639.045 467.372)"><title>MiniMax M4 · MiniMax M Plan Scale (CN Annual) · $0.03197/MTok · 16.4 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#E8286E" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.017542321" data-score="44.9" data-x="723.785" data-y="351.407" transform="translate(723.785 351.407)"><title>GPT-6.3 Astra · Pro 100 · $0.01754/MTok · 44.9 · lowGPT-6.3 Astra (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.01730014" data-score="44.9" data-x="725.748" data-y="351.407" transform="translate(725.748 351.407)"><title>GPT-6.3 Astra · Pro 200 · $0.0173/MTok · 44.9 · highGPT-6.3 Astra (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
+</g>
+<g class="point" data-billing="subscription" data-frontier="false" data-price="0.01890009" data-score="44.9" data-x="713.257" data-y="351.407" transform="translate(713.257 351.407)"><title>GPT-6.3 Astra · Pro 500 · $0.0189/MTok · 44.9 · mediumGPT-6.3 Astra (xhigh) · Exact served-model reference; quota-measurement effort is unverified.</title>
+<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.00033533247" data-score="12.3" data-x="1282.635" data-y="484.055" transform="translate(1282.635 484.055)"><title>Claude Haiku 5.5 · Pro · $0.00034/MTok · 12.3 · lowClaude Haiku 5.5 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#D97757" stroke-width="1.35"/>
@@ -1771,16 +1783,16 @@
 <text x="1017.247" y="395.354" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00246</text>
 </g>
 <g class="front-label" data-model="muse-spark-1.3">
-<path d="M1075.178,447.369Q1075.178,537.264 1171.357,537.264" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1177.357" y="550.264" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Muse Spark 1.3 · xhigh</text>
-<text x="1177.357" y="570.264" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Muse Code Maximum Usage (Contributor)</text>
-<text x="1177.357" y="590.264" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00157</text>
+<path d="M1077.104,429.446Q1077.104,417.943 1096.403,417.943" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1102.403" y="398.943" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Muse Spark 1.3 · xhigh</text>
+<text x="1102.403" y="418.943" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Muse Code Maximum Usage (Contributor)</text>
+<text x="1102.403" y="438.943" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00157</text>
 </g>
 <g class="front-label" data-model="claude-haiku-5.5">
-<path d="M1282.635,469.055Q1282.635,451.755 1282.635,451.755" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1282.635" y="400.055" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Haiku 5.5 · max</text>
-<text x="1282.635" y="420.055" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Pro</text>
-<text x="1282.635" y="440.055" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00034</text>
+<path d="M1282.635,499.055Q1282.635,516.795 1282.635,516.795" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1282.635" y="538.055" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Haiku 5.5 · max</text>
+<text x="1282.635" y="558.055" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Pro</text>
+<text x="1282.635" y="578.055" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00034</text>
 </g>
 <rect x="57" y="826" width="8" height="8" fill="#101010"/>
 <text x="74.000" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenAI</text>
@@ -1829,7 +1841,7 @@
 <path d="M802.6 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="816.600" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >536 subscription positions / 26 API positions / 5 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >540 subscription positions / 26 API positions / 5 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max / Ultra: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/evaluations/omniscience</text>

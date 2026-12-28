@@ -17,7 +17,7 @@ AI 编程订阅只标月费，不标每 token 多少钱。本项目把每个套�
 - 黑线是帕累托前沿：线上的每个点，都找不到另一个点比它更便宜、分数又更高。
 - 订阅单价按用满额度计算。只用掉一半，实际单价就翻倍。
 
-快照日期 <!-- stat:snapshot -->2026-12-28<!-- /stat --> · 共 <!-- stat:points_total -->699<!-- /stat --> 个「套餐 × 模型」点 · [全部图表（中英文、SVG / PNG）](charts/README.md)
+快照日期 <!-- stat:snapshot -->2026-12-29<!-- /stat --> · 共 <!-- stat:points_total -->699<!-- /stat --> 个「套餐 × 模型」点 · [全部图表（中英文、SVG / PNG）](charts/README.md)
 
 ## 命令行查询
 
@@ -55,7 +55,7 @@ node cli/dist/main.js allowance --company Anthropic --fee-band 0-30
 
 [SVG](charts/zh/pareto/帕累托_AA智力榜.svg) · [PNG](charts/zh/pareto/帕累托_AA智力榜.png) · [English SVG](charts/en/pareto/pareto-aa-intelligence.svg) · [English PNG](charts/en/pareto/pareto-aa-intelligence.png) · 图见页首
 
-Artificial Analysis Intelligence Index v5.1（快照 <!-- stat:snapshot_aa_intelligence_index -->2026-12-26<!-- /stat -->）。新旧版本（如 v5.1 与旧 v5.0.2、v4.3）的分数不能直接比：换版后分数变低，不代表模型变差了。标 [AA estimate] 的是 AA 自己的估计值。
+Artificial Analysis Intelligence Index v5.1（快照 <!-- stat:snapshot_aa_intelligence_index -->2026-12-28<!-- /stat -->）。新旧版本（如 v5.1 与旧 v5.0.2、v4.3）的分数不能直接比：换版后分数变低，不代表模型变差了。标 [AA estimate] 的是 AA 自己的估计值。
 
 ### AA 全知榜（世界知识）
 
@@ -63,7 +63,7 @@ Artificial Analysis Intelligence Index v5.1（快照 <!-- stat:snapshot_aa_intel
 
 ![AA 全知榜](charts/zh/pareto/帕累托_AA全知榜.svg)
 
-Artificial Analysis 知识与幻觉基准 AA-Omniscience v1.1（快照 <!-- stat:snapshot_aa_omniscience -->2026-12-26<!-- /stat -->）。采用主榜核心指标 Net Score（-100～100；0 表示答对与答错持平，负值表示幻觉多于答对），准确率与非幻觉率保留在配置存档中。
+Artificial Analysis 知识与幻觉基准 AA-Omniscience v1.1（快照 <!-- stat:snapshot_aa_omniscience -->2026-12-28<!-- /stat -->）。采用主榜核心指标 Net Score（-100～100；0 表示答对与答错持平，负值表示幻觉多于答对），准确率与非幻觉率保留在配置存档中。
 
 ### AA 编程 Agent 榜
 
@@ -71,7 +71,7 @@ Artificial Analysis 知识与幻觉基准 AA-Omniscience v1.1（快照 <!-- stat
 
 ![AA 编程 Agent 榜](charts/zh/pareto/帕累托_AA编程Agent榜.svg)
 
-Coding Agent Index v2.1（快照 <!-- stat:snapshot_aa_coding_agent_index -->2026-12-26<!-- /stat -->）。每个分数对应一组测过的 harness × 模型 × effort。effort 调高不改变每 token 单价，但可能让每个任务多用 token。
+Coding Agent Index v2.1（快照 <!-- stat:snapshot_aa_coding_agent_index -->2026-12-28<!-- /stat -->）。每个分数对应一组测过的 harness × 模型 × effort。effort 调高不改变每 token 单价，但可能让每个任务多用 token。
 
 ### Code Arena
 
@@ -95,7 +95,7 @@ Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!
 
 ![Terminal-Bench 4.1](charts/zh/pareto/帕累托_TB4终端榜.svg)
 
-同样 66 道 Terminal-Bench 4.1 题，合并三个来源：官方榜 [tbench.ai](https://www.tbench.ai/leaderboard)、[Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) 与 [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1)（快照 <!-- stat:snapshot_terminal_bench_4 -->2026-12-26<!-- /stat -->）。同一模型、同一推理强度有多个来源时，分数与每题成本取平均，每个来源只计一次，合并后共 <!-- stat:configs_terminal_bench_4 -->221<!-- /stat --> 条。各来源使用的 Agent 框架不同，原始记录保留在 `data/research/`。
+同样 66 道 Terminal-Bench 4.1 题，合并三个来源：官方榜 [tbench.ai](https://www.tbench.ai/leaderboard)、[Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-4-1) 与 [Vals AI](https://www.vals.ai/benchmarks/terminal-bench-4-1)（快照 <!-- stat:snapshot_terminal_bench_4 -->2026-12-28<!-- /stat -->）。同一模型、同一推理强度有多个来源时，分数与每题成本取平均，每个来源只计一次，合并后共 <!-- stat:configs_terminal_bench_4 -->227<!-- /stat --> 条。各来源使用的 Agent 框架不同，原始记录保留在 `data/research/`。
 
 ### Vibe Code Bench
 
@@ -103,7 +103,7 @@ Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!
 
 ![Vibe Code Bench](charts/zh/pareto/帕累托_VibeCode榜.svg)
 
-[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench) 的从零搭建网页应用评测（v1.1.1，快照 <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->），收录的 <!-- stat:configs_vibe_code_bench -->53<!-- /stat --> 个配置全部使用 OpenHands 框架。网站另以空心点显示 10 个模型其他推理强度的估算分数；本图只含已公布的分数。
+[Vals AI](https://www.vals.ai/benchmarks/vibe-code-bench) 的从零搭建网页应用评测（v1.1.1，快照 <!-- stat:snapshot_vibe_code_bench -->2026-12-22<!-- /stat -->），收录的 <!-- stat:configs_vibe_code_bench -->56<!-- /stat --> 个配置全部使用 OpenHands 框架。网站另以空心点显示 10 个模型其他推理强度的估算分数；本图只含已公布的分数。
 
 ## 全部套餐的单价与月额度
 
@@ -144,11 +144,11 @@ Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!
 
 | 榜单 | 有分点 |
 |---|---:|
-| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->419<!-- /stat --> |
-| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->632<!-- /stat --> |
-| AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->395<!-- /stat --> |
-| Code Arena | <!-- stat:scored_arena_code -->628<!-- /stat --> |
-| Agent Arena | <!-- stat:scored_arena_agent_mode -->625<!-- /stat --> |
+| AA 智力榜 | <!-- stat:scored_aa_intelligence_index -->423<!-- /stat --> |
+| AA 全知榜（世界知识） | <!-- stat:scored_aa_omniscience -->636<!-- /stat --> |
+| AA 编程 Agent 榜 | <!-- stat:scored_aa_coding_agent_index -->398<!-- /stat --> |
+| Code Arena | <!-- stat:scored_arena_code -->632<!-- /stat --> |
+| Agent Arena | <!-- stat:scored_arena_agent_mode -->629<!-- /stat --> |
 | Terminal-Bench 4.1 | <!-- stat:scored_terminal_bench_4 -->661<!-- /stat --> |
 | Vibe Code Bench | <!-- stat:scored_vibe_code_bench -->559<!-- /stat --> |
 
@@ -156,7 +156,7 @@ Agent Arena Overall（快照 <!-- stat:snapshot_arena_agent_mode -->2026-12-23<!
 
 **下载：** [采用值 CSV](data/adopted.csv) · [计算结果 CSV](derived/points.csv) / [JSON](derived/points.json) · [数据说明](data/README.md) · [分日期原始证据](data/research/)
 
-**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->735<!-- /stat --> 条已公布的记录，含原始标签、harness、effort、分数区间和任务成本；另附 Vibe Code Bench 的估算强度（`estimated_from` 非空）。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->7623<!-- /stat --> 条对应到已公布记录的明确映射。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
+**全部评测配置**（不只每个模型的最高分）：[评测配置存档](derived/benchmark-configurations.json)（[CSV](derived/benchmark-configurations.csv)）完整保留 <!-- stat:configs_total -->771<!-- /stat --> 条已公布的记录，含原始标签、harness、effort、分数区间和任务成本；另附 Vibe Code Bench 的估算强度（`estimated_from` 非空）。[套餐与配置的映射](derived/benchmark-points.json)（[CSV](derived/benchmark-points.csv)）有 <!-- stat:refs_total -->7651<!-- /stat --> 条对应到已公布记录的明确映射。不知道的 harness、effort 和区间一律留空，不猜。[全配置交互图](charts/zh/pareto/帕累托交互图.html)可以切换配置和思考强度；需下载后本地打开，Plotly 要联网。
 
 ## 已知局限
 
