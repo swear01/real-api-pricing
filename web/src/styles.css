@@ -1868,7 +1868,7 @@ select:disabled {
 /* Allowance comparison: one dense row per plan and model. */
 .cmp-row {
   display: grid;
-  grid-template-columns: 8px minmax(150px, 1fr) minmax(170px, 1fr) minmax(120px, 1.4fr) 84px 84px 112px 72px 36px;
+  grid-template-columns: 8px minmax(130px, 1fr) minmax(150px, 1fr) minmax(100px, 1.4fr) 84px 84px 112px 72px 36px;
   align-items: center;
   gap: 12px;
   min-height: 40px;
@@ -2993,6 +2993,10 @@ tbody tr.sentinel-row {
   }
 }
 @media (max-width: 1060px) {
+  /* The names need the width more than the logo does. */
+  .cmp-row .gs-trigger .provider-logo {
+    display: none;
+  }
   .workspace-top {
     padding: 0;
   }
@@ -3168,8 +3172,11 @@ tbody tr.sentinel-row {
     padding: 6px 0;
   }
   .cmp-row label {
-    flex: 1 1 calc(50% - 28px);
+    flex: 1 1 calc(43% - 24px);
     width: auto;
+  }
+  .cmp-row label + label {
+    flex-basis: calc(57% - 24px);
   }
   .cmp-row > .vendor-dot,
   .cmp-columns > :is(:nth-child(-n + 4), :last-child),
@@ -3192,14 +3199,11 @@ tbody tr.sentinel-row {
     flex: 0 0 64px;
     white-space: nowrap;
   }
-  /* Both names need the width more than the logo does. */
   .cmp-row .gs-trigger {
     gap: 4px;
     padding-inline: 9px 7px;
   }
-  .cmp-row .provider-logo {
-    display: none;
-  }
+
   .cmp-row > :nth-child(7) {
     flex: 0 0 88px;
   }
@@ -3523,6 +3527,9 @@ html:has(.table-wrap, .ranking-list) {
   }
 }
 @media (max-width: 400px) {
+  .cmp-row .gs-chevron {
+    display: none;
+  }
   .fee-bands .segmented > button {
     padding-inline: 5px;
     font-size: 12.5px;

@@ -131,7 +131,7 @@ function Popup({
 /**
  * Dismiss an open popup on outside pointerdown, Tab or Esc. Esc is prevented
  * and stopped so a parent <dialog> never sees it — a dialog's cancel is this
- * keydown's default action. `refocus` is true only for Esc.
+ * keydown's default action. `refocus` is true for both keys.
  */
 function useDismiss(
   open: boolean,
@@ -151,7 +151,8 @@ function useDismiss(
         e.stopPropagation();
         cb.current.onDismiss(true);
       } else if (e.key === "Tab") {
-        cb.current.onDismiss(false);
+        // Back to the trigger first, so Tab goes on from there.
+        cb.current.onDismiss(true);
       }
     };
     document.addEventListener("pointerdown", down, true);

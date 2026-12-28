@@ -566,11 +566,12 @@ function Explorer({
       (p) =>
         showSuperseded ||
         !p.superseded_by ||
+        selectedModels.includes(p.model) ||
         state.compare.includes(p.id) ||
         // A shared plan slot stays usable when the plan only has old models.
         (!current.has(planKey(p)) && state.compare.includes(PLAN_SLOT + planKey(p))),
     );
-  }, [activeData, showSuperseded, state.compare]);
+  }, [activeData, showSuperseded, selectedModels, state.compare]);
   const comparing = state.view === "allowance" && state.layout === "compare";
   const compare = useMemo(
     () =>
