@@ -1,15 +1,15 @@
 import { memo, useCallback, useMemo, useState } from "react";
 import { CaretDown, CaretUp, ChartScatter, FunnelSimple, Scales, X } from "@phosphor-icons/react";
-import type { Lang, Point, Row, View } from "./types";
+import type { Lang, Mapping, Point, PriceUnit, Row, View } from "./types";
 import { BrandMarks } from "./ProviderLogo";
 import { useTheme } from "./theme";
 import { dotColors, mix } from "./palette";
 import { compareAxis } from "./AllowanceCompare";
 import {
   allowance,
-  bestMapping,
   color,
   displayPlan,
+  effortLabel,
   isEstimate,
   isUnmetered,
   number,
@@ -17,7 +17,8 @@ import {
   scoreText,
   price,
   priceName,
-  rowFor,
+  parsePick,
+  pickedRow,
   unitSuffix,
   unmeteredNote,
 } from "./domain";
@@ -34,8 +35,9 @@ function itemLetter(index: number) {
 
 export default memo(function SelectionCompareBar({
   points,
-  rows,
-  pointRows,
+  mappings,
+  allMappings,
+  unit: boardUnit,
   picked,
   view,
   lang,
@@ -47,9 +49,10 @@ export default memo(function SelectionCompareBar({
   onViewInChart,
 }: {
   points: Point[];
-  rows: Row[];
-  /** Every point priced for the current board, for picks the filters hide. */
-  pointRows: Map<string, Row>;
+  mappings: Map<string, Mapping[]>;
+  /** Scores of the current board without the test-setup filters, for picks that those hide. */
+  allMappings: Map<string, Mapping[]>;
+  unit: PriceUnit;
   picked: string[];
   view: View;
   lang: Lang;
@@ -80,35 +83,33 @@ export default memo(function SelectionCompareBar({
   }, []);
 
   const byId = useMemo(() => new Map(points.map((p) => [p.id, p])), [points]);
-  const rowById = useMemo(() => {
-    const map = new Map<string, Row>();
-    for (const r of rows) {
-      const prev = map.get(r.point.id);
-      if (!prev?.mapping || (r.mapping && bestMapping([prev.mapping, r.mapping]) === r.mapping)) {
-        map.set(r.point.id, r);
-      }
-    }
-    return map;
-  }, [rows]);
-
   const items = useMemo(() => {
-    const raw = picked.flatMap((id) => {
+    const raw = picked.flatMap((pick) => {
+      const { id, effort } = parsePick(pick);
       const p = byId.get(id);
-      return p ? [p] : [];
+      return p ? [{ pick, effort, p }] : [];
     });
-    const fills = raw.map((p) => dotColors(color(p), dark).fill);
+    const fills = raw.map(({ p }) => dotColors(color(p), dark).fill);
     fills.forEach((f, i) => {
       if (f && fills.slice(0, i).includes(f)) {
         fills[i] = mix(f, dark ? "#ffffff" : "#000000", 0.28 * ((i % 3) + 1));
       }
     });
-    return raw.map((p, i) => ({
-      p,
-      row: rowById.get(p.id) ?? pointRows.get(p.id) ?? rowFor(p, null, "mtok"),
-      fill: fills[i],
-      letter: itemLetter(i),
-    }));
-  }, [picked, byId, rowById, pointRows, dark]);
+    return raw.map(({ pick, effort, p }, i) => {
+      const listed = pickedRow(p, effort, mappings.get(p.id) ?? [], boardUnit);
+      const row = listed.mapping ? listed : pickedRow(p, effort, allMappings.get(p.id) ?? [], boardUnit);
+      // A cost per task and a picked row belong to one effort, so name it.
+      const shown = effort ?? (boardUnit === "task" ? (row.mapping?.reasoning_effort ?? null) : null);
+      return {
+        pick,
+        p,
+        row,
+        title: [p.model_display, effortLabel(shown === "unknown" ? null : shown, lang)].filter(Boolean).join(" · "),
+        fill: fills[i],
+        letter: itemLetter(i),
+      };
+    });
+  }, [picked, byId, mappings, allMappings, boardUnit, dark, lang]);
   // One unit for the whole comparison: per task only when every item has that cost.
   const unit = items.every((x) => x.row.unit === "task" && x.row.price !== null) ? "task" : "mtok";
   const priceOf = (x: { p: Point; row: Row }) => (unit === "task" ? x.row.price! : x.p.real_usd_per_mtok);
@@ -190,12 +191,12 @@ export default memo(function SelectionCompareBar({
                 style={{ left: `${axis.pct(min)}%`, width: `${axis.pct(max) - axis.pct(min)}%` }}
               />
             )}
-            {allowanceItems.map(({ p, row, fill, letter }, i) => {
+            {allowanceItems.map(({ pick, title, p, row, fill, letter }, i) => {
               const value = p.monthly_yi!;
               return (
                 <button
                   type="button"
-                  key={p.id}
+                  key={pick}
                   className="compare-bar"
                   style={{
                     top: i * LANE_STEP,
@@ -204,18 +205,18 @@ export default memo(function SelectionCompareBar({
                     background: fill,
                     borderRadius: axis.start > 0 ? "0 6px 6px 0" : "6px",
                   }}
-                  title={`${letter} · ${p.model_display} · ${displayPlan(p.plan, lang)} · ${yi(value)}`}
+                  title={`${letter} · ${title} · ${displayPlan(p.plan, lang)} · ${yi(value)}`}
                   onClick={() => onSelect([row])}
                 />
               );
             })}
-            {allowanceItems.map(({ p, letter }, i) => {
+            {allowanceItems.map(({ pick, p, letter }, i) => {
               const value = p.monthly_yi!;
               const pct = axis.pct(value);
               const inside = pct > 78 || (plotW > 0 && ((100 - pct) / 100) * plotW < 108);
               return (
                 <span
-                  key={p.id}
+                  key={pick}
                   className={`compare-tag${inside ? " compare-tag-in" : ""}`}
                   style={{ left: `${pct}%`, top: i * LANE_STEP + LANE_H / 2 }}
                 >
@@ -239,10 +240,10 @@ export default memo(function SelectionCompareBar({
           </div>
         </div>
         <div className="inline-cmp-legend">
-          {allowanceItems.map(({ p, row, fill, letter }, i) => (
+          {allowanceItems.map(({ pick, title, p, row, fill, letter }, i) => (
             <button
               type="button"
-              key={p.id}
+              key={pick}
               className="inline-cmp-item"
               onClick={() => onSelect([row])}
             >
@@ -252,7 +253,7 @@ export default memo(function SelectionCompareBar({
               </span>
               <BrandMarks point={p} size={18} />
               <span className="inline-cmp-name">
-                <strong>{p.model_display}</strong>
+                <strong>{title}</strong>
                 <small>
                   {displayPlan(p.plan, lang)} · {price(p.price_usd)}
                   {zh ? "/月" : "/mo"} · {price(priceOf({ p, row }))}{suffix}
@@ -296,7 +297,7 @@ export default memo(function SelectionCompareBar({
           </span>
         </div>
         <div className="inline-cmp-bars">
-          {sorted.map(({ p, row, fill }) => {
+          {sorted.map(({ pick, title, p, row, fill }) => {
             const val = priceOf({ p, row });
             const widthPct = val > 0 && maxPrice > 0 ? Math.max(3, (val / maxPrice) * 100) : 0;
             const isCheapest = val === priceOf(sorted[0]);
@@ -312,14 +313,14 @@ export default memo(function SelectionCompareBar({
             return (
               <button
                 type="button"
-                key={p.id}
+                key={pick}
                 className={`inline-cmp-price-row${isCheapest ? " is-best" : ""}`}
                 onClick={() => onSelect([row])}
               >
                 <span className="inline-cmp-price-id">
                   <BrandMarks point={p} size={20} />
                   <span>
-                    <strong>{p.model_display}</strong>
+                    <strong>{title}</strong>
                     <small>
                       {displayPlan(p.plan, lang)}
                       {p.billing === "metered"
@@ -371,11 +372,11 @@ export default memo(function SelectionCompareBar({
             </tr>
           </thead>
           <tbody>
-            {items.map(({ p, row, fill }) => (
-              <tr key={p.id}>
+            {items.map(({ pick, title, p, row, fill }) => (
+              <tr key={pick}>
                 <th scope="row">
                   <button type="button" className="cmp-open" onClick={() => onSelect([row])}>
-                    <strong>{p.model_display}</strong>
+                    <strong>{title}</strong>
                     <small>
                       <i className="vendor-dot" style={{ background: fill }} />
                       {displayPlan(p.plan, lang)}
@@ -392,8 +393,8 @@ export default memo(function SelectionCompareBar({
                   <button
                     type="button"
                     className="cmp-remove"
-                    aria-label={zh ? `移出 ${p.model_display}` : `Remove ${p.model_display}`}
-                    onClick={() => onRemove(p.id)}
+                    aria-label={zh ? `移出 ${title}` : `Remove ${title}`}
+                    onClick={() => onRemove(pick)}
                   >
                     <X size={12} weight="bold" />
                   </button>
@@ -419,16 +420,16 @@ export default memo(function SelectionCompareBar({
           </span>
           {!(canCompare && expanded && activeMode === "matrix") && (
           <div className="pick-bar-pills">
-            {items.map(({ p, fill }) => (
-              <span key={p.id} className="pick-pill">
+            {items.map(({ pick, title, p, fill }) => (
+              <span key={pick} className="pick-pill">
                 <i className="vendor-dot" style={{ background: fill }} />
                 <span>
-                  {p.model_display} · {displayPlan(p.plan, lang)}
+                  {title} · {displayPlan(p.plan, lang)}
                 </span>
                 <button
                   type="button"
-                  aria-label={zh ? `移出 ${p.model_display}` : `Remove ${p.model_display}`}
-                  onClick={() => onRemove(p.id)}
+                  aria-label={zh ? `移出 ${title}` : `Remove ${title}`}
+                  onClick={() => onRemove(pick)}
                 >
                   <X size={11} weight="bold" />
                 </button>

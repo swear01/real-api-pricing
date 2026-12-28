@@ -51,6 +51,11 @@ import {
   barAxis,
   isScored,
   rankMetric,
+  parsePick,
+  pickId,
+  pickedRow,
+  picksOf,
+  pointMappingsIndex,
   rankValue,
   tokensPerDollar,
   priceUnit,
@@ -1314,8 +1319,14 @@ test("Ranking bars sit on a fixed decade-aligned log axis, independent of filter
 test("The price list can be priced per task", () => {
   const s = { ...allState(), view: "price" as const, per: "task" as const, sort: "price", direction: "asc" as const };
   const rows = tableRows(rowsFor(data, s), s);
-  // One row per plan and model, at its best published score, and only where the board has a cost.
-  assert.equal(new Set(rows.map((r) => r.point.id)).size, rows.length);
+  // Every tested effort of a model has its own row, and only where the board has a cost.
+  const all = { ...s, configuration: "all" as const, showSuperseded: false };
+  const keys = (view: "price" | "table") =>
+    rowsFor(data, { ...all, view }).filter((r) => r.price !== null).map((r) => r.key).sort();
+  assert.deepEqual(keys("price"), keys("table"));
+  const efforts = rowsFor(data, all).filter((r) => r.point.id === "chatgpt_plus::gpt-6-luna").map((r) => r.mapping!.reasoning_effort);
+  assert.ok(efforts.includes("low") && efforts.includes("medium"));
+  assert.equal(new Set(efforts).size, efforts.length);
   assert.ok(rows.every((r) => r.unit === "task" && r.price !== null && r.score !== null));
   rows.forEach((r, i) => i && assert.ok(r.price! >= rows[i - 1].price!));
   assert.ok(isScored(data, s));
@@ -1325,6 +1336,33 @@ test("The price list can be priced per task", () => {
   assert.equal(rowsFor(data, plain).length, visiblePoints(data, plain).length);
   assert.ok(!isScored(data, plain));
   assert.equal(priceUnit(data, { ...s, view: "allowance" }), "mtok");
+});
+test("A pick keeps the effort of the row it was ticked on", () => {
+  const s = { ...defaultState(), view: "price" as const, per: "task" as const };
+  const rows = rowsFor(data, s).filter((r) => r.point.id === "chatgpt_plus::gpt-6-luna");
+  const low = rows.find((r) => r.mapping!.reasoning_effort === "low")!;
+  const max = rows.find((r) => r.mapping!.reasoning_effort === "max")!;
+  const picked = [pickId(low)];
+  assert.deepEqual(rows.filter((r) => picksOf(picked, r).length), [low]);
+  const { id, effort } = parsePick(picked[0]);
+  const mappings = pointMappingsIndex(data, s).get(id)!;
+  assert.equal(pickedRow(low.point, effort, mappings, "task").price, low.price);
+  assert.notEqual(low.price, max.price);
+  // Details opened from the comparison untick and tick that one effort only.
+  const both = [pickId(low), pickId(max)];
+  const docked = pickedRow(low.point, effort, mappings, "task");
+  assert.deepEqual(picksOf(both, docked), picked);
+  assert.equal(pickId(docked), picked[0]);
+  assert.equal(pickId(pickedRow(low.point, "persistent", mappings, "task")), `${id}|persistent`);
+  // The board has no such effort: nothing to show, rather than another effort's numbers.
+  assert.equal(pickedRow(low.point, "persistent", mappings, "task").mapping, null);
+  // A list with one row for all efforts marks and unticks each of them; a pick from there covers every effort.
+  const plain = rowsFor(data, { ...s, per: "mtok" }).find((r) => r.point.id === id)!;
+  assert.equal(pickId(plain), id);
+  assert.equal(picksOf([pickId(low), pickId(max)], plain).length, 2);
+  assert.ok(rows.every((r) => picksOf([id], r).length === 1));
+  assert.deepEqual(restore(serialize({ ...s, picked }), data).state.picked, picked);
+  assert.equal(restore(`#pick=${id}|bogus`, data).warning, true);
 });
 test("The allowance list can be ranked by what $1 of the fee buys", () => {
   const s = { ...allState(), view: "allowance" as const, rank: "value" as const };

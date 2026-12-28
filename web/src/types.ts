@@ -210,6 +210,8 @@ export interface Row {
   /** Price this row is ranked and plotted by, in `unit`; null when the board has costs but this row has none. */
   price: number | null;
   unit: PriceUnit;
+  /** The pick that this row was built from, in the comparison dock. */
+  pick?: string;
 }
 /** USD per task on boards that publish costs, otherwise USD per million tokens. */
 export type PriceUnit = "task" | "mtok";

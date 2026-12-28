@@ -63,6 +63,9 @@ import {
   manufacturer,
   modelFamilyLabel,
   bestMapping,
+  parsePick,
+  pickId,
+  picksOf,
   isEstimate,
   pareto,
   PLAN_SLOT,
@@ -199,7 +202,7 @@ const TableRowItem = memo(function TableRowItem({
   dark: boolean;
   isFrontier: boolean;
   isPicked: boolean;
-  onTogglePick: (id: string) => void;
+  onTogglePick: (row: Row) => void;
   onOpenDetail: (row: Row) => void;
 }) {
   const zh = lang === "zh";
@@ -236,8 +239,8 @@ const TableRowItem = memo(function TableRowItem({
           className="table-check-btn"
           role="checkbox"
           aria-checked={isPicked}
-          aria-label={`${zh ? "選取比較" : "Select to compare"} ${p.model_display} · ${planName}`}
-          onClick={() => onTogglePick(p.id)}
+          aria-label={`${zh ? "選取比較" : "Select to compare"} ${p.model_display}${config && ` (${config})`} · ${planName}`}
+          onClick={() => onTogglePick(row)}
         >
           <span className={`ui-check${isPicked ? " is-checked" : ""}`} aria-hidden="true">
             {isPicked && <Check size={11} weight="bold" />}
@@ -517,18 +520,22 @@ function Explorer({
       ),
     [activeData, indexedMappings, unit],
   );
+  // A picked effort stays in the comparison when the test-setup filters hide it.
+  const boardMappings = useMemo(
+    () => pointMappingsIndex(activeData, { board, harness: [], effort: [], modes: [], configuration }),
+    [activeData, board, configuration],
+  );
   const shown = useMemo(
     () => tableRows(rows, state),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rows, state.query, state.sort, state.direction, state.lang],
   );
-  const pickedSet = useMemo(() => new Set(state.picked), [state.picked]);
   const tableShown = useMemo(
     () =>
-      onlyPicked && pickedSet.size > 0
-        ? shown.filter((r) => pickedSet.has(r.point.id))
+      onlyPicked && state.picked.length > 0
+        ? shown.filter((r) => picksOf(state.picked, r).length > 0)
         : shown,
-    [shown, onlyPicked, pickedSet],
+    [shown, onlyPicked, state.picked],
   );
   const pts = useMemo(
     () => visiblePoints(activeData, state),
@@ -567,7 +574,9 @@ function Explorer({
     const all = { ...state, channels: [] };
     // The price list leaves out models without a cost per task.
     const points =
-      view === "price" ? rowsFor(data, all, indexedMappings).map((r) => r.point) : visiblePoints(data, all);
+      view === "price"
+        ? new Set(rowsFor(data, all, indexedMappings).map((r) => r.point))
+        : visiblePoints(data, all);
     // A chosen channel stays listed at 0, so it can be switched off where it was switched on.
     for (const c of state.channels) counts.set(c, 0);
     for (const p of points) counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);
@@ -603,13 +612,11 @@ function Explorer({
   const activeFilters = filterKeys.flatMap((k) =>
     state[k].map((v) => ({ k, v })),
   );
-  const togglePick = useCallback((id: string) => {
-    setState((s) => ({
-      ...s,
-      picked: s.picked.includes(id)
-        ? s.picked.filter((x) => x !== id)
-        : [...s.picked, id],
-    }));
+  const togglePick = useCallback((row: Row) => {
+    setState((s) => {
+      const own = picksOf(s.picked, row);
+      return { ...s, picked: own.length ? s.picked.filter((x) => !own.includes(x)) : [...s.picked, pickId(row)] };
+    });
   }, []);
   const removePick = useCallback((id: string) => {
     setState((s) => ({ ...s, picked: s.picked.filter((x) => x !== id) }));
@@ -621,14 +628,15 @@ function Explorer({
   const viewPickedInChart = useCallback(() => {
     setState((s) => {
       if (!s.picked.length) return s;
+      const ids = [...new Set(s.picked.map((pick) => parsePick(pick).id))];
       return {
         ...s,
-        selected: [...s.picked],
+        selected: ids,
         models: [],
         plans: [],
         showSuperseded:
           s.showSuperseded ||
-          data.points.some((p) => p.superseded_by && s.picked.includes(p.id)),
+          data.points.some((p) => p.superseded_by && ids.includes(p.id)),
         view: "pareto",
       };
     });
@@ -1231,7 +1239,7 @@ function Explorer({
                               lang={state.lang}
                               dark={theme === "dark"}
                               isFrontier={frontRows.has(r.key)}
-                              isPicked={pickedSet.has(r.point.id)}
+                              isPicked={picksOf(state.picked, r).length > 0}
                               onTogglePick={togglePick}
                               onOpenDetail={openSingleRow}
                             />
@@ -1268,8 +1276,9 @@ function Explorer({
             {state.picked.length > 0 && (
               <SelectionCompareBar
                 points={activeData.points}
-                rows={rows}
-                pointRows={pointRows}
+                mappings={indexedMappings}
+                allMappings={boardMappings}
+                unit={unit}
                 picked={state.picked}
                 view={state.view}
                 lang={state.lang}
@@ -1456,8 +1465,8 @@ function Explorer({
               {(state.view === "price" || state.view === "allowance") && (
                 <p className="panel-description">
                   {t(
-                    "Ranking images include all filtered rows, not just rows on screen.",
-                    "排名圖包含所有篩選後的資料列，不限目前畫面可見範圍。",
+                    "Ranking images hold the whole list. Expand a model first to include its other plans.",
+                    "排名圖包含整份清單。要包含模型的其他方案，請先展開。",
                   )}
                 </p>
               )}
@@ -1546,7 +1555,7 @@ function Explorer({
             baseData={data}
             cacheRate={state.cacheRate}
             lang={state.lang}
-            pickedSet={pickedSet}
+            picked={state.picked}
             onTogglePick={togglePick}
           />
         </Modal>
@@ -1560,7 +1569,7 @@ function Details({
   baseData,
   cacheRate,
   lang,
-  pickedSet,
+  picked,
   onTogglePick,
 }: {
   rows: Row[];
@@ -1568,8 +1577,8 @@ function Details({
   baseData: SiteData;
   cacheRate: number | null;
   lang: Lang;
-  pickedSet: Set<string>;
-  onTogglePick: (id: string) => void;
+  picked: string[];
+  onTogglePick: (row: Row) => void;
 }) {
   const zh = lang === "zh";
   const t = (en: string, cn: string) => (zh ? cn : en);
@@ -1589,7 +1598,8 @@ function Details({
         const basePoint = baseById.get(p.id) ?? p;
         const scale = cacheScaleFactor(basePoint, data.conventions, cacheRate);
         const adjustable = isCacheAdjustable(basePoint);
-        const inCompare = pickedSet.has(p.id);
+        const row = rows.find((r) => r.point.id === p.id)!;
+        const inCompare = picksOf(picked, row).length > 0;
         const priced = rows.find((r) => r.point.id === p.id && r.unit === "task" && r.price !== null);
         const perTask = priced !== undefined;
         const cost = priced?.price ?? null;
@@ -1601,7 +1611,7 @@ function Details({
             <button
               type="button"
               className={`detail-pick-btn${inCompare ? " is-picked" : ""}`}
-              onClick={() => onTogglePick(p.id)}
+              onClick={() => onTogglePick(row)}
             >
               {inCompare ? <Check size={13} weight="bold" /> : <Scales size={13} />}
               {inCompare

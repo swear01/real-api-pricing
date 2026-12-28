@@ -294,17 +294,38 @@ export function rowsFor(
   const unit = priceUnit(data, s);
   return visiblePoints(data, s).flatMap((p) => {
     const mappings = byPoint.get(p.id) || [];
-    // The full table shares the chart's per-configuration score rows.
-    if (s.view !== "pareto" && s.view !== "table") {
-      const m = mappings.length ? bestMapping(mappings) : null;
-      const row = rowFor(p, m, unit);
-      // A list by cost per task has no place for a model without one.
-      return s.view === "price" && row.price === null ? [] : [row];
-    }
-    return mappings.length
+    if (!isScored(data, s)) return [rowFor(p, mappings.length ? bestMapping(mappings) : null, unit)];
+    // The chart, the full table and the list by cost per task show every tested effort.
+    const rows = mappings.length
       ? mappings.map((m) => rowFor(p, m, unit, `${p.id}|${m.configuration_id}`))
       : [rowFor(p, null, unit)];
+    // The list has no place for a model without a cost.
+    return s.view === "price" ? rows.filter((r) => r.price !== null) : rows;
   });
+}
+const UNSTATED = "unknown";
+/**
+ * What ticking a row adds to the comparison: "point" where a row stands for the
+ * whole plan and model, "point|effort" where every effort has its own row.
+ */
+export const pickId = (r: Row): string =>
+  r.pick ?? (r.key === r.point.id ? r.point.id : `${r.point.id}|${r.mapping?.reasoning_effort ?? UNSTATED}`);
+export function parsePick(pick: string): { id: string; effort: string | null } {
+  const i = pick.indexOf("|");
+  return i < 0 ? { id: pick, effort: null } : { id: pick.slice(0, i), effort: pick.slice(i + 1) };
+}
+/** The picks that a row stands for: its own, its whole plan and model, or any effort of it where the list has one row for all. */
+export const picksOf = (picked: string[], r: Row): string[] =>
+  picked.filter((pick) =>
+    r.pick !== undefined
+      ? pick === r.pick
+      : pick === r.point.id || (r.key === r.point.id ? parsePick(pick).id === r.point.id : pick === pickId(r)),
+  );
+/** The row that a pick compares: the chosen effort, or the best score without one. */
+export function pickedRow(point: Point, effort: string | null, mappings: Mapping[], unit: PriceUnit): Row {
+  const list = effort === null ? mappings : mappings.filter((m) => (m.reasoning_effort ?? UNSTATED) === effort);
+  const pick = effort === null ? point.id : `${point.id}|${effort}`;
+  return { ...rowFor(point, list.length ? bestMapping(list) : null, unit), pick };
 }
 export function tableRows(rows: Row[], s: State): Row[] {
   const q = s.query.toLocaleLowerCase().trim();
@@ -804,8 +825,16 @@ export function restore(
   }
   if (params.has("pick")) {
     const ids = new Set(data.points.map((p) => p.id));
+    const efforts = new Set(data.mappings.map((m) => m.reasoning_effort ?? UNSTATED));
     const wanted = params.getAll("pick");
-    state.picked = [...new Set(wanted.filter((id) => ids.has(id)))];
+    state.picked = [
+      ...new Set(
+        wanted.filter((pick) => {
+          const { id, effort } = parsePick(pick);
+          return ids.has(id) && (effort === null || efforts.has(effort));
+        }),
+      ),
+    ];
     if (state.picked.length !== wanted.length) warning = true;
   }
   const cacheParam = params.get("cache");
