@@ -72,6 +72,7 @@ export const defaultState = (): State => ({
   rank: "total",
   compare: [],
   picked: [],
+  onlyPicked: false,
   cacheRate: null,
   lang: "en",
   view: "pareto",
@@ -329,6 +330,9 @@ export function pickedRow(point: Point, effort: string | null, mappings: Mapping
 }
 export function tableRows(rows: Row[], s: State): Row[] {
   const q = s.query.toLocaleLowerCase().trim();
+  // An exact name wins; otherwise every word has to match, as in the chart's search.
+  const named = q ? rows.filter((r) => rowMatches(r, [q], s.lang)) : rows;
+  const found = named.length ? named : rows.filter((r) => rowMatches(r, searchTokens(q), s.lang));
   const value = (r: Row): number | string | null =>
     s.sort === "model"
       ? r.point.model_display
@@ -343,14 +347,7 @@ export function tableRows(rows: Row[], s: State): Row[] {
               : s.sort === "fee"
                 ? r.point.price_usd
                 : r.price;
-  return rows
-    .filter(
-      (r) =>
-        !q ||
-        `${r.point.label} ${r.point.model} ${r.point.model.replaceAll("-", " ")} ${displayPlan(r.point.plan, s.lang)} ${r.point.channel} ${r.mapping?.variant ?? ""} ${planSearchText(r.point.plan)}`
-          .toLocaleLowerCase()
-          .includes(q),
-    )
+  return [...found]
     .sort((a, b) => {
       const av = value(a),
         bv = value(b);
@@ -463,6 +460,7 @@ export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
   const haystack = [
     r.point.model_display,
     r.point.model,
+    r.point.model.replaceAll("-", " "),
     r.point.label,
     displayPlan(r.point.plan, lang),
     planSearchText(r.point.plan),
@@ -697,6 +695,7 @@ export function serialize(s: State): string {
   if (s.rank !== d.rank) p.set("rank", s.rank);
   for (const id of s.compare) p.append("cmp", id);
   for (const id of s.picked) p.append("pick", id);
+  if (s.onlyPicked && s.picked.length) p.set("only", "1");
   if (s.cacheRate !== null) p.set("cache", String(Math.round(s.cacheRate * 1000) / 10));
   if (s.query) p.set("q", s.query);
   if (s.find) p.set("find", s.find);
@@ -836,6 +835,7 @@ export function restore(
       ),
     ];
     if (state.picked.length !== wanted.length) warning = true;
+    state.onlyPicked = params.get("only") === "1" && state.picked.length > 0;
   }
   const cacheParam = params.get("cache");
   if (cacheParam !== null) {

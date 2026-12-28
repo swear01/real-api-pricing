@@ -1678,6 +1678,23 @@ test("links with a plan's former name still resolve", () => {
   assert.equal(slot.warning, false);
   assert.deepEqual(slot.state.compare, ["plan:droid_max|Factory Max"]);
 });
+test("A search in the lists matches every word, across model, plan and channel", () => {
+  const ids = (query: string) => {
+    const s = { ...defaultState(), view: "price" as const, query };
+    return tableRows(rowsFor(data, s), s).map((r) => r.point.id);
+  };
+  assert.ok(ids("Astra Pro").includes("chatgpt_pro_20x::gpt-6.3-astra"));
+  assert.ok(ids("haiku claude pro").includes("claude_pro::claude-haiku-5.5"));
+  assert.ok(ids("haiku claude pro").every((id) => id.includes("haiku")));
+  assert.equal(ids("astra nosuchplan").length, 0);
+  assert.equal(ids("  ").length, ids("").length);
+});
+test("Picked only travels with the link, but not without a pick", () => {
+  const picked = [data.points[0].id];
+  assert.equal(restore(serialize({ ...defaultState(), picked, onlyPicked: true }), data).state.onlyPicked, true);
+  assert.equal(restore(serialize({ ...defaultState(), picked }), data).state.onlyPicked, false);
+  assert.equal(restore("#only=1", data).state.onlyPicked, false);
+});
 test("searching for a plan's former name finds the renamed plan", () => {
   for (const [old, id] of [["Droid Max", "droid_max"], ["Max 20x", "claude_max_20x"], ["Pro 20x", "chatgpt_pro_20x"], ["會員 199", "kimi_allegretto_cn"]]) {
     const s = { ...allState(), view: "table" as const, query: old };

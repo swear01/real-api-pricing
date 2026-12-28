@@ -1,5 +1,5 @@
 import type { Lang, SiteData } from "./types";
-import { allowance, displayPlan, metricLabel, number, price } from "./domain";
+import { displayPlan, metricLabel, number, price } from "./domain";
 
 const REPO = "https://github.com/swear01/real-api-pricing";
 const EXAMPLE = "claude_pro::claude-opus-5.6";
@@ -38,8 +38,8 @@ export default function Method({ data, lang }: { data: SiteData; lang: Lang }) {
         {t("For example, ", "例如 ")}
         {displayPlan(example.plan, lang)} {t("with", "使用")} {example.model_display}
         {t(": ", "：")}
-        {price(example.price_usd)} ÷ {allowance(example, lang)}
-        {t(" tokens", " token")} ＝ <b>{price(example.real_usd_per_mtok)}/M tokens</b>
+        {price(example.price_usd)} ÷{" "}
+        {t(`${number(example.monthly_yi! / 10, "en", 3)} B tokens`, `${number(example.monthly_yi!, "zh", 2)} 億 token`)} ＝ <b>{price(example.real_usd_per_mtok)}/M tokens</b>
         {t(
           ". This assumes the whole allowance goes to that one model.",
           "。這是把整月額度全部用在這個模型的結果。",
