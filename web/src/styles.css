@@ -1729,6 +1729,13 @@ body:has(.compare-dock) .site-footer {
   font-size: 14px;
   font-weight: 600;
 }
+.rank-identity small {
+  display: inline;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
 .rank-plan {
   grid-column: 2;
   display: flex;

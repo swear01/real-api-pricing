@@ -294,16 +294,13 @@ export function rowsFor(
   const unit = priceUnit(data, s);
   return visiblePoints(data, s).flatMap((p) => {
     const mappings = byPoint.get(p.id) || [];
-    // The full table shares the chart's per-configuration score rows.
-    if (s.view !== "pareto" && s.view !== "table") {
-      const m = mappings.length ? bestMapping(mappings) : null;
-      const row = rowFor(p, m, unit);
-      // A list by cost per task has no place for a model without one.
-      return s.view === "price" && row.price === null ? [] : [row];
-    }
-    return mappings.length
+    if (!isScored(data, s)) return [rowFor(p, mappings.length ? bestMapping(mappings) : null, unit)];
+    // The chart, the full table and the list by cost per task show every tested effort.
+    const rows = mappings.length
       ? mappings.map((m) => rowFor(p, m, unit, `${p.id}|${m.configuration_id}`))
       : [rowFor(p, null, unit)];
+    // The list has no place for a model without a cost.
+    return s.view === "price" ? rows.filter((r) => r.price !== null) : rows;
   });
 }
 export function tableRows(rows: Row[], s: State): Row[] {

@@ -567,7 +567,9 @@ function Explorer({
     const all = { ...state, channels: [] };
     // The price list leaves out models without a cost per task.
     const points =
-      view === "price" ? rowsFor(data, all, indexedMappings).map((r) => r.point) : visiblePoints(data, all);
+      view === "price"
+        ? new Set(rowsFor(data, all, indexedMappings).map((r) => r.point))
+        : visiblePoints(data, all);
     // A chosen channel stays listed at 0, so it can be switched off where it was switched on.
     for (const c of state.channels) counts.set(c, 0);
     for (const p of points) counts.set(p.channel, (counts.get(p.channel) ?? 0) + 1);

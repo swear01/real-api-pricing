@@ -1314,8 +1314,14 @@ test("Ranking bars sit on a fixed decade-aligned log axis, independent of filter
 test("The price list can be priced per task", () => {
   const s = { ...allState(), view: "price" as const, per: "task" as const, sort: "price", direction: "asc" as const };
   const rows = tableRows(rowsFor(data, s), s);
-  // One row per plan and model, at its best published score, and only where the board has a cost.
-  assert.equal(new Set(rows.map((r) => r.point.id)).size, rows.length);
+  // Every tested effort of a model has its own row, and only where the board has a cost.
+  const all = { ...s, configuration: "all" as const, showSuperseded: false };
+  const keys = (view: "price" | "table") =>
+    rowsFor(data, { ...all, view }).filter((r) => r.price !== null).map((r) => r.key).sort();
+  assert.deepEqual(keys("price"), keys("table"));
+  const efforts = rowsFor(data, all).filter((r) => r.point.id === "chatgpt_plus::gpt-6-luna").map((r) => r.mapping!.reasoning_effort);
+  assert.ok(efforts.includes("low") && efforts.includes("medium"));
+  assert.equal(new Set(efforts).size, efforts.length);
   assert.ok(rows.every((r) => r.unit === "task" && r.price !== null && r.score !== null));
   rows.forEach((r, i) => i && assert.ok(r.price! >= rows[i - 1].price!));
   assert.ok(isScored(data, s));
