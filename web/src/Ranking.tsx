@@ -344,11 +344,11 @@ export default memo(function Ranking({
   useEffect(() => {
     handle.current = {
       download: async (format) => {
-        const bg = dark ? "#0f1113" : "#ffffff";
-        const ink = dark ? "#eceef1" : "#16191d";
-        const muted = dark ? "#a0a8b3" : "#5b636e";
-        const rule = dark ? "#262b31" : "#edf0f3";
-        const track = dark ? "#23282e" : "#f0f2f5";
+        const bg = dark ? "#141518" : "#f9f9fc";
+        const ink = dark ? "#e3e4e8" : "#1b1c20";
+        const muted = dark ? "#a3a8b2" : "#555b66";
+        const rule = dark ? "#23262b" : "#e7e9ee";
+        const track = dark ? "#1c1e22" : "#f0f1f6";
         const width = 1100,
           rowH = lines.length > 40 ? 54 : 86,
           height = 130 + Math.max(lines.length, 1) * rowH;

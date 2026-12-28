@@ -364,7 +364,7 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#0f1113" : "#ffffff");
+      ?.setAttribute("content", theme === "dark" ? "#141518" : "#f9f9fc");
   }, [theme]);
   useEffect(() => {
     let cancelled = false;
@@ -749,10 +749,10 @@ function Explorer({
     },
     {
       view: "table",
-      en: "Full table",
-      cn: "完整資料表",
-      shortEn: "Table",
-      shortCn: "資料表",
+      en: "All plans",
+      cn: "全部方案",
+      shortEn: "All plans",
+      shortCn: "全部方案",
       hintEn: "Every plan, configuration and source",
       hintCn: "每個方案、測試設定與來源",
     },
@@ -1252,7 +1252,7 @@ function Explorer({
                       className="table-wrap"
                       ref={tableTop}
                     >
-                      <table aria-label={t("Data table", "資料表")}>
+                      <table aria-label={t("All plans", "全部方案")}>
                         <thead>
                           <tr>
                             <th className="pick-col" aria-label={t("Compare", "比較")} />
