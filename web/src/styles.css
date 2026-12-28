@@ -3314,18 +3314,13 @@ tbody tr.sentinel-row {
   .ranking-columns {
     display: none;
   }
-  .web-ranking {
-    position: relative;
-  }
   .ranking-scale-note {
     display: block;
-    position: absolute;
-    right: 12px;
-    bottom: 14px;
+    margin-top: 4px;
     line-height: 18px;
     color: var(--faint);
     font-size: 11px;
-    pointer-events: none;
+    text-align: right;
   }
   .ranking-row {
     grid-template-columns: 22px minmax(0, 1fr) auto;
