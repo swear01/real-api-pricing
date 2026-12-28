@@ -303,6 +303,28 @@ export function rowsFor(
     return s.view === "price" ? rows.filter((r) => r.price !== null) : rows;
   });
 }
+const UNSTATED = "unknown";
+/**
+ * What ticking a row adds to the comparison: "point" where a row stands for the
+ * whole plan and model, "point|effort" where every effort has its own row.
+ */
+export const pickId = (r: Row): string =>
+  r.key === r.point.id ? r.point.id : `${r.point.id}|${r.mapping?.reasoning_effort ?? UNSTATED}`;
+export function parsePick(pick: string): { id: string; effort: string | null } {
+  const i = pick.indexOf("|");
+  return i < 0 ? { id: pick, effort: null } : { id: pick.slice(0, i), effort: pick.slice(i + 1) };
+}
+/** The picks that a row stands for: its own, its whole plan and model, or any effort of it where the list has one row for all. */
+export const picksOf = (picked: string[], r: Row): string[] =>
+  picked.filter(
+    (pick) =>
+      pick === r.point.id || (r.key === r.point.id ? parsePick(pick).id === r.point.id : pick === pickId(r)),
+  );
+/** The row that a pick compares: the chosen effort, or the best score without one. */
+export function pickedRow(point: Point, effort: string | null, mappings: Mapping[], unit: PriceUnit): Row {
+  const list = effort === null ? mappings : mappings.filter((m) => (m.reasoning_effort ?? UNSTATED) === effort);
+  return rowFor(point, list.length ? bestMapping(list) : null, unit);
+}
 export function tableRows(rows: Row[], s: State): Row[] {
   const q = s.query.toLocaleLowerCase().trim();
   const value = (r: Row): number | string | null =>
@@ -801,8 +823,16 @@ export function restore(
   }
   if (params.has("pick")) {
     const ids = new Set(data.points.map((p) => p.id));
+    const efforts = new Set(data.mappings.map((m) => m.reasoning_effort ?? UNSTATED));
     const wanted = params.getAll("pick");
-    state.picked = [...new Set(wanted.filter((id) => ids.has(id)))];
+    state.picked = [
+      ...new Set(
+        wanted.filter((pick) => {
+          const { id, effort } = parsePick(pick);
+          return ids.has(id) && (effort === null || efforts.has(effort));
+        }),
+      ),
+    ];
     if (state.picked.length !== wanted.length) warning = true;
   }
   const cacheParam = params.get("cache");

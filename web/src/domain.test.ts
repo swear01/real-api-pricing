@@ -51,6 +51,11 @@ import {
   barAxis,
   isScored,
   rankMetric,
+  parsePick,
+  pickId,
+  pickedRow,
+  picksOf,
+  pointMappingsIndex,
   rankValue,
   tokensPerDollar,
   priceUnit,
@@ -1331,6 +1336,27 @@ test("The price list can be priced per task", () => {
   assert.equal(rowsFor(data, plain).length, visiblePoints(data, plain).length);
   assert.ok(!isScored(data, plain));
   assert.equal(priceUnit(data, { ...s, view: "allowance" }), "mtok");
+});
+test("A pick keeps the effort of the row it was ticked on", () => {
+  const s = { ...defaultState(), view: "price" as const, per: "task" as const };
+  const rows = rowsFor(data, s).filter((r) => r.point.id === "chatgpt_plus::gpt-6-luna");
+  const low = rows.find((r) => r.mapping!.reasoning_effort === "low")!;
+  const max = rows.find((r) => r.mapping!.reasoning_effort === "max")!;
+  const picked = [pickId(low)];
+  assert.deepEqual(rows.filter((r) => picksOf(picked, r).length), [low]);
+  const { id, effort } = parsePick(picked[0]);
+  const mappings = pointMappingsIndex(data, s).get(id)!;
+  assert.equal(pickedRow(low.point, effort, mappings, "task").price, low.price);
+  assert.notEqual(low.price, max.price);
+  // The board has no such effort: nothing to show, rather than another effort's numbers.
+  assert.equal(pickedRow(low.point, "persistent", mappings, "task").mapping, null);
+  // A list with one row for all efforts marks and unticks each of them; a pick from there covers every effort.
+  const plain = rowsFor(data, { ...s, per: "mtok" }).find((r) => r.point.id === id)!;
+  assert.equal(pickId(plain), id);
+  assert.equal(picksOf([pickId(low), pickId(max)], plain).length, 2);
+  assert.ok(rows.every((r) => picksOf([id], r).length === 1));
+  assert.deepEqual(restore(serialize({ ...s, picked }), data).state.picked, picked);
+  assert.equal(restore(`#pick=${id}|bogus`, data).warning, true);
 });
 test("The allowance list can be ranked by what $1 of the fee buys", () => {
   const s = { ...allState(), view: "allowance" as const, rank: "value" as const };
