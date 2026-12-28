@@ -1406,8 +1406,8 @@ body:has(.compare-dock) .site-footer {
   flex: 1;
   min-width: 0;
   width: 100%;
-  min-height: 36px;
-  padding: 4px 0;
+  min-height: 24px;
+  padding: 1px 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -2120,9 +2120,6 @@ div.sentinel-row {
   text-align: center;
   color: var(--faint);
   font-size: 12px;
-}
-.ranking-scale-note {
-  display: none;
 }
 .search {
   display: flex;
@@ -3099,6 +3096,9 @@ tbody tr.sentinel-row {
     grid-template-columns: 30px 26px minmax(170px, 1fr) minmax(50px, 0.4fr) 80px 128px 96px;
     gap: 12px;
   }
+  .ranking-row {
+    padding: 3px 0;
+  }
   /* No room for both names side by side, and the bar would cover the overflow. */
   .rank-identity {
     grid-template-columns: minmax(0, 1fr);
@@ -3311,23 +3311,10 @@ tbody tr.sentinel-row {
   .ranking-columns {
     display: none;
   }
-  .web-ranking {
-    position: relative;
-  }
-  .ranking-scale-note {
-    display: block;
-    position: absolute;
-    right: 12px;
-    bottom: 14px;
-    line-height: 18px;
-    color: var(--faint);
-    font-size: 11px;
-    pointer-events: none;
-  }
   .ranking-row {
     grid-template-columns: 22px minmax(0, 1fr) auto;
-    gap: 2px 8px;
-    padding: 9px 0;
+    gap: 1px 8px;
+    padding: 5px 0;
     align-items: start;
     grid-template-rows: auto 1fr;
   }

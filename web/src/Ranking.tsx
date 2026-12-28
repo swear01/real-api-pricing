@@ -473,9 +473,6 @@ export default memo(function Ranking({
           </div>
         )}
       </div>
-      <small className="ranking-scale-note" aria-hidden="true">
-        {scaleNote}
-      </small>
     </section>
   );
 });
