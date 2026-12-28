@@ -107,7 +107,7 @@ export default memo(function SelectionCompareBar({
     const measured = (text: string, value: number | null, max: number | null, fill: string) => (
       <span className="cmp-measure">
         <span className="rank-bar" aria-hidden="true">
-          {value !== null && !!max && <span style={{ width: `${(100 * value) / max}%`, background: fill }} />}
+          {!!value && !!max && <span style={{ width: `${(100 * value) / max}%`, background: fill }} />}
         </span>
         <span>{text}</span>
       </span>

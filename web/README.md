@@ -24,7 +24,7 @@ npm run preview
 
 `npm run data` verifies all point IDs, monthly fees, monthly allowances, and real prices against `../data/adopted.csv`, checks configuration references, and writes `public/data/`. `npm run build` runs this adapter, TypeScript, then Vite. The generated data and `dist/` are ignored by Git.
 
-The raw downloads retain the original computed fields. The smaller website dataset omits duplicated per-board summary fields from point records because the complete configurations and explicit mappings carry them separately. Source numbers are unchanged.
+The raw downloads retain the original computed fields. The smaller website dataset omits duplicated per-board summary fields from point records because the complete configurations and explicit mappings carry them separately. Source numbers are unchanged, except that very long decimals inside evidence notes are shown with 5 significant digits.
 
 ## Data and behavior
 
