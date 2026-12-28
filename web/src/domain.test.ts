@@ -1,3 +1,4 @@
+import { toTraditionalText } from "../scripts/traditional.mjs";
 import test from "node:test";
 import { wheelRange } from "./wheelZoom";
 import { unpackData } from "./loadData";
@@ -1722,6 +1723,11 @@ test("A search finds the effort and plan names as the page shows them", () => {
   const table = { ...defaultState(), view: "table" as const, board: "arena_code", lang: "zh" as const, query: "超高" };
   assert.ok(tableRows(rowsFor(data, table), table).length > 0, "also on a board without costs");
   assert.ok(planSearchText("GLM Coding Pro (老客 ¥149)").includes("舊客"));
+});
+test("The notes on the Chinese page are in traditional characters", () => {
+  assert.equal(toTraditionalText("按同套餐缓存负载推算，高级版 5 周用量；默认数据"), "按同套餐快取負載推算，高級版 5 週用量；預設資料");
+  for (const p of data.points)
+    for (const text of [p.source, p.decision_note, p.note]) assert.equal(text, toTraditionalText(text), p.id);
 });
 test("Picked only travels with the link, but not without a pick", () => {
   const picked = [data.points[0].id];
