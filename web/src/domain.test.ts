@@ -1348,6 +1348,12 @@ test("A pick keeps the effort of the row it was ticked on", () => {
   const mappings = pointMappingsIndex(data, s).get(id)!;
   assert.equal(pickedRow(low.point, effort, mappings, "task").price, low.price);
   assert.notEqual(low.price, max.price);
+  // Details opened from the comparison untick and tick that one effort only.
+  const both = [pickId(low), pickId(max)];
+  const docked = pickedRow(low.point, effort, mappings, "task");
+  assert.deepEqual(picksOf(both, docked), picked);
+  assert.equal(pickId(docked), picked[0]);
+  assert.equal(pickId(pickedRow(low.point, "persistent", mappings, "task")), `${id}|persistent`);
   // The board has no such effort: nothing to show, rather than another effort's numbers.
   assert.equal(pickedRow(low.point, "persistent", mappings, "task").mapping, null);
   // A list with one row for all efforts marks and unticks each of them; a pick from there covers every effort.

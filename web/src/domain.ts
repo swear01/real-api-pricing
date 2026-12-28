@@ -309,21 +309,23 @@ const UNSTATED = "unknown";
  * whole plan and model, "point|effort" where every effort has its own row.
  */
 export const pickId = (r: Row): string =>
-  r.key === r.point.id ? r.point.id : `${r.point.id}|${r.mapping?.reasoning_effort ?? UNSTATED}`;
+  r.pick ?? (r.key === r.point.id ? r.point.id : `${r.point.id}|${r.mapping?.reasoning_effort ?? UNSTATED}`);
 export function parsePick(pick: string): { id: string; effort: string | null } {
   const i = pick.indexOf("|");
   return i < 0 ? { id: pick, effort: null } : { id: pick.slice(0, i), effort: pick.slice(i + 1) };
 }
 /** The picks that a row stands for: its own, its whole plan and model, or any effort of it where the list has one row for all. */
 export const picksOf = (picked: string[], r: Row): string[] =>
-  picked.filter(
-    (pick) =>
-      pick === r.point.id || (r.key === r.point.id ? parsePick(pick).id === r.point.id : pick === pickId(r)),
+  picked.filter((pick) =>
+    r.pick !== undefined
+      ? pick === r.pick
+      : pick === r.point.id || (r.key === r.point.id ? parsePick(pick).id === r.point.id : pick === pickId(r)),
   );
 /** The row that a pick compares: the chosen effort, or the best score without one. */
 export function pickedRow(point: Point, effort: string | null, mappings: Mapping[], unit: PriceUnit): Row {
   const list = effort === null ? mappings : mappings.filter((m) => (m.reasoning_effort ?? UNSTATED) === effort);
-  return rowFor(point, list.length ? bestMapping(list) : null, unit);
+  const pick = effort === null ? point.id : `${point.id}|${effort}`;
+  return { ...rowFor(point, list.length ? bestMapping(list) : null, unit), pick };
 }
 export function tableRows(rows: Row[], s: State): Row[] {
   const q = s.query.toLocaleLowerCase().trim();
