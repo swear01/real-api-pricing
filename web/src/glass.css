@@ -977,6 +977,14 @@
   .lg-columns {
     grid-template-columns: 116px minmax(0, 1fr);
   }
+  /* The tier comes last in a plan's name, so it must not be cut off. */
+  .lg-row-title {
+    white-space: normal;
+  }
+  .lg-pane-bar,
+  .lg-pane-actions {
+    flex-wrap: wrap;
+  }
   .lg-pill-val {
     max-width: 88px;
   }

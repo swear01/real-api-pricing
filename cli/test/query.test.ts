@@ -114,12 +114,12 @@ test("company and channel filter independently, and public fields retain raw IDs
   assert.throws(() => executeQuery(ctx, options({ companies: ["Factory"] })), /Factory is a Channel/);
 });
 
-test("search is trimmed whole substring and uses the implicit board's first best variant without exporting a benchmark", () => {
+test("search takes the exact phrase, else every word, and uses the implicit board's first best variant without exporting a benchmark", () => {
   const ctx = fixture();
   const hit = executeQuery(ctx, options({ search: "  model a max  " }));
   assert.deepEqual(ids(hit), ["small::model-a", "mid::model-a"]);
   assert.ok(hit.rows.every((row) => row.benchmark === null));
-  assert.equal(executeQuery(ctx, options({ search: "model max" })).rows.length, 0);
+  assert.deepEqual(ids(executeQuery(ctx, options({ search: "max model" }))), ids(hit));
   assert.equal(executeQuery(ctx, options({ search: "model a high" })).rows.length, 0);
 });
 

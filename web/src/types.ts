@@ -171,6 +171,8 @@ export interface State {
   compare: string[];
   /** Point ids checked directly inside list/table views for inline comparison. */
   picked: string[];
+  /** Show the picked items only, in the lists and the table. */
+  onlyPicked: boolean;
   /** Custom cache hit rate (0..0.99); null uses each point's adopted workload. */
   cacheRate: number | null;
   lang: Lang;

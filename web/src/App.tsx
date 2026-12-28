@@ -443,7 +443,6 @@ function Explorer({
   >(null);
   const [detail, setDetail] = useState<Row[] | null>(null);
   const [modelSearch, setModelSearch] = useState("");
-  const [onlyPicked, setOnlyPicked] = useState(false);
   const tableTop = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState("");
   const chart = useRef<ChartHandle | null>(null);
@@ -454,15 +453,13 @@ function Explorer({
     [],
   );
   const openSingleRow = useCallback((r: Row) => setDetail([r]), []);
-  useEffect(() => {
-    if (!state.picked.length && onlyPicked) setOnlyPicked(false);
-  }, [state.picked.length, onlyPicked]);
+  const onlyPicked = state.onlyPicked && state.picked.length > 0;
   const { data: activeData } = useMemo(
     () => applyCacheRate(data, state.cacheRate),
     [data, state.cacheRate],
   );
   useEffect(() => {
-    document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+    document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
     document.title = zh
       ? "真實 API 定價 · 能力背後的成本"
       : "Real API Pricing · The cost behind the capability";
@@ -532,7 +529,7 @@ function Explorer({
   );
   const tableShown = useMemo(
     () =>
-      onlyPicked && state.picked.length > 0
+      onlyPicked
         ? shown.filter((r) => picksOf(state.picked, r).length > 0)
         : shown,
     [shown, onlyPicked, state.picked],
@@ -560,6 +557,15 @@ function Explorer({
   const completeCompare = state.compare.filter((v) =>
     allowancePoints.some((p) => p.id === v),
   ).length;
+  const comparing = state.view === "allowance" && state.layout === "compare";
+  // The capability chart ignores the list search and "Picked only", so its CSV does too.
+  const csvRows = () =>
+    state.view === "pareto"
+      ? tableRows(rows, { ...state, query: "" })
+      : comparing
+        ? comparedRows
+        : tableShown;
+  const comparedRows = state.compare.flatMap((id) => pointRows.get(id) ?? []);
   const gs = useMemo(() => groups(rows), [rows]);
   const front = useMemo(() => pareto(gs), [gs]);
   const frontRows = useMemo(
@@ -615,15 +621,18 @@ function Explorer({
   const togglePick = useCallback((row: Row) => {
     setState((s) => {
       const own = picksOf(s.picked, row);
-      return { ...s, picked: own.length ? s.picked.filter((x) => !own.includes(x)) : [...s.picked, pickId(row)] };
+      const picked = own.length ? s.picked.filter((x) => !own.includes(x)) : [...s.picked, pickId(row)];
+      return { ...s, picked, onlyPicked: s.onlyPicked && picked.length > 0 };
     });
   }, []);
   const removePick = useCallback((id: string) => {
-    setState((s) => ({ ...s, picked: s.picked.filter((x) => x !== id) }));
+    setState((s) => {
+      const picked = s.picked.filter((x) => x !== id);
+      return { ...s, picked, onlyPicked: s.onlyPicked && picked.length > 0 };
+    });
   }, []);
   const clearPicked = useCallback(() => {
-    setState((s) => ({ ...s, picked: [] }));
-    setOnlyPicked(false);
+    setState((s) => ({ ...s, picked: [], onlyPicked: false }));
   }, []);
   const viewPickedInChart = useCallback(() => {
     setState((s) => {
@@ -638,9 +647,9 @@ function Explorer({
           s.showSuperseded ||
           data.points.some((p) => p.superseded_by && ids.includes(p.id)),
         view: "pareto",
+        onlyPicked: false,
       };
     });
-    setOnlyPicked(false);
   }, [data]);
   const changeSelection = (ids: string[], checked: boolean) => {
     const next = new Set(selectedIds);
@@ -668,7 +677,6 @@ function Explorer({
       compare: s.compare,
       picked: s.picked,
     }));
-    setOnlyPicked(false);
     setWarning(false);
   }, []);
   // Built from state, not location.href: the hash is written on a debounce.
@@ -828,7 +836,7 @@ function Explorer({
             </button>
             <button
               className="language"
-              lang={zh ? "en" : "zh-CN"}
+              lang={zh ? "en" : "zh-Hant"}
               onClick={() => patch({ lang: zh ? "en" : "zh" })}
               title={zh ? "Switch to English" : "切換為中文"}
             >
@@ -1260,8 +1268,7 @@ function Explorer({
                           <h3>{t("No matching rows", "沒有符合的資料列")}</h3>
                           <button
                             onClick={() => {
-                              patch({ query: "" });
-                              setOnlyPicked(false);
+                              patch({ query: "", onlyPicked: false });
                             }}
                           >
                             {t("Clear search", "清除搜尋")}
@@ -1283,7 +1290,7 @@ function Explorer({
                 view={state.view}
                 lang={state.lang}
                 onlyPicked={onlyPicked}
-                onToggleOnlyPicked={() => setOnlyPicked((v) => !v)}
+                onToggleOnlyPicked={() => patch({ onlyPicked: !onlyPicked })}
                 onRemove={removePick}
                 onClear={clearPicked}
                 onSelect={setDetail}
@@ -1462,7 +1469,7 @@ function Explorer({
           {panel === "download" && (
             <div className="download-list">
               <h3>{t("Current selection", "目前選擇")}</h3>
-              {(state.view === "price" || state.view === "allowance") && (
+              {(state.view === "price" || state.view === "allowance") && !comparing && (
                 <p className="panel-description">
                   {t(
                     "Ranking images hold the whole list. Expand a model first to include its other plans.",
@@ -1470,7 +1477,7 @@ function Explorer({
                   )}
                 </p>
               )}
-              {state.view !== "table" && (["png", "svg"] as const).map((format) => (
+              {state.view !== "table" && !comparing && (["png", "svg"] as const).map((format) => (
                 <button
                   key={format}
                   disabled={!chart.current || state.view === "method"}
@@ -1496,7 +1503,7 @@ function Explorer({
               <button
                 onClick={() =>
                   downloadText(
-                    csv(shown, state.lang),
+                    csv(csvRows(), state.lang),
                     "real-api-pricing-selection.csv",
                     "text/csv;charset=utf-8",
                   )

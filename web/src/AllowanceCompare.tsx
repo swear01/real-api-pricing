@@ -107,15 +107,19 @@ export default function AllowanceCompare({
   };
   const setSlot = (i: number, slot: Slot) => update(slots.map((s, k) => (k === i ? slot : s)));
 
-  // Chosen points and the plans of still-unfinished slots stay listed even
-  // when the filters now hide them; a finished slot offers no extra models.
+  // Chosen points and the plans of still-unfinished slots stay listed even when
+  // the filters now hide all of their models; otherwise the filters hold.
   const chosenIds = new Set(slots.map((s) => s.id).filter(Boolean));
   const openPlans = new Set(
     slots.filter((s) => s.plan && !s.id).map((s) => s.plan),
   );
+  const listed = tableRows(rows, state).map((r) => r.point);
+  const listedPlans = new Set(listed.map(planKey));
   const options = planOptions([
-    ...tableRows(rows, state).map((r) => r.point),
-    ...points.filter((p) => chosenIds.has(p.id) || openPlans.has(planKey(p))),
+    ...listed,
+    ...points.filter(
+      (p) => chosenIds.has(p.id) || (openPlans.has(planKey(p)) && !listedPlans.has(planKey(p))),
+    ),
   ]);
   const yi = (v: number) =>
     zh ? `${number(v, "zh", 3)} 億` : `${number(v / 10, "en", 3)} B`;
@@ -189,7 +193,9 @@ export default function AllowanceCompare({
             </span>
             <h3>
               {ready
-                ? items.map((x) => x.p.model_display).join(" vs ")
+                ? new Set(items.map((x) => x.p.model_display)).size === 1
+                  ? `${items[0].p.model_display} · ${items.map((x) => displayPlan(x.p.plan, state.lang)).join(" vs ")}`
+                  : items.map((x) => x.p.model_display).join(" vs ")
                 : zh
                   ? "選擇要比較的方案與模型"
                   : "Choose plans and models to compare"}

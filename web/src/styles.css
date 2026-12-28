@@ -18,6 +18,7 @@
   --line: #dcdcdc;
   --line-2: #e6e6e6;
   --line-strong: #cfd4db;
+  --control-line: #7d8590;
   --accent: #0b6bcb;
   --accent-soft: #e8f1fb;
   --accent-line: #a9cbef;
@@ -69,6 +70,7 @@
   --line: #2b3036;
   --line-2: #23282d;
   --line-strong: #3a414a;
+  --control-line: #6f7884;
   --accent: #7cb7ff;
   --accent-soft: #17263a;
   --accent-line: #2f4d72;
@@ -444,7 +446,7 @@ input[type="search"]::-webkit-search-cancel-button {
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  border: 1.5px solid var(--line-strong);
+  border: 1.5px solid var(--control-line);
   border-radius: 4.5px;
   background: var(--surface);
   color: transparent;
@@ -3403,6 +3405,12 @@ tbody tr.sentinel-row {
   }
   .method-page {
     padding: 30px 0 44px;
+  }
+  .method-page .numeric {
+    padding-left: 10px;
+  }
+  .method-page thead .numeric {
+    white-space: normal;
   }
 }
 /* As dense as the ranking lists. */

@@ -75,7 +75,7 @@ for (const view of ["price", "allowance"] as const) {
     assert.ok(result.rows.some((r) => r.point.company === "OpenAI"));
   });
 
-  test(`${view} uses the website's complete substring search and its implicit best configuration`, () => {
+  test(`${view} uses the website's search and its implicit best configuration`, () => {
     for (const search of ["  CLAUDE  ", "Factory Max", "Droid Max", "[AA estimate]", "sonnet factory"]) {
       const expected = website(view, { query: search });
       const result = query([view, "--search", search]);
