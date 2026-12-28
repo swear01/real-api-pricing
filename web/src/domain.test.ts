@@ -44,6 +44,7 @@ import {
   planKey,
   planSearchText,
   PLAN_SLOT,
+  defaultCompare,
   price,
   priceExact,
   restore,
@@ -622,6 +623,21 @@ test("Compare slots round-trip through the hash, including a plan-only and an em
   const empty = restore(serialize({ ...s, compare: ["", "", ""] }), data);
   assert.equal(empty.warning, false);
   assert.deepEqual(empty.state.compare, ["", "", ""]);
+});
+test("The comparison opens with ticked plans, else with one model on several channels", () => {
+  const mappings = new Map<string, typeof data.mappings>();
+  for (const m of data.mappings.filter((x) => x.board === "aa_intelligence_index"))
+    mappings.set(m.point_id, [...(mappings.get(m.point_id) ?? []), m]);
+  const points = rowsFor(data, { ...defaultState(), view: "allowance" }).map((r) => r.point);
+  const example = defaultCompare(points, mappings, []).map((id) => points.find((p) => p.id === id)!);
+  assert.ok(example.length >= 2);
+  assert.equal(new Set(example.map((p) => p.model)).size, 1);
+  assert.equal(new Set(example.map((p) => p.channel)).size, example.length);
+  for (const p of example)
+    assert.ok(points.every((q) => q.model !== p.model || q.channel !== p.channel || q.price_usd! >= p.price_usd!));
+  const ticked = [points[3].id, `${points[5].id}|high`];
+  assert.deepEqual(defaultCompare(points, mappings, ticked), [points[3].id, points[5].id]);
+  assert.deepEqual(defaultCompare([], mappings, ticked), []);
 });
 test("Default state serializes to a minimal hash and selection states stay distinct", () => {
   assert.equal(serialize(defaultState()), "#lang=en");

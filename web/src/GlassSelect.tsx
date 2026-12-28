@@ -102,6 +102,13 @@ function Popup({
       }
     };
   }, [open, anchor, popRef, minWidth, maxMenuHeight]);
+  // The popup is invisible until it is placed, too late for the input's own
+  // autoFocus. Touch screens are left alone: their keyboard would cover the list.
+  const placed = box !== null;
+  useEffect(() => {
+    if (open && placed && window.matchMedia("(hover: hover)").matches)
+      popRef.current?.querySelector<HTMLInputElement>(".gs-search input")?.focus();
+  }, [open, placed, popRef]);
   if (!open || !anchor) return null;
   return createPortal(
     <div
@@ -358,7 +365,7 @@ export function GlassSelect({
       >
         <span className="gs-value">
           {current?.icon}
-          {current ? current.label : placeholder}
+          <span className="gs-label">{current ? current.label : placeholder}</span>
         </span>
         <CaretDown className="gs-chevron" size={14} aria-hidden="true" />
       </button>

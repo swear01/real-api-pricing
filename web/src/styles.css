@@ -1861,147 +1861,69 @@ body:has(.compare-dock) .site-footer {
   gap: 6px;
   white-space: nowrap;
 }
-/* Allowance cards: one card per plan, one row per model. */
-.plan-card {
-  transition: opacity 0.18s var(--ease);
-}
-.plan-card.is-faded {
-  opacity: 0.28;
-}
-.plan-card header {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.plan-card-channel {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 12.5px;
-}
-.plan-card-channel i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
-}
-.plan-card h3 {
-  margin: 6px 0 0;
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-.plan-card-fee {
-  margin: 0;
-  color: var(--muted);
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
-}
-.plan-card-fee small {
-  font-size: 13px;
-  color: var(--faint);
-}
-.plan-card-caption {
-  margin: 14px 0 4px;
-  color: var(--faint);
-  font-size: 12px;
-}
-.plan-card ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-/* Equal-height cards keep the grid aligned; long model lists scroll inside. */
-.plan-card li + li {
-  border-top: 1px solid var(--line-2);
-}
-.plan-card-row {
-  width: calc(100% + 12px);
-  display: grid;
-  grid-template-columns: 22px minmax(112px, 1.3fr) minmax(120px, 2fr) auto;
-  align-items: center;
-  gap: 12px;
-  min-height: 46px;
-  padding: 8px 6px;
-  margin: 0 -6px;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: none;
-  text-align: left;
-  font-weight: 400;
-}
-.plan-card-row:hover,
-.plan-card-row:focus-visible {
-  background: var(--surface-2);
-}
-.plan-card-row:active:not(:disabled) {
-  background: var(--surface-2);
-}
-.plan-card-model {
-  min-width: 0;
-  color: var(--ink);
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-/* Decade ticks sit on the track only; the filled bar stays solid. */
-.plan-card-value {
-  min-width: 64px;
-  color: var(--ink-2);
-  font-size: 13.5px;
-  text-align: right;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
 select:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
-.plan-card header {
-  position: relative;
+/* Allowance comparison: one dense row per plan and model. */
+.cmp-row {
+  display: grid;
+  grid-template-columns: 8px minmax(150px, 1fr) minmax(170px, 1fr) minmax(120px, 1.4fr) 84px 84px 112px 72px 36px;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--line-2);
+  font-variant-numeric: tabular-nums;
 }
-.compare-placeholder {
-  padding: 28px 0;
+.cmp-row.cmp-columns {
+  min-height: 0;
+  padding: 8px 0;
+  border-bottom-color: var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.cmp-columns > :nth-child(n + 5) {
+  text-align: right;
+}
+.cmp-row label,
+.cmp-row .gs {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+.cmp-row .gs-trigger {
+  min-height: 32px;
+  padding-block: 5px;
+}
+.cmp-row .icon-button {
+  width: 32px;
+  min-height: 32px;
+  height: 32px;
+  justify-self: end;
+  color: var(--muted);
+}
+.cmp-row .icon-button:disabled {
+  visibility: hidden;
+}
+.cmp-side {
   color: var(--muted);
   font-size: 13px;
+  text-align: right;
 }
-/* Allowance comparison: side-by-side bar lanes on a linear axis. */
-.compare-card {
-  padding: 14px 0 10px;
-}
-.plan-card .compare-head {
-  flex-direction: row;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-.compare-head > div:first-child {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.compare-scale > button {
+.cmp-value {
+  justify-content: flex-end;
+  font-size: 14px;
+  font-weight: 600;
   white-space: nowrap;
 }
-.compare-pickers {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-2);
+.cmp-add {
+  margin: 8px 0 0 20px;
 }
-.compare-slot {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.compare-slot .gs-trigger {
-  max-width: 280px;
+/* The comparison dock: side-by-side bar lanes on a linear axis. */
+.compare-scale > button {
+  white-space: nowrap;
 }
 .compare-key {
   display: inline-flex;
@@ -2018,21 +1940,6 @@ select:disabled {
   border-radius: 50%;
   background: var(--line-strong);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
-}
-.compare-add {
-  min-height: 30px;
-  padding: 4px 10px;
-  border-color: transparent;
-  background: none;
-  color: var(--muted);
-  font-size: 13px;
-}
-.compare-add:hover {
-  color: var(--ink);
-}
-.compare-card .plan-card-caption {
-  margin-top: 18px;
-  margin-bottom: 18px;
 }
 .compare-track {
   margin: 0 104px 0 4px;
@@ -2125,39 +2032,6 @@ select:disabled {
   position: absolute;
   transform: translateX(-50%);
   white-space: nowrap;
-}
-.plan-card .compare-rows {
-  margin-top: 18px;
-  border-top: 1px solid var(--line-2);
-}
-.compare-row {
-  grid-template-columns: 30px 22px minmax(0, 1fr) auto;
-  min-height: 54px;
-}
-.compare-identity {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.compare-identity small {
-  color: var(--muted);
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-.compare-row .plan-card-value {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.compare-row .plan-card-value strong {
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-}
-.compare-row .plan-card-value small {
-  color: var(--muted);
-  font-size: 12px;
 }
 div.sentinel-row {
   display: flex;
@@ -3133,6 +3007,13 @@ tbody tr.sentinel-row {
   display: none;
 }
 @media (max-width: 950px) {
+  .cmp-row {
+    grid-template-columns: 8px minmax(120px, 1fr) minmax(130px, 1fr) minmax(60px, 0.6fr) 64px 100px 56px 32px;
+    gap: 8px;
+  }
+  .cmp-row > :nth-child(6) {
+    display: none;
+  }
   .ranking-columns,
   .ranking-row {
     grid-template-columns: 26px minmax(170px, 1fr) minmax(50px, 0.4fr) 80px 128px;
@@ -3279,33 +3160,57 @@ tbody tr.sentinel-row {
   .layout-switch svg {
     display: none;
   }
-  .compare-card {
-    padding: 16px 14px 6px;
+  /* Two lines per item: what is compared, then its numbers. */
+  .cmp-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    padding: 6px 0;
   }
-  .plan-card .compare-head {
-    flex-direction: column;
+  .cmp-row label {
+    flex: 1 1 calc(50% - 28px);
+    width: auto;
   }
-  .compare-pickers {
-    align-items: stretch;
+  .cmp-row > .vendor-dot,
+  .cmp-columns > :is(:nth-child(-n + 4), :last-child),
+  .cmp-row > :nth-child(6) {
+    display: none;
   }
-  /* Plan and remove button on one line, the model below the plan. */
-  .compare-slot {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+  .cmp-row .icon-button {
+    order: 1;
   }
-  .compare-slot label {
-    grid-column: 2;
-    min-width: 0;
+  .cmp-row > :is(.rank-bar, .cmp-side, .cmp-value),
+  .cmp-columns > * {
+    order: 2;
   }
-  .compare-slot .icon-button {
-    grid-area: 1 / 3;
-  }
-  .compare-slot .gs {
+  .cmp-row > .rank-bar {
     display: block;
-    width: 100%;
+    flex: 1 1 40px;
+    height: 12px;
   }
-  .compare-slot .gs-trigger {
-    max-width: none;
+  .cmp-row > :nth-child(5) {
+    flex: 0 0 64px;
+    white-space: nowrap;
+  }
+  /* Both names need the width more than the logo does. */
+  .cmp-row .gs-trigger {
+    gap: 4px;
+    padding-inline: 9px 7px;
+  }
+  .cmp-row .provider-logo {
+    display: none;
+  }
+  .cmp-row > :nth-child(7) {
+    flex: 0 0 88px;
+  }
+  .cmp-row > :nth-child(8) {
+    flex: 0 0 56px;
+  }
+  .cmp-row.cmp-columns {
+    justify-content: flex-end;
+  }
+  .cmp-add {
+    margin-left: 0;
   }
   .compare-track {
     margin-right: 92px;
@@ -3618,6 +3523,10 @@ html:has(.table-wrap, .ranking-list) {
   }
 }
 @media (max-width: 400px) {
+  .fee-bands .segmented > button {
+    padding-inline: 5px;
+    font-size: 12.5px;
+  }
   .header-inner {
     gap: 2px;
   }

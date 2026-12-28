@@ -4,7 +4,6 @@ import type { Lang, Mapping, Point, PriceUnit, Row, View } from "./types";
 import { BrandMarks } from "./ProviderLogo";
 import { useTheme } from "./theme";
 import { dotColors, mix, readableInk } from "./palette";
-import { compareAxis } from "./AllowanceCompare";
 import {
   allowance,
   color,
@@ -28,6 +27,32 @@ const LANE_GAP = 8;
 const LANE_STEP = LANE_H + LANE_GAP;
 
 type CompareMode = "price" | "allowance" | "matrix";
+
+/** 1-2-5 step close to `range`. */
+function niceStep(range: number): number {
+  const e = 10 ** Math.floor(Math.log10(range));
+  const f = range / e;
+  return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e;
+}
+
+/**
+ * Linear axis for the compared values. When zoomed, the axis starts above
+ * zero so the shortest bar fills about 40% of the track and small gaps stay
+ * visible; the caller must label the truncated start.
+ */
+function compareAxis(values: number[], zoom: boolean) {
+  const max = Math.max(...values),
+    min = Math.min(...values);
+  const raw = (min - 0.4 * max) / 0.6;
+  const zoomed = zoom && max > min && raw > 0;
+  const step = niceStep((max - (zoomed ? raw : 0)) / 4 || max || 1);
+  const start = zoomed ? Math.floor(raw / step) * step : 0;
+  // Half-step headroom keeps the longest bar near the right edge.
+  const end = Math.max(Math.ceil(max / (step / 2)) * (step / 2), start + step);
+  const ticks: number[] = [];
+  for (let k = 0; start + k * step <= end + step / 1e6; k++) ticks.push(start + k * step);
+  return { start, end, step, ticks, pct: (v: number) => (100 * (v - start)) / (end - start) };
+}
 
 function itemLetter(index: number) {
   return String.fromCharCode(65 + (index % 26)) + (index >= 26 ? String(Math.floor(index / 26)) : "");

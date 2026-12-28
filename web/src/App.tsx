@@ -69,6 +69,7 @@ import {
   isEstimate,
   pareto,
   PLAN_SLOT,
+  defaultCompare,
   planKey,
   pointMappingsIndex,
   price,
@@ -570,11 +571,14 @@ function Explorer({
         (!current.has(planKey(p)) && state.compare.includes(PLAN_SLOT + planKey(p))),
     );
   }, [activeData, showSuperseded, state.compare]);
-  // Only slots with both a plan and a model count as compared items.
-  const completeCompare = state.compare.filter((v) =>
-    allowancePoints.some((p) => p.id === v),
-  ).length;
   const comparing = state.view === "allowance" && state.layout === "compare";
+  const compare = useMemo(
+    () =>
+      !comparing || state.compare.length
+        ? state.compare
+        : defaultCompare(rows.map((r) => r.point), indexedMappings, state.picked),
+    [comparing, state.compare, rows, indexedMappings, state.picked],
+  );
   // The capability chart ignores the list search and "Picked only", so its CSV does too.
   const csvRows = () =>
     state.view === "pareto"
@@ -582,7 +586,7 @@ function Explorer({
       : comparing
         ? comparedRows
         : tableShown;
-  const comparedRows = state.compare.flatMap((id) => pointRows.get(id) ?? []);
+  const comparedRows = compare.flatMap((id) => pointRows.get(id) ?? []);
   const gs = useMemo(() => groups(rows), [rows]);
   const front = useMemo(() => pareto(gs), [gs]);
   const frontRows = useMemo(
@@ -987,7 +991,7 @@ function Explorer({
                   />
 
                   <div className="chart-actions">
-                    {state.view !== "pareto" && (
+                    {state.view !== "pareto" && !comparing && (
                       <label className="search toolbar-search">
                         <MagnifyingGlass size={15} />
                         <input
@@ -1008,22 +1012,20 @@ function Explorer({
                         )}
                       </label>
                     )}
-                    <span className="results-count">
-                      {state.view === "pareto" ? (
-                        <>
-                          <b>{rows.filter((r) => r.mapping).length}</b> {t("pts", "點")}
-                        </>
-                      ) : state.view === "allowance" && state.layout === "compare" ? (
-                        <>
-                          <b>{completeCompare}</b> {t("cmp", "項")}
-                        </>
-                      ) : (
-                        <>
-                          <b>{tableShown.length}</b>{" "}
-                          {t("rows", "列")}
-                        </>
-                      )}
-                    </span>
+                    {!comparing && (
+                      <span className="results-count">
+                        {state.view === "pareto" ? (
+                          <>
+                            <b>{rows.filter((r) => r.mapping).length}</b> {t("pts", "點")}
+                          </>
+                        ) : (
+                          <>
+                            <b>{tableShown.length}</b>{" "}
+                            {t("rows", "列")}
+                          </>
+                        )}
+                      </span>
+                    )}
                     <button
                       className="icon-button"
                       title={t("Copy link to this view", "複製目前畫面連結")}
@@ -1139,7 +1141,7 @@ function Explorer({
                   </div>
                 )}
 
-                <OneLineLegend
+                {!comparing && <OneLineLegend
                   label={t("Channels", "管道")}
                   signature={legendCounts.map(([c, n]) => c + n).join("|")}
                   zh={zh}
@@ -1184,13 +1186,10 @@ function Explorer({
                       </button>
                     );
                   })}
-                </OneLineLegend>
+                </OneLineLegend>}
 
                 {(!pts.length || (state.view === "pareto" && !gs.length) || (state.view === "price" && !rows.length)) &&
-                !(
-                  state.view === "allowance" &&
-                  state.layout === "compare"
-                ) ? (
+                !comparing ? (
                   <div className="empty">
                     <ChartScatter size={35} />
                     <h3>{t("No points to plot", "沒有可繪製的資料點")}</h3>
@@ -1209,11 +1208,12 @@ function Explorer({
                       {t("Reset selection", "重設選擇")}
                     </button>
                   </div>
-                ) : state.view === "table" ? null : state.view === "allowance" && state.layout === "compare" ? (
+                ) : state.view === "table" ? null : comparing ? (
                   <AllowanceCompare
                     points={allowancePoints}
                     rows={rows}
                     state={state}
+                    compare={compare}
                     onChange={(compare) => patch({ compare })}
                     onSelect={setDetail}
                   />

@@ -1,29 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, X } from "@phosphor-icons/react";
 import type { Point, Row, State } from "./types";
-import ProviderLogo from "./ProviderLogo";
 import PlanModelPicker, { planOptions } from "./PlanModelPicker";
 import { useTheme } from "./theme";
-import { dotColors, mix, readableInk } from "./palette";
-import {
-  COMPARE_MAX,
-  PLAN_SLOT,
-  color,
-  planKey,
-  displayPlan,
-  manufacturer,
-  number,
-  price,
-  tableRows,
-  rowFor,
-} from "./domain";
+import { dotColors } from "./palette";
+import { COMPARE_MAX, PLAN_SLOT, allowance, color, displayPlan, number, planKey, price, rowFor } from "./domain";
 
-const LETTERS = ["A", "B", "C"];
-const LANE_H = 28;
-const LANE_GAP = 10;
-const LANE_STEP = LANE_H + LANE_GAP;
-
-/** One comparison slot; `id` stays empty until a model has been picked. */
+/** One compared item; `id` stays empty until a model has been picked. */
 type Slot = { plan: string; id: string };
 const EMPTY: Slot = { plan: "", id: "" };
 
@@ -36,44 +19,14 @@ function slotsFrom(compare: string[], byId: Map<string, Point>): Slot[] {
   });
   return [...saved, EMPTY, EMPTY].slice(0, Math.max(2, saved.length));
 }
+const serializeSlots = (slots: Slot[]) => slots.map((s) => s.id || (s.plan ? PLAN_SLOT + s.plan : ""));
 
-/** What the slots write to `cmp`; untouched default slots keep the link clean. */
-function serializeSlots(next: Slot[]): string[] {
-  return next.every((s) => !s.plan) && next.length === 2
-    ? []
-    : next.map((s) => s.id || (s.plan ? PLAN_SLOT + s.plan : ""));
-}
-
-/** 1-2-5 step close to `range`. */
-function niceStep(range: number): number {
-  const e = 10 ** Math.floor(Math.log10(range));
-  const f = range / e;
-  return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * e;
-}
-
-/**
- * Linear axis for the compared values. When zoomed, the axis starts above
- * zero so the shortest bar fills about 40% of the track and small gaps stay
- * visible; the caller must label the truncated start.
- */
-export function compareAxis(values: number[], zoom: boolean) {
-  const max = Math.max(...values),
-    min = Math.min(...values);
-  const raw = (min - 0.4 * max) / 0.6;
-  const zoomed = zoom && max > min && raw > 0;
-  const step = niceStep((max - (zoomed ? raw : 0)) / 4 || max || 1);
-  const start = zoomed ? Math.floor(raw / step) * step : 0;
-  // Half-step headroom keeps the longest bar near the right edge.
-  const end = Math.max(Math.ceil(max / (step / 2)) * (step / 2), start + step);
-  const ticks: number[] = [];
-  for (let k = 0; start + k * step <= end + step / 1e6; k++) ticks.push(start + k * step);
-  return { start, end, step, ticks, pct: (v: number) => (100 * (v - start)) / (end - start) };
-}
-
+/** Allowances side by side, one dense row per plan and model, as in the ranking lists. */
 export default function AllowanceCompare({
   points,
   rows,
   state,
+  compare,
   onChange,
   onSelect,
 }: {
@@ -82,23 +35,20 @@ export default function AllowanceCompare({
   /** Filtered rows: they narrow the plan lists offered in the pickers. */
   rows: Row[];
   state: State;
+  /** The chosen items, or the example shown until something is chosen. */
+  compare: string[];
   onChange: (ids: string[]) => void;
   onSelect: (rows: Row[]) => void;
 }) {
   const zh = state.lang === "zh";
   const dark = useTheme() === "dark";
-  const [zoom, setZoom] = useState(true);
   const byId = new Map(points.map((p) => [p.id, p]));
-  // Slots start empty; a saved link restores every slot in its position.
-  const [slots, setSlots] = useState<Slot[]>(() => slotsFrom(state.compare, byId));
-  // Hash navigation (share links, back/forward) changes state.compare while the
-  // component stays mounted; re-seed when it diverges from the current slots.
-  // Our own update() writes serialize identically, so they never trigger this.
-  const compareKey = state.compare.join("|");
+  const [slots, setSlots] = useState<Slot[]>(() => slotsFrom(compare, byId));
+  // Links, Back and the filters behind the example change `compare` while the
+  // component stays mounted; our own update() serializes to the same key.
+  const compareKey = compare.join("|");
   useEffect(() => {
-    setSlots((cur) =>
-      serializeSlots(cur).join("|") === compareKey ? cur : slotsFrom(state.compare, byId),
-    );
+    setSlots((cur) => (serializeSlots(cur).join("|") === compareKey ? cur : slotsFrom(compare, byId)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [compareKey]);
   const update = (next: Slot[]) => {
@@ -110,10 +60,8 @@ export default function AllowanceCompare({
   // Chosen points and the plans of still-unfinished slots stay listed even when
   // the filters now hide all of their models; otherwise the filters hold.
   const chosenIds = new Set(slots.map((s) => s.id).filter(Boolean));
-  const openPlans = new Set(
-    slots.filter((s) => s.plan && !s.id).map((s) => s.plan),
-  );
-  const listed = tableRows(rows, state).map((r) => r.point);
+  const openPlans = new Set(slots.filter((s) => s.plan && !s.id).map((s) => s.plan));
+  const listed = rows.map((r) => r.point);
   const listedPlans = new Set(listed.map(planKey));
   const options = planOptions([
     ...listed,
@@ -121,257 +69,85 @@ export default function AllowanceCompare({
       (p) => chosenIds.has(p.id) || (openPlans.has(planKey(p)) && !listedPlans.has(planKey(p))),
     ),
   ]);
-  const yi = (v: number) =>
-    zh ? `${number(v, "zh", 3)} 億` : `${number(v / 10, "en", 3)} B`;
-
-  const slotColor = slots.map((s) => {
-    const p = byId.get(s.id);
-    return p ? dotColors(color(p), dark).fill : "";
-  });
-  // Same channel twice would draw two identical bars; shift the later ones.
-  slotColor.forEach((f, i) => {
-    if (f && slotColor.slice(0, i).includes(f))
-      slotColor[i] = mix(f, dark ? "#ffffff" : "#000000", 0.35 * i);
-  });
-  // Complete items keep their slot letter and colour.
-  const items = slots.flatMap((s, slot) => {
-    const p = byId.get(s.id);
-    return p ? [{ p, slot, fill: slotColor[slot], value: p.monthly_yi! }] : [];
-  });
-  const ready = items.length >= 2;
-
-  // Measured plot width lets a tag near the right edge move inside the bar
-  // before its ~104px would overflow the card. The callback ref re-attaches
-  // whenever the plot mounts (it exists only once `ready`).
-  const [plotW, setPlotW] = useState(0);
-  const plotRef = useCallback((el: HTMLDivElement | null) => {
-    if (!el) {
-      setPlotW(0);
-      return;
-    }
-    const update = () => setPlotW(el.clientWidth);
-    update();
-    const ro = new ResizeObserver(update);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
-  const values = items.map((x) => x.value);
-  const axis = compareAxis(ready ? values : [1], zoom);
-  // English shows billions (yi / 10), so its ticks need one more decimal.
-  const tickDigits = Math.max(0, Math.ceil(-Math.log10(zh ? axis.step : axis.step / 10)));
-  const max = Math.max(...values),
-    min = Math.min(...values);
-  const base = values[0];
-  const plotH = items.length * LANE_H + (items.length - 1) * LANE_GAP;
-  const delta = (v: number) => {
-    const diff = v - base;
-    if (diff === 0) return zh ? "與基準相同" : "same as baseline";
-    return `${diff > 0 ? "+" : "−"}${yi(Math.abs(diff))} · ${diff > 0 ? "+" : "−"}${number(
-      Math.abs((100 * diff) / base),
-      state.lang,
-      1,
-    )}%`;
+  /** A new plan keeps the model being compared when it has it. */
+  const setPlan = (i: number, plan: string) => {
+    const model = byId.get(slots[i].id)?.model;
+    const offered = options.plans.get(plan) ?? [];
+    const same = offered.find((p) => p.model === model) ?? (offered.length === 1 ? offered[0] : undefined);
+    setSlot(i, { plan, id: same?.id ?? "" });
   };
-  const rowOf = (p: Point): Row =>
-    rows.find((r) => r.point.id === p.id) ?? rowFor(p, null, "mtok");
 
-  const key = (slot: number) => (
-    <span className="compare-key">
-      <i style={slotColor[slot] ? { background: slotColor[slot] } : undefined} />
-      {LETTERS[slot]}
-    </span>
-  );
+  const items = slots.map((s) => byId.get(s.id));
+  const values = items.flatMap((p) => (p ? [p.monthly_yi!] : []));
+  const max = Math.max(...values);
+  const base = values[0];
 
   return (
-    <section className="web-ranking compare-view" aria-label={zh ? "月額度比較" : "Monthly allowance comparison"}>
-      <article className="plan-card compare-card">
-        <header className="compare-head">
-          <div>
-            <span className="plan-card-channel">
-              {zh ? "額度比較 · 線性刻度" : "Allowance comparison · linear scale"}
+    <section className="web-ranking" aria-label={zh ? "月額度比較" : "Monthly allowance comparison"}>
+      <div className="cmp-row cmp-columns">
+        <span />
+        <span>{zh ? "方案" : "Plan"}</span>
+        <span>{zh ? "模型" : "Model"}</span>
+        <span />
+        <span>{zh ? "月費" : "Monthly fee"}</span>
+        <span>$/M tokens</span>
+        <span>{zh ? "token / 月" : "Tokens / month"}</span>
+        <span>{zh ? "對第一列" : "vs. first"}</span>
+        <span />
+      </div>
+      {slots.map((s, i) => {
+        const p = items[i];
+        const fill = p && dotColors(color(p), dark).fill;
+        return (
+          <div className="cmp-row" key={i} role="group" aria-label={`${zh ? "項目" : "Item"} ${i + 1}`}>
+            <i className="vendor-dot" style={{ background: fill ?? "var(--line-strong)" }} />
+            <PlanModelPicker
+              options={options}
+              plan={s.plan}
+              model={s.id}
+              zh={zh}
+              onPlan={(plan) => setPlan(i, plan)}
+              onModel={(id) => setSlot(i, { plan: s.plan, id })}
+            />
+            <span className="rank-bar" aria-hidden="true">
+              {p && <span style={{ width: `${(100 * p.monthly_yi!) / max}%`, background: fill }} />}
             </span>
-            <h3>
-              {ready
-                ? new Set(items.map((x) => x.p.model_display)).size === 1
-                  ? `${items[0].p.model_display} · ${items.map((x) => displayPlan(x.p.plan, state.lang)).join(" vs ")}`
-                  : items.map((x) => x.p.model_display).join(" vs ")
-                : zh
-                  ? "選擇要比較的方案與模型"
-                  : "Choose plans and models to compare"}
-            </h3>
-            <p className="plan-card-fee">
-              {!ready ? (
-                zh ? (
-                  "每一項都先選方案、再選模型，至少兩項後顯示比較。"
-                ) : (
-                  "Pick a plan, then a model, for at least two items."
-                )
-              ) : max > min ? (
-                <>
-                  {zh ? "差距 " : "Gap "}
-                  {yi(max - min)}
-                  {" · "}
-                  {max / min >= 1.1
-                    ? `${zh ? "最高為最低的 " : "vs. smallest: "}${number(max / min, state.lang, 2)}×`
-                    : `${zh ? "最高比最低多 " : "above smallest by "}${number((100 * (max - min)) / min, state.lang, 2)}%`}
-                </>
-              ) : zh ? (
-                "額度相同"
-              ) : (
-                "Same allowance"
-              )}
-            </p>
-          </div>
-          {ready && (
-            <div className="segmented compare-scale" role="group" aria-label={zh ? "座標軸" : "Axis"}>
-              <button aria-pressed={zoom} onClick={() => setZoom(true)}>
-                {zh ? "放大差距" : "Zoom to gap"}
-              </button>
-              <button aria-pressed={!zoom} onClick={() => setZoom(false)}>
-                {zh ? "從 0 開始" : "From zero"}
-              </button>
-            </div>
-          )}
-        </header>
-
-        <div className="compare-pickers">
-          {slots.map((s, i) => (
-            <div className="compare-slot" key={i}>
-              {key(i)}
-              <PlanModelPicker
-                options={options}
-                plan={s.plan}
-                model={s.id}
-                zh={zh}
-                onPlan={(plan) => setSlot(i, { plan, id: "" })}
-                onModel={(id) => setSlot(i, { plan: s.plan, id })}
-              />
-              {(slots.length > 2 || s.plan) && (
-                <button
-                  className="icon-button"
-                  aria-label={zh ? `移除 ${LETTERS[i]}` : `Remove ${LETTERS[i]}`}
-                  onClick={() =>
-                    update(slots.length > 2 ? slots.filter((_, k) => k !== i) : slots.map((x, k) => (k === i ? EMPTY : x)))
-                  }
-                >
-                  <X size={14} />
-                </button>
-              )}
-            </div>
-          ))}
-          {slots.length < COMPARE_MAX && (
-            <button className="compare-add" onClick={() => update([...slots, EMPTY])}>
-              <Plus size={14} />
-              {zh ? "新增項目" : "Add item"}
-            </button>
-          )}
-        </div>
-
-        {ready ? (
-          <>
-        <p className="plan-card-caption">
-          {zh ? "單位：億 token / 月" : "Unit: billion tokens / month"}
-          {axis.start > 0 &&
-            (zh
-              ? ` · 座標軸從 ${yi(axis.start)} 起，已放大差距`
-              : ` · axis starts at ${yi(axis.start)} to magnify the gap`)}
-        </p>
-        <div className="compare-track">
-          <div className="compare-plot" ref={plotRef} style={{ height: plotH }}>
-            {axis.ticks.map((v) => (
-              <i key={v} className="compare-grid" style={{ left: `${axis.pct(v)}%` }} />
-            ))}
-            {max > min && (
-              <span
-                className="compare-gap"
-                style={{ left: `${axis.pct(min)}%`, width: `${axis.pct(max) - axis.pct(min)}%` }}
-              />
-            )}
-            {items.map(({ p, slot, fill, value }, i) => (
+            <span className="cmp-side">{p && price(p.price_usd)}</span>
+            <span className="cmp-side">{p && price(p.real_usd_per_mtok)}</span>
+            {p ? (
               <button
-                key={p.id}
-                className="compare-bar"
-                style={{
-                  top: i * LANE_STEP,
-                  height: LANE_H,
-                  width: `${axis.pct(value)}%`,
-                  background: fill,
-                  // A truncated axis cuts the bar's left end, so only the
-                  // right corners are rounded then.
-                  borderRadius: axis.start > 0 ? "0 8px 8px 0" : "8px",
-                }}
-                title={`${LETTERS[slot]} · ${p.model_display} · ${displayPlan(p.plan, state.lang)} · ${yi(value)}`}
-                onClick={() => onSelect([rowOf(p)])}
-              />
-            ))}
-            {items.map(({ p, slot, fill, value }, i) => {
-              const pct = axis.pct(value);
-              // Near the right edge the tag moves inside the bar so it can
-              // never overflow the card — either when the bar crosses 80% of
-              // the track, or when the space left cannot fit the ~104px tag.
-              const inside =
-                pct > 80 || (plotW > 0 && ((100 - pct) / 100) * plotW < 104);
-              return (
-                <span
-                  key={p.id}
-                  className={`compare-tag${inside ? " compare-tag-in" : ""}`}
-                  style={{
-                    left: `${pct}%`,
-                    top: i * LANE_STEP + LANE_H / 2,
-                    color: inside ? readableInk(fill) : undefined,
-                  }}
-                >
-                  <small>{LETTERS[slot]}</small>
-                  {yi(value)}
-                </span>
-              );
-            })}
-            {axis.start > 0 && (
-              <svg className="compare-break" width="14" height={plotH + 8} aria-hidden="true">
-                <path d={`M3 0 L11 ${(plotH + 8) / 2} L3 ${plotH + 8}`} />
-              </svg>
-            )}
-          </div>
-          <div className="compare-axis" aria-hidden="true">
-            {axis.ticks.map((v) => (
-              <span key={v} style={{ left: `${axis.pct(v)}%` }}>
-                {number(zh ? v : v / 10, state.lang, tickDigits)}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <ul className="compare-rows">
-          {items.map(({ p, slot, value }, i) => (
-            <li key={p.id}>
-              <button className="plan-card-row compare-row" onClick={() => onSelect([rowOf(p)])}>
-                {key(slot)}
-                <ProviderLogo provider={manufacturer(p.vendor)} size={22} />
-                <span className="compare-identity">
-                  <span className="plan-card-model">{p.model_display}</span>
-                  <small>
-                    {displayPlan(p.plan, state.lang)} · {price(p.price_usd)}
-                    {zh ? "/月" : "/mo"} · {price(p.real_usd_per_mtok)}/M tokens
-                  </small>
-                </span>
-                <span className="plan-card-value">
-                  <strong>{yi(value)}</strong>
-                  <small>{i === 0 ? (zh ? "基準" : "baseline") : delta(value)}</small>
-                </span>
+                className="link-button cmp-value"
+                title={zh ? "資料依據" : "Behind the number"}
+                aria-label={`${p.model_display} · ${displayPlan(p.plan, state.lang)}: ${allowance(p, state.lang)}`}
+                onClick={() => onSelect([rows.find((r) => r.point.id === p.id) ?? rowFor(p, null, "mtok")])}
+              >
+                {allowance(p, state.lang)}
               </button>
-            </li>
-          ))}
-        </ul>
-          </>
-        ) : (
-          <div className="compare-placeholder">
-            {zh
-              ? `已選好 ${items.length} / 2 項。每項都選定方案與模型後即顯示長條圖。`
-              : `${items.length} of 2 items ready. Bars appear once each has a plan and a model.`}
+            ) : (
+              <span className="cmp-value" />
+            )}
+            <span className="cmp-side">
+              {p && values.length > 1 && `${number((100 * p.monthly_yi!) / base, state.lang, p.monthly_yi! < base / 10 ? 1 : 0)}%`}
+            </span>
+            <button
+              className="icon-button"
+              aria-label={`${zh ? "移除項目" : "Remove item"} ${i + 1}`}
+              disabled={slots.length <= 2 && !s.plan}
+              onClick={() =>
+                update(slots.length > 2 ? slots.filter((_, k) => k !== i) : slots.map((x, k) => (k === i ? EMPTY : x)))
+              }
+            >
+              <X size={14} />
+            </button>
           </div>
-        )}
-      </article>
+        );
+      })}
+      {slots.length < COMPARE_MAX && (
+        <button className="cmp-add" onClick={() => update([...slots, EMPTY])}>
+          <Plus size={14} />
+          {zh ? "新增方案" : "Add a plan"}
+        </button>
+      )}
     </section>
   );
 }
