@@ -281,9 +281,10 @@ input[type="search"]::-webkit-search-cancel-button {
   align-items: center;
   gap: 16px;
 }
+/* The top padding makes up for the underline, so the text lines up with the label beside it. */
 .segmented > button {
   min-height: 28px;
-  padding: 3px 0;
+  padding: 4px 0 2px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
@@ -615,7 +616,7 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 .board-tab {
   min-height: 30px;
-  padding: 4px 0;
+  padding: 5px 0 3px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
@@ -723,7 +724,7 @@ input[type="search"]::-webkit-search-cancel-button {
 .legend-item {
   min-height: 28px;
   padding: 3px 12px 3px 0;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 2px;
   background: transparent;
   color: var(--ink-2);
@@ -746,7 +747,6 @@ input[type="search"]::-webkit-search-cancel-button {
   font-variant-numeric: tabular-nums;
 }
 .legend-item:hover {
-  border-color: transparent;
   background: none;
   color: var(--ink);
 }
@@ -784,7 +784,6 @@ input[type="search"]::-webkit-search-cancel-button {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
-  margin-left: 6px;
 }
 .rank-switch {
   display: inline-flex;
@@ -3070,14 +3069,12 @@ tbody tr.sentinel-row {
 }
 @media (max-width: 1060px) {
   .workspace-top {
-    padding: 0 14px;
-    gap: 0;
+    padding: 0;
   }
   .workspace-controls {
     width: 100%;
     margin-left: 0;
     padding: 8px 0 9px;
-    border-top: 1px solid var(--line-2);
     justify-content: space-between;
   }
 }
@@ -3099,6 +3096,9 @@ tbody tr.sentinel-row {
   }
   .ranking-row {
     padding: 3px 0;
+  }
+  .ranking-row-wrap.has-pick .ranking-row {
+    padding-left: 12px;
   }
   /* No room for both names side by side, and the bar would cover the overflow. */
   .rank-identity {
@@ -3159,9 +3159,6 @@ tbody tr.sentinel-row {
     padding: 0;
     gap: 0;
   }
-  .workspace-controls {
-    border-top: 0;
-  }
   .tab-long {
     display: none;
   }
@@ -3169,18 +3166,20 @@ tbody tr.sentinel-row {
     display: inline;
   }
   .chart-actions .icon-button {
+    flex: none;
     width: 32px;
     height: 32px;
     min-height: 32px;
   }
   .workspace-controls {
-    padding: 8px 4px;
+    padding: 8px 0;
   }
   .chart-actions {
-    margin-left: auto;
+    flex: 1 1 auto;
+    justify-content: flex-end;
   }
   .workspace-subbar {
-    padding: 8px 14px;
+    padding: 8px 0;
     gap: 8px;
   }
   .board-tabs {
@@ -3208,14 +3207,10 @@ tbody tr.sentinel-row {
   .fee-bands {
     flex-basis: 100%;
     flex-wrap: nowrap;
-    margin-left: 0;
   }
   .fee-label,
   .frontier-legend {
     display: none;
-  }
-  .fee-bands .segmented > button {
-    padding: 4px 8px;
   }
   .layout-switch {
     margin-left: 0;
@@ -3252,15 +3247,12 @@ tbody tr.sentinel-row {
   .toolbar-search {
     width: auto;
   }
-  .results-count {
-    flex-basis: 100%;
-  }
   .chips {
-    padding: 0 14px 8px;
+    padding: 0 0 8px;
   }
   .legend-row {
     flex-wrap: wrap;
-    padding: 0 10px 6px;
+    padding: 0 0 6px;
   }
   .legend {
     flex-wrap: nowrap;
