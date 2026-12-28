@@ -1726,6 +1726,7 @@ test("A search finds the effort and plan names as the page shows them", () => {
 });
 test("The notes on the Chinese page are in traditional characters", () => {
   assert.equal(toTraditionalText("按同套餐缓存负载推算，高级版 5 周用量；默认数据"), "按同套餐快取負載推算，高級版 5 週用量；預設資料");
+  assert.equal(toTraditionalText("并点仅作价位展示，不合并不平均；导入价；算法与换算法"), "併點僅作價位展示，不合併不平均；導入價；演算法與換算法");
   for (const p of data.points)
     for (const text of [p.source, p.decision_note, p.note]) assert.equal(text, toTraditionalText(text), p.id);
 });
