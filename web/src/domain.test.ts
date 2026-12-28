@@ -1717,6 +1717,8 @@ test("A search finds the effort and plan names as the page shows them", () => {
     const found = rows(effortLabel(effort, "zh")!, "zh");
     assert.ok(found.length > 0 && found.some((r) => r.mapping?.reasoning_effort === effort), effort);
   }
+  assert.ok(rows("luna 高", "zh").every((r) => r.mapping?.reasoning_effort !== "xhigh"));
+  assert.ok(rows("luna 高", "zh").length > 0);
   assert.ok(planSearchText("GLM Coding Pro (老客 ¥149)").includes("舊客"));
 });
 test("Picked only travels with the link, but not without a pick", () => {

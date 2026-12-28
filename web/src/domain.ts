@@ -469,12 +469,13 @@ export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
     r.point.channel,
     manufacturer(r.point.vendor),
     r.mapping?.variant ?? "",
-    effortLabel(r.mapping?.reasoning_effort ?? null, lang) ?? "",
   ]
     .join(" ")
     .toLocaleLowerCase();
+  // Whole label only: 高 is also in 最高 and in plan names.
+  const effort = r.unit === "task" ? effortLabel(r.mapping?.reasoning_effort ?? null, lang)?.toLocaleLowerCase() : null;
   // AND semantics: "kimi 199" must hit the plan name and the model together.
-  return tokens.every((t) => haystack.includes(t));
+  return tokens.every((t) => haystack.includes(t) || t === effort);
 }
 /** Matching rows across the plotted groups, deduped by point id, in display order. */
 export function searchMatches(

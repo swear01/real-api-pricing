@@ -794,7 +794,15 @@ function Explorer({
   const boardVersion = boardInfo.name.match(/\bv\d+(?:\.\d+)+/)?.[0];
   return (
     <>
-      <a className="skip-link" href="#workspace">
+      <a
+        className="skip-link"
+        href="#workspace"
+        onClick={(e) => {
+          // The hash holds the page's settings, so the link must not replace it.
+          e.preventDefault();
+          document.getElementById("workspace")?.focus();
+        }}
+      >
         {t("Skip to the data", "跳到資料")}
       </a>
       <header className="site-header">
