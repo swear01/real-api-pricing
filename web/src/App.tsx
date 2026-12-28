@@ -800,7 +800,7 @@ function Explorer({
         onClick={(e) => {
           // The hash holds the page's settings, so the link must not replace it.
           e.preventDefault();
-          document.getElementById("workspace")?.focus();
+          (document.getElementById("workspace") ?? document.getElementById("main"))?.focus();
         }}
       >
         {t("Skip to the data", "跳到資料")}
@@ -868,7 +868,7 @@ function Explorer({
           </div>
         </div>
       </header>
-      <main className="page" id="main">
+      <main className="page" id="main" tabIndex={-1}>
         {heading && <h1 className="sr-only">{heading}</h1>}
         {warning && (
           <div className="notice" role="status">

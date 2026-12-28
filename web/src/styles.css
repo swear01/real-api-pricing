@@ -547,7 +547,8 @@ input[type="search"]::-webkit-search-cancel-button {
 .workspace-solo {
   margin-top: 6px;
 }
-.workspace:focus {
+.workspace:focus,
+.page:focus {
   outline: none;
 }
 .workspace-top {

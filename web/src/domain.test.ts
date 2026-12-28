@@ -1719,6 +1719,8 @@ test("A search finds the effort and plan names as the page shows them", () => {
   }
   assert.ok(rows("luna 高", "zh").every((r) => r.mapping?.reasoning_effort !== "xhigh"));
   assert.ok(rows("luna 高", "zh").length > 0);
+  const table = { ...defaultState(), view: "table" as const, board: "arena_code", lang: "zh" as const, query: "超高" };
+  assert.ok(tableRows(rowsFor(data, table), table).length > 0, "also on a board without costs");
   assert.ok(planSearchText("GLM Coding Pro (老客 ¥149)").includes("舊客"));
 });
 test("Picked only travels with the link, but not without a pick", () => {

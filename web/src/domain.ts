@@ -332,8 +332,11 @@ export function pickedRow(point: Point, effort: string | null, mappings: Mapping
 export function tableRows(rows: Row[], s: State): Row[] {
   const q = s.query.toLocaleLowerCase().trim();
   // An exact name wins; otherwise every word has to match, as in the chart's search.
-  const named = q ? rows.filter((r) => rowMatches(r, [q], s.lang)) : rows;
-  const found = named.length ? named : rows.filter((r) => rowMatches(r, searchTokens(q), s.lang));
+  // The allowance list and the list per million tokens do not show an effort.
+  const matches = (r: Row, words: string[]) =>
+    rowMatches(r, words, s.lang, s.view === "table" || s.view === "pareto" || r.unit === "task");
+  const named = q ? rows.filter((r) => matches(r, [q])) : rows;
+  const found = named.length ? named : rows.filter((r) => matches(r, searchTokens(q)));
   const value = (r: Row): number | string | null =>
     s.sort === "model"
       ? r.point.model_display
@@ -456,7 +459,7 @@ export function modelFamilyLabel(p: Point): string {
 export function searchTokens(query: string): string[] {
   return query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
 }
-export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
+export function rowMatches(r: Row, tokens: string[], lang: string, showsEffort = true): boolean {
   if (!tokens.length) return false;
   const haystack = [
     r.point.model_display,
@@ -473,7 +476,7 @@ export function rowMatches(r: Row, tokens: string[], lang: string): boolean {
     .join(" ")
     .toLocaleLowerCase();
   // Whole label only: 高 is also in 最高 and in plan names.
-  const effort = r.unit === "task" ? effortLabel(r.mapping?.reasoning_effort ?? null, lang)?.toLocaleLowerCase() : null;
+  const effort = showsEffort ? effortLabel(r.mapping?.reasoning_effort ?? null, lang)?.toLocaleLowerCase() : null;
   // AND semantics: "kimi 199" must hit the plan name and the model together.
   return tokens.every((t) => haystack.includes(t) || t === effort);
 }
