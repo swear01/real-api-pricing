@@ -23,11 +23,8 @@ def token_cost_usd(price: dict, model: str, cached: float, fresh: float, output:
     return (cached * price["cached"] + fresh * fresh_price + output * price["output"]) / rate
 
 
-def plan_price_ratio(plan_id: str, model: str, workload: str, real: float, price: dict | None,
-                     conventions: dict) -> float | None:
-    """The plan's real price as a share of the API list price, both at the row's own token mix."""
-    if real == 0:
-        return 0.0
+def list_price_at_mix(plan_id: str, model: str, workload: str, price: dict | None, conventions: dict) -> float | None:
+    """The API list price in USD per million tokens at the token mix that the row's own price uses."""
     if not price:
         return None
     # A "measured" row has no known mix, so it is compared at the standard one.
@@ -37,7 +34,14 @@ def plan_price_ratio(plan_id: str, model: str, workload: str, real: float, price
                           conventions["usdPerCny"], cache_write=workload == "anthropic")
     if model == "claude-haiku-5.5" and plan_id.startswith(("claude_", "anthropic_")):
         base *= HAIKU_TIER_FACTOR
-    return real / base
+    return base
+
+
+def plan_price_ratio(real: float, list_price: float | None) -> float | None:
+    """The plan's real price as a share of the API list price, both at the row's own token mix."""
+    if real == 0:
+        return 0.0
+    return real / list_price if list_price else None
 
 
 def api_cost(config: dict, prices: dict, usd_per_cny: float) -> tuple[float | None, str | None]:

@@ -48,6 +48,7 @@ import {
   restore,
   rowsFor,
   apiValueLabel,
+  apiValueRatio,
   barAxis,
   isScored,
   rankMetric,
@@ -1379,6 +1380,24 @@ test("The allowance list can be ranked by what $1 of the fee buys", () => {
   assert.equal(apiValueLabel({ ...p, list_blended_usd_per_mtok: 0.3999, real_usd_per_mtok: 0.04 }), "10×");
   assert.equal(apiValueLabel({ ...p, list_blended_usd_per_mtok: null }), "");
   assert.equal(apiValueLabel(data.points.find((x) => x.billing === "metered")!), "");
+});
+test("The API price multiple compares a plan with the API price at the same token mix", () => {
+  const plan = (id: string, d = data) => apiValueRatio(d.points.find((p) => p.id === id)!)!;
+  // Haiku 5.5 counts cache writes and its long-context tier in both prices.
+  const fixedPrice = data.points.filter(
+    (p) => p.billing === "metered" && data.points.filter((q) => q.billing === "metered" && q.model === p.model).length === 1,
+  );
+  let compared = 0;
+  for (const api of fixedPrice)
+    for (const p of data.points)
+      if (p.id.startsWith(p.vendor === "Anthropic" ? "claude_" : "") && p.billing !== "metered" && p.model === api.model && p.workload === api.workload && p.real_usd_per_mtok > 0) {
+        assert.ok(Math.abs((apiValueRatio(p)! * p.real_usd_per_mtok) / api.real_usd_per_mtok - 1) < 0.001, p.id);
+        compared++;
+      }
+  assert.ok(compared > 50 && plan("claude_pro::claude-haiku-5.5") > 60);
+  // Both prices move with the cache rate, so the multiple of a dollar pool stays put.
+  const custom = applyCacheRate(data, 0.8).data;
+  assert.ok(Math.abs(plan("claude_pro::claude-haiku-5.5", custom) / plan("claude_pro::claude-haiku-5.5") - 1) < 0.001);
 });
 test("Links keep the price and allowance switches", () => {
   const s = { ...allState(), view: "price" as const, per: "task" as const, rank: "value" as const };
