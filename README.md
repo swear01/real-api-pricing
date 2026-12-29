@@ -51,7 +51,7 @@ guides price, allowance and plan comparisons with this CLI. In Codex, invoke
 - **Confidence.** Every row is rated high, medium or low. High means a dashboard back-calculation, a controlled test or an official table. Medium means an official multiplier applied to a high-confidence anchor, or several consistent independent sources. Low means a single report or a cross-plan assumption. Derived values are never presented as measurements.
 - **One plan, several models.** Each model on a plan gets its own point. Those allowances are alternatives and do not add up.
 - **Scores** are copied from each leaderboard and never mixed across boards; only the three runs of Terminal-Bench 4.1 are averaged into one board. Static charts use each model's highest archived configuration.
-- **Unmetered in-plan models.** A model that a plan doesn't meter against its quota is drawn at ≈$0 on a dedicated slot at the right edge. There are <!-- stat:points_unmetered -->0<!-- /stat --> such points at the moment: SWE-2 in Devin Desktop & CLI on Devin Pro (announced permanent 2026-11-12; `docs.devin.ai/desktop/models` still lists 2026-11-30).
+- **Unmetered in-plan models.** A model that a plan doesn't meter against its quota is drawn at ≈$0 on a dedicated slot at the right edge. There are <!-- stat:points_unmetered -->0<!-- /stat --> such points at the moment.
 
 Every adopted value, its evidence and the reason for the choice: [DECISIONS.md](DECISIONS.md) and the `decision_note` column of [adopted.csv](data/adopted.csv).
 
