@@ -12,6 +12,7 @@ on:
       - "scripts/**"
       - "data/conventions.json"
       - "data/credit-plans.json"
+      - "data/removed-plan-models.json"
       - "data/i18n/**"
       - "data/research/**"
       - "config/**"

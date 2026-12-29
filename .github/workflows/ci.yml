@@ -10,6 +10,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # weekly-gate.yml starts CI this way for the pull requests that it opens.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -104,6 +106,7 @@ jobs:
           python scripts/checks/verify_allowance_consensus.py
           python scripts/checks/verify_deepswe.py
           python scripts/checks/verify_palette.py
+          python scripts/checks/verify_split_removals.py
 
       - name: Rebuild charts, tables and interactive HTML
         run: |

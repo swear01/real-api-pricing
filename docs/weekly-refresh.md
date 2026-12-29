@@ -2,6 +2,7 @@
 
 A scheduled cloud agent runs this once a week. It opens at most one pull request;
 [`weekly-gate.yml`](../.github/workflows/weekly-gate.yml) merges it or lists what the maintainer has to decide.
+In the second case it still merges the removed models, in a pull request of their own.
 
 ## Rules
 
@@ -60,3 +61,7 @@ After CI passes, the gate merges a pull request that only adds research archives
 no allowance or real price moved by more than 15%. Models listed in `data/removed-plan-models.json` are removed the
 same way, up to 40 rows at once. It leaves these to the maintainer: larger changes, plan or API
 list prices, added plans or models, plans left without a model, new aliases, and any change to code, workflows or the website.
+
+A refresh that has to wait, or whose CI fails, does not hold back the removals: the gate copies the new entries of
+`data/removed-plan-models.json` to a `weekly-removals/<number>` pull request, runs CI on it and merges it. If that
+CI fails too, for example because a test names a removed row, that pull request stays open.
