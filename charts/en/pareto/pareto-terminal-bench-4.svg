@@ -93,15 +93,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0015745676" data-score="33.33" data-x="1064.220" data-y="497.259" transform="translate(1064.220 497.259)"><title>Muse Spark 1.3 · Muse Code Maximum Usage (Contributor) · $0.00157/MTok · 33.33 · lowArtificial Analysis - Muse Spark 1.3 (max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8484FC" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.032467532" data-score="39.19" data-x="636.846" data-y="461.799" transform="translate(636.846 461.799)"><title>GPT 5.6 Sol · Plus · $0.03247/MTok · 39.19 · mediumAverage of tbench.ai 38.5, Artificial Analysis 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.016233766" data-score="39.19" data-x="734.733" data-y="461.799" transform="translate(734.733 461.799)"><title>GPT 5.6 Sol · Pro 100 · $0.01623/MTok · 39.19 · mediumAverage of tbench.ai 38.5, Artificial Analysis 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.015501473" data-score="39.19" data-x="741.252" data-y="461.799" transform="translate(741.252 461.799)"><title>GPT 5.6 Sol · Pro 200 · $0.0155/MTok · 39.19 · highAverage of tbench.ai 38.5, Artificial Analysis 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0028336639" data-score="14.6" data-x="981.239" data-y="610.600" transform="translate(981.239 610.600)"><title>GPT 5.6 Luna · Plus · $0.00283/MTok · 14.6 · highAverage of tbench.ai 17.6, Artificial Analysis 11.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
@@ -594,22 +585,10 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.21505376" data-score="19.19" data-x="369.845" data-y="582.825" transform="translate(369.845 582.825)"><title>Qwen3.8 Max · OpenCode Go / Qwen3.8 Max · OpenCode Go Plus · $0.21505/MTok · 19.19 · mediumArtificial Analysis - Qwen3.8 Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Artificial Analysis - Qwen3.8 Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00096599691" data-score="33.03" data-x="1133.217" data-y="499.075" transform="translate(1133.217 499.075)"><title>DeepSeek V4.1 Flash · OpenCode Go / DeepSeek V4.1 Flash · Command Code GOAT · $0.00097/MTok · 33.03 · mediumAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Average of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019320031" data-score="33.03" data-x="1035.329" data-y="499.075" transform="translate(1035.329 499.075)"><title>DeepSeek V4.1 Flash · OpenCode Go Plus · $0.00193/MTok · 33.03 · mediumAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012348728" data-score="38.05" data-x="773.363" data-y="468.697" transform="translate(773.363 468.697)"><title>Hy4 · OpenCode Go · $0.01235/MTok · 38.05 · mediumAverage of tbench.ai 37.9, Artificial Analysis 37.9, Vals AI 38.4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012349109" data-score="38.05" data-x="773.359" data-y="468.697" transform="translate(773.359 468.697)"><title>Hy4 · OpenCode Go Plus · $0.01235/MTok · 38.05 · mediumAverage of tbench.ai 37.9, Artificial Analysis 37.9, Vals AI 38.4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0006065017" data-score="14.38" data-x="1198.949" data-y="611.931" transform="translate(1198.949 611.931)"><title>Hy4 Flash · OpenCode Go · $0.00061/MTok · 14.38 · mediumAverage of tbench.ai 11.8, Artificial Analysis 17.2, Vals AI 14.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012129997" data-score="14.38" data-x="1101.062" data-y="611.931" transform="translate(1101.062 611.931)"><title>Hy4 Flash · OpenCode Go Plus · $0.00121/MTok · 14.38 · mediumAverage of tbench.ai 11.8, Artificial Analysis 17.2, Vals AI 14.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.26246719" data-score="56.77" data-x="341.708" data-y="355.417" transform="translate(341.708 355.417)"><title>Gemini Argon · OpenCode Go · $0.26247/MTok · 56.77 · mediumAverage of tbench.ai 55.5, Artificial Analysis 58.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -898,9 +877,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.052469818" data-score="43.53" data-x="569.060" data-y="435.536" transform="translate(569.060 435.536)"><title>GLM 5.4 · Alibaba Cloud Token Plan Pro (¥312) · $0.05247/MTok · 43.53 · lowAverage of tbench.ai 44.2, Artificial Analysis 46.5, Vals AI 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0013799956" data-score="33.03" data-x="1082.847" data-y="499.075" transform="translate(1082.847 499.075)"><title>DeepSeek V4.1 Flash · OpenDesign Go · $0.00138/MTok · 33.03 · mediumAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.0019319938" data-score="58.59" data-x="1035.330" data-y="344.404" transform="translate(1035.330 344.404)"><title>Kimi K3.2 Flash · OpenDesign Go · $0.00193/MTok · 58.59 · mediumArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#8E4C83" stroke-width="1.35"/>
 <circle r="4" fill="#8E4C83"/>
@@ -921,9 +897,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.01399972" data-score="52.53" data-x="755.642" data-y="381.075" transform="translate(755.642 381.075)"><title>MiniMax M4 · OpenDesign Go · $0.014/MTok · 52.53 · lowArtificial Analysis - MiniMax-M4 (low) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0018399941" data-score="33.03" data-x="1042.220" data-y="499.075" transform="translate(1042.220 499.075)"><title>DeepSeek V4.1 Flash · OpenDesign Go Plus · $0.00184/MTok · 33.03 · mediumAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025759918" data-score="58.59" data-x="994.703" data-y="344.404" transform="translate(994.703 344.404)"><title>Kimi K3.2 Flash · OpenDesign Go Plus · $0.00258/MTok · 58.59 · mediumArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -953,9 +926,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0073499688" data-score="13.89" data-x="846.637" data-y="614.896" transform="translate(846.637 614.896)"><title>GPT-6 Luna · OpenDesign Go Plus · $0.00735/MTok · 13.89 · lowAverage of tbench.ai 15.2, Artificial Analysis 12.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0036800018" data-score="33.03" data-x="944.332" data-y="499.075" transform="translate(944.332 499.075)"><title>DeepSeek V4.1 Flash · OpenDesign Go Pro · $0.00368/MTok · 33.03 · lowAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0048300079" data-score="58.59" data-x="905.929" data-y="344.404" transform="translate(905.929 344.404)"><title>Kimi K3.2 Flash · OpenDesign Go Pro · $0.00483/MTok · 58.59 · lowArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
@@ -981,9 +951,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.010137978" data-score="13.89" data-x="801.221" data-y="614.896" transform="translate(801.221 614.896)"><title>GPT-6 Luna · OpenDesign Go Pro · $0.01014/MTok · 13.89 · lowAverage of tbench.ai 15.2, Artificial Analysis 12.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0042461583" data-score="33.03" data-x="924.123" data-y="499.075" transform="translate(924.123 499.075)"><title>DeepSeek V4.1 Flash · OpenDesign Go Max · $0.00425/MTok · 33.03 · lowAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0055199976" data-score="58.59" data-x="887.071" data-y="344.404" transform="translate(887.071 344.404)"><title>Kimi K3.2 Flash · OpenDesign Go Max · $0.00552/MTok · 58.59 · lowArtificial Analysis - Kimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1298,12 +1265,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.64516129" data-score="63.94" data-x="214.697" data-y="312.030" transform="translate(214.697 312.030)"><title>Claude Fable 5.2 · Cursor Pro (Other Models) · $0.64516/MTok · 63.94 · mediumAverage of tbench.ai 65.8, Artificial Analysis 62.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.58823529" data-score="39.19" data-x="227.742" data-y="461.799" transform="translate(227.742 461.799)"><title>GPT 5.6 Sol · Cursor Pro (Other Models) / GPT 5.6 Sol · Cursor Pro+ (Other Models) · $0.58824/MTok · 39.19 · mediumAverage of tbench.ai 38.5, Artificial Analysis 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Average of tbench.ai 38.5, Artificial Analysis 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.030422878" data-score="14.6" data-x="646.032" data-y="610.600" transform="translate(646.032 610.600)"><title>GPT 5.6 Luna · Cursor Pro (Other Models) · $0.03042/MTok · 14.6 · mediumAverage of tbench.ai 17.6, Artificial Analysis 11.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.014710209" data-score="13.89" data-x="748.651" data-y="614.896" transform="translate(748.651 614.896)"><title>GPT-6 Luna · Cursor Pro (Other Models) · $0.01471/MTok · 13.89 · mediumAverage of tbench.ai 15.2, Artificial Analysis 12.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
@@ -1343,9 +1304,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.64377682" data-score="63.94" data-x="215.000" data-y="312.030" transform="translate(215.000 312.030)"><title>Claude Fable 5.2 · Cursor Pro+ (Other Models) · $0.64378/MTok · 63.94 · mediumAverage of tbench.ai 65.8, Artificial Analysis 62.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.030399757" data-score="14.6" data-x="646.139" data-y="610.600" transform="translate(646.139 610.600)"><title>GPT 5.6 Luna · Cursor Pro+ (Other Models) · $0.0304/MTok · 14.6 · mediumAverage of tbench.ai 17.6, Artificial Analysis 11.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.014699757" data-score="13.89" data-x="748.751" data-y="614.896" transform="translate(748.751 614.896)"><title>GPT-6 Luna · Cursor Pro+ (Other Models) · $0.0147/MTok · 13.89 · mediumAverage of tbench.ai 15.2, Artificial Analysis 12.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
@@ -1383,12 +1341,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.34305317" data-score="63.94" data-x="303.895" data-y="312.030" transform="translate(303.895 312.030)"><title>Claude Fable 5.2 · Cursor Ultra (Other Models) · $0.34305/MTok · 63.94 · lowAverage of tbench.ai 65.8, Artificial Analysis 62.1 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.31323414" data-score="39.19" data-x="316.737" data-y="461.799" transform="translate(316.737 461.799)"><title>GPT 5.6 Sol · Cursor Ultra (Other Models) · $0.31323/MTok · 39.19 · lowAverage of tbench.ai 38.5, Artificial Analysis 39.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.016194988" data-score="14.6" data-x="735.071" data-y="610.600" transform="translate(735.071 610.600)"><title>GPT 5.6 Luna · Cursor Ultra (Other Models) · $0.01619/MTok · 14.6 · lowAverage of tbench.ai 17.6, Artificial Analysis 11.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0078311602" data-score="13.89" data-x="837.681" data-y="614.896" transform="translate(837.681 614.896)"><title>GPT-6 Luna · Cursor Ultra (Other Models) · $0.00783/MTok · 13.89 · lowAverage of tbench.ai 15.2, Artificial Analysis 12.6 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1764,12 +1716,6 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00544" data-score="49.49" data-x="889.133" data-y="399.471" transform="translate(889.133 399.471)"><title>Muse Ember 1.1 · Muse Ember 1.1 API · $0.00544/MTok · 49.49 · highAverage of Artificial Analysis 54.0, Vals AI 44.9 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#8484FC" stroke-width="1.5" opacity=".68"/>
 </g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="33.03" data-x="808.041" data-y="499.075" transform="translate(808.041 499.075)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API off-peak · $0.00966/MTok · 33.03 · highAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
-</g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.01932" data-score="33.03" data-x="710.154" data-y="499.075" transform="translate(710.154 499.075)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API peak · $0.01932/MTok · 33.03 · highAverage of tbench.ai 38.5, Artificial Analysis 30.3, Vals AI 30.3 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
-</g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="54.55" data-x="808.041" data-y="368.851" transform="translate(808.041 368.851)"><title>DeepSeek V4.1 Flash 1214 · DeepSeek V4.1 Flash 1214 API off-peak · $0.00966/MTok · 54.55 · highArtificial Analysis - DeepSeek V4.1 Flash 1214 (high) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
 </g>
@@ -1843,22 +1789,22 @@
 <text x="779.287" y="243.738" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00778</text>
 </g>
 <g class="front-label" data-model="claude-sonnet-5.6">
-<path d="M921.799,284.567Q921.799,234.504 917.178,234.504" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="923.178" y="215.504" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Claude Sonnet 5.6 · max</text>
-<text x="923.178" y="235.504" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Ultra</text>
-<text x="923.178" y="255.504" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00427</text>
+<path d="M923.178,284.504Q923.178,253.623 923.178,253.623" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1020.759" y="201.923" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Sonnet 5.6 · max</text>
+<text x="1020.759" y="221.923" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Ultra</text>
+<text x="1020.759" y="241.923" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00427</text>
 </g>
 <g class="front-label" data-model="kimi-k3.2-flash">
-<path d="M1046.505,334.399Q1046.505,233.296 1159.437,233.296" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1165.437" y="214.296" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Kimi K3.2 Flash · max</text>
-<text x="1165.437" y="234.296" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >OpenDesign Go</text>
-<text x="1165.437" y="254.296" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00193</text>
+<path d="M1035.330,359.404Q1035.330,436.281 1035.330,436.281" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1148.467" y="457.541" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Kimi K3.2 Flash · max</text>
+<text x="1148.467" y="477.541" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenDesign Go</text>
+<text x="1148.467" y="497.541" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00193</text>
 </g>
 <g class="front-label" data-model="deepseek-v4.1-flash-1214">
-<path d="M1133.217,361.471Q1133.217,356.551 1133.217,356.551" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1061.217" y="304.851" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">DeepSeek V4.1 Flash 1214 · high</text>
-<text x="1061.217" y="324.851" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >Command Code GOAT / OpenCode Go</text>
-<text x="1061.217" y="344.851" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00097</text>
+<path d="M1133.217,353.851Q1133.217,322.971 1133.217,322.971" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1230.798" y="271.271" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">DeepSeek V4.1 Flash 1214 · high</text>
+<text x="1230.798" y="291.271" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Command Code GOAT / OpenCode Go</text>
+<text x="1230.798" y="311.271" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00097</text>
 </g>
 <g class="front-label" data-model="muse-ember-1.1">
 <path d="M1155.053,391.791Q1155.053,380.287 1174.352,380.287" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -1919,7 +1865,7 @@
 <path d="M802.6 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="816.600" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >560 subscription positions / 27 API positions / 6 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >544 subscription positions / 25 API positions / 6 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Average of every source that ran the model at the effort shown. Product/quota alignment unverified, not channel measurements.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >www.tbench.ai/leaderboard</text>
