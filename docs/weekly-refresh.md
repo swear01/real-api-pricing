@@ -40,8 +40,9 @@ In the second case it still merges the removed models, in a pull request of thei
    A test that names a removed row goes to the maintainer, because this run does not edit tests.
 5. Update the measured allowances every week, even when no vendor announced a change.
    - Read every tier A source in `SOURCES.md` ("Subscription allowance source registry"), and recent user measurements in
-     openai/codex issues. A source is new when its measured week or date is later than our observation from it.
-   - If anything is new, copy the newest `data/research/allowance-observations-<date>.json` to today's date, set `asOf` and
+     openai/codex issues. A reading is new when its measured week or date is later than our observation from that source,
+     or when the source corrected the value for the same date.
+   - If a new reading can be used, copy the newest `data/research/allowance-observations-<date>.json` to today's date, set `asOf` and
      `collectedAt` to today, and edit the copy. The build always uses the newest file. Fields and grouping are in
      [`update-pricing-data`](../.agents/skills/update-pricing-data/SKILL.md), step 1b.
    - A newer reading from the same source replaces the older one. Use it at full weight even if the source marks it as
@@ -49,7 +50,9 @@ In the second case it still merges the removed models, in a pull request of thei
    - Wokey measures mixed traffic. Attach its value to the model that has the largest share in the plan's listed mix, and
      set `purity` from that mix, or keep the previous `purity` if no mix is shown.
    - A reading taken during a temporary offer (for example Claude's holiday 2x until 2027-01-03) is not a standing
-     allowance: add it with `excludedReason` and keep the previous reading.
+     allowance: keep the previous reading, and add this one with `excludedReason` only if you write a new file anyway.
+   - The notes of the changed rows contain the new numbers, so after the build run
+     `python3 scripts/checks/verify_i18n.py --sync` and translate the new entries in `data/i18n/adopted.en.json`.
    - In the pull request, list for each tier A source the week or date read, and each value as used, excluded (why) or
      not new. "Reported only" is not an outcome for a new reading of a listed plan.
 6. For each other real change, add a **new** archive in `data/research/` (source URL, date read, quoted figures; never

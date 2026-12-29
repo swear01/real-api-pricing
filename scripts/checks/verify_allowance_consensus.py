@@ -5,7 +5,7 @@ import io
 import math
 import sys
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -45,6 +45,9 @@ assert math.isclose(w_old, w_now / 2, rel_tol=1e-9)
 # 观测文件：asOf 与文件名日期一致（漏改会让新读数的时效算错），且没有晚于它的读数
 doc = c.load(b.CONSENSUS_FILE)
 assert b.CONSENSUS_FILE.stem.endswith(doc["asOf"]), f"{b.CONSENSUS_FILE.name}: asOf {doc['asOf']}"
+# 文件名写成未来日期会一直盖过之后每周的新文件（以 UTC+8 的今天为准）
+today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+assert doc["asOf"] <= today, f"{b.CONSENSUS_FILE.name}: dated after today ({today})"
 late = [(x["plan"], x["model"], x["date"]) for x in doc["observations"] if x["date"][-10:] > doc["asOf"]]
 assert not late, f"observations after asOf: {late}"
 
