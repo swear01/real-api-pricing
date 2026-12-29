@@ -79,6 +79,7 @@ import {
   rowPrice,
   isEstimate,
   isEstimateGroup,
+  isClosedPlan,
   scoreTag,
 } from "./domain";
 import {
@@ -1919,12 +1920,20 @@ test("Cheapest plan only keeps the lowest price of each model and effort, and th
     assert.deepEqual(new Set(kept.map(id)), new Set(all.map(id)));
     assert.ok(kept.length < all.length / 2, board);
     const keys = new Set(kept.map((r) => r.key));
+    const sold = new Set(all.filter((r) => !isClosedPlan(r.point.plan)).map(id));
+    const offered = all.filter((r) => !isClosedPlan(r.point.plan) || !sold.has(id(r)));
     for (const r of all) {
-      const low = Math.min(...all.filter((o) => id(o) === id(r)).map((o) => o.price!));
-      assert.equal(keys.has(r.key), r.price === low);
+      const low = Math.min(...offered.filter((o) => id(o) === id(r)).map((o) => o.price!));
+      assert.equal(keys.has(r.key), offered.includes(r) && r.price === low);
     }
-    assert.deepEqual(pareto(groups(kept)).map((g) => g.key), pareto(groups(all)).map((g) => g.key));
+    assert.deepEqual(pareto(groups(kept)).map((g) => g.key), pareto(groups(offered)).map((g) => g.key));
   }
+  // A plan closed to new customers wins only when the visitor picked plans.
+  const old = data.points.find((p) => p.plan.startsWith("Step Plan Max (老客"))!;
+  assert.ok(isClosedPlan(old.plan) && !isClosedPlan("ChatGPT Plus") && !isClosedPlan("GLM Coding Pro (新客 ¥538) 闲时"));
+  const step = { ...defaultState(), models: [old.model], cheapest: true };
+  assert.ok(rowsFor(data, step).every((r) => !isClosedPlan(r.point.plan)));
+  assert.ok(rowsFor(data, { ...step, plans: [old.plan] }).every((r) => r.point.plan === old.plan));
   // The cheapest among the plans that the filters leave.
   const plans = ["ChatGPT Plus", "Claude Pro"];
   const mine = rowsFor(data, { ...defaultState(), plans, cheapest: true });

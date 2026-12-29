@@ -1123,8 +1123,8 @@ export default memo(function FloatingWorkbench({
                   className="lg-option"
                   title={
                     zh
-                      ? "每個模型的每種推理強度，只留最便宜的方案"
-                      : "One dot per model and effort, on the plan with the lowest price"
+                      ? "每個模型的每種推理強度，只留最便宜的方案；停售的方案不算，除非你有篩選方案"
+                      : "One dot per model and effort, on the plan with the lowest price. Plans no longer sold are left out unless you filter by plan"
                   }
                 >
                   <input

@@ -114,6 +114,12 @@ interface SceneProps {
   ariaLabel?: string;
 }
 
+/** The plans of one dot; more than two are counted, so the line fits its column. */
+function planNames(g: Group, lang: string): string {
+  const names = [...new Set(g.rows.map((r) => displayPlan(r.point.plan, lang)))];
+  return names.slice(0, 2).join(" / ") + (names.length > 2 ? ` +${names.length - 2}` : "");
+}
+
 /**
  * The whole chart as one SVG tree with explicit colours. The page renders it
  * live; the exporter renders the very same component off-screen, so a
@@ -944,7 +950,7 @@ export default function Chart({
         const keyRows = cards.map((g, i) => ({
           n: i + 1,
           color: color(g.rows[0].point),
-          text: `${modelNames(g.rows, state.lang)} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${tagged(g)}`,
+          text: `${modelNames(g.rows, state.lang)}${state.cheapest ? ` · ${planNames(g, state.lang)}` : ""} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${tagged(g)}`,
         }));
         const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const m = marginsFor(base.view, plotH, state.lang, false);
@@ -1013,7 +1019,7 @@ export default function Chart({
     return () => {
       handle.current = null;
     };
-  }, [handle, state.lang, state.board, zh]);
+  }, [handle, state.lang, state.board, state.cheapest, zh]);
 
   const hoverGroup = hoverKey ? gs.find((g) => g.key === hoverKey) : undefined;
   const hoverPoint = hoverGroup?.rows[0]?.point;

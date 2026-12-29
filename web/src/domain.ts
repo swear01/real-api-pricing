@@ -305,11 +305,17 @@ export function rowsFor(
     // The list has no place for a model without a cost.
     return s.view === "price" ? rows.filter((r) => r.price !== null) : rows;
   });
-  return s.cheapest && s.view === "pareto" ? cheapestRows(rows) : rows;
+  return s.cheapest && s.view === "pareto" ? cheapestRows(rows, s.plans.length > 0) : rows;
 }
-/** The rows with the lowest price of each tested model and effort; plans with the same price all stay. */
-export function cheapestRows(rows: Row[]): Row[] {
+/**
+ * The rows with the lowest price of each tested model and effort; plans with the same price all stay.
+ * A plan that nobody can buy anymore counts only if no other plan has the model, or if plans were picked.
+ */
+export function cheapestRows(all: Row[], picked = false): Row[] {
   const id = (r: Row) => `${r.point.model}|${r.mapping?.configuration_id ?? ""}`;
+  const buyable = (r: Row) => r.price !== null && !isClosedPlan(r.point.plan);
+  const sold = new Set(all.filter(buyable).map(id));
+  const rows = picked ? all : all.filter((r) => buyable(r) || !sold.has(id(r)));
   const cost = (r: Row) => r.price ?? Infinity;
   const lowest = new Map<string, number>();
   for (const r of rows) lowest.set(id(r), Math.min(lowest.get(id(r)) ?? Infinity, cost(r)));
@@ -1372,14 +1378,16 @@ function shortPlan(plan: string): string {
     .replace(/^MiMo Token Plan /, "MiMo ")
     .replace("夜间0.8×", "夜间");
 }
+/** No longer sold; existing subscribers keep them (docs.grok.com, kimi.com and platform.minimax.cn, 2026-12). */
+const LEGACY_PLAN = /^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/;
+/** Whether new customers cannot buy the plan. */
+export const isClosedPlan = (plan: string) => LEGACY_PLAN.test(plan) || plan.includes("(老客");
 export function displayPlan(plan: string, lang: string): string {
   plan = RENAMED_PLANS.get(plan) ?? plan;
   plan = shortPlan(plan);
   if (lang === "zh") plan = plan.replace("阿里云百炼", "百炼").replace("火山方舟", "方舟").replace(/^(MiniMax (?:Go|Explore|Build|Scale)) \(CN\)/, "$1");
   else plan = plan.replace(/^Kimi Andante$/, "Kimi Andante (CN)");
-  // No longer sold; existing subscribers keep them (docs.grok.com, kimi.com and
-  // platform.minimax.cn, 2026-12).
-  if (/^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/.test(plan))
+  if (LEGACY_PLAN.test(plan))
     plan += lang === "zh" ? "（舊制）" : " (legacy)";
   if (lang === "zh")
     return toTraditional(plan).replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");
