@@ -43,7 +43,7 @@ node cli/dist/main.js allowance --company Anthropic --fee-band 0-30
 - **置信度**：每行标 high / medium / low。high 是面板反推、受控实测或官方表；medium 是官方倍率乘一个 high 基准，或多个独立来源量级一致；low 是单一口述或跨档位假设。推算值不会当成实测来写。
 - **一个套餐多个模型**：同一套餐下每个模型各占一个点，这些额度是「选一个用」，不能相加。
 - **分数**直接取自各榜单，不同榜单不混用。静态图取每个模型存档里的最高配置。
-- **套餐内不计额度**：套餐明确不占额度且无并发上限的模型画在右端 ≈$0 的专用刻度上。目前有 <!-- stat:points_unmetered -->0<!-- /stat --> 个这样的点：Devin Pro 桌面与 CLI 的 SWE-2（2026-11-12 官方宣布常设免费，文档页仍残留 2026-11-30 字样）。
+- **套餐内不计额度**：套餐明确不占额度且无并发上限的模型画在右端 ≈$0 的专用刻度上。目前有 <!-- stat:points_unmetered -->0<!-- /stat --> 个这样的点。
 
 每个采用值的证据和取舍理由见 [DECISIONS.md](DECISIONS.md)，以及 [adopted.csv](data/adopted.csv) 的 `decision_note` 列。
 
