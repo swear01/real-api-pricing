@@ -114,10 +114,13 @@ interface SceneProps {
   ariaLabel?: string;
 }
 
-/** The plans of one dot; more than two are counted, so the line fits its column. */
-function planNames(g: Group, lang: string): string {
+/** The plans of one dot, from all names down to the first one shortened; the rest are counted. */
+function planNames(g: Group, lang: string): string[] {
   const names = [...new Set(g.rows.map((r) => displayPlan(r.point.plan, lang)))];
-  return names.slice(0, 2).join(" / ") + (names.length > 2 ? ` +${names.length - 2}` : "");
+  const rest = (shown: number) => (names.length > shown ? ` +${names.length - shown}` : "");
+  const listed = names.map((_, i) => names.length - i).map((n) => names.slice(0, n).join(" / ") + rest(n));
+  const cut = [...names[0]].map((_, i, all) => all.slice(0, all.length - 1 - i).join("").trimEnd() + "…" + rest(1));
+  return [...listed, ...cut];
 }
 
 /**
@@ -947,14 +950,20 @@ export default function Chart({
         const W = 1200;
         const top = 78;
         const plotH = 560;
-        const keyRows = cards.map((g, i) => ({
-          n: i + 1,
-          color: color(g.rows[0].point),
-          text: `${modelNames(g.rows, state.lang)}${state.cheapest ? ` · ${planNames(g, state.lang)}` : ""} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${tagged(g)}`,
-        }));
-        const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const m = marginsFor(base.view, plotH, state.lang, false);
         const exportBox = makeBox(W, top + plotH, { ...m, t: top });
+        // A key row must end before the next column or the edge of the picture.
+        const keyWidth = (W - exportBox.left - 24) / 2 - 38;
+        const ruler = document.createElement("canvas").getContext("2d")!;
+        ruler.font = `12px ${FONT}`;
+        const fits = (text: string) => ruler.measureText(text).width <= keyWidth;
+        const keyText = (g: Group, plan = "") =>
+          `${modelNames(g.rows, state.lang)}${plan && ` · ${plan}`} · ${price(g.price)}${suffix}${g.price === 0 ? " · " + unmeteredNote(g.rows[0].point, state.lang) : ""} · ${scoreText(g.score, state.lang)}${tagged(g)}`;
+        const keyRows = cards.map((g, i) => {
+          const rows = state.cheapest ? planNames(g, state.lang).map((plan) => keyText(g, plan)) : [];
+          return { n: i + 1, color: color(g.rows[0].point), text: rows.find(fits) ?? keyText(g) };
+        });
+        const keyH = keyRows.length ? 70 + Math.ceil(keyRows.length / 2) * 24 : 20;
         const H = exportBox.bottom + m.b + keyH;
         const exportPlacements = placeAll(
           lg,

@@ -671,6 +671,7 @@ function Explorer({
         view: "pareto",
         // Two ticked plans of one model both have to be drawn.
         cheapest: false,
+        labels: s.cheapest ? "frontier" : s.labels,
         onlyPicked: false,
       };
     });
