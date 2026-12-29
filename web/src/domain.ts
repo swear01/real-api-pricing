@@ -316,6 +316,7 @@ export function cheapestRows(all: Row[], picked = false): Row[] {
   const buyable = (r: Row) => r.price !== null && !isClosedPlan(r.point.plan);
   const sold = new Set(all.filter(buyable).map(id));
   const rows = picked ? all : all.filter((r) => buyable(r) || !sold.has(id(r)));
+  // Without any price, all rows stay: the chart does not plot them but counts them in its note.
   const cost = (r: Row) => r.price ?? Infinity;
   const lowest = new Map<string, number>();
   for (const r of rows) lowest.set(id(r), Math.min(lowest.get(id(r)) ?? Infinity, cost(r)));
@@ -1381,7 +1382,8 @@ function shortPlan(plan: string): string {
 /** No longer sold; existing subscribers keep them (docs.grok.com, kimi.com and platform.minimax.cn, 2026-12). */
 const LEGACY_PLAN = /^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/;
 /** Whether new customers cannot buy the plan. */
-export const isClosedPlan = (plan: string) => LEGACY_PLAN.test(plan) || plan.includes("(老客");
+export const isClosedPlan = (plan: string) =>
+  plan.includes("(老客") || LEGACY_PLAN.test(shortPlan(RENAMED_PLANS.get(plan) ?? plan));
 export function displayPlan(plan: string, lang: string): string {
   plan = RENAMED_PLANS.get(plan) ?? plan;
   plan = shortPlan(plan);

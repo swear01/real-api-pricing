@@ -1931,6 +1931,8 @@ test("Cheapest plan only keeps the lowest price of each model and effort, and th
   // A plan closed to new customers wins only when the visitor picked plans.
   const old = data.points.find((p) => p.plan.startsWith("Step Plan Max (老客"))!;
   assert.ok(isClosedPlan(old.plan) && !isClosedPlan("ChatGPT Plus") && !isClosedPlan("GLM Coding Pro (新客 ¥538) 闲时"));
+  for (const { plan } of data.points)
+    assert.equal(isClosedPlan(plan), /舊制|舊客|v2/.test(displayPlan(plan, "zh")), plan);
   const step = { ...defaultState(), models: [old.model], cheapest: true };
   assert.ok(rowsFor(data, step).every((r) => !isClosedPlan(r.point.plan)));
   assert.ok(rowsFor(data, { ...step, plans: [old.plan] }).every((r) => r.point.plan === old.plan));
