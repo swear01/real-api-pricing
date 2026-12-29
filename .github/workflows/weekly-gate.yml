@@ -2,7 +2,8 @@ name: Weekly refresh gate
 
 # Merges a weekly data refresh (head branch weekly/*) by itself when CI passed
 # and scripts/checks/weekly_gate.py finds nothing for the maintainer to decide.
-# Otherwise it lists the reasons on the pull request and leaves it open.
+# Otherwise it lists the reasons on the pull request and leaves it open, and
+# merges the models that vendors dropped in a pull request of their own.
 # workflow_run always uses the workflow and the gate from main, never from the PR.
 
 on:
@@ -17,7 +18,7 @@ jobs:
   check:
     if: >-
       github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.conclusion == 'success' &&
+      contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion) &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
       startsWith(github.event.workflow_run.head_branch, 'weekly/')
     runs-on: ubuntu-latest
@@ -42,25 +43,25 @@ jobs:
           echo "number=$number" >> "$GITHUB_OUTPUT"
           [ -n "$number" ] || echo "No open, ready pull request has this head."
       - uses: actions/checkout@v7
-        if: steps.pr.outputs.number
+        if: steps.pr.outputs.number && github.event.workflow_run.conclusion == 'success'
         with:
           ref: main
           path: main
           persist-credentials: false
       - uses: actions/checkout@v7
-        if: steps.pr.outputs.number
+        if: steps.pr.outputs.number && github.event.workflow_run.conclusion == 'success'
         with:
           ref: ${{ env.HEAD_SHA }}
           path: head
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v7
-        if: steps.pr.outputs.number
+        if: steps.pr.outputs.number && github.event.workflow_run.conclusion == 'success'
         with:
           python-version: "3.12"
       - name: Compare with main
         id: gate
-        if: steps.pr.outputs.number
+        if: steps.pr.outputs.number && github.event.workflow_run.conclusion == 'success'
         run: |
           python -m pip install -q -r main/requirements.txt
           base=$(git -C head merge-base origin/main HEAD)
@@ -127,3 +128,102 @@ jobs:
       - run: |
           { echo "This refresh needs a maintainer decision and was not merged:"; echo; head -c 50000 reasons.md; } > comment.md
           gh pr comment "$NUMBER" --body-file comment.md
+
+  # Vendors dropping a model needs no decision, so it does not wait for the rest of the refresh.
+  # Only one data file is taken from the weekly pull request; all code comes from main.
+  removals:
+    needs: check
+    if: needs.check.outputs.number && needs.check.outputs.result != 'merge'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: weekly-removals
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ needs.check.outputs.number }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      BRANCH: weekly-removals/${{ needs.check.outputs.number }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Take the removals out of the weekly refresh
+        id: split
+        run: |
+          base=$(gh api "repos/$GH_REPO/compare/main...$HEAD_SHA" --jq .merge_base_commit.sha)
+          file() { gh api -H "Accept: application/vnd.github.raw+json" "repos/$GH_REPO/contents/data/removed-plan-models.json?ref=$1"; }
+          file "$base" > "$RUNNER_TEMP/base.json"
+          file "$HEAD_SHA" > "$RUNNER_TEMP/weekly.json"
+          python scripts/split_removals.py "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/weekly.json" > "$RUNNER_TEMP/list.md"
+          cat "$RUNNER_TEMP/list.md"
+          if [ -s "$RUNNER_TEMP/list.md" ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "No new removals."; fi
+      - name: Rebuild and compare with main
+        id: gate
+        if: steps.split.outputs.found
+        run: |
+          python -m pip install -q -r requirements.txt
+          git worktree add -q --detach ../base HEAD
+          for tree in ../base .; do
+            (cd "$tree" && python scripts/build_adopted.py > /dev/null && python scripts/compute.py > /dev/null)
+          done
+          status=0
+          python scripts/checks/weekly_gate.py data ../base . > "$RUNNER_TEMP/reasons.md" || status=$?
+          case "$status" in
+            0) echo "ok=true" >> "$GITHUB_OUTPUT" ;;
+            3) { echo "The removals need a maintainer decision and were not split off:"; echo; head -c 50000 "$RUNNER_TEMP/reasons.md"; } > "$RUNNER_TEMP/comment.md"
+               gh pr comment "$NUMBER" --body-file "$RUNNER_TEMP/comment.md" ;;
+            *) exit "$status" ;;
+          esac
+      - name: Open the pull request
+        id: open
+        if: steps.gate.outputs.ok
+        run: |
+          python scripts/checks/verify_i18n.py --sync
+          python scripts/bump_snapshot_date.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B "$BRANCH"
+          git add data/removed-plan-models.json data/i18n/adopted.en.json data/conventions.json
+          git commit -q -m "data: remove models that vendors no longer offer"
+          git push -q --force origin "$BRANCH"
+          { echo "Taken out of #$NUMBER so that they do not wait for it:"; echo; cat "$RUNNER_TEMP/list.md"; } > "$RUNNER_TEMP/body.md"
+          url=$(gh pr list --head "$BRANCH" --base main --state open --json url,isCrossRepository \
+            --jq '[.[] | select(.isCrossRepository | not)][0].url // empty')
+          if [ -n "$url" ]; then
+            gh pr edit "$url" --body-file "$RUNNER_TEMP/body.md"
+          else
+            url=$(gh pr create --base main --head "$BRANCH" --body-file "$RUNNER_TEMP/body.md" \
+              --title "data: remove models that vendors no longer offer")
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Run CI, then merge
+        if: steps.open.outputs.url
+        env:
+          URL: ${{ steps.open.outputs.url }}
+          SHA: ${{ steps.open.outputs.sha }}
+        run: |
+          # A pull request opened with GITHUB_TOKEN starts no CI, so start it here.
+          gh workflow run ci.yml --ref "$BRANCH"
+          run=
+          for _ in $(seq 30); do
+            run=$(gh run list --workflow ci.yml --event workflow_dispatch --commit "$SHA" --json databaseId --jq '.[0].databaseId // empty')
+            [ -z "$run" ] || break
+            sleep 5
+          done
+          [ -n "$run" ] || { echo "::error::CI did not start"; exit 1; }
+          if ! gh run watch "$run" --exit-status --interval 20 > /dev/null; then
+            gh pr comment "$URL" --body "CI did not pass, so this was not merged: $GITHUB_SERVER_URL/$GH_REPO/actions/runs/$run"
+            exit 1
+          fi
+          gh pr merge "$URL" --merge --match-head-commit "$SHA" --delete-branch
+          gh workflow run deploy-pages.yml --ref main
+          gh workflow run rebuild-artifacts.yml --ref main
