@@ -158,9 +158,11 @@ jobs:
       - name: Take the removals out of the weekly refresh
         id: split
         run: |
-          gh api -H "Accept: application/vnd.github.raw+json" \
-            "repos/$GH_REPO/contents/data/removed-plan-models.json?ref=$HEAD_SHA" > "$RUNNER_TEMP/weekly.json"
-          python scripts/split_removals.py "$RUNNER_TEMP/weekly.json" > "$RUNNER_TEMP/list.md"
+          base=$(gh api "repos/$GH_REPO/compare/main...$HEAD_SHA" --jq .merge_base_commit.sha)
+          file() { gh api -H "Accept: application/vnd.github.raw+json" "repos/$GH_REPO/contents/data/removed-plan-models.json?ref=$1"; }
+          file "$base" > "$RUNNER_TEMP/base.json"
+          file "$HEAD_SHA" > "$RUNNER_TEMP/weekly.json"
+          python scripts/split_removals.py "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/weekly.json" > "$RUNNER_TEMP/list.md"
           cat "$RUNNER_TEMP/list.md"
           if [ -s "$RUNNER_TEMP/list.md" ]; then echo "found=true" >> "$GITHUB_OUTPUT"; else echo "No new removals."; fi
       - name: Rebuild and compare with main

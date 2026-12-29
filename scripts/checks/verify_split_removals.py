@@ -21,16 +21,21 @@ def text(entries: list[dict]) -> str:
     return json.dumps({"_doc": data["_doc"], "removed": entries}, ensure_ascii=False)
 
 
-assert split(current, current) == (current, [])
+assert split(current, current, current) == (current, [])
 weekly = text(data["removed"] + [new])
-assert split(current, weekly) == (weekly, [new])
+assert split(current, current, weekly) == (weekly, [new])
 # A weekly branch that is behind main must not undo what main already removed.
-merged, added = split(current, text([new]))
+merged, added = split(current, text([]), text([new]))
 assert added == [new] and json.loads(merged)["removed"] == data["removed"] + [new]
-assert split(current, text([])) == (current, [])
+assert split(current, current, text([])) == (current, [])
+# An entry that main deleted because the model is back stays deleted, and edits to accepted entries stay behind.
+back = {**new, "models": ["back-1.0"]}
+edited = [{**data["removed"][0], "reason": "Edited"}] + data["removed"][1:]
+merged, added = split(current, text(data["removed"] + [back]), text(edited + [back, new]))
+assert added == [new] and json.loads(merged)["removed"] == data["removed"] + [new]
 for bad in ({"source": "http://example.com"}, {"source": "https://a.b) @x"}, {"plans": "example_plan"}, {"models": []}, {"reason": "a\nb"}, {"extra": "x"}):
     try:
-        split(current, text(data["removed"] + [{**new, **bad}]))
+        split(current, current, text(data["removed"] + [{**new, **bad}]))
     except ValueError:
         continue
     raise AssertionError(f"accepted {bad}")
