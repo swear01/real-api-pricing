@@ -1,5 +1,6 @@
 import type { Group } from "./types";
-import { ZERO_SLOT_RATIO } from "./domain";
+import { frontierPath, isEstimateGroup, ZERO_SLOT_RATIO } from "./domain";
+import { LOGO_SIZE, LONE_SIZE, segmentDistance } from "./chartLabels";
 
 /**
  * Visible data window. Prices are stored as log10 values: `xl` is the left
@@ -234,4 +235,57 @@ export function hitTest<T extends { x: number; y: number; r: number }>(
     }
   }
   return best;
+}
+
+/** The logos to draw: off-screen ones are skipped, and where two would overlap the first keeps its logo. */
+export function clearBadges(groups: Group[], view: View, box: Box): Group[] {
+  const shown: Group[] = [];
+  for (const g of groups) {
+    const at = toPixel(view, box, g.plotPrice, g.score);
+    if (!inBox(box, at.x, at.y, -LOGO_SIZE / 2)) continue;
+    const clear = shown.every((o) => {
+      const b = toPixel(view, box, o.plotPrice, o.score);
+      return Math.max(Math.abs(at.x - b.x), Math.abs(at.y - b.y)) >= LOGO_SIZE;
+    });
+    if (clear) shown.push(g);
+  }
+  return shown;
+}
+
+/** The frontier line in pixels; its open ends reach past the plot. */
+export function frontierPixels(front: Group[], view: View, box: Box): { x: number; y: number }[] {
+  if (!front.length) return [];
+  const path = frontierPath(front, 1e-12, 1e12);
+  return path.x.map((x, i) => ({ x: Math.max(-1e5, Math.min(1e5, xPixel(view, box, x))), y: yPixel(view, box, path.y[i]) }));
+}
+
+/**
+ * Dots off the frontier with enough room around them for a small logo that hides
+ * no other dot and no part of the frontier line. Estimates stay hollow dots, and
+ * during a search only the hits get logos.
+ */
+export function loneGroups(gs: Group[], front: Group[], hits: Set<string>, view: View, box: Box): Group[] {
+  if (hits.size) return [];
+  const line = frontierPixels(front, view, box);
+  const badges = clearBadges(front, view, box);
+  const badgeKeys = new Set(badges.map((g) => g.key));
+  const at = gs.map((g) => ({ g, ...toPixel(view, box, g.plotPrice, g.score), badge: badgeKeys.has(g.key) }));
+  return at
+    .filter(
+      (a) =>
+        !front.includes(a.g) &&
+        !isEstimateGroup(a.g) &&
+        inBox(box, a.x, a.y, -LONE_SIZE / 2) &&
+        at.every(
+          (b) =>
+            b === a ||
+            Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) >= (b.badge ? (LOGO_SIZE + LONE_SIZE) / 2 : LONE_SIZE),
+        ) &&
+        line.every(
+          (p, i) =>
+            i === 0 ||
+            segmentDistance({ x1: line[i - 1].x, y1: line[i - 1].y, x2: p.x, y2: p.y }, a.x, a.y) >= LONE_SIZE / 2,
+        ),
+    )
+    .map((a) => a.g);
 }

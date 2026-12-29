@@ -18,7 +18,6 @@ import { wheelRange } from "./wheelZoom";
 import {
   groups,
   pareto,
-  frontierPath,
   displayPlan,
   accessLine,
   color,
@@ -46,6 +45,7 @@ import {
   LABEL_FONT,
   LABEL_FORCE_CAP,
   LOGO_SIZE,
+  LONE_SIZE,
   badgeGroups,
   cardGroups,
   clearLabelSizeCache,
@@ -60,16 +60,18 @@ import {
   type Box,
   type View,
   boxToView,
+  clearBadges,
+  frontierPixels,
   hitTest,
   homeView,
   inBox,
+  loneGroups,
   makeBox,
   panBy,
   priceTicks,
   scoreTicks,
   toPixel,
   xPixel,
-  yPixel,
   zeroFence,
   zoomAt,
 } from "./chartScene";
@@ -112,21 +114,6 @@ interface SceneProps {
   ariaLabel?: string;
 }
 
-/** The logos to draw: off-screen ones are skipped, and where two would overlap the first keeps its logo. */
-function clearBadges(groups: Group[], view: View, box: Box): Group[] {
-  const shown: Group[] = [];
-  for (const g of groups) {
-    const at = toPixel(view, box, g.plotPrice, g.score);
-    if (!inBox(box, at.x, at.y, -LOGO_SIZE / 2)) continue;
-    const clear = shown.every((o) => {
-      const b = toPixel(view, box, o.plotPrice, o.score);
-      return Math.max(Math.abs(at.x - b.x), Math.abs(at.y - b.y)) >= LOGO_SIZE;
-    });
-    if (clear) shown.push(g);
-  }
-  return shown;
-}
-
 /**
  * The whole chart as one SVG tree with explicit colours. The page renders it
  * live; the exporter renders the very same component off-screen, so a
@@ -145,7 +132,8 @@ function ChartScene(p: SceneProps) {
         ? 0.5
         : 1;
   const badges = clearBadges(p.badges, view, box);
-  const badgeKeys = new Set(badges.map((g) => g.key));
+  const lone = loneGroups(p.gs, p.front, p.hits, view, box);
+  const badgeKeys = new Set([...badges, ...lone].map((g) => g.key));
   // Drawn above the logo they overlap, so they stay visible.
   const tied = p.badges.filter((g) => !badgeKeys.has(g.key));
   const fence = p.zeroX !== null ? zeroFence(p.zeroX) : null;
@@ -157,15 +145,9 @@ function ChartScene(p: SceneProps) {
   );
   const yTicks = scoreTicks(view, box, p.lang);
   const line = p.showFrontier && p.front.length
-    ? (() => {
-        const path = frontierPath(p.front, 1e-12, 1e12);
-        return path.x
-          .map((x, i) => {
-            const X = Math.max(-1e5, Math.min(1e5, xPixel(view, box, x)));
-            return `${i ? "L" : "M"}${X.toFixed(1)},${yPixel(view, box, path.y[i]).toFixed(1)}`;
-          })
-          .join("");
-      })()
+    ? frontierPixels(p.front, view, box)
+        .map(({ x, y }, i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`)
+        .join("")
     : "";
   const hovered = p.hoverKey ? p.gs.find((g) => g.key === p.hoverKey) : null;
   const zeroPx = p.zeroX !== null ? xPixel(view, box, p.zeroX) : null;
@@ -335,33 +317,35 @@ function ChartScene(p: SceneProps) {
             ) : null;
           })}
         </g>
-        {badges.map((g) => {
+        {[...lone, ...badges].map((g) => {
           const { x, y } = toPixel(view, box, g.plotPrice, g.score);
-          if (!inBox(box, x, y, -LOGO_SIZE / 2)) return null;
+          const size = lone.includes(g) ? LONE_SIZE : LOGO_SIZE;
+          if (!inBox(box, x, y, -size / 2)) return null;
           const provider = g.rows[0].point.channel;
           const logo = providerLogoUrl(provider, p.dark ? "dark" : "light");
           const hit = p.hits.has(g.key);
           const hitColor = color(g.rows[0].point);
           const hover = p.hoverKey === g.key;
           const faded = p.highlight !== null && g.rows[0].point.channel !== p.highlight;
-          const h = LOGO_SIZE / 2;
+          const h = size / 2;
+          const mark = size - 8;
           return (
             <g key={`badge-${g.rows[0].key}`} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} opacity={faded ? 0.3 : 1}>
               <g className={hover ? "chart-badge is-hovered" : "chart-badge"}>
                 {hit && (
-                  <rect x={-h - 3} y={-h - 3} width={LOGO_SIZE + 6} height={LOGO_SIZE + 6} fill={colorAlpha(g.rows[0].point, p.dark ? 0.45 : 0.3)} />
+                  <rect x={-h - 3} y={-h - 3} width={size + 6} height={size + 6} fill={colorAlpha(g.rows[0].point, p.dark ? 0.45 : 0.3)} />
                 )}
                 <rect
                   x={-h + 0.5}
                   y={-h + 0.5}
-                  width={LOGO_SIZE - 1}
-                  height={LOGO_SIZE - 1}
+                  width={size - 1}
+                  height={size - 1}
                   fill={c.surface}
                   stroke={hit ? hitColor : "none"}
                   strokeWidth={1.6}
                 />
                 {logo ? (
-                  <image href={logo} x={-10} y={-10} width={20} height={20} preserveAspectRatio="xMidYMid meet" />
+                  <image href={logo} x={-mark / 2} y={-mark / 2} width={mark} height={mark} preserveAspectRatio="xMidYMid meet" />
                 ) : (
                   <text textAnchor="middle" dominantBaseline="central" fontSize={9} fontWeight={600} fill={c.text}>
                     {provider.slice(0, 2)}
@@ -551,6 +535,8 @@ function placeAll(
   if (!labelGroups.length) return [];
   const anchors = new Map<string, AnchorPoint>();
   const markers: AnchorPoint[] = [];
+  const front = gs.filter((g) => frontKeys.has(g.key)).sort((a, b) => a.price - b.price);
+  const lone = new Set(loneGroups(gs, front, hitSet, view, box).map((g) => g.key));
   for (const g of gs) {
     const { x, y } = toPixel(view, box, g.plotPrice, g.score);
     if (!inBox(box, x, y, 30)) continue;
@@ -559,7 +545,7 @@ function placeAll(
       x,
       y,
       // Hits carry a badge too, so other labels keep the badge clearance.
-      r: frontKeys.has(g.key) || (hitSet.has(g.key) && !isEstimateGroup(g)) ? FRONTIER_RADIUS : DOT_RADIUS,
+      r: frontKeys.has(g.key) || (hitSet.has(g.key) && !isEstimateGroup(g)) ? FRONTIER_RADIUS : lone.has(g.key) ? LONE_SIZE / 2 : DOT_RADIUS,
     };
     markers.push(marker);
     anchors.set(g.key, marker);
@@ -696,8 +682,9 @@ export default function Chart({
   // A logo would hide that a point is hollow, so estimates that match a search stay dots.
   const badges = useMemo(() => badgeGroups(front, hitList.filter((g) => !isEstimateGroup(g))), [front, hitList]);
   const labelGroups = useMemo(
-    () => orderLabelGroups(textLabelGroups(gs, front, state.labels), hitList),
-    [gs, front, state.labels, hitList],
+    // With one plan per model and effort the dots are few enough to name each one that has room.
+    () => orderLabelGroups(textLabelGroups(gs, front, state.labels, state.cheapest), hitList),
+    [gs, front, state.labels, state.cheapest, hitList],
   );
   const tagged = (g: Group) => {
     const tag = scoreTag(g.rows[0].mapping, state.lang);
@@ -712,8 +699,11 @@ export default function Chart({
     [labelGroups, gs, settled, box, frontKeys, hits, hitList.length, mobile, state.lang, width, fontEpoch], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const cardList = useMemo(
-    () => cardGroups(gs, front, state.labels, hitList),
-    [gs, front, state.labels, hitList],
+    () =>
+      state.cheapest
+        ? [...gs].sort((a, b) => b.score - a.score || a.price - b.price)
+        : cardGroups(gs, front, state.labels, hitList),
+    [gs, front, state.labels, state.cheapest, hitList],
   );
   const zeroGroup = gs.find((g) => g.price === 0);
   const zeroX = zeroGroup ? zeroGroup.plotPrice : null;
@@ -727,14 +717,18 @@ export default function Chart({
   const cheaper = zh ? "更便宜 →" : "Cheaper →";
   const unmetered = zh ? "不計額度" : "unmetered";
   const shownBadges = useMemo(() => clearBadges(badges, view, box), [badges, view, box]);
+  const loneKeys = useMemo(
+    () => new Set(loneGroups(gs, front, hits.keys, view, box).map((g) => g.key)),
+    [gs, front, hits, view, box],
+  );
   const markable = useMemo(
     () =>
       gs.map((g) => {
         const { x, y } = toPixel(view, box, g.plotPrice, g.score);
         const badge = shownBadges.some((b) => b.key === g.key);
-        return { key: g.key, x, y, r: badge ? FRONTIER_RADIUS + 3 : 9 };
+        return { key: g.key, x, y, r: badge ? FRONTIER_RADIUS + 3 : loneKeys.has(g.key) ? LONE_SIZE / 2 + 3 : 9 };
       }),
-    [gs, view, box, shownBadges],
+    [gs, view, box, shownBadges, loneKeys],
   );
 
   const local = (e: { clientX: number; clientY: number }) => {
@@ -1153,10 +1147,10 @@ export default function Chart({
         </p>
       )}
       {cardList.length > 0 && (
-        <table className="frontier-table" aria-label={zh ? "前沿與標註模型" : "Frontier and marked models"}>
+        <table className="frontier-table" aria-label={state.cheapest ? (zh ? "各模型最便宜的方案" : "Cheapest plan of each model") : zh ? "前沿與標註模型" : "Frontier and marked models"}>
           <thead>
             <tr>
-              <th>{zh ? "前沿模型" : "Frontier model"}</th>
+              <th>{state.cheapest ? (zh ? "模型" : "Model") : zh ? "前沿模型" : "Frontier model"}</th>
               <th>{zh ? "最便宜的方案" : "Cheapest plan"}</th>
               <th className="numeric">${suffix}</th>
               <th className="numeric">{zh ? "分數" : "Score"}</th>

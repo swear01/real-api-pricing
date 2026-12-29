@@ -509,7 +509,7 @@ export default memo(function FloatingWorkbench({
     (state.selected !== null ? 1 : 0) +
     (state.cacheRate !== null && priceUnit(baseData, state) === "mtok" ? 1 : 0) +
     (state.showSuperseded ? 1 : 0) +
-    (state.view === "pareto" ? (state.frontier ? 0 : 1) + (state.labels === "all" ? 1 : 0) : 0);
+    (state.view === "pareto" ? (state.cheapest ? 1 : 0) + (state.frontier ? 0 : 1) + (state.labels === "all" && !state.cheapest ? 1 : 0) : 0);
 
   const hasAnyFilter =
     state.models.length > 0 ||
@@ -1119,6 +1119,22 @@ export default memo(function FloatingWorkbench({
           <div className="lg-more-options">
             {state.view === "pareto" && (
               <>
+                <label
+                  className="lg-option"
+                  title={
+                    zh
+                      ? "每個模型的每種推理強度，只留最便宜的方案"
+                      : "One dot per model and effort, on the plan with the lowest price"
+                  }
+                >
+                  <input
+                    type="checkbox"
+                    checked={state.cheapest}
+                    // The names tell the few dots left apart; they can still be switched off.
+                    onChange={(e) => onPatch({ cheapest: e.target.checked, labels: e.target.checked ? "all" : "frontier" })}
+                  />
+                  {zh ? "只留最便宜方案" : "Cheapest plan only"}
+                </label>
                 <label className="lg-option">
                   <input
                     type="checkbox"

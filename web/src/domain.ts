@@ -92,6 +92,7 @@ export const defaultState = (): State => ({
   configuration: "all",
   frontier: true,
   showSuperseded: false,
+  cheapest: false,
   labels: "frontier",
   find: "",
   lock: null,
@@ -294,7 +295,7 @@ export function rowsFor(
 ): Row[] {
   const byPoint = indexedMappings ?? pointMappingsIndex(data, s);
   const unit = priceUnit(data, s);
-  return visiblePoints(data, s).flatMap((p) => {
+  const rows = visiblePoints(data, s).flatMap((p) => {
     const mappings = byPoint.get(p.id) || [];
     if (!isScored(data, s)) return [rowFor(p, mappings.length ? bestMapping(mappings) : null, unit)];
     // The chart, the full table and the list by cost per task show every tested effort.
@@ -304,6 +305,15 @@ export function rowsFor(
     // The list has no place for a model without a cost.
     return s.view === "price" ? rows.filter((r) => r.price !== null) : rows;
   });
+  return s.cheapest && s.view === "pareto" ? cheapestRows(rows) : rows;
+}
+/** The rows with the lowest price of each tested model and effort; plans with the same price all stay. */
+export function cheapestRows(rows: Row[]): Row[] {
+  const id = (r: Row) => `${r.point.model}|${r.mapping?.configuration_id ?? ""}`;
+  const cost = (r: Row) => r.price ?? Infinity;
+  const lowest = new Map<string, number>();
+  for (const r of rows) lowest.set(id(r), Math.min(lowest.get(id(r)) ?? Infinity, cost(r)));
+  return rows.filter((r) => cost(r) === lowest.get(id(r)));
 }
 const UNSTATED = "unknown";
 /**
@@ -735,6 +745,7 @@ export function serialize(s: State): string {
   if (s.sort !== d.sort) p.set("sort", s.sort);
   if (s.direction !== d.direction) p.set("dir", s.direction);
   if (!s.frontier) p.set("frontier", "0");
+  if (s.cheapest) p.set("cheapest", "1");
   // Written with every selection, pick and lock too: restore() reads those
   // without this parameter as a link from before old models were hidden.
   if (s.showSuperseded || s.selected !== null || s.picked.length > 0 || s.lock)
@@ -797,6 +808,9 @@ export function restore(
     else if (frontier === "1") state.frontier = true;
     else warning = true;
   }
+  const cheapest = params.get("cheapest");
+  if (cheapest === "1") state.cheapest = true;
+  else if (cheapest !== null && cheapest !== "0") warning = true;
   const old = params.get("old");
   if (old !== null) {
     if (old === "1") state.showSuperseded = true;

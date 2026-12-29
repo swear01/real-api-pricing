@@ -508,7 +508,7 @@ function Explorer({
     return () => clearTimeout(timer);
   }, [toast]);
   const {
-    board, harness, effort, modes, configuration, view, selected, showSuperseded,
+    board, harness, effort, modes, configuration, view, selected, showSuperseded, cheapest,
     models: selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand,
   } = state;
   // Pre-index the 2,469 benchmark mappings once per board/config change so
@@ -521,7 +521,7 @@ function Explorer({
     () => rowsFor(activeData, state, indexedMappings),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [activeData, indexedMappings, view, state.per, selected,
-      selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand, showSuperseded],
+      selectedModels, vendors, channels, plans, weights, billing, confidence, feeBand, showSuperseded, cheapest],
   );
   // Every point with its best score, for prices shown outside the filtered rows.
   const pointRows = useMemo(
@@ -669,6 +669,8 @@ function Explorer({
           s.showSuperseded ||
           data.points.some((p) => p.superseded_by && ids.includes(p.id)),
         view: "pareto",
+        // Two ticked plans of one model both have to be drawn.
+        cheapest: false,
         onlyPicked: false,
       };
     });

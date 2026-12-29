@@ -194,6 +194,8 @@ export interface State {
   frontier: boolean;
   /** Also show models replaced by a newer model of the same tier. */
   showSuperseded: boolean;
+  /** The chart keeps one dot per model and effort: the plan with the lowest price. */
+  cheapest: boolean;
   labels: "frontier" | "all";
   /** Chart search query: live-marks every matching point. */
   find: string;
