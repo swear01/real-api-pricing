@@ -59,6 +59,13 @@
       "checked": "2026-12-29",
       "source": "https://antigravity.google/docs/models",
       "reason": "Replaced by Gemini Helium in these plans; used only as a fallback when Helium is unavailable"
+    },
+    {
+      "plans": ["chatgpt_plus", "chatgpt_pro_10x", "chatgpt_pro_20x"],
+      "models": ["gpt-5.5"],
+      "checked": "2026-12-29",
+      "source": "https://learn.chatgpt.com/docs/models",
+      "reason": "Retired from Codex with ChatGPT sign-in on 2026-10-14; choose GPT-6.2 Sol"
     }
   ]
 }

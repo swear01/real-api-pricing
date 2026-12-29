@@ -65,3 +65,5 @@ list prices, added plans or models, plans left without a model, new aliases, and
 A refresh that has to wait, or whose CI fails, does not hold back the removals: the gate copies the new entries of
 `data/removed-plan-models.json` to a `weekly-removals/<number>` pull request, runs CI on it and merges it. If that
 CI fails too, for example because a test names a removed row, that pull request stays open.
+
+<!-- Test line: makes the gate stop. Not to be merged. -->
