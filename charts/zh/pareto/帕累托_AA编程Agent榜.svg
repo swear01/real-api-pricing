@@ -379,12 +379,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.21505376" data-score="32.7277" data-x="369.845" data-y="609.198" transform="translate(369.845 609.198)"><title>Qwen3.8 Max · OpenCode Go / Qwen3.8 Max · OpenCode Go Plus · $0.21505/MTok · 32.7277 · mediumClaude Code - Qwen3.8 Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Claude Code - Qwen3.8 Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00096599691" data-score="36.8337" data-x="1133.217" data-y="564.128" transform="translate(1133.217 564.128)"><title>DeepSeek V4.1 Flash · OpenCode Go / DeepSeek V4.1 Flash · Command Code GOAT · $0.00097/MTok · 36.8337 · mediumDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / DSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019320031" data-score="36.8337" data-x="1035.329" data-y="564.128" transform="translate(1035.329 564.128)"><title>DeepSeek V4.1 Flash · OpenCode Go Plus · $0.00193/MTok · 36.8337 · mediumDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.26246719" data-score="45.4992" data-x="341.708" data-y="469.009" transform="translate(341.708 469.009)"><title>Gemini Argon · OpenCode Go · $0.26247/MTok · 45.4992 · mediumAntigravity CLI - Gemini 4 Argon (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
@@ -497,13 +491,7 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.052469818" data-score="40.1176" data-x="569.060" data-y="528.081" transform="translate(569.060 528.081)"><title>GLM 5.3 · 阿里云百炼 Token Plan Pro (¥312) · $0.05247/MTok · 40.1176 · mediumOpenCode - GLM-5.3 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0013799956" data-score="36.8337" data-x="1082.847" data-y="564.128" transform="translate(1082.847 564.128)"><title>DeepSeek V4.1 Flash · OpenDesign Go · $0.00138/MTok · 36.8337 · mediumDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0029458552" data-score="36.8215" data-x="975.756" data-y="564.262" transform="translate(975.756 564.262)"><title>GLM 5.3 Flash · OpenDesign Go · $0.00295/MTok · 36.8215 · mediumZCode - GLM-5.3-Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0018399941" data-score="36.8337" data-x="1042.220" data-y="564.128" transform="translate(1042.220 564.128)"><title>DeepSeek V4.1 Flash · OpenDesign Go Plus · $0.00184/MTok · 36.8337 · mediumDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0035350054" data-score="36.8215" data-x="950.009" data-y="564.262" transform="translate(950.009 564.262)"><title>GLM 5.3 Flash · OpenDesign Go Plus · $0.00354/MTok · 36.8215 · mediumZCode - GLM-5.3-Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -515,9 +503,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0073499688" data-score="25.8938" data-x="846.637" data-y="684.212" transform="translate(846.637 684.212)"><title>GPT-6 Luna · OpenDesign Go Plus · $0.00735/MTok · 25.8938 · lowCodex - GPT-6 Luna (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0036800018" data-score="36.8337" data-x="944.332" data-y="564.128" transform="translate(944.332 564.128)"><title>DeepSeek V4.1 Flash · OpenDesign Go Pro · $0.00368/MTok · 36.8337 · lowDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0063124937" data-score="36.8215" data-x="868.126" data-y="564.262" transform="translate(868.126 564.262)"><title>GLM 5.3 Flash · OpenDesign Go Pro · $0.00631/MTok · 36.8215 · lowZCode - GLM-5.3-Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
@@ -525,9 +510,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.010137978" data-score="25.8938" data-x="801.221" data-y="684.212" transform="translate(801.221 684.212)"><title>GPT-6 Luna · OpenDesign Go Pro · $0.01014/MTok · 25.8938 · lowCodex - GPT-6 Luna (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0042461583" data-score="36.8337" data-x="924.123" data-y="564.128" transform="translate(924.123 564.128)"><title>DeepSeek V4.1 Flash · OpenDesign Go Max · $0.00425/MTok · 36.8337 · lowDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0070700108" data-score="36.8215" data-x="852.121" data-y="564.262" transform="translate(852.121 564.262)"><title>GLM 5.3 Flash · OpenDesign Go Max · $0.00707/MTok · 36.8215 · lowZCode - GLM-5.3-Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1060,12 +1042,6 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00544" data-score="45.9441" data-x="889.133" data-y="464.125" transform="translate(889.133 464.125)"><title>Muse Ember 1.1 · Muse Ember 1.1 API · $0.00544/MTok · 45.9441 · highMuse Code - Muse Ember 1.1 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#8484FC" stroke-width="1.5" opacity=".68"/>
 </g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="36.8337" data-x="808.041" data-y="564.128" transform="translate(808.041 564.128)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API 闲时 · $0.00966/MTok · 36.8337 · highDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
-</g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.01932" data-score="36.8337" data-x="710.154" data-y="564.128" transform="translate(710.154 564.128)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API 忙时 · $0.01932/MTok · 36.8337 · highDSH - DeepSeek V4.1 Flash 1017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
-</g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="48.9892" data-x="808.041" data-y="430.700" transform="translate(808.041 430.700)"><title>DeepSeek V4.1 Flash 1214 · DeepSeek V4.1 Flash 1214 API 闲时 · $0.00966/MTok · 48.9892 · highDSH - DeepSeek V4.1 Flash 1214 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
 </g>
@@ -1196,7 +1172,7 @@
 <path d="M588.68 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="602.680" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >330 个订阅位置 / 22 个 API 位置 / 6 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >324 个订阅位置 / 20 个 API 位置 / 6 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >最高存档配置参考；标注harness与effort。产品/额度实测配置未对齐，不代表各渠道的实测成绩。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/agents/coding-agents</text>

@@ -319,22 +319,10 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.088495575" data-score="39.4395" data-x="495.241" data-y="497.975" transform="translate(495.241 497.975)"><title>Qwen4 Max · OpenCode Go / Qwen4 Max · OpenCode Go Plus / Qwen4 Max · Command Code GOAT · $0.0885/MTok · 39.4395 · mediumQwen4 Max · Exact served-model reference; quota-measurement effort is unverified. / Qwen4 Max · Exact served-model reference; quota-measurement effort is unverified. / Qwen4 Max · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00096599691" data-score="31.3715" data-x="1133.217" data-y="563.632" transform="translate(1133.217 563.632)"><title>DeepSeek V4.1 Flash · OpenCode Go / DeepSeek V4.1 Flash · Command Code GOAT · $0.00097/MTok · 31.3715 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified. / DeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019320031" data-score="31.3715" data-x="1035.329" data-y="563.632" transform="translate(1035.329 563.632)"><title>DeepSeek V4.1 Flash · OpenCode Go Plus · $0.00193/MTok · 31.3715 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012348728" data-score="32.2165" data-x="773.363" data-y="556.755" transform="translate(773.363 556.755)"><title>Hy4 · OpenCode Go · $0.01235/MTok · 32.2165 · mediumTencent Hy4 · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012349109" data-score="32.2165" data-x="773.359" data-y="556.755" transform="translate(773.359 556.755)"><title>Hy4 · OpenCode Go Plus · $0.01235/MTok · 32.2165 · mediumTencent Hy4 · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0006065017" data-score="22.2506" data-x="1198.949" data-y="637.857" transform="translate(1198.949 637.857)"><title>Hy4 Flash · OpenCode Go · $0.00061/MTok · 22.2506 · mediumTencent Hy4 Flash · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012129997" data-score="22.2506" data-x="1101.062" data-y="637.857" transform="translate(1101.062 637.857)"><title>Hy4 Flash · OpenCode Go Plus · $0.00121/MTok · 22.2506 · mediumTencent Hy4 Flash · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.090334237" data-score="36.5511" data-x="492.337" data-y="521.481" transform="translate(492.337 521.481)"><title>Step 5 · OpenCode Go / Step 5 · OpenCode Go Plus · $0.09033/MTok · 36.5511 · mediumStep 5 · Exact served-model reference; quota-measurement effort is unverified. / Step 5 · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -512,9 +500,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.052469818" data-score="37.173" data-x="569.060" data-y="516.420" transform="translate(569.060 516.420)"><title>GLM 5.4 · 阿里云百炼 Token Plan Pro (¥312) · $0.05247/MTok · 37.173 · lowGLM-5.4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0013799956" data-score="31.3715" data-x="1082.847" data-y="563.632" transform="translate(1082.847 563.632)"><title>DeepSeek V4.1 Flash · OpenDesign Go · $0.00138/MTok · 31.3715 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.0019319938" data-score="43.6525" data-x="1035.330" data-y="463.690" transform="translate(1035.330 463.690)"><title>Kimi K3.2 Flash · OpenDesign Go · $0.00193/MTok · 43.6525 · mediumKimi K3.2 Flash (Max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#8E4C83" stroke-width="1.35"/>
 <circle r="4" fill="#8E4C83"/>
@@ -526,9 +511,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.01399972" data-score="43.3938" data-x="755.642" data-y="465.795" transform="translate(755.642 465.795)"><title>MiniMax M4 · OpenDesign Go · $0.014/MTok · 43.3938 · lowMiniMax-M4 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0018399941" data-score="31.3715" data-x="1042.220" data-y="563.632" transform="translate(1042.220 563.632)"><title>DeepSeek V4.1 Flash · OpenDesign Go Plus · $0.00184/MTok · 31.3715 · mediumDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025759918" data-score="43.6525" data-x="994.703" data-y="463.690" transform="translate(994.703 463.690)"><title>Kimi K3.2 Flash · OpenDesign Go Plus · $0.00258/MTok · 43.6525 · mediumKimi K3.2 Flash (Max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -549,9 +531,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0073499688" data-score="24.3862" data-x="846.637" data-y="620.478" transform="translate(846.637 620.478)"><title>GPT-6 Luna · OpenDesign Go Plus · $0.00735/MTok · 24.3862 · lowGPT-6 Luna (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0036800018" data-score="31.3715" data-x="944.332" data-y="563.632" transform="translate(944.332 563.632)"><title>DeepSeek V4.1 Flash · OpenDesign Go Pro · $0.00368/MTok · 31.3715 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0048300079" data-score="43.6525" data-x="905.929" data-y="463.690" transform="translate(905.929 463.690)"><title>Kimi K3.2 Flash · OpenDesign Go Pro · $0.00483/MTok · 43.6525 · lowKimi K3.2 Flash (Max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
@@ -568,9 +547,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.010137978" data-score="24.3862" data-x="801.221" data-y="620.478" transform="translate(801.221 620.478)"><title>GPT-6 Luna · OpenDesign Go Pro · $0.01014/MTok · 24.3862 · lowGPT-6 Luna (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0042461583" data-score="31.3715" data-x="924.123" data-y="563.632" transform="translate(924.123 563.632)"><title>DeepSeek V4.1 Flash · OpenDesign Go Max · $0.00425/MTok · 31.3715 · lowDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0055199976" data-score="43.6525" data-x="887.071" data-y="463.690" transform="translate(887.071 463.690)"><title>Kimi K3.2 Flash · OpenDesign Go Max · $0.00552/MTok · 43.6525 · lowKimi K3.2 Flash (Max) · Exact served-model reference; quota-measurement effort is unverified.</title>
@@ -1144,12 +1120,6 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00544" data-score="37.3732" data-x="889.133" data-y="514.791" transform="translate(889.133 514.791)"><title>Muse Ember 1.1 · Muse Ember 1.1 API · $0.00544/MTok · 37.3732 · highMuse Ember 1.1 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#8484FC" stroke-width="1.5" opacity=".68"/>
 </g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="31.3715" data-x="808.041" data-y="563.632" transform="translate(808.041 563.632)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API 闲时 · $0.00966/MTok · 31.3715 · highDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
-</g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.01932" data-score="31.3715" data-x="710.154" data-y="563.632" transform="translate(710.154 563.632)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API 忙时 · $0.01932/MTok · 31.3715 · highDeepSeek V4.1 Flash 1017 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
-<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
-</g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="39.565" data-x="808.041" data-y="496.954" transform="translate(808.041 496.954)"><title>DeepSeek V4.1 Flash 1214 · DeepSeek V4.1 Flash 1214 API 闲时 · $0.00966/MTok · 39.565 · highDeepSeek V4.1 Flash 1214 (max) · Exact served-model reference; quota-measurement effort is unverified.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
 </g>
@@ -1211,10 +1181,10 @@
 <text x="951.462" y="347.999" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00427</text>
 </g>
 <g class="front-label" data-model="kimi-k3.2-flash">
-<path d="M1034.422,448.717Q1034.422,364.690 1029.330,364.690" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1035.330" y="345.690" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Kimi K3.2 Flash · max</text>
-<text x="1035.330" y="365.690" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >OpenDesign Go</text>
-<text x="1035.330" y="385.690" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00193</text>
+<path d="M1034.804,478.681Q1034.804,634.690 1029.330,634.690" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1035.330" y="647.690" font-size="16" fill="#343C34" text-anchor="start" font-weight="400" class="label-name">Kimi K3.2 Flash · max</text>
+<text x="1035.330" y="667.690" font-size="11.5" fill="#8B9487" text-anchor="start" font-weight="400" >OpenDesign Go</text>
+<text x="1035.330" y="687.690" font-size="14" fill="#566150" text-anchor="start" font-weight="400" class="number">$0.00193</text>
 </g>
 <g class="front-label" data-model="deepseek-v4.1-flash-1214">
 <path d="M1133.217,481.954Q1133.217,465.215 1133.217,465.215" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
@@ -1223,16 +1193,16 @@
 <text x="1216.656" y="453.515" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00097</text>
 </g>
 <g class="front-label" data-model="muse-ember-1.1">
-<path d="M1142.168,529.791Q1142.168,564.241 1142.168,564.241" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1212.879" y="585.501" font-size="16" fill="#343C34" text-anchor="end" font-weight="400" class="label-name">Muse Ember 1.1 · max</text>
-<text x="1212.879" y="605.501" font-size="11.5" fill="#8B9487" text-anchor="end" font-weight="400" >OpenCode Go / OpenCode Go Plus</text>
-<text x="1212.879" y="625.501" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00091</text>
+<path d="M1142.168,529.791Q1142.168,541.531 1142.168,541.531" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1142.168" y="562.791" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Muse Ember 1.1 · max</text>
+<text x="1142.168" y="582.791" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >OpenCode Go / OpenCode Go Plus</text>
+<text x="1142.168" y="602.791" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00091</text>
 </g>
 <g class="front-label" data-model="claude-haiku-5.5">
-<path d="M1282.635,536.021Q1282.635,532.701 1282.635,532.701" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1274.635" y="481.001" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Haiku 5.5 · max</text>
-<text x="1274.635" y="501.001" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Pro</text>
-<text x="1274.635" y="521.001" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00034</text>
+<path d="M1282.635,556.001Q1282.635,583.741 1282.635,583.741" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1290.635" y="605.001" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Haiku 5.5 · max</text>
+<text x="1290.635" y="625.001" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Pro</text>
+<text x="1290.635" y="645.001" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00034</text>
 </g>
 <rect x="57" y="826" width="8" height="8" fill="#101010"/>
 <text x="74.000" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenAI</text>
@@ -1281,7 +1251,7 @@
 <path d="M758.2 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="772.200" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >按量 API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >默认月=4周；Kimi月池=周池×5，Droid月=周×2 · 美元/credits换算：缓存97% / 输入2.5% / 输出0.5% · 直接total实测不重算</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >357 个订阅位置 / 20 个 API 位置 / 6 个前沿位置</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >349 个订阅位置 / 18 个 API 位置 / 6 个前沿位置</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max / Ultra：9/14 起永久额度估算；Pro：Opus 5 周池面板反推。Y 取同模型存档最高分变体。</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >订阅与按量API共同参与前沿；连线中间不代表可购套餐。完整出处与假设见项目核对报告。</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >artificialanalysis.ai/leaderboards/models</text>

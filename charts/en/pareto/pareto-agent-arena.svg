@@ -91,15 +91,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0015745676" data-score="1115" data-x="1064.220" data-y="462.534" transform="translate(1064.220 462.534)"><title>Muse Spark 1.3 · Muse Code Maximum Usage (Contributor) · $0.00157/MTok · 1115 · lowMuse Spark 1.3 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8484FC" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.032467532" data-score="1147" data-x="636.846" data-y="441.844" transform="translate(636.846 441.844)"><title>GPT 5.6 Sol · Plus · $0.03247/MTok · 1147 · mediumGPT-5.6 Sol (xHigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.016233766" data-score="1147" data-x="734.733" data-y="441.844" transform="translate(734.733 441.844)"><title>GPT 5.6 Sol · Pro 100 · $0.01623/MTok · 1147 · mediumGPT-5.6 Sol (xHigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.015501473" data-score="1147" data-x="741.252" data-y="441.844" transform="translate(741.252 441.844)"><title>GPT 5.6 Sol · Pro 200 · $0.0155/MTok · 1147 · highGPT-5.6 Sol (xHigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.12578616" data-score="1257" data-x="445.583" data-y="370.721" transform="translate(445.583 370.721)"><title>GPT-6 Astra · Plus · $0.12579/MTok · 1257 · highGPT-6 Astra (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#101010" opacity=".68"/>
 </g>
@@ -578,22 +569,10 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.21505376" data-score="1100" data-x="369.845" data-y="472.233" transform="translate(369.845 472.233)"><title>Qwen3.8 Max · OpenCode Go / Qwen3.8 Max · OpenCode Go Plus · $0.21505/MTok · 1100 · mediumQwen3.8-Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / Qwen3.8-Max · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.00096599691" data-score="1103" data-x="1133.217" data-y="470.293" transform="translate(1133.217 470.293)"><title>DeepSeek V4.1 Flash · OpenCode Go / DeepSeek V4.1 Flash · Command Code GOAT · $0.00097/MTok · 1103 · mediumDeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / DeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0019320031" data-score="1103" data-x="1035.329" data-y="470.293" transform="translate(1035.329 470.293)"><title>DeepSeek V4.1 Flash · OpenCode Go Plus · $0.00193/MTok · 1103 · mediumDeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012348728" data-score="1146" data-x="773.363" data-y="442.490" transform="translate(773.363 442.490)"><title>Hy4 · OpenCode Go · $0.01235/MTok · 1146 · mediumHy4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.012349109" data-score="1146" data-x="773.359" data-y="442.490" transform="translate(773.359 442.490)"><title>Hy4 · OpenCode Go Plus · $0.01235/MTok · 1146 · mediumHy4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0006065017" data-score="1057" data-x="1198.949" data-y="500.036" transform="translate(1198.949 500.036)"><title>Hy4 Flash · OpenCode Go · $0.00061/MTok · 1057 · mediumHy4 Flash · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0012129997" data-score="1057" data-x="1101.062" data-y="500.036" transform="translate(1101.062 500.036)"><title>Hy4 Flash · OpenCode Go Plus · $0.00121/MTok · 1057 · mediumHy4 Flash · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#7A563F" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.26246719" data-score="1227" data-x="341.708" data-y="390.118" transform="translate(341.708 390.118)"><title>Gemini Argon · OpenCode Go · $0.26247/MTok · 1227 · mediumGemini 4 Argon (High) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -833,9 +812,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.052469818" data-score="1132" data-x="569.060" data-y="451.542" transform="translate(569.060 451.542)"><title>GLM 5.4 · Alibaba Cloud Token Plan Pro (¥312) · $0.05247/MTok · 1132 · lowGLM-5.4 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#CC42FB" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0013799956" data-score="1103" data-x="1082.847" data-y="470.293" transform="translate(1082.847 470.293)"><title>DeepSeek V4.1 Flash · OpenDesign Go · $0.00138/MTok · 1103 · mediumDeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="true" data-price="0.0019319938" data-score="1221" data-x="1035.330" data-y="393.997" transform="translate(1035.330 393.997)"><title>Kimi K3.2 Flash · OpenDesign Go · $0.00193/MTok · 1221 · mediumKimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-11" y="-11" width="22" height="22" rx="6" fill="#FFF" stroke="#8E4C83" stroke-width="1.35"/>
 <circle r="4" fill="#8E4C83"/>
@@ -853,9 +829,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.01399972" data-score="1214" data-x="755.642" data-y="398.523" transform="translate(755.642 398.523)"><title>MiniMax M4 · OpenDesign Go · $0.014/MTok · 1214 · lowMiniMax-M4 · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0018399941" data-score="1103" data-x="1042.220" data-y="470.293" transform="translate(1042.220 470.293)"><title>DeepSeek V4.1 Flash · OpenDesign Go Plus · $0.00184/MTok · 1103 · mediumDeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0025759918" data-score="1221" data-x="994.703" data-y="393.997" transform="translate(994.703 393.997)"><title>Kimi K3.2 Flash · OpenDesign Go Plus · $0.00258/MTok · 1221 · mediumKimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -882,9 +855,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0073499688" data-score="1092" data-x="846.637" data-y="477.405" transform="translate(846.637 477.405)"><title>GPT-6 Luna · OpenDesign Go Plus · $0.00735/MTok · 1092 · lowGPT-6 Luna (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0036800018" data-score="1103" data-x="944.332" data-y="470.293" transform="translate(944.332 470.293)"><title>DeepSeek V4.1 Flash · OpenDesign Go Pro · $0.00368/MTok · 1103 · lowDeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0048300079" data-score="1221" data-x="905.929" data-y="393.997" transform="translate(905.929 393.997)"><title>Kimi K3.2 Flash · OpenDesign Go Pro · $0.00483/MTok · 1221 · lowKimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
@@ -907,9 +877,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.010137978" data-score="1092" data-x="801.221" data-y="477.405" transform="translate(801.221 477.405)"><title>GPT-6 Luna · OpenDesign Go Pro · $0.01014/MTok · 1092 · lowGPT-6 Luna (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.0042461583" data-score="1103" data-x="924.123" data-y="470.293" transform="translate(924.123 470.293)"><title>DeepSeek V4.1 Flash · OpenDesign Go Max · $0.00425/MTok · 1103 · lowDeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#8E4C83" opacity=".68"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0055199976" data-score="1221" data-x="887.071" data-y="393.997" transform="translate(887.071 393.997)"><title>Kimi K3.2 Flash · OpenDesign Go Max · $0.00552/MTok · 1221 · lowKimi K3.2 Flash (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1222,9 +1189,6 @@
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.64516129" data-score="1449" data-x="214.697" data-y="246.578" transform="translate(214.697 246.578)"><title>Claude Fable 5.2 · Cursor Pro (Other Models) · $0.64516/MTok · 1449 · mediumClaude Fable 5.2 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.58823529" data-score="1147" data-x="227.742" data-y="441.844" transform="translate(227.742 441.844)"><title>GPT 5.6 Sol · Cursor Pro (Other Models) / GPT 5.6 Sol · Cursor Pro+ (Other Models) · $0.58824/MTok · 1147 · mediumGPT-5.6 Sol (xHigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel. / GPT-5.6 Sol (xHigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
-</g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.014710209" data-score="1092" data-x="748.651" data-y="477.405" transform="translate(748.651 477.405)"><title>GPT-6 Luna · Cursor Pro (Other Models) · $0.01471/MTok · 1092 · mediumGPT-6 Luna (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
@@ -1301,9 +1265,6 @@
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.34305317" data-score="1449" data-x="303.895" data-y="246.578" transform="translate(303.895 246.578)"><title>Claude Fable 5.2 · Cursor Ultra (Other Models) · $0.34305/MTok · 1449 · lowClaude Fable 5.2 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
-</g>
-<g class="point" data-billing="subscription" data-frontier="false" data-price="0.31323414" data-score="1147" data-x="316.737" data-y="441.844" transform="translate(316.737 441.844)"><title>GPT 5.6 Sol · Cursor Ultra (Other Models) · $0.31323/MTok · 1147 · lowGPT-5.6 Sol (xHigh) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.8" fill="#6EC1FF" opacity=".68" stroke="#4B83AD" stroke-width=".9"/>
 </g>
 <g class="point" data-billing="subscription" data-frontier="false" data-price="0.0078311602" data-score="1092" data-x="837.681" data-y="477.405" transform="translate(837.681 477.405)"><title>GPT-6 Luna · Cursor Ultra (Other Models) · $0.00783/MTok · 1092 · lowGPT-6 Luna (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
@@ -1676,12 +1637,6 @@
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00544" data-score="1089" data-x="889.133" data-y="479.345" transform="translate(889.133 479.345)"><title>Muse Ember 1.1 · Muse Ember 1.1 API · $0.00544/MTok · 1089 · highMuse Ember 1.1 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#8484FC" stroke-width="1.5" opacity=".68"/>
 </g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="1103" data-x="808.041" data-y="470.293" transform="translate(808.041 470.293)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API off-peak · $0.00966/MTok · 1103 · highDeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
-</g>
-<g class="point" data-billing="metered" data-frontier="false" data-price="0.01932" data-score="1103" data-x="710.154" data-y="470.293" transform="translate(710.154 470.293)"><title>DeepSeek V4.1 Flash · DeepSeek V4.1 Flash API peak · $0.01932/MTok · 1103 · highDeepSeek-V4.1-Flash-20261017 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
-<path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
-</g>
 <g class="point" data-billing="metered" data-frontier="false" data-price="0.00966" data-score="1154" data-x="808.041" data-y="437.318" transform="translate(808.041 437.318)"><title>DeepSeek V4.1 Flash 1214 · DeepSeek V4.1 Flash 1214 API off-peak · $0.00966/MTok · 1154 · highDeepSeek-V4.1-Flash-20261214 (Max) · Exact served-model reference only; product harness and quota-measurement effort are unverified. Not a benchmark measurement of this subscription or API channel.</title>
 <path d="M0 -5.5L5.5 0 0 5.5 -5.5 0Z" fill="white" stroke="#2F4BFF" stroke-width="1.5" opacity=".68"/>
 </g>
@@ -1782,10 +1737,10 @@
 <text x="1133.217" y="577.318" font-size="14" fill="#566150" text-anchor="end" font-weight="400" class="number">$0.00097</text>
 </g>
 <g class="front-label" data-model="claude-haiku-5.5">
-<path d="M1282.635,480.121Q1282.635,511.861 1282.635,511.861" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
-<text x="1282.635" y="533.121" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Haiku 5.5 · high</text>
-<text x="1282.635" y="553.121" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Pro</text>
-<text x="1282.635" y="573.121" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00034</text>
+<path d="M1282.635,480.121Q1282.635,497.861 1282.635,497.861" stroke="#C4CDC3" stroke-width=".8" fill="none"/>
+<text x="1282.635" y="519.121" font-size="16" fill="#343C34" text-anchor="middle" font-weight="400" class="label-name">Claude Haiku 5.5 · high</text>
+<text x="1282.635" y="539.121" font-size="11.5" fill="#8B9487" text-anchor="middle" font-weight="400" >Pro</text>
+<text x="1282.635" y="559.121" font-size="14" fill="#566150" text-anchor="middle" font-weight="400" class="number">$0.00034</text>
 </g>
 <rect x="57" y="826" width="8" height="8" fill="#101010"/>
 <text x="74.000" y="834.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >OpenAI</text>
@@ -1832,7 +1787,7 @@
 <path d="M724.8 849l5 5-5 5-5-5Z" fill="none" stroke="#8B958D" stroke-width="1.2"/>
 <text x="738.800" y="858.000" font-size="12" fill="#687168" text-anchor="start" font-weight="400" >Metered API</text>
 <text x="56.000" y="898.000" font-size="12" fill="#727B72" text-anchor="start" font-weight="400" >Default month = 4 weeks; Kimi pool = 5×, Droid = 2× weekly · Dollar/credit: 97% cache / 2.5% input / 0.5% output · Direct totals unchanged</text>
-<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >531 subscription positions / 26 API positions / 7 frontier positions</text>
+<text x="1384.000" y="898.000" font-size="12" fill="#727B72" text-anchor="end" font-weight="400" >518 subscription positions / 24 API positions / 7 frontier positions</text>
 <text x="56.000" y="922.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Claude Max / Ultra: permanent allowance estimate from Sep 14; Pro: historical Opus 4.8 measurement. Y uses the top archived variant per model.</text>
 <text x="56.000" y="943.000" font-size="11" fill="#929A90" text-anchor="start" font-weight="400" >Subscriptions and metered APIs share one frontier; line segments are visual guides, not purchasable plans.</text>
 <text x="1384.000" y="943.000" font-size="11" fill="#929A90" text-anchor="end" font-weight="400" >arena.ai/leaderboard/agent</text>
