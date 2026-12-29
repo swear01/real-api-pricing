@@ -42,6 +42,12 @@ w_now, _ = c.obs_weight(o(1, "a"), D, 0.97)
 w_old, _ = c.obs_weight(o(1, "a", date="2026-11-04"), D, 0.97)
 assert math.isclose(w_old, w_now / 2, rel_tol=1e-9)
 
+# 观测文件：asOf 与文件名日期一致（漏改会让新读数的时效算错），且没有晚于它的读数
+doc = c.load(b.CONSENSUS_FILE)
+assert b.CONSENSUS_FILE.stem.endswith(doc["asOf"]), f"{b.CONSENSUS_FILE.name}: asOf {doc['asOf']}"
+late = [(x["plan"], x["model"], x["date"]) for x in doc["observations"] if x["date"][-10:] > doc["asOf"]]
+assert not late, f"observations after asOf: {late}"
+
 # 构建结果：每个被综合的单元格都写回 adopted 行，且值、置信度与报告一致
 with redirect_stdout(io.StringIO()):
     b.main()
