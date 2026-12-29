@@ -31,7 +31,7 @@ Follow this workflow whenever modifying adopted pricing or subscription quota da
 - When you find a new source, add it to the registry with its method, update cadence, access (API/JSON) and license.
 
 ### 1c. Remove Models That Are Gone
-On every refresh, compare each plan's models on the site with the vendor's current list, and add what is gone to `data/removed-plan-models.json` (plans, models, date checked, source, reason). Do this without asking; the rule and its exceptions are in `CONVENTIONS.md` §4. The weekly gate accepts these removals unless a plan or API ends up with no models, or more than 40 rows go at once.
+On every refresh, compare each plan's models on the site with the vendor's current list, and add what is gone to `data/removed-plan-models.json` (plans, models, date checked, source, reason). Do this without asking; the rule and its exceptions are in `CONVENTIONS.md` §4. The weekly gate accepts these removals unless a subscription plan ends up with no models, or more than 40 rows go at once.
 
 | Plans | Current model list |
 | --- | --- |
@@ -83,7 +83,7 @@ npm --prefix web run build -- --base=/real-api-pricing/
 ### 5. Clean Generated Files & Deploy
 ```sh
 git checkout -- data/adopted.csv derived/
-git add scripts/build_adopted.py data/i18n/adopted.en.json
+git add scripts/build_adopted.py data/removed-plan-models.json data/i18n/adopted.en.json
 git commit -m "Data: <concise summary>"
 git push origin main
 ```

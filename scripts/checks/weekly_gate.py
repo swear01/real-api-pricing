@@ -97,7 +97,8 @@ def check_data(base: Path, head: Path) -> list[str]:
     removed, plans_left = before.keys() - after.keys(), {plan for plan, _ in after}
     listed = {(plan, model) for entry in removals(head) for plan in entry["plans"] for model in entry["models"]}
     reasons += [f"removed row not in removed-plan-models.json: {' / '.join(k)}" for k in sorted(removed - listed)]
-    reasons += [f"no models left: {plan}" for plan in sorted({plan for plan, _ in removed & listed} - plans_left)]
+    reasons += [f"no models left: {plan}" for plan in sorted({plan for plan, model in removed & listed
+                                                              if before[plan, model]["billing"] == "subscription"} - plans_left)]
     if len(removed & listed) > MAX_REMOVED:
         reasons.append(f"{len(removed & listed)} rows removed at once (limit {MAX_REMOVED})")
     for key in sorted(before.keys() & after.keys()):

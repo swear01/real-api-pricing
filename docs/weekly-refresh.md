@@ -31,12 +31,17 @@ A scheduled cloud agent runs this once a week. It opens at most one pull request
      StepFun, MiMo, Alibaba Cloud, Volcengine Ark, WorkBuddy, Muse Code);
    - usage multipliers, and published or measured token allowances;
    - API list prices, promotions that ended, and same-tier successors that were released.
-4. For each real change, add a **new** archive in `data/research/` (source URL, date read, quoted figures; never
+4. Remove models that are gone. Compare each plan's models in `data/adopted.csv` with the vendor's current list (links
+   in [`update-pricing-data`](../.agents/skills/update-pricing-data/SKILL.md), step 1c). Add what is gone to
+   `data/removed-plan-models.json` without asking; the rule is in `CONVENTIONS.md`, section 4. If a listed model is
+   offered again, delete its entry. Then run `python3 scripts/checks/verify_i18n.py --sync` after the build.
+   A test that names a removed row goes to the maintainer, because this run does not edit tests.
+5. For each other real change, add a **new** archive in `data/research/` (source URL, date read, quoted figures; never
    edit an old archive) and change the value in `scripts/build_adopted.py`, or in
    `data/credit-plans.json` for plans that debit credits (WorkBuddy, Synthetic, Volcengine Ark). New notes need an entry in
    `data/i18n/adopted.en.json`. If two sources conflict, keep the current value and report both.
    Record a decision in `DECISIONS.md` only when a rule or method changed.
-5. If any value or leaderboard changed, run `python3 scripts/bump_snapshot_date.py --force`; the website shows that date. Check:
+6. If any value, row or leaderboard changed, run `python3 scripts/bump_snapshot_date.py --force`; the website shows that date. Check:
 
    ```bash
    python3 scripts/build_adopted.py > /dev/null && python3 scripts/compute.py > /dev/null
@@ -45,12 +50,13 @@ A scheduled cloud agent runs this once a week. It opens at most one pull request
    git checkout -- data/adopted.csv derived
    ```
 
-6. If no source file changed, stop without a pull request. Otherwise push and open one ready (not draft) pull
+7. If no source file changed, stop without a pull request. Otherwise push and open one ready (not draft) pull
    request to `main`, titled `data: weekly refresh <YYYY-MM-DD>`. In the body, list each changed value (old, new,
    source), what stayed unmapped, sources that could not be read, and conflicts.
 
 ## What merges by itself
 
 After CI passes, the gate merges a pull request that only adds research archives and changes literal values, when
-no allowance or real price moved by more than 15%. It leaves these to the maintainer: larger changes, plan or API
-list prices, added or removed plans or models, new aliases, and any change to code, workflows or the website.
+no allowance or real price moved by more than 15%. Models listed in `data/removed-plan-models.json` are removed the
+same way, up to 40 rows at once. It leaves these to the maintainer: larger changes, plan or API
+list prices, added plans or models, plans left without a model, new aliases, and any change to code, workflows or the website.

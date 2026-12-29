@@ -957,7 +957,7 @@ function restoreLegacy(
       const selected: string[] = raw.selected.filter(
         (id: unknown) => typeof id === "string" && ids.has(id),
       );
-      state.selected = selected;
+      if (selected.length || !raw.selected.length) state.selected = selected;
       if (selected.length !== raw.selected.length) warning = true;
     } else if (raw.selected !== null && raw.selected !== undefined)
       warning = true;

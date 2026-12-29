@@ -2509,7 +2509,7 @@ DERIVED = [
     # DeepSeek-V4.1-Flash-1214（2026-12-14 发布）：沿用原 DeepSeek V4.1 Flash 官方标价与订阅额度
     *[(pid, "deepseek-v4.1-flash", "deepseek-v4.1-flash-1214", 1.0,
        "low" if pid in ("opendesign_go_pro", "opendesign_go_max") else "medium",
-       "DeepSeek-V4.1-Flash-1214（2026-12-14 发布）沿用原 DeepSeek V4.1 Flash 官方标价与订阅池额度", False)
+       "DeepSeek-V4.1-Flash-1214（2026-12-14 发布）沿用原 DeepSeek V4.1 Flash 官方标价与订阅池额度", True)
       for pid in ("command_code_goat", "opencode_go", "opencode_go_plus", "ollama_pro", "ollama_max",
                   "opendesign_go", "opendesign_go_plus", "opendesign_go_pro", "opendesign_go_max",
                   "aliyun_token_lite_cn", "aliyun_token_essential_cn", "aliyun_token_standard_cn", "aliyun_token_pro_cn")],

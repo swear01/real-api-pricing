@@ -1899,7 +1899,11 @@ test("Estimated efforts are plotted but never count as best, frontier or a model
   assert.equal(scoreTag(base, "zh"), null);
 });
 test("A link that names only removed models opens the full list with a warning", () => {
-  const { state, warning } = restore("#sel=cursor_ultra%3A%3Agpt-5.6-sol", data);
-  assert.equal(warning, true);
-  assert.equal(state.selected, null);
+  const gone = "cursor_ultra::gpt-5.6-sol";
+  for (const link of [`#sel=${encodeURIComponent(gone)}`, `#s=${encodeURIComponent(JSON.stringify({ v: 1, selected: [gone] }))}`]) {
+    const { state, warning } = restore(link, data);
+    assert.equal(warning, true, link);
+    assert.equal(state.selected, null, link);
+  }
+  assert.deepEqual(restore("#sel=", data).state.selected, []);
 });
