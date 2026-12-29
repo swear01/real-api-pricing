@@ -1,0 +1,64 @@
+{
+  "_doc": "Models that a plan or API no longer offers. scripts/build_adopted.py drops these rows after everything derived from them is computed. Add an entry as soon as the model is gone from the vendor's own list; no approval is needed. Delete the entry if the vendor brings the model back.",
+  "removed": [
+    {
+      "plans": ["cursor_pro", "cursor_pro_plus", "cursor_ultra"],
+      "models": ["gpt-5.6-sol", "gpt-5.6-luna"],
+      "checked": "2026-12-29",
+      "source": "https://docs.grok.com/build/agents-window/models-and-pricing.md",
+      "reason": "In neither the current price list nor the 'Older models' list"
+    },
+    {
+      "plans": ["chatgpt_plus", "chatgpt_pro_10x", "chatgpt_pro_20x"],
+      "models": ["gpt-5.6-sol"],
+      "checked": "2026-12-29",
+      "source": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "reason": "Retired from ChatGPT, Work and Codex on 2026-12-23; threads switch to GPT-6.2 Sol. GPT-5.6 Luna stays, and the API still sells both"
+    },
+    {
+      "plans": ["opencode_go", "opencode_go_plus"],
+      "models": ["deepseek-v4.1-flash", "hy4-flash"],
+      "checked": "2026-12-29",
+      "source": "https://opencode.ai/inference/go/v1/models",
+      "reason": "The IDs now serve DeepSeek V4.1 Flash 1214 and Hy4.1 Flash, which have their own rows"
+    },
+    {
+      "plans": ["command_code_goat"],
+      "models": ["deepseek-v4.1-flash"],
+      "checked": "2026-12-29",
+      "source": "https://commandcode.ai/docs/plans/goat",
+      "reason": "The plan now lists only DeepSeek V4.1 Flash 1214 (latest)"
+    },
+    {
+      "plans": ["opendesign_go", "opendesign_go_plus", "opendesign_go_pro", "opendesign_go_max"],
+      "models": ["deepseek-v4.1-flash"],
+      "checked": "2026-12-29",
+      "source": "https://open-design.ai/model-credits/",
+      "reason": "Upgraded to DeepSeek V4.1 Flash 1214"
+    },
+    {
+      "plans": [
+        "minimax_m_plan_go_cn", "minimax_m_plan_go_cn_annual", "minimax_m_plan_explore_cn", "minimax_m_plan_explore_cn_annual",
+        "minimax_m_plan_build_cn", "minimax_m_plan_build_cn_annual", "minimax_m_plan_scale_cn", "minimax_m_plan_scale_cn_annual"
+      ],
+      "models": ["minimax-m3.1-flash-preview"],
+      "checked": "2026-12-29",
+      "source": "https://platform.minimaxi.com/docs/m-plan/intro.md",
+      "reason": "The plan now lists the general release, MiniMax M3.1 Flash"
+    },
+    {
+      "plans": ["deepseek_v41_flash_offpeak", "deepseek_v41_flash_peak"],
+      "models": ["deepseek-v4.1-flash"],
+      "checked": "2026-12-29",
+      "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "reason": "The official API serves only DeepSeek-V4.1-Flash-1214, which has its own rows"
+    },
+    {
+      "plans": ["google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us"],
+      "models": ["gemini-4-hydrogen"],
+      "checked": "2026-12-29",
+      "source": "https://antigravity.google/docs/models",
+      "reason": "Replaced by Gemini Helium in these plans; used only as a fallback when Helium is unavailable"
+    }
+  ]
+}

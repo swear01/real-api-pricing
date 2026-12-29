@@ -883,8 +883,10 @@ export function restore(
     if (!wanted.length) state.selected = [];
     else {
       const ids = new Set(data.points.map((p) => p.id));
-      state.selected = wanted.filter((id) => ids.has(id));
-      if (state.selected.length !== wanted.length) warning = true;
+      const kept = wanted.filter((id) => ids.has(id));
+      if (kept.length !== wanted.length) warning = true;
+      // Models that vendors drop are removed; a link that names only those shows everything.
+      if (kept.length) state.selected = kept;
     }
   }
   const opts = options(data);
@@ -955,7 +957,7 @@ function restoreLegacy(
       const selected: string[] = raw.selected.filter(
         (id: unknown) => typeof id === "string" && ids.has(id),
       );
-      state.selected = selected;
+      if (selected.length || !raw.selected.length) state.selected = selected;
       if (selected.length !== raw.selected.length) warning = true;
     } else if (raw.selected !== null && raw.selected !== undefined)
       warning = true;

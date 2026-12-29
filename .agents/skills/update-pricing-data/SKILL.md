@@ -30,12 +30,36 @@ Follow this workflow whenever modifying adopted pricing or subscription quota da
 - Sources downstream of this project (BenchLeader, AI Plan Diff, parts of ModelDial) never count as confirmation. Respect reuse terms: ModelDial subscription feeds are commercial-tier, only its Radar data is CC BY 4.0.
 - When you find a new source, add it to the registry with its method, update cadence, access (API/JSON) and license.
 
+### 1c. Remove Models That Are Gone
+On every refresh, compare each plan's models on the site with the vendor's current list, and add what is gone to `data/removed-plan-models.json` (plans, models, date checked, source, reason). Do this without asking; the rule and its exceptions are in `CONVENTIONS.md` §4. The weekly gate accepts these removals unless a subscription plan ends up with no models, or more than 40 rows go at once.
+
+| Plans | Current model list |
+| --- | --- |
+| Cursor (legacy), X | https://docs.grok.com/build/agents-window/models-and-pricing.md (also read "Older models") |
+| ChatGPT | https://help.openai.com/en/articles/9624314-model-release-notes and https://learn.chatgpt.com/docs/pricing |
+| Factory Droid | https://docs.factory.com/models.md |
+| OpenCode Go | https://opencode.ai/inference/go/v1/models (`canonical_id` is the version served) |
+| Command Code GOAT | https://commandcode.ai/docs/plans/goat |
+| Ollama | https://ollama.com/pricing |
+| Synthetic | https://synthetic.new/pricing/models |
+| OpenDesign | https://open-design.ai/model-credits/ |
+| Alibaba Token Plan | https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview |
+| WorkBuddy | https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model |
+| Volcengine | https://docs.volcengine.com/docs/ark/coding-plan-personal-plan-overview?lang=zh |
+| MiniMax M Plan | https://platform.minimaxi.com/docs/m-plan/intro.md |
+| Kimi | https://www.kimi.com/code/docs/kimi-code/models.html |
+| GLM | https://docs.bigmodel.cn/cn/coding-plan/overview.md |
+| Google | https://antigravity.google/docs/models |
+| DeepSeek API | https://api-docs.deepseek.com/quick_start/pricing/ |
+
+Devin's public table is dated 2026-11-09, so a model missing from it is not proof.
+
 ### 2. Edit `scripts/build_adopted.py`
 - **Direct measurements / USD pools**: Add to `SUBS` with `(plan_id, plan_name, price, currency, served_model, monthly_yi, confidence, source, decision_note)`.
 - **Derived models on same plan**: Add to `DERIVED` with `(plan_id, anchor_model, new_model, ratio, confidence, note, is_main)`.
 - **Dates**: Add `DATA_DATES[(plan_id, served_model)]` (format `YYYY-MM-DD` or `YYYY-MM-DD~YYYY-MM-DD`, kind `"sample"` / `"official"` / `"derived"`) or `DATA_DATE_INHERIT`.
 - **Workload classification**: Ensure `workload_of(pid, billing, model)` returns `"anthropic"` for Claude models, `"gemini"` for Gemini subscriptions, `"standard"` for 97%-cache USD/credit pools, or `"measured"` for raw totals without breakdown.
-- **Retiring old models**: Add superseded model IDs to `RETIRED_MODELS` near the end of `main()` so internal `DERIVED` anchor chains remain intact while `adopted.csv` stays clean.
+- **Retiring old models everywhere**: Add superseded model IDs to `RETIRED_MODELS` near the end of `main()` so internal `DERIVED` anchor chains remain intact while `adopted.csv` stays clean.
 
 ### 3. Rebuild Dataset & Sync i18n
 ```sh
@@ -59,7 +83,7 @@ npm --prefix web run build -- --base=/real-api-pricing/
 ### 5. Clean Generated Files & Deploy
 ```sh
 git checkout -- data/adopted.csv derived/
-git add scripts/build_adopted.py data/i18n/adopted.en.json
+git add scripts/build_adopted.py data/removed-plan-models.json data/i18n/adopted.en.json
 git commit -m "Data: <concise summary>"
 git push origin main
 ```

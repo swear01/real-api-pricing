@@ -3,6 +3,18 @@
 本地 `AGENTS.md`（不入库）只放 Agent 工作流程；口径与规则见 [`CONVENTIONS.md`](CONVENTIONS.md)；本文件记录每条采用值的取舍（旧值 → 新值 → 依据 → 未采来源）。
 最权威的表述仍在 `scripts/build_adopted.py` 的 `decision_note` 和 `data/research/` 证据文件里；本文件是按时间的索引摘要。改数只能改 `build_adopted.py`，改完在这里同步记一笔。
 
+## 2026-12-29 · 自动移除官方已不提供的模型
+
+维护者裁定：官方清单上已消失的模型直接移除，不再沿用最后公布的价格，也不必询问。规则见 CONVENTIONS §4，名单见 `data/removed-plan-models.json`。逐一比对各方案的官方清单后，移除 28 行：
+
+- **Cursor Pro / Pro+ / Ultra × GPT-5.6 Sol、GPT-5.6 Luna**：现行价目表与「Older models」表都已没有。
+- **ChatGPT Plus / Pro 100 / Pro 200 × GPT-5.6 Sol**：2026-12-23 从 ChatGPT、Work 与 Codex 下架，对话自动改用 GPT-6.2 Sol。官方写明 GPT-5.6 Luna 保留；API 仍在售。
+- **OpenCode Go / Go Plus × DeepSeek V4.1 Flash、Hy4 Flash**：同一 ID 已改为提供 1214 版与 Hy4.1 Flash，新版另有各自的行。
+- **Command Code GOAT、OpenDesign Go 四档 × DeepSeek V4.1 Flash**：只剩 1214 版。
+- **DeepSeek 官方 API × DeepSeek V4.1 Flash（忙时、闲时）**：只提供 1214 版。
+- **MiniMax M Plan 国内档 × M3.1 Flash Preview**：官方只列正式版。
+- **保留**：Ollama 仍可选 1017 版；Factory 与阿里云仍列出旧版；Kimi K3、火山方舟 GLM-5.3 只标「即将下线」。Devin 的公开模型表停在 2026-11-09，无法判断。
+
 ## 2026-12-28 · ChatGPT Pro × GPT-6.3 Astra 改用更新后的读数
 
 官方称 GPT-6.3 Astra 在 Plus、Pro、Business 的用量是 GPT-6.2 Astra 的 3 倍，Codex 负责人称永久有效。原采用值只有 6.2 的 1.1–1.9 倍，明显对不上。
