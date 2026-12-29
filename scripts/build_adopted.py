@@ -2308,7 +2308,8 @@ MODELDIAL_NEW_PLANS = {"chatgpt_pro_500": ("ChatGPT Pro 500", 500, "USD")}
 
 # ---- 多来源额度综合（2026-12-19 维护者要求：Wokey / SemiAnalysis / quota-index / ModelDial / 本项目实测统一用算法综合）
 # 算法与权重见 scripts/allowance_consensus.py；第三方观测见 CONSENSUS_FILE；本项目当前采用值自动作为 method=own 观测加入。
-CONSENSUS_FILE = Path(__file__).resolve().parent.parent / "data" / "research" / "allowance-observations-2026-12-24.json"
+# 取日期最新的一份：更新时复制成新日期的文件再改，旧文件留档不动。
+CONSENSUS_FILE = max((OUT.parent / "research").glob("allowance-observations-20??-??-??.json"))
 CONSENSUS_ANTHROPIC_LIST = {"claude-opus-5.5": (0.2, 20.0), "claude-sonnet-5.5": (0.1, 10.0), "claude-fable-5.2": (0.2, 40.0),
                             "claude-opus-5.6": (0.2, 20.0), "claude-sonnet-5.6": (0.1, 10.0)}
 
