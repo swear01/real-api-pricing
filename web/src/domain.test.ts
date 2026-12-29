@@ -79,11 +79,14 @@ import {
   rowPrice,
   isEstimate,
   isEstimateGroup,
+  isClosedPlan,
   scoreTag,
 } from "./domain";
 import {
   FRONTIER_RADIUS,
+  LONE_SIZE,
   fitLabel,
+  segmentDistance,
   placeTextLabels,
   placementRect,
 } from "./chartLabels";
@@ -92,6 +95,7 @@ import {
   formatTickPrice,
   hitTest,
   homeView,
+  loneGroups,
   makeBox,
   niceStep,
   panBy,
@@ -1906,4 +1910,68 @@ test("A link that names only removed models opens the full list with a warning",
     assert.equal(state.selected, null, link);
   }
   assert.deepEqual(restore("#sel=", data).state.selected, []);
+});
+test("Cheapest plan only keeps the lowest price of each model and effort, and the same frontier", () => {
+  for (const board of Object.keys(data.boards)) {
+    const s = { ...defaultState(), board };
+    const all = rowsFor(data, s).filter((r) => r.score !== null && r.price !== null);
+    const kept = rowsFor(data, { ...s, cheapest: true }).filter((r) => r.score !== null && r.price !== null);
+    const id = (r: (typeof all)[number]) => `${r.point.model}|${r.mapping!.configuration_id}`;
+    assert.deepEqual(new Set(kept.map(id)), new Set(all.map(id)));
+    assert.ok(kept.length < all.length / 2, board);
+    const keys = new Set(kept.map((r) => r.key));
+    const sold = new Set(all.filter((r) => !isClosedPlan(r.point.plan)).map(id));
+    const offered = all.filter((r) => !isClosedPlan(r.point.plan) || !sold.has(id(r)));
+    for (const r of all) {
+      const low = Math.min(...offered.filter((o) => id(o) === id(r)).map((o) => o.price!));
+      assert.equal(keys.has(r.key), offered.includes(r) && r.price === low);
+    }
+    assert.deepEqual(pareto(groups(kept)).map((g) => g.key), pareto(groups(offered)).map((g) => g.key));
+  }
+  // A plan closed to new customers wins only when the visitor picked plans.
+  const old = data.points.find((p) => p.plan.startsWith("Step Plan Max (老客"))!;
+  assert.ok(isClosedPlan(old.plan) && !isClosedPlan("ChatGPT Plus") && !isClosedPlan("GLM Coding Pro (新客 ¥538) 闲时"));
+  for (const { plan } of data.points)
+    assert.equal(isClosedPlan(plan), /舊制|舊客|v2/.test(displayPlan(plan, "zh")), plan);
+  const step = { ...defaultState(), models: [old.model], cheapest: true };
+  assert.ok(rowsFor(data, step).every((r) => !isClosedPlan(r.point.plan)));
+  assert.ok(rowsFor(data, { ...step, plans: [old.plan] }).every((r) => r.point.plan === old.plan));
+  // The cheapest among the plans that the filters leave.
+  const plans = ["ChatGPT Plus", "Claude Pro"];
+  const mine = rowsFor(data, { ...defaultState(), plans, cheapest: true });
+  assert.ok(mine.length > 0 && mine.every((r) => plans.includes(r.point.plan)));
+  // Only the chart has this option; it survives a shared link.
+  const table = { ...defaultState(), view: "table" as const };
+  assert.equal(rowsFor(data, { ...table, cheapest: true }).length, rowsFor(data, table).length);
+  const link = restore(serialize({ ...defaultState(), cheapest: true }), data);
+  assert.deepEqual([link.state.cheapest, link.warning], [true, false]);
+  assert.equal(restore("#cheapest=x", data).warning, true);
+});
+test("Dots off the frontier get a small logo only where it hides no other dot and no frontier line", () => {
+  let logos = 0;
+  for (const board of Object.keys(data.boards))
+    for (const cheapest of [false, true]) {
+      const gs = groups(rowsFor(data, { ...defaultState(), board, cheapest }));
+      const front = pareto(gs);
+      const view = homeView(gs);
+      const box = makeBox(1300, 520, { l: 60, r: 18, t: 18, b: 64 });
+      const lone = loneGroups(gs, front, new Set(), view, box);
+      logos += lone.length;
+      const at = (g: (typeof gs)[number]) => toPixel(view, box, g.plotPrice, g.score);
+      for (const g of lone) {
+        assert.ok(!front.includes(g) && !isEstimateGroup(g));
+        const a = at(g);
+        for (const o of gs) {
+          const b = at(o);
+          assert.ok(o === g || Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) >= LONE_SIZE);
+        }
+        for (let i = 1; i < front.length; i++) {
+          const [p, q] = [at(front[i - 1]), at(front[i])];
+          assert.ok(segmentDistance({ x1: p.x, y1: p.y, x2: q.x, y2: q.y }, a.x, a.y) >= LONE_SIZE / 2);
+        }
+      }
+      // A search gives logos to its hits only.
+      assert.equal(loneGroups(gs, front, new Set([gs[0].key]), view, box).length, 0);
+    }
+  assert.ok(logos > 50);
 });

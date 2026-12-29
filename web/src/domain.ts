@@ -92,6 +92,7 @@ export const defaultState = (): State => ({
   configuration: "all",
   frontier: true,
   showSuperseded: false,
+  cheapest: false,
   labels: "frontier",
   find: "",
   lock: null,
@@ -294,7 +295,7 @@ export function rowsFor(
 ): Row[] {
   const byPoint = indexedMappings ?? pointMappingsIndex(data, s);
   const unit = priceUnit(data, s);
-  return visiblePoints(data, s).flatMap((p) => {
+  const rows = visiblePoints(data, s).flatMap((p) => {
     const mappings = byPoint.get(p.id) || [];
     if (!isScored(data, s)) return [rowFor(p, mappings.length ? bestMapping(mappings) : null, unit)];
     // The chart, the full table and the list by cost per task show every tested effort.
@@ -304,6 +305,22 @@ export function rowsFor(
     // The list has no place for a model without a cost.
     return s.view === "price" ? rows.filter((r) => r.price !== null) : rows;
   });
+  return s.cheapest && s.view === "pareto" ? cheapestRows(rows, s.plans.length > 0) : rows;
+}
+/**
+ * The rows with the lowest price of each tested model and effort; plans with the same price all stay.
+ * A plan that nobody can buy anymore counts only if no other plan has the model, or if plans were picked.
+ */
+export function cheapestRows(all: Row[], picked = false): Row[] {
+  const id = (r: Row) => `${r.point.model}|${r.mapping?.configuration_id ?? ""}`;
+  const buyable = (r: Row) => r.price !== null && !isClosedPlan(r.point.plan);
+  const sold = new Set(all.filter(buyable).map(id));
+  const rows = picked ? all : all.filter((r) => buyable(r) || !sold.has(id(r)));
+  // Without any price, all rows stay: the chart does not plot them but counts them in its note.
+  const cost = (r: Row) => r.price ?? Infinity;
+  const lowest = new Map<string, number>();
+  for (const r of rows) lowest.set(id(r), Math.min(lowest.get(id(r)) ?? Infinity, cost(r)));
+  return rows.filter((r) => cost(r) === lowest.get(id(r)));
 }
 const UNSTATED = "unknown";
 /**
@@ -735,6 +752,7 @@ export function serialize(s: State): string {
   if (s.sort !== d.sort) p.set("sort", s.sort);
   if (s.direction !== d.direction) p.set("dir", s.direction);
   if (!s.frontier) p.set("frontier", "0");
+  if (s.cheapest) p.set("cheapest", "1");
   // Written with every selection, pick and lock too: restore() reads those
   // without this parameter as a link from before old models were hidden.
   if (s.showSuperseded || s.selected !== null || s.picked.length > 0 || s.lock)
@@ -797,6 +815,9 @@ export function restore(
     else if (frontier === "1") state.frontier = true;
     else warning = true;
   }
+  const cheapest = params.get("cheapest");
+  if (cheapest === "1") state.cheapest = true;
+  else if (cheapest !== null && cheapest !== "0") warning = true;
   const old = params.get("old");
   if (old !== null) {
     if (old === "1") state.showSuperseded = true;
@@ -1358,14 +1379,17 @@ function shortPlan(plan: string): string {
     .replace(/^MiMo Token Plan /, "MiMo ")
     .replace("夜间0.8×", "夜间");
 }
+/** No longer sold; existing subscribers keep them (docs.grok.com, kimi.com and platform.minimax.cn, 2026-12). */
+const LEGACY_PLAN = /^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/;
+/** Whether new customers cannot buy the plan. */
+export const isClosedPlan = (plan: string) =>
+  plan.includes("(老客") || LEGACY_PLAN.test(shortPlan(RENAMED_PLANS.get(plan) ?? plan));
 export function displayPlan(plan: string, lang: string): string {
   plan = RENAMED_PLANS.get(plan) ?? plan;
   plan = shortPlan(plan);
   if (lang === "zh") plan = plan.replace("阿里云百炼", "百炼").replace("火山方舟", "方舟").replace(/^(MiniMax (?:Go|Explore|Build|Scale)) \(CN\)/, "$1");
   else plan = plan.replace(/^Kimi Andante$/, "Kimi Andante (CN)");
-  // No longer sold; existing subscribers keep them (docs.grok.com, kimi.com and
-  // platform.minimax.cn, 2026-12).
-  if (/^(Cursor|SuperGrok|Kimi (Andante|Moderato|Allegretto|Allegro)|MiniMax Token Plan)\b/.test(plan))
+  if (LEGACY_PLAN.test(plan))
     plan += lang === "zh" ? "（舊制）" : " (legacy)";
   if (lang === "zh")
     return toTraditional(plan).replace("老客", "舊客").replace("忙時", "尖峰").replace("閒時", "離峰");

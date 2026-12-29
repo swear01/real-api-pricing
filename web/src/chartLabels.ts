@@ -7,9 +7,19 @@ export const LOGO_SIZE = 28;
 /** Clearance radius of a frontier logo badge and of a plain scatter dot. */
 export const FRONTIER_RADIUS = LOGO_SIZE / 2;
 export const DOT_RADIUS = 6;
+/** Box of the smaller logo that a dot off the frontier gets when nothing is near it. */
+export const LONE_SIZE = 22;
 /** A model/plan lock can cover dozens of points; beyond this, hits keep all
     their badges but name labels compete for slots instead of being forced. */
 export const LABEL_FORCE_CAP = 6;
+
+/** Distance in pixels from a point to a line segment. */
+export function segmentDistance(s: { x1: number; y1: number; x2: number; y2: number }, x: number, y: number): number {
+  const dx = s.x2 - s.x1;
+  const dy = s.y2 - s.y1;
+  const t = Math.max(0, Math.min(1, ((x - s.x1) * dx + (y - s.y1) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(s.x1 + t * dx - x, s.y1 + t * dy - y);
+}
 
 /** Where the label box sits relative to the end of its leader line. */
 export type LabelAnchor = "center" | "left" | "right";
@@ -77,9 +87,10 @@ export function textLabelGroups(
   gs: Group[],
   front: Group[],
   mode: LabelMode,
+  every = false,
 ): Group[] {
   if (mode === "frontier") return front;
-  return densify(gs, front);
+  return densify(gs, front, every);
 }
 
 export function modelLabel(g: Group, lang = "en"): string {
@@ -100,7 +111,7 @@ export function labelProvider(g: Group): string {
   return manufacturer(g.rows[0].point.vendor);
 }
 
-function densify(gs: Group[], front: Group[], cap = 28): Group[] {
+function densify(gs: Group[], front: Group[], every: boolean, cap = 28): Group[] {
   if (!gs.length) return [];
   const selected: Group[] = [];
   const seen = new Set<string>();
@@ -117,6 +128,7 @@ function densify(gs: Group[], front: Group[], cap = 28): Group[] {
   const rest = gs
     .filter((g) => !seen.has(g.key))
     .sort((a, b) => b.score - a.score || a.price - b.price);
+  if (every) return [...selected, ...rest];
   for (const g of rest) {
     if (selected.length >= cap) break;
     const far = selected.every((s) => {
@@ -372,6 +384,10 @@ export function placeTextLabels(
         }
         if (lead) {
           penalty += Math.hypot(lead.x2 - lead.x1, lead.y2 - lead.y1) * 0.08;
+          // A leader through another logo would name the wrong one.
+          for (const marker of markers)
+            if (marker.key !== g.key && marker.r > DOT_RADIUS && segmentDistance(lead, marker.x, marker.y) < marker.r - 2)
+              penalty += BLOCKED;
           for (const other of placed) {
             if (other.lead && segmentsCross(lead, other.lead)) penalty += 35;
           }
