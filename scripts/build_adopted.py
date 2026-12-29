@@ -1903,6 +1903,7 @@ def open_design_rows() -> list[tuple]:
     return rows
 
 
+REMOVED_PLAN_MODELS = json.loads((OUT.parent / "removed-plan-models.json").read_text(encoding="utf-8"))["removed"]
 # 以積分計量的方案（WorkBuddy、Synthetic、火山方舟）：數字全在 data/credit-plans.json。
 CREDIT_PLANS = json.loads((OUT.parent / "credit-plans.json").read_text(encoding="utf-8"))["groups"]
 CREDIT_PLAN_IDS = {plan[0]: group for group in CREDIT_PLANS for plan in group["plans"]}
@@ -2462,7 +2463,7 @@ DERIVED = [
        "由同套餐 Gemini 4 Neon 基准按官方标价比 2.0×（Hydrogen $0.075/$1.50/$7.50 vs Neon $0.15/$3/$15）派生，非独立实测", False)
       for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us", "devin_pro", "devin_max")],
     # Gemini 4 Helium（2026-12-18 发布）：与 Neon 同一周池、标价恰为 Neon 的 1/2，负载按独立 Helium 90% 缓存档；
-    # 从多来源综合后的 Neon 基准派生，Neon 更新时一并联动。订阅内的 Hydrogen 行由 RETIRED_PLAN_MODELS 移除
+    # 从多来源综合后的 Neon 基准派生，Neon 更新时一并联动。订阅内的 Hydrogen 行由 removed-plan-models.json 移除
     *[(pid, "gemini-4-neon", "gemini-4-helium",
        blended_gemini(*GEMINI_NEON_LIST) / blended_gemini_helium(*GEMINI_HELIUM_LIST), conf,
        "由同套餐 Gemini 4 Neon 基准按同池 1:2 官方标价与独立 Gemini Helium 90% 负载档派生（$0.3810 ÷ $0.2475 = 1.5394×），"
@@ -3109,10 +3110,12 @@ def main() -> None:
         "longcat-2.0", "muse-spark-1.2", "muse-spark-1.2-contributor", "hy3",
         "kimi-k3.1-pro-highspeed", "deepseek-v4.1-flash-ultrafast", "mimo-v2.6-pro-ultraspeed",
     }
-    # 套餐内被新模型取代、但其他渠道仍在售的模型：只移除该套餐行
-    RETIRED_PLAN_MODELS = {(pid, "gemini-4-hydrogen") for pid in ("google_ai_pro_us", "google_ai_ultra_5x_us", "google_ai_ultra_20x_us")}
-    rows = [r for r in rows if r["served_model"] not in RETIRED_MODELS
-            and (r["plan_id"], r["served_model"]) not in RETIRED_PLAN_MODELS]
+    # 官方清单上已消失的 (套餐, 模型)：只移除该行，其他渠道不受影响；名单见 data/removed-plan-models.json
+    gone = {(pid, model) for entry in REMOVED_PLAN_MODELS for pid in entry["plans"] for model in entry["models"]}
+    unknown = gone - {(r["plan_id"], r["served_model"]) for r in rows}
+    if unknown:
+        raise ValueError(f"removed-plan-models.json 中没有对应的行: {sorted(unknown)}")
+    rows = [r for r in rows if r["served_model"] not in RETIRED_MODELS and (r["plan_id"], r["served_model"]) not in gone]
 
     with OUT.open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)

@@ -18,10 +18,13 @@ import sys
 from pathlib import Path
 
 MAX_CHANGE = 0.15
+# Models gone from a vendor's list are removed without asking. More rows than this at once
+# looks like a page that failed to load.
+MAX_REMOVED = 40
 # Everything else, including workflows, this gate and the website, needs the maintainer.
 LITERALS_ONLY = {"scripts/build_adopted.py", "scripts/compute.py"}
-# Changes to credit-plans.json are judged by the rows that they produce.
-FREE = {"data/credit-plans.json", "data/i18n/adopted.en.json", "DECISIONS.md", "SOURCES.md"}
+# Changes to these two data files are judged by the rows that they add, change or remove.
+FREE = {"data/credit-plans.json", "data/removed-plan-models.json", "data/i18n/adopted.en.json", "DECISIONS.md", "SOURCES.md"}
 FILE_LISTS = {"SCORE_FILES", "LIST_PRICE_FILES"}
 
 
@@ -79,6 +82,10 @@ def rows(root: Path) -> dict[tuple[str, str], dict]:
         return {(r["plan_id"], r["served_model"]): r for r in csv.DictReader(handle)}
 
 
+def removals(root: Path) -> list[dict]:
+    return json.loads((root / "data/removed-plan-models.json").read_text(encoding="utf-8"))["removed"]
+
+
 def list_prices(root: Path) -> dict[str, object]:
     points = json.loads((root / "derived/points.json").read_text(encoding="utf-8"))["points"]
     return {p["model"]: p["list_price"] for p in points}
@@ -87,7 +94,12 @@ def list_prices(root: Path) -> dict[str, object]:
 def check_data(base: Path, head: Path) -> list[str]:
     before, after = rows(base), rows(head)
     reasons = [f"new row: {' / '.join(k)}" for k in sorted(after.keys() - before.keys())]
-    reasons += [f"removed row: {' / '.join(k)}" for k in sorted(before.keys() - after.keys())]
+    removed, plans_left = before.keys() - after.keys(), {plan for plan, _ in after}
+    listed = {(plan, model) for entry in removals(head) for plan in entry["plans"] for model in entry["models"]}
+    reasons += [f"removed row not in removed-plan-models.json: {' / '.join(k)}" for k in sorted(removed - listed)]
+    reasons += [f"no models left: {plan}" for plan in sorted({plan for plan, _ in removed & listed} - plans_left)]
+    if len(removed & listed) > MAX_REMOVED:
+        reasons.append(f"{len(removed & listed)} rows removed at once (limit {MAX_REMOVED})")
     for key in sorted(before.keys() & after.keys()):
         old, new, name = before[key], after[key], " / ".join(key)
         for field in ("billing", "price", "currency", "price_usd", "unmetered", "promo_until"):

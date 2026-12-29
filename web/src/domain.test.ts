@@ -318,8 +318,8 @@ test("All source point values and stable IDs survive the adapter, including null
   }
 });
 test("DeepSeek V4.1 Flash uses official USD off-peak and peak API prices", () => {
-  const offPeak = data.points.find((p) => p.id === "deepseek_v41_flash_offpeak::deepseek-v4.1-flash")!;
-  const peak = data.points.find((p) => p.id === "deepseek_v41_flash_peak::deepseek-v4.1-flash")!;
+  const offPeak = data.points.find((p) => p.id === "deepseek_v41_flash_1214_offpeak::deepseek-v4.1-flash-1214")!;
+  const peak = data.points.find((p) => p.id === "deepseek_v41_flash_1214_peak::deepseek-v4.1-flash-1214")!;
   // Standard mix 97/2.5/0.5 × list $0.006/$0.30/$1.20 = $0.01932 peak; off-peak is half.
   assert.equal(offPeak.real_usd_per_mtok, 0.00966);
   assert.equal(peak.real_usd_per_mtok, 0.01932);
@@ -409,13 +409,13 @@ test.skip("DeepSWE keeps effort levels and vendor provenance through the adapter
   assert.equal(astra.reduce((best, r) => r.score! > best.score! ? r : best).mapping?.reasoning_effort, "xhigh");
   const low = rowsFor(data, { ...state, effort: ["low"] });
   assert.equal(low.filter((r) => r.point.id === "chatgpt_plus::gpt-6-astra").length, 1);
-  const deepseek = rows.find((r) => r.point.id === "opencode_go::deepseek-v4.1-flash")!;
+  const deepseek = rows.find((r) => r.point.id === "opencode_go::deepseek-v4.1-flash-1214")!;
   assert.equal(deepseek.score, 74.2);
   assert.equal(deepseek.mapping?.score_is_self_reported, true);
   assert.equal(deepseek.mapping?.agent_harness, "mini-SWE");
 });
 test("OpenCode Go DeepSeek V4.1 Flash uses the $100 per-model limit", () => {
-  const p = data.points.find((p) => p.id === "opencode_go::deepseek-v4.1-flash")!;
+  const p = data.points.find((p) => p.id === "opencode_go::deepseek-v4.1-flash-1214")!;
   // $100 / ($0.003*0.97 + $0.15*0.025 + $0.60*0.005) = 10,351.97M tokens.
   assert.equal(p.monthly_yi, 103.52);
   assert.equal(p.real_usd_per_mtok, 0.00096599691);
@@ -430,7 +430,7 @@ test("OpenCode Go includes paid Kimi and MiniMax models at standard workload", (
   assert.equal(minimax.real_usd_per_mtok, 0.010649627);
 });
 test("Command Code GOAT DeepSeek V4.1 Flash uses the full $100 monthly pool", () => {
-  const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash")!;
+  const p = data.points.find((p) => p.id === "command_code_goat::deepseek-v4.1-flash-1214")!;
   // min($100 pool, $100 allowance) ÷ off-peak (97/2.5/0.5 × $0.003/$0.15/$0.60 = $0.00966/MTok).
   assert.equal(p.monthly_yi, 103.52);
   assert.equal(price(p.real_usd_per_mtok), "$0.00097");
@@ -1609,7 +1609,7 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
   // At 97% cache, standard and anthropic points keep their exact adopted prices.
   const at97 = applyCacheRate(data, 0.97);
   assert.ok(at97.adjustedCount > 200);
-  const dsOff = data.points.find((p) => p.id === "deepseek_v41_flash_offpeak::deepseek-v4.1-flash")!;
+  const dsOff = data.points.find((p) => p.id === "deepseek_v41_flash_1214_offpeak::deepseek-v4.1-flash-1214")!;
   const dsOff97 = at97.data.points.find((p) => p.id === dsOff.id)!;
   assert.equal(dsOff97.real_usd_per_mtok, dsOff.real_usd_per_mtok);
 
@@ -1632,7 +1632,7 @@ test("Custom cache hit rate rescales workload-normalized points accurately and p
   assert.ok(Math.abs(dsOff50.real_usd_per_mtok - 0.07875) < 1e-6);
 
   // Subscription with list_price: monthly_yi shrinks by 1/factor, real_usd_per_mtok grows by factor, pool fee stays invariant.
-  const opencodeDs = data.points.find((p) => p.id === "opencode_go::deepseek-v4.1-flash")!;
+  const opencodeDs = data.points.find((p) => p.id === "opencode_go::deepseek-v4.1-flash-1214")!;
   const opencodeDs50 = at50.data.points.find((p) => p.id === opencodeDs.id)!;
   const f = cacheScaleFactor(opencodeDs, data.conventions, 0.5)!;
   assert.ok(f > 1);
@@ -1897,4 +1897,9 @@ test("Estimated efforts are plotted but never count as best, frontier or a model
   assert.ok(found.score !== null && found.score < 99);
   assert.equal(scoreTag(estimate, "zh"), "估計");
   assert.equal(scoreTag(base, "zh"), null);
+});
+test("A link that names only removed models opens the full list with a warning", () => {
+  const { state, warning } = restore("#sel=cursor_ultra%3A%3Agpt-5.6-sol", data);
+  assert.equal(warning, true);
+  assert.equal(state.selected, null);
 });

@@ -174,8 +174,8 @@ assert unknown_mode["service_mode"] is None
 assert not candidates(dict(served_model="composer-2.5", plan_id="cursor_ultra"), [unknown_mode], "aa_coding_agent_index")
 assert configuration(dict(boardId="arena_code", model="a", variantLabel="a-xHigh (codex-harness)", score=1), "test")["reasoning_effort"] == "xhigh"
 assert not any(c["board"] == "open_design_arena" for c in configs)
-assert indexed["deepseek_v41_flash_offpeak::deepseek-v4.1-flash"]["real_usd_per_mtok"] == 0.00966
-assert indexed["deepseek_v41_flash_peak::deepseek-v4.1-flash"]["real_usd_per_mtok"] == 0.01932
+assert indexed["deepseek_v41_flash_1214_offpeak::deepseek-v4.1-flash-1214"]["real_usd_per_mtok"] == 0.00966
+assert indexed["deepseek_v41_flash_1214_peak::deepseek-v4.1-flash-1214"]["real_usd_per_mtok"] == 0.01932
 # Scores change with every refresh, so these check the mapping and not the values.
 # DeepSeek V4.1 Flash 1017 (2026-10-17) is a dated build of the same served model; its official
 # Terminal-Bench 4.1 row maps to deepseek-v4.1-flash. AA v5.1 (2026-12-18) no longer lists the 1017
@@ -184,8 +184,8 @@ assert indexed["deepseek_v41_flash_peak::deepseek-v4.1-flash"]["real_usd_per_mto
 assert not any("1214" in c["variant"] for c in configs if c["model"] == "deepseek-v4.1-flash")
 assert indexed["opencode_go::deepseek-v4.1-flash-1214"]["aa_intelligence_index__score"] is not None
 assert indexed["opencode_go::deepseek-v4.1-flash-1214"]["terminal_bench_4__score"] is not None
-assert indexed["opencode_go::deepseek-v4.1-flash"]["terminal_bench_4__score"] is not None
-assert indexed["opencode_go::deepseek-v4.1-flash"]["terminal_bench_4__score_is_self_reported"] is False
+assert indexed["ollama_pro::deepseek-v4.1-flash"]["terminal_bench_4__score"] is not None
+assert indexed["ollama_pro::deepseek-v4.1-flash"]["terminal_bench_4__score_is_self_reported"] is False
 assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__score"] is not None
 assert indexed["claude_pro::claude-opus-5.5"]["aa_intelligence_index__configuration_count"] >= 1
 # The 2026-12-24 AA leaderboard page replaced Claude 5.5 with 5.6; the 5.5 rows above come from the carry supplement.
@@ -217,7 +217,7 @@ for board, meta in boards.items():
         assert c["api_cost_usd_per_task"] > shown * restated if c["api_cost_basis"] == "current_list_price" else abs(c["api_cost_usd_per_task"] / shown - 1) < 1e-4
 links_by_key = {(x["point_id"], x["configuration_id"]): x for x in links}
 for p in points:
-    official = p["billing"] == "metered" and not p["id"].startswith(("deepseek_v41_flash_offpeak", "deepseek_v41_flash_1214_offpeak"))
+    official = p["billing"] == "metered" and not p["id"].startswith("deepseek_v41_flash_1214_offpeak")
     for board in BOARDS:
         cost, api = p[board + "__plan_cost_usd_per_task"], p[board + "__api_cost_usd_per_task"]
         if p[board + "__score"] is not None:

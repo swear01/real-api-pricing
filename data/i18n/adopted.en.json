@@ -35,30 +35,6 @@
       "en": "Contributor mode (default; content may be used for training): not measured; scaled from the Muse Code High measurement by the official usage multiples 80×/5×, $25149.8/month ÷ standard-mix price $0.198/MTok; Meta does not say whether the multiples apply to the weekly allowance → low"
     },
     {
-      "zh": "awesome-coding-plan 2026-07-30 实测",
-      "en": "awesome-coding-plan, measured 2026-07-30"
-    },
-    {
-      "zh": "未折算：样本无 token 分项（2026-07-30 实测只给 total），保留 raw",
-      "en": "Not workload-normalized: the sample has no token breakdown (the 2026-07-30 measurement reports only total); kept raw"
-    },
-    {
-      "zh": "Plus × 官方 10x；chatgpt-pro-10x-round1-2026-10-30.json",
-      "en": "Plus × official 10x; chatgpt-pro-10x-round1-2026-10-30.json"
-    },
-    {
-      "zh": "30.8→61.6亿：官方 $100 档倍率 5x→10x（2026-10-30 复核），Plus Sol 6.16×10；$200 档 20x 与 Pro 20x 各行不变；旧链 flat.json 写 38.9 与官方 5x 不符改 30.8，现随档位翻倍",
-      "en": "3.08B→6.16B: official $100 tier multiplier 5x→10x (re-checked 2026-10-30), Plus Sol 6.16×10; the $200 tier keeps 20x and every Pro 20x row is unchanged; older chain: flat.json's 38.9 disagreed with the official 5x and was replaced by 30.8, which now doubles with the tier"
-    },
-    {
-      "zh": "五源实测加权：Observatory 143.6×3 + 《财经》109×3 + 网关 139.5×2 + 健康周 131.2×2 + imon139 120×1；chatgpt-quotas-round5 / caijing-2026-08 / chatgpt-pro20x-gateway-measurement-2026-09-06",
-      "en": "Weighted five-source measurement: Observatory 143.6×3 + Caijing 109×3 + gateway 139.5×2 + Jiankang Zhou 131.2×2 + imon139 120×1; chatgpt-quotas-round5 / caijing-2026-08 / chatgpt-pro20x-gateway-measurement-2026-09-06"
-    },
-    {
-      "zh": "裁定 123.2（Plus×20 派生）→129.02 亿加权值：权重沿用 Astra round14 惯例，派生值不入权仅对照；网关段间 108~154 亿、含两段 Astra 降权不剔除；健康周 7.87 亿=24%→131 亿；《财经》受控打满 109 亿为最低端；imon139 同帖口述「~30 亿/周」；文章 200 亿作废；未折算：五源加权、多数来源无 token 分项，保留 raw",
-      "en": "Ruling: 123.2 (Plus×20-derived) → 12.902B weighted value: weights follow the Astra round14 convention; the derived value gets no weight and serves only as comparison; gateway segments 10.8B~15.4B, including two Astra segments, down-weighted not dropped; Jiankang Zhou 787M = 24% → 13.1B; the Caijing controlled saturation run 10.9B is the low end; imon139's same-thread statement \"~3B/week\"; the 20B article figure voided; not workload-normalized: five-source weighting, most sources lack a token breakdown; kept raw"
-    },
-    {
       "zh": "维护者Plus面板：112,666,769 total tokens = 周额度约6%；chatgpt-luna-adoption-round6-2026-09-08.json；workload-conversion-round1-2026-09-30.json",
       "en": "Maintainer's Plus panel: 112,666,769 total tokens ≈ 6% of the weekly quota; chatgpt-luna-adoption-round6-2026-09-08.json; workload-conversion-round1-2026-09-30.json"
     },
@@ -811,10 +787,6 @@
       "en": "Added 809.8M: per-model monthly Usage $60 / project standard-workload blended price; new official row (2026-11-05); Go monthly $60; opencode-go-hy4-round1-2026-11-05.json. Official request estimates are kept as cross-checks only; per-model allowances within the plan do not add"
     },
     {
-      "zh": "新增164.88亿：模型月Usage $100 ÷ 统一标准负载加权价；2026-12-01 由限时免费转为正式付费行；Go 月限额 $100（Plus $200 / Teams $105），三段价 $0.003/$0.07/$0.281；opencode-go-hy4-flash-step5-round1-2026-12-01.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
-      "en": "Added 16.488B/mo: $100 per-model monthly usage / standard-workload blended price; moved from limited-time free to paid on 2026-12-01 (Go $100 / Plus $200 / Teams $105; cached/input/output $0.003/$0.07/$0.281; opencode-go-hy4-flash-step5-round1-2026-12-01.json). Official request estimates are used for cross-checks only; per-model allowances are not additive."
-    },
-    {
       "zh": "新增0.381亿：模型月Usage $15 ÷ 统一标准负载加权价；2026-12-24 官网以不用于训练的 gemini-4-argon 取代 contributor 版；Go 月限额 $15、三段价 $0.20/$4/$20 均不变；goat-opencode-catalogs-round5-2026-12-24.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加",
       "en": "Added 38.1M: model monthly Usage $15 ÷ project standard-workload weighted price; on 2026-12-24 the official catalog replaced the contributor version with gemini-4-argon, which is not used for training; Go monthly limit $15 and three-part price $0.20/$4/$20 unchanged; goat-opencode-catalogs-round5-2026-12-24.json. The official request counts serve only as a cross-check and are no longer the primary allowance figure; allowances of different models in the same plan are not additive"
     },
@@ -841,10 +813,6 @@
     {
       "zh": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$100 credits；command-code-goat-deepseek-round2-2026-09-30.json",
       "en": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part price; https://commandcode.ai/pricing; $10→$100 credits; command-code-goat-deepseek-round2-2026-09-30.json"
-    },
-    {
-      "zh": "72.464→103.52亿：min(共享月池$100, 模型allowance $100) ÷ 统一标准负载加权价；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。模型月allowance由$60→$80（2026-10-20）→$100（2026-10-31）；共享月池上限 $70→$100（官方页 2026-12-25 读取，更早的调整日期未知）；credit-plans-2026-12-25.json；goat-deepseek-glm-boost-round1-2026-10-31.json。官方请求数仅作交叉检查，不作为额度主值；忽略 processing fee；同套餐各模型额度不可相加",
-      "en": "7.2464B -> 10.352B: min(shared monthly pool $100, per-model allowance $100) / project standard-workload blended price; official off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x. Per-model monthly allowance rose $60->$80 (2026-10-20)->$100 (2026-10-31); the shared monthly pool cap rose $70->$100 (official page read 2026-12-25; the exact earlier change date is unknown); credit-plans-2026-12-25.json; goat-deepseek-glm-boost-round1-2026-10-31.json. Official request estimates are cross-checks only; processing fee ignored; per-model allowances within the plan do not add"
     },
     {
       "zh": "新增20.071亿：min(共享月池$100, 模型allowance $45) ÷ 统一标准负载加权价；per-model credits $60→$45 (2026-12-24); off-peak three-part price unchanged; goat-opencode-catalogs-round5-2026-12-24.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表",
@@ -1307,46 +1275,6 @@
       "en": "Monthly usage measured by a third party on a Lite account; Pro is taken as the official 5 times. The vendor publishes no numbers. Input, cache and output are charged alike. Converted back to the charge without discounts: until 2027-01-31 the actual usage is 2 times this for Kimi K3.1 Pro, 1.25 times for GLM-5.4 and 1.67 times for DeepSeek. Another source measured a monthly total of two thirds of this. Models in one plan share the allowance, so it cannot be added; exchange rate 1 USD = 6.7787 CNY (2026-09-04 central parity), previously 7.2; the CNY fee is converted to USD at this rate; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
     },
     {
-      "zh": "https://platform.minimax.cn/docs/m-plan/faq；https://platform.minimax.cn/docs/m-plan/intro；minimax-m31-flash-preview-cn-round1-2026-10-01.json；维护者截图及2026-10-01确认Go",
-      "en": "https://platform.minimax.cn/docs/m-plan/faq; https://platform.minimax.cn/docs/m-plan/intro; minimax-m31-flash-preview-cn-round1-2026-10-01.json; maintainer screenshot and 2026-10-01 confirmation of Go"
-    },
-    {
-      "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。月付常规价¥49，由年付实价÷10及官方FAQ还原，不含首月促销。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. Monthly regular price ¥49, recovered from the actual annual price ÷10 and the official FAQ, excluding the first-month promotion.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。年付¥490，月比较费=年费/12；需整年预付，不是按月售价。假设同档年付与月付周池相同，不是一次发放全年token。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. Annual ¥490; the monthly comparison fee = annual fee/12 — full-year prepayment required, not a per-month price. Assumes the same-tier annual and monthly plans share the same weekly pool — not a one-time grant of a full year of tokens.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。本档为Go×3外推，假设官网倍率适用于周池，非本档独立实测。月付常规价¥119，由年付实价÷10及官方FAQ还原，不含首月促销。截图年付划线价¥1490与119×12=1428不符；保留冲突，不用划线价倒推月付。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×3 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier.Monthly regular price ¥119, recovered from the actual annual price ÷10 and the official FAQ, excluding the first-month promotion.The screenshot's crossed-out annual price ¥1490 conflicts with 119×12=1428; the conflict is kept and the crossed-out price is not used to back-derive the monthly price.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。本档为Go×3外推，假设官网倍率适用于周池，非本档独立实测。年付¥1190，月比较费=年费/12；需整年预付，不是按月售价。假设同档年付与月付周池相同，不是一次发放全年token。截图年付划线价¥1490与119×12=1428不符；保留冲突，不用划线价倒推月付。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×3 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier.Annual ¥1190; the monthly comparison fee = annual fee/12 — full-year prepayment required, not a per-month price. Assumes the same-tier annual and monthly plans share the same weekly pool — not a one-time grant of a full year of tokens.The screenshot's crossed-out annual price ¥1490 conflicts with 119×12=1428; the conflict is kept and the crossed-out price is not used to back-derive the monthly price.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。本档为Go×12外推，假设官网倍率适用于周池，非本档独立实测。月付常规价¥469，由年付实价÷10及官方FAQ还原，不含首月促销。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×12 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier.Monthly regular price ¥469, recovered from the actual annual price ÷10 and the official FAQ, excluding the first-month promotion.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。本档为Go×12外推，假设官网倍率适用于周池，非本档独立实测。年付¥4690，月比较费=年费/12；需整年预付，不是按月售价。假设同档年付与月付周池相同，不是一次发放全年token。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×12 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier.Annual ¥4690; the monthly comparison fee = annual fee/12 — full-year prepayment required, not a per-month price. Assumes the same-tier annual and monthly plans share the same weekly pool — not a one-time grant of a full year of tokens.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "https://platform.minimax.cn/docs/m-plan/faq；https://platform.minimax.cn/docs/m-plan/intro；minimax-m31-flash-preview-cn-round1-2026-10-01.json；维护者截图及2026-10-01确认Go；new-tiers-round1-2026-12-26.json",
-      "en": "https://platform.minimax.cn/docs/m-plan/faq; https://platform.minimax.cn/docs/m-plan/intro; minimax-m31-flash-preview-cn-round1-2026-10-01.json; maintainer screenshot and 2026-10-01 confirmation of Go; new-tiers-round1-2026-12-26.json"
-    },
-    {
-      "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。本档为Go×33外推，假设官网倍率适用于周池，非本档独立实测。月付¥1299。价格取自第三方套餐站（官网需登录）；本档无5小时限额。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×33 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier. Monthly ¥1299. The price comes from third-party plan trackers (the official page requires sign-in); this tier has no 5-hour limit.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
-      "zh": "未折算、暂估：缺M3.1独立公开计价比例，不借用M3价格；有分项样本的临时raw例外，2026-10-01 裁定接受（MiniMax 官方未公布 M3.1 价格，暂不折算）。Go小时累计23,970,451 tok对应周已用4%→10%，5h已用41%→100%；并非0%→100%完整5h窗口。12:00至12:01起点累计未截图，全段以起始小时计数为0、期间无其他共享池消耗为假设，两项未单独确认。周整数显示取整敏感性约13.6974~19.1764亿/月(4周)，不是统计置信区间；中末差分12,201,679 tok/3pp对应16.2689亿/月，仅作对照。全口径cache/input/output约95.1823%/3.4854%/1.3323%，页面96.5%是输入缓存命中率，不等同标准负载缓存占比。按相同负载与饱和使用比较，不是官方固定token额度。本档为Go×33外推，假设官网倍率适用于周池，非本档独立实测。年付¥12990，月比较费=年费/12；需整年预付，不是按月售价。假设同档年付与月付周池相同，不是一次发放全年token。价格取自第三方套餐站（官网需登录）；本档无5小时限额。；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html",
-      "en": "Not workload-normalized, provisional estimate: M3.1 has no independent published pricing ratio, so M3 prices are not borrowed; a temporary raw exception with a component-level sample, accepted by ruling on 2026-10-01 (MiniMax has not published official M3.1 prices, so no normalization for now). Go's hourly cumulative 23,970,451 tok maps to weekly-used 4%→10% and 5h-used 41%→100%; it is not a complete 0%→100% 5-hour window. The 12:00–12:01 starting cumulative was not screenshotted; the whole segment assumes the starting hour count was 0 and that no other shared-pool consumption occurred — neither assumption was separately confirmed. The weekly integer-display rounding sensitivity is about 1.36974B~1.91764B/month (4 weeks), not a statistical confidence interval; the mid-to-end delta 12,201,679 tok/3pp maps to 1.62689B/month, kept only for comparison. The all-basis cache/input/output mix is about 95.1823%/3.4854%/1.3323%; the page's 96.5% is the input cache-hit rate, not the standard-workload cache share. Compared under identical workload and saturated use; it is not an official fixed token quota. This tier is Go×33 extrapolated — assumes the official multiplier applies to the weekly pool; not independently measured for this tier. Annual ¥12990; the monthly comparison fee = annual fee/12 — full-year prepayment required, not a per-month price. Assumes the same-tier annual and monthly plans share the same weekly pool — not a one-time grant of a full year of tokens. The price comes from third-party plan trackers (the official page requires sign-in); this tier has no 5-hour limit.; exchange rate 1 USD = 6.7787 CNY (2026-09-04 CNY central parity rate; old rate 7.2); CNY monthly fee divided by the rate to get USD; https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
-    },
-    {
       "zh": "多来源综合：2 组独立来源加权几何平均 $414/4周月 ÷ 混合价 $0.7880/MTok = 5.25 亿/月，对数离散度 0.09；各组 4 周月美元与权重：modeldial $395（w=0.53）、fei-craft-316 $488（w=0.15）；原采用 5.015 亿（medium）；算法 scripts/allowance_consensus.py，观测 allowance-observations-2026-12-24.json",
       "en": "Multi-source consensus: weighted geometric mean of 2 independent source groups $414 per 4-week month ÷ blended price $0.7880/MTok = 525M/month, log spread 0.09; per-group 4-week-month USD and weight: modeldial $395 (w=0.53), fei-craft-316 $488 (w=0.15); previously adopted 501.5M (medium); algorithm scripts/allowance_consensus.py, observations allowance-observations-2026-12-24.json"
     },
@@ -1607,14 +1535,6 @@
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 0.6506211180124224"
     },
     {
-      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 0.7125850340136055",
-      "en": "Derived from same-plan claude-opus-5.5 47.7M × 0.7125850340136055"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 13.782894736842104",
-      "en": "Derived from same-plan claude-opus-5.5 47.7M × 13.782894736842104"
-    },
-    {
       "zh": "由同套餐 claude-opus-5.5 0.477 亿 × 28.503401360544217",
       "en": "Derived from same-plan claude-opus-5.5 47.7M × 28.503401360544217"
     },
@@ -1655,14 +1575,6 @@
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 0.6506211180124224"
     },
     {
-      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 0.7125850340136055",
-      "en": "Derived from same-plan claude-opus-5.5 143.2M × 0.7125850340136055"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 13.782894736842104",
-      "en": "Derived from same-plan claude-opus-5.5 143.2M × 13.782894736842104"
-    },
-    {
       "zh": "由同套餐 claude-opus-5.5 1.432 亿 × 28.503401360544217",
       "en": "Derived from same-plan claude-opus-5.5 143.2M × 28.503401360544217"
     },
@@ -1701,14 +1613,6 @@
     {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 0.6506211180124224",
       "en": "Derived from same-plan claude-opus-5.5 896M × 0.6506211180124224"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 0.7125850340136055",
-      "en": "Derived from same-plan claude-opus-5.5 896M × 0.7125850340136055"
-    },
-    {
-      "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 13.782894736842104",
-      "en": "Derived from same-plan claude-opus-5.5 896M × 13.782894736842104"
     },
     {
       "zh": "由同套餐 claude-opus-5.5 8.96 亿 × 28.503401360544217",
@@ -2313,14 +2217,6 @@
     {
       "zh": "标价 cached 0.002/in 0.07/out 0.35 × 项目统一标准负载 97.0%/2.50%/0.50%",
       "en": "List price cached 0.002 / in 0.07 / out 0.35 × project standard workload 97.0%/2.50%/0.50%"
-    },
-    {
-      "zh": "旧0.00811（¥0.02/¥1/¥4÷6.7787）→0.00825；改用官方美元标价 cached/input/output=$0.003/$0.15/$0.60，套项目统一标准负载。不再用人民币÷项目汇率。api-docs.deepseek.com 2026-09-10；确认；list-prices-deepseek-v41-round2-2026-09-10.json。旧V4点按裁定不改。",
-      "en": "Old 0.00811 (¥0.02/¥1/¥4÷6.7787) → 0.00825; switched to the official USD list price cached/input/output=$0.003/$0.15/$0.60 under the project standard workload. CNY÷project-rate no longer used. api-docs.deepseek.com 2026-09-10; confirmed; list-prices-deepseek-v41-round2-2026-09-10.json. The old V4 point is unchanged per the ruling."
-    },
-    {
-      "zh": "旧0.01623（¥0.04/¥2/¥8÷6.7787）→0.01650；改用官方美元标价 cached/input/output=$0.006/$0.30/$1.20，套项目统一标准负载。高峰=闲时2倍。api-docs.deepseek.com 2026-09-10；确认；list-prices-deepseek-v41-round2-2026-09-10.json。旧V4点按裁定不改。",
-      "en": "Old 0.01623 (¥0.04/¥2/¥8÷6.7787) → 0.01650; switched to the official USD list price cached/input/output=$0.006/$0.30/$1.20 under the project standard workload. Peak = 2× off-peak. api-docs.deepseek.com 2026-09-10; confirmed; list-prices-deepseek-v41-round2-2026-09-10.json. The old V4 point is unchanged per the ruling."
     },
     {
       "zh": "https://api-docs.deepseek.com/quick_start/pricing/；2026-12-14 发布沿用 V4.1 Flash 标价",
