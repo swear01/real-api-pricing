@@ -862,6 +862,19 @@ test("Labels yield to ordinary points when every candidate slot is occupied", ()
   assert.deepEqual(placeTextLabels([g], new Map([[g.key, anchor]]), dots,
     { left: 0, top: 0, right: 240, bottom: 200, width: 240, height: 200 }, false), []);
 });
+test("Labels clear the visible frontier including its horizontal extension", () => {
+  const r = row("opus", 0.01, 1500);
+  r.point = { ...r.point, model_display: "Claude Opus 5.6" };
+  const g: Group = { key: r.key, price: 0.01, plotPrice: 0.01, score: 1500, rows: [r] };
+  const a = { key: g.key, x: 380, y: 100, r: FRONTIER_RADIUS };
+  const box = { left: 0, top: 0, right: 400, bottom: 200, width: 400, height: 200 };
+  const place = (line: { x: number; y: number }[]) =>
+    placeTextLabels([g], new Map([[g.key, a]]), [a], box, true, "zh", undefined, line)[0];
+  assert.equal(place([]).ay, 0);
+  const label = place([{ x: -500, y: a.y }, a]);
+  assert.ok(Math.abs(label.ay) > label.height / 2 + 4);
+});
+
 test("Third-party labels reserve room for the maker mini-logo", () => {
   const box = { left: 0, top: 0, right: 400, bottom: 240, width: 400, height: 240 };
   const make = (channel: string, vendor: string, name: string): Group => {
