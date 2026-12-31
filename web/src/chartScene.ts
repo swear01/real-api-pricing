@@ -263,7 +263,7 @@ export function badgeLayout(
   // room for its dot. Never let a non-hit badge claim that space.
   const reserved = hits.size ? gs.filter(g => hits.has(g.key))
     .map(g => toPixel(view, box, g.plotPrice, g.score))
-    .filter(p => inBox(box, p.x, p.y)) : [];
+    .filter(p => inBox(box, p.x, p.y, 6.5)) : [];
   const eligible = reserved.length ? candidates.filter(g => {
     if (hits.has(g.key)) return true;
     const { x, y } = toPixel(view, box, g.plotPrice, g.score);

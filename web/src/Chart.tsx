@@ -162,7 +162,9 @@ function ChartScene(p: SceneProps) {
   const hovered = p.hoverKey ? p.gs.find((g) => g.key === p.hoverKey) : null;
   const zeroPx = p.zeroX !== null ? xPixel(view, box, p.zeroX) : null;
   const tiedKeys = new Set(tied.map((g) => g.key));
-  const dots = p.gs.filter((g) => !badgeKeys.has(g.key) && !tiedKeys.has(g.key) && !hidden.has(g.key));
+  const dots = p.gs.filter((g) => !badgeKeys.has(g.key) && !hidden.has(g.key));
+  // Paint hits last, including hollow estimates next to a frontier fallback.
+  if (p.hits.size) dots.sort((a, b) => Number(p.hits.has(a.key)) - Number(p.hits.has(b.key)));
   // Faded points first so emphasised ones stay on top.
   dots.sort((a, b) => fade(a) - fade(b));
   const titleY = box.bottom + 46;
@@ -270,6 +272,9 @@ function ChartScene(p: SceneProps) {
           {dots.map((g) => {
             const { x, y } = toPixel(view, box, g.plotPrice, g.score);
             const col = dotColors(color(g.rows[0].point), p.dark);
+            if (tiedKeys.has(g.key)) {
+              return <circle key={g.key} cx={x} cy={y} r={4.4} fill={col.fill} opacity={fade(g)} stroke={c.surface} strokeWidth={1.5} />;
+            }
             const f = fade(g);
             // Non-frontier dots are context: soft fill, a same-hue outline so
             // pale channels stay legible. An isolated channel returns to full strength.
@@ -327,12 +332,6 @@ function ChartScene(p: SceneProps) {
             ) : null;
           })}
         </g>
-        {tied.map((g) => {
-          const { x, y } = toPixel(view, box, g.plotPrice, g.score);
-          if (!inBox(box, x, y, 0)) return null;
-          const col = dotColors(color(g.rows[0].point), p.dark);
-          return <circle key={`tied-${g.key}`} cx={x} cy={y} r={4.4} fill={col.fill} opacity={fade(g)} stroke={c.surface} strokeWidth={1.5} />;
-        })}
         {[...lone, ...badges].map((g) => {
           const { x, y } = toPixel(view, box, g.plotPrice, g.score);
           const size = lone.includes(g) ? LONE_SIZE : LOGO_SIZE;
@@ -615,7 +614,9 @@ export default function Chart({
   const [view, setView] = useState<View>(home);
   const [settled, setSettled] = useState<View>(home);
   const [fontEpoch, setFontEpoch] = useState(0);
-  const [hoverKey, setHoverKey] = useState<string | null>(null);
+  const [pointerKey, setHoverKey] = useState<string | null>(null);
+  const [tableKey, setTableKey] = useState<string | null>(null);
+  const hoverKey = pointerKey ?? tableKey;
   useLayoutEffect(() => setHoverKey(null), [view, width, height]);
   const [zoomRect, setZoomRect] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const gesture = useRef<Gesture | null>(null);
@@ -865,7 +866,7 @@ export default function Chart({
     if (e.pointerType !== "mouse") return;
     const target = inBox(box, pt.x, pt.y, 6) ? hitTest(markable, pt.x, pt.y) : null;
     const key = target?.key ?? null;
-    if (key !== hoverKey) setHoverKey(key);
+    if (key !== pointerKey) setHoverKey(key);
   };
   const endGesture = (e: React.PointerEvent, cancelled = false) => {
     pointers.current.delete(e.pointerId);
@@ -1195,15 +1196,15 @@ export default function Chart({
                   key={g.key}
                   className={hits.keys.has(g.key) ? "is-hit" : undefined}
                   onClick={() => onSelect(g.rows)}
-                  onMouseEnter={() => setHoverKey(g.key)}
-                  onMouseLeave={() => setHoverKey(null)}
+                  onMouseEnter={() => setTableKey(g.key)}
+                  onMouseLeave={() => setTableKey(null)}
                 >
                   <th scope="row">
                     <button
                       type="button"
                       className="link-button"
-                      onFocus={() => setHoverKey(g.key)}
-                      onBlur={() => setHoverKey(null)}
+                      onFocus={() => setTableKey(g.key)}
+                      onBlur={() => setTableKey(null)}
                     >
                       {modelNames(g.rows, state.lang)}
                     </button>
