@@ -320,6 +320,19 @@ export type PlotBox = {
   height: number;
 };
 
+type Pixel = { x: number; y: number };
+
+// Clip the segment to the padded label's x span, then check its y range.
+// Four pixels from the centreline leaves ~3px beyond the 1.7px stroke.
+function crossesLabel(a: Pixel, b: Pixel, rect: Box): boolean {
+  const left = rect.left - 4, right = rect.right + 4;
+  if (Math.max(a.x, b.x) < left || Math.min(a.x, b.x) > right) return false;
+  const yAt = (x: number) => a.y + (b.y - a.y) * ((x - a.x) / (b.x - a.x));
+  const clippedY = (p: Pixel) => p.x < left ? yAt(left) : p.x > right ? yAt(right) : p.y;
+  const y1 = clippedY(a), y2 = clippedY(b);
+  return Math.min(y1, y2) <= rect.bottom + 4 && Math.max(y1, y2) >= rect.top - 4;
+}
+
 const BLOCKED = 1000;
 
 /**
@@ -336,6 +349,7 @@ export function placeTextLabels(
   mobile: boolean,
   lang = "en",
   forced?: Set<string>,
+  frontier: Pixel[] = [],
 ): ArenaPlacement[] {
   if (!groups.length) return [];
   const placed: { box: Box; lead: Segment | null }[] = [];
@@ -371,6 +385,9 @@ export function placeTextLabels(
           rect.top < box.top + 2 ||
           rect.bottom > box.bottom - 2
         ) {
+          penalty += BLOCKED;
+        }
+        if (frontier.some((p, i) => i > 0 && crossesLabel(frontier[i - 1], p, rect))) {
           penalty += BLOCKED;
         }
         for (const other of placed) {

@@ -540,6 +540,7 @@ function placeAll(
   hitCount: number,
   mobile: boolean,
   lang: string,
+  showFrontier: boolean,
 ) {
   if (!labelGroups.length) return [];
   const anchors = new Map<string, AnchorPoint>();
@@ -567,6 +568,7 @@ function placeAll(
     mobile,
     lang,
     hitCount <= LABEL_FORCE_CAP ? hitSet : undefined,
+    showFrontier ? frontierPixels(front, view, box) : [],
   );
 }
 
@@ -702,10 +704,10 @@ export default function Chart({
   const placements = useMemo(
     () =>
       width
-        ? placeAll(labelGroups, gs, settled, box, frontKeys, hits.keys, hitList.length, mobile, state.lang)
+        ? placeAll(labelGroups, gs, settled, box, frontKeys, hits.keys, hitList.length, mobile, state.lang, state.frontier)
         : [],
     // fontEpoch: widths measured before the web font arrived are stale.
-    [labelGroups, gs, settled, box, frontKeys, hits, hitList.length, mobile, state.lang, width, fontEpoch], // eslint-disable-line react-hooks/exhaustive-deps
+    [labelGroups, gs, settled, box, frontKeys, hits, hitList.length, mobile, state.lang, state.frontier, width, fontEpoch], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const cardList = useMemo(
     () =>
@@ -975,6 +977,7 @@ export default function Chart({
           hl.length,
           false,
           state.lang,
+          base.showFrontier,
         );
         const fontCss = await exportFontCss();
         const host = document.createElement("div");
