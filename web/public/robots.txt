@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://realapipricing.com/sitemap.xml
+Sitemap: https://swear01.github.io/real-api-pricing/sitemap.xml

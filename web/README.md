@@ -113,9 +113,11 @@ The project deploys to Vercel through Git integration.
 - Pushes to `main` deploy to production at <https://real-api-pricing.vercel.app>. Pull-request previews are built automatically but sit behind Vercel authentication.
 - No environment secrets or server functions are required. Run the Python data pipeline before committing dataset updates; the frontend deploy consumes those committed outputs. The website does not modify research archives or replace the chart publisher.
 
-## Cloudflare deployment and primary domain
+## GitHub Pages and upstream deployment
 
-The primary site is <https://realapipricing.com>. Vercel remains available at <https://real-api-pricing.vercel.app>; both projects build the same `main` branch. Canonical and Open Graph URLs, README links and exported chart captions use the primary domain. Share links retain the origin on which the user opened the site.
+This fork publishes to <https://swear01.github.io/real-api-pricing/>. The canonical link, Open Graph URL, sitemap and sitemap reference all use that project URL. GitHub Pages serves the project's `robots.txt` under the project path, not at the host root. Share links retain the origin on which the user opened the site.
+
+The following Cloudflare instructions describe the upstream deployment at <https://realapipricing.com>, not a custom domain for this fork.
 
 Cloudflare Workers Static Assets serves `web/dist` using the root `wrangler.jsonc`. No Worker script or framework adapter is needed: navigation state lives in the URL hash, and missing files return 404 rather than the application HTML.
 
@@ -131,4 +133,4 @@ Workers Builds settings:
 
 Configure `realapipricing.com` as the Worker's Custom Domain in Cloudflare, and a redirect from `www.realapipricing.com` to the root domain preserving path and query. DNS and domain routing are managed in Cloudflare, separately from Wrangler's static-asset configuration.
 
-`web/public/_headers` preserves the Vercel cache policy on Cloudflare and marks the production `workers.dev` URL as `noindex`. The Vite build enables Vercel Web Analytics only when the platform sets `VERCEL=1`; Cloudflare and local builds omit it. `robots.txt` and `sitemap.xml` reference the primary domain.
+`web/public/_headers` preserves the Vercel cache policy on Cloudflare and marks the production `workers.dev` URL as `noindex`. The Vite build enables Vercel Web Analytics only when the platform sets `VERCEL=1`; Cloudflare and local builds omit it.
