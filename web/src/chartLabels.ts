@@ -58,11 +58,11 @@ export function cardGroups(
   return badgeGroups(front, hits);
 }
 
-/** Badge order: frontier first, then search hits that are not already on it. */
-export function badgeGroups(front: Group[], hits: Group[]): Group[] {
+/** Stable union: caller supplies the higher-priority groups first. */
+export function badgeGroups(priority: Group[], rest: Group[]): Group[] {
   const seen = new Set<string>();
   const out: Group[] = [];
-  for (const g of [...front, ...hits])
+  for (const g of [...priority, ...rest])
     if (!seen.has(g.key)) {
       seen.add(g.key);
       out.push(g);

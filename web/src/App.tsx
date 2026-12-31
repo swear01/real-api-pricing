@@ -444,7 +444,8 @@ function Explorer({
   const [panel, setPanel] = useState<
     "models" | "download" | "share" | null
   >(null);
-  const [detail, setDetail] = useState<Row[] | null>(null);
+  const [detail, setDetailGroups] = useState<Row[][] | null>(null);
+  const setDetail = useCallback((rows: Row[] | null) => setDetailGroups(rows ? [rows] : null), []);
   const [modelSearch, setModelSearch] = useState("");
   const tableTop = useRef<HTMLDivElement>(null);
   const [toast, setToast] = useState("");
@@ -1241,7 +1242,7 @@ function Explorer({
                     data={activeData}
                     theme={theme}
                     highlight={highlight}
-                    onSelect={setDetail}
+                    onSelect={(rows, nearby = []) => setDetailGroups([rows, ...nearby.map(g => g.rows)])}
                     onSearch={(find, lock) => patch({ find, lock })}
                     handle={chart}
                   />
@@ -1586,15 +1587,21 @@ function Explorer({
           onClose={() => setDetail(null)}
           closeLabel={t("Close", "關閉")}
         >
-          <Details
-            rows={detail}
-            data={activeData}
-            baseData={data}
-            cacheRate={cacheRate}
-            lang={state.lang}
-            picked={state.picked}
-            onTogglePick={togglePick}
-          />
+          {detail.length > 1 && (
+            <p className="reference-note">{t("Nearby points at this zoom level", "目前縮放比例下的重疊資料點")}</p>
+          )}
+          {detail.map(rows => (
+            <Details
+              key={rows[0].key}
+              rows={rows}
+              data={activeData}
+              baseData={data}
+              cacheRate={cacheRate}
+              lang={state.lang}
+              picked={state.picked}
+              onTogglePick={togglePick}
+            />
+          ))}
         </Modal>
       )}
     </>
