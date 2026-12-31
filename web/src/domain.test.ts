@@ -2005,3 +2005,15 @@ test("Logo collisions preserve groups, respect priority and separate on zoom", (
   assert.deepEqual(zoom.badges, gs);
   assert.equal(zoom.hidden.size, 0);
 });
+
+test("A fallback search hit cannot disappear beneath an unrelated frontier logo", () => {
+  const gs = groups([row("a", 1, 50), row("b", 1, 52.5), row("c", 1, 53)]);
+  const [a, b, c] = gs;
+  const view = { xl: 1, xr: -1, yt: 60, yb: 40 };
+  const box = makeBox(200, 200, { l: 0, r: 0, t: 0, b: 0 });
+  const layout = badgeLayout(gs, gs, view, box, null, new Set([a.key, b.key]));
+  assert.deepEqual(layout.badges, [a]);
+  assert.ok(!layout.hidden.has(b.key));
+  const hollow = badgeLayout(gs, [c], view, box, null, new Set([b.key]));
+  assert.equal(hollow.badges.length, 0);
+});

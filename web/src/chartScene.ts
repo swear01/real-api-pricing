@@ -255,9 +255,22 @@ export function clearBadges(groups: Group[], view: View, box: Box): Group[] {
 /** Assign covered dots to one visible logo in screen space. Never move data.
  * The badge already has 4px padding around its artwork. Include dot strokes
  * so that a partially clipped dot doesn't look like a second, smaller mark. */
-export function badgeLayout(gs: Group[], candidates: Group[], view: View, box: Box, focus?: string | null) {
-  const first = candidates.find(g => g.key === focus);
-  const badges = clearBadges(first ? [first, ...candidates.filter(g => g !== first)] : candidates, view, box);
+export function badgeLayout(
+  gs: Group[], candidates: Group[], view: View, box: Box,
+  focus?: string | null, hits: ReadonlySet<string> = new Set(),
+) {
+  // Even a hit that cannot fit a logo (including hollow estimates) needs
+  // room for its dot. Never let a non-hit badge claim that space.
+  const reserved = hits.size ? gs.filter(g => hits.has(g.key))
+    .map(g => toPixel(view, box, g.plotPrice, g.score))
+    .filter(p => inBox(box, p.x, p.y)) : [];
+  const eligible = reserved.length ? candidates.filter(g => {
+    if (hits.has(g.key)) return true;
+    const { x, y } = toPixel(view, box, g.plotPrice, g.score);
+    return reserved.every(p => Math.max(Math.abs(x - p.x), Math.abs(y - p.y)) >= LOGO_SIZE / 2 + 6.5);
+  }) : candidates;
+  const first = eligible.find(g => g.key === focus);
+  const badges = clearBadges(first ? [first, ...eligible.filter(g => g !== first)] : eligible, view, box);
   const centers = badges.map(g => ({ g, ...toPixel(view, box, g.plotPrice, g.score) }));
   const keys = new Set(badges.map(g => g.key));
   const hidden = new Map<string, string>();

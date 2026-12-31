@@ -616,6 +616,7 @@ export default function Chart({
   const [settled, setSettled] = useState<View>(home);
   const [fontEpoch, setFontEpoch] = useState(0);
   const [hoverKey, setHoverKey] = useState<string | null>(null);
+  useLayoutEffect(() => setHoverKey(null), [view, width, height]);
   const [zoomRect, setZoomRect] = useState<{ x0: number; y0: number; x1: number; y1: number } | null>(null);
   const gesture = useRef<Gesture | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -728,7 +729,7 @@ export default function Chart({
   const xTitle = zh ? `${name}（$${suffix}）` : `${name} ($${suffix})`;
   const cheaper = zh ? "更便宜 →" : "Cheaper →";
   const unmetered = zh ? "不計額度" : "unmetered";
-  const layout = useMemo(() => badgeLayout(gs, badges, view, box, hoverKey), [gs, badges, view, box, hoverKey]);
+  const layout = useMemo(() => badgeLayout(gs, badges, view, box, hoverKey, hits.keys), [gs, badges, view, box, hoverKey, hits]);
   const shownBadges = layout.badges;
   const loneKeys = useMemo(
     () => new Set(loneGroups(gs, front, hits.keys, view, box, shownBadges).map((g) => g.key)),
@@ -989,7 +990,7 @@ export default function Chart({
           root.render(
             <ChartScene
               {...base}
-              layout={badgeLayout(base.gs, base.badges, base.view, exportBox)}
+              layout={badgeLayout(base.gs, base.badges, base.view, exportBox, null, base.hits)}
               width={W}
               height={H}
               box={exportBox}
