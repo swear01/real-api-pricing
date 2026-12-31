@@ -60,7 +60,7 @@ import {
   type Box,
   type View,
   boxToView,
-  clearBadges,
+  badgeLayout,
   frontierPixels,
   hitTest,
   homeView,
@@ -94,6 +94,7 @@ interface SceneProps {
   front: Group[];
   frontKeys: Set<string>;
   badges: Group[];
+  layout: ReturnType<typeof badgeLayout>;
   placements: ArenaPlacement[];
   hits: Set<string>;
   highlight: string | null;
@@ -140,11 +141,11 @@ function ChartScene(p: SceneProps) {
       : p.hits.size > 0 && !p.hits.has(g.key)
         ? 0.5
         : 1;
-  const badges = clearBadges(p.badges, view, box);
-  const lone = loneGroups(p.gs, p.front, p.hits, view, box);
+  const { badges, hidden } = p.layout;
+  const lone = loneGroups(p.gs, p.front, p.hits, view, box, badges);
   const badgeKeys = new Set([...badges, ...lone].map((g) => g.key));
-  // Drawn above the logo they overlap, so they stay visible.
-  const tied = p.badges.filter((g) => !badgeKeys.has(g.key));
+  // Non-overlapping fallback dots render below the logos.
+  const tied = p.badges.filter((g) => !badgeKeys.has(g.key) && !hidden.has(g.key));
   const fence = p.zeroX !== null ? zeroFence(p.zeroX) : null;
   const xTicks = priceTicks(
     view,
@@ -161,7 +162,7 @@ function ChartScene(p: SceneProps) {
   const hovered = p.hoverKey ? p.gs.find((g) => g.key === p.hoverKey) : null;
   const zeroPx = p.zeroX !== null ? xPixel(view, box, p.zeroX) : null;
   const tiedKeys = new Set(tied.map((g) => g.key));
-  const dots = p.gs.filter((g) => !badgeKeys.has(g.key) && !tiedKeys.has(g.key));
+  const dots = p.gs.filter((g) => !badgeKeys.has(g.key) && !tiedKeys.has(g.key) && !hidden.has(g.key));
   // Faded points first so emphasised ones stay on top.
   dots.sort((a, b) => fade(a) - fade(b));
   const titleY = box.bottom + 46;
@@ -326,6 +327,12 @@ function ChartScene(p: SceneProps) {
             ) : null;
           })}
         </g>
+        {tied.map((g) => {
+          const { x, y } = toPixel(view, box, g.plotPrice, g.score);
+          if (!inBox(box, x, y, 0)) return null;
+          const col = dotColors(color(g.rows[0].point), p.dark);
+          return <circle key={`tied-${g.key}`} cx={x} cy={y} r={4.4} fill={col.fill} opacity={fade(g)} stroke={c.surface} strokeWidth={1.5} />;
+        })}
         {[...lone, ...badges].map((g) => {
           const { x, y } = toPixel(view, box, g.plotPrice, g.score);
           const size = lone.includes(g) ? LONE_SIZE : LOGO_SIZE;
@@ -363,12 +370,6 @@ function ChartScene(p: SceneProps) {
               </g>
             </g>
           );
-        })}
-        {tied.map((g) => {
-          const { x, y } = toPixel(view, box, g.plotPrice, g.score);
-          if (!inBox(box, x, y, 0)) return null;
-          const col = dotColors(color(g.rows[0].point), p.dark);
-          return <circle key={`tied-${g.key}`} cx={x} cy={y} r={4.4} fill={col.fill} opacity={fade(g)} stroke={c.surface} strokeWidth={1.5} />;
         })}
         {p.placements.map((pl) => {
           const { x, y } = toPixel(view, box, pl.price, pl.score);
@@ -592,7 +593,7 @@ export default function Chart({
   data: SiteData;
   theme: "light" | "dark";
   highlight: string | null;
-  onSelect: (rows: Row[]) => void;
+  onSelect: (rows: Row[], nearby?: Group[]) => void;
   onSearch: (find: string, lock: Lock | null) => void;
   handle: React.RefObject<ChartHandle | null>;
 }) {
@@ -691,7 +692,7 @@ export default function Chart({
   );
   const hitList = useMemo(() => gs.filter((g) => hits.keys.has(g.key)), [gs, hits]);
   // A logo would hide that a point is hollow, so estimates that match a search stay dots.
-  const badges = useMemo(() => badgeGroups(front, hitList.filter((g) => !isEstimateGroup(g))), [front, hitList]);
+  const badges = useMemo(() => badgeGroups(hitList.filter((g) => !isEstimateGroup(g)), front), [front, hitList]);
   const labelGroups = useMemo(
     // With one plan per model and effort the dots are few enough to name each one that has room.
     () => orderLabelGroups(textLabelGroups(gs, front, state.labels, state.cheapest), hitList),
@@ -727,19 +728,21 @@ export default function Chart({
   const xTitle = zh ? `${name}（$${suffix}）` : `${name} ($${suffix})`;
   const cheaper = zh ? "更便宜 →" : "Cheaper →";
   const unmetered = zh ? "不計額度" : "unmetered";
-  const shownBadges = useMemo(() => clearBadges(badges, view, box), [badges, view, box]);
+  const layout = useMemo(() => badgeLayout(gs, badges, view, box, hoverKey), [gs, badges, view, box, hoverKey]);
+  const shownBadges = layout.badges;
   const loneKeys = useMemo(
-    () => new Set(loneGroups(gs, front, hits.keys, view, box).map((g) => g.key)),
-    [gs, front, hits, view, box],
+    () => new Set(loneGroups(gs, front, hits.keys, view, box, shownBadges).map((g) => g.key)),
+    [gs, front, hits, view, box, shownBadges],
   );
   const markable = useMemo(
     () =>
       gs.map((g) => {
         const { x, y } = toPixel(view, box, g.plotPrice, g.score);
         const badge = shownBadges.some((b) => b.key === g.key);
-        return { key: g.key, x, y, r: badge ? FRONTIER_RADIUS + 3 : loneKeys.has(g.key) ? LONE_SIZE / 2 + 3 : 9 };
+        // Route taps at a covered point to its visible logo, even near a corner.
+        return { key: layout.hidden.get(g.key) ?? g.key, x, y, r: badge ? FRONTIER_RADIUS + 3 : loneKeys.has(g.key) ? LONE_SIZE / 2 + 3 : 9 };
       }),
-    [gs, view, box, shownBadges, loneKeys],
+    [gs, view, box, shownBadges, loneKeys, layout],
   );
 
   const local = (e: { clientX: number; clientY: number }) => {
@@ -885,7 +888,7 @@ export default function Chart({
       const pt = local(e);
       const target = hitTest(markable, pt.x, pt.y);
       const group = target && gs.find((gg) => gg.key === target.key);
-      if (group) onSelect(group.rows);
+      if (group) onSelect(group.rows, layout.covered.get(group.key));
       return;
     }
     if (g.kind === "zoom" && zoomRect) {
@@ -986,6 +989,7 @@ export default function Chart({
           root.render(
             <ChartScene
               {...base}
+              layout={badgeLayout(base.gs, base.badges, base.view, exportBox)}
               width={W}
               height={H}
               box={exportBox}
@@ -1037,7 +1041,8 @@ export default function Chart({
   const hoverPoint = hoverGroup?.rows[0]?.point;
   const hoverBadge = hoverGroup ? shownBadges.some((b) => b.key === hoverGroup.key) : false;
   const CARD_WIDTH = 256;
-  const CARD_HEIGHT = 150;
+  const nearby = hoverGroup ? layout.covered.get(hoverGroup.key) : undefined;
+  const CARD_HEIGHT = nearby ? 178 : 150;
   const hoverCard =
     hoverGroup && width
       ? (() => {
@@ -1097,6 +1102,7 @@ export default function Chart({
           {width > 0 && (
             <ChartScene
               {...sceneBase}
+              layout={layout}
               width={width}
               height={height}
               box={box}
@@ -1141,6 +1147,12 @@ export default function Chart({
                 <i>{tagged(hoverGroup)}</i>
               </span>
             </div>
+            {nearby && (
+              <div className="hover-variant">
+                {zh ? "重疊：" : "Also here: "}{modelNames(nearby[0].rows, state.lang)}{tagged(nearby[0])}
+                {nearby.length > 1 && " +" + (nearby.length - 1)}
+              </div>
+            )}
             <div className="hover-foot">
               {hoverGroup.rows.length > 1
                 ? `+${hoverGroup.rows.length - 1} ${zh ? "筆其他來源 · " : "more sources · "}`

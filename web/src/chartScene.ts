@@ -252,6 +252,40 @@ export function clearBadges(groups: Group[], view: View, box: Box): Group[] {
   return shown;
 }
 
+/** Assign covered dots to one visible logo in screen space. Never move data.
+ * The badge already has 4px padding around its artwork. Include dot strokes
+ * so that a partially clipped dot doesn't look like a second, smaller mark. */
+export function badgeLayout(gs: Group[], candidates: Group[], view: View, box: Box, focus?: string | null) {
+  const first = candidates.find(g => g.key === focus);
+  const badges = clearBadges(first ? [first, ...candidates.filter(g => g !== first)] : candidates, view, box);
+  const centers = badges.map(g => ({ g, ...toPixel(view, box, g.plotPrice, g.score) }));
+  const keys = new Set(badges.map(g => g.key));
+  const hidden = new Map<string, string>();
+  const covered = new Map<string, Group[]>();
+  for (const g of gs) {
+    if (keys.has(g.key)) continue;
+    const { x, y } = toPixel(view, box, g.plotPrice, g.score);
+    if (!inBox(box, x, y)) continue;
+    let owner: Group | undefined;
+    let nearest = Infinity;
+    for (const b of centers) {
+      const dx = Math.abs(x - b.x), dy = Math.abs(y - b.y);
+      if (Math.max(dx, dy) >= LOGO_SIZE / 2 + 5.5) continue;
+      const distance = dx * dx + dy * dy;
+      if (distance < nearest) {
+        nearest = distance;
+        owner = b.g;
+      }
+    }
+    if (!owner) continue;
+    hidden.set(g.key, owner.key);
+    const list = covered.get(owner.key) ?? [];
+    list.push(g);
+    covered.set(owner.key, list);
+  }
+  return { badges, hidden, covered };
+}
+
 /** The frontier line in pixels; its open ends reach past the plot. */
 export function frontierPixels(front: Group[], view: View, box: Box): { x: number; y: number }[] {
   if (!front.length) return [];
@@ -264,10 +298,9 @@ export function frontierPixels(front: Group[], view: View, box: Box): { x: numbe
  * no other dot and no part of the frontier line. Estimates stay hollow dots, and
  * during a search only the hits get logos.
  */
-export function loneGroups(gs: Group[], front: Group[], hits: Set<string>, view: View, box: Box): Group[] {
+export function loneGroups(gs: Group[], front: Group[], hits: Set<string>, view: View, box: Box, badges = clearBadges(front, view, box)): Group[] {
   if (hits.size) return [];
   const line = frontierPixels(front, view, box);
-  const badges = clearBadges(front, view, box);
   const badgeKeys = new Set(badges.map((g) => g.key));
   const at = gs.map((g) => ({ g, ...toPixel(view, box, g.plotPrice, g.score), badge: badgeKeys.has(g.key) }));
   return at

@@ -95,6 +95,7 @@ import {
   formatTickPrice,
   hitTest,
   homeView,
+  badgeLayout,
   loneGroups,
   makeBox,
   niceStep,
@@ -1987,4 +1988,20 @@ test("Dots off the frontier get a small logo only where it hides no other dot an
       assert.equal(loneGroups(gs, front, new Set([gs[0].key]), view, box).length, 0);
     }
   assert.ok(logos > 50);
+});
+
+test("Logo collisions preserve groups, respect priority and separate on zoom", () => {
+  const gs = groups([row("a", 1, 50), row("b", 1, 51), row("c", 1, 52.5)]);
+  const [a, b, c] = gs;
+  const view = { xl: 1, xr: -1, yt: 60, yb: 40 };
+  const box = makeBox(200, 200, { l: 0, r: 0, t: 0, b: 0 });
+  const layout = badgeLayout(gs, [a, b, c], view, box);
+  assert.deepEqual(layout.badges, [a]);
+  assert.deepEqual(layout.covered.get(a.key), [b]);
+  assert.ok(!layout.hidden.has(c.key)); // still room for a fallback dot
+  const focused = badgeLayout(gs, [a, b, c], view, box, b.key);
+  assert.deepEqual(focused.covered.get(b.key), [a, c]);
+  const zoom = badgeLayout(gs, gs, { ...view, yt: 53, yb: 49 }, box);
+  assert.deepEqual(zoom.badges, gs);
+  assert.equal(zoom.hidden.size, 0);
 });
